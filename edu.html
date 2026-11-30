@@ -178,7 +178,6 @@ table.t .cell::placeholder{color:#C9D1D5}
   <nav class="tabs" role="tablist"><button data-go="deck" role="tab">교육 자료</button><button data-go="sign" role="tab">교육 서명부</button></nav>
   <span class="sp"></span>
   <span class="sync" id="sync" title=""><i></i><span>-</span></span>
-  <a class="toboard" id="toBoard" hidden>인사보드 ›</a>
   <button class="icon" data-act="settings" title="연결 설정" aria-label="연결 설정"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 <section id="vDeck" hidden><div class="deckmsg" id="deckMsg"></div><iframe id="deckFrame" title="온보딩 교육 자료" hidden></iframe></section>
@@ -271,7 +270,7 @@ const V={view:'deck',tab:'sheet',draft:null,editing:null,sel:new Set(),q:'',y:''
 function go(view,tab){V.view=view;if(tab)V.tab=tab;history.replaceState(null,'','#'+(view==='sign'?V.tab:'deck'));render()}
 function render(){
   $$('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.go===V.view);b.setAttribute('aria-selected',b.dataset.go===V.view)});
-  const tb=$('#toBoard');tb.hidden=!hasBoard();tb.href=BOARD_URL;
+  
   if(!FILE&&!G.cfg){$('#vDeck').hidden=true;$('#vSign').hidden=false;$('#vSign').innerHTML=connectHtml(true);return}
   $('#vDeck').hidden=V.view!=='deck';$('#vSign').hidden=V.view!=='sign';
   if(V.view==='deck'){if(!V.deckLoaded)loadDeck();return}

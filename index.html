@@ -2289,7 +2289,7 @@ async function createTask(d,quiet){
 const VIEWS=[['home','홈'],['tasks','업무'],['calendar','캘린더'],['routines','정기업무'],['report','업무 분석'],['plan','인원계획'],['recruit','채용 관리'],['people','입퇴사 현황'],['staff','직원 명부'],['org','조직도'],['hrstat','인사 통계'],['onoff','온보딩 · 오프보딩'],['track','수습 · 계약'],['intern','산학 협력'],['edu','교육 이수'],['talk','면담'],['monthly','월간 리포트'],['ops','운영 점검'],['history','기록'],['settings','설정']];
 const NAV_GROUPS=[['채용 · 입퇴사',['plan','recruit','people','onoff','track','intern']],['구성원',['staff','org','edu','talk']],['분석 · 리포트',['hrstat','report','monthly']]];
 const NAV_UTIL=['ops','history','settings'];
-const NAV_EDU='<a href="#" data-gw="sign" class="nav-edu" title="교육 사이트 (교육 자료 · 교육 서명부)"><span class="ni"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11"/></svg></span><span class="nl">교육 사이트</span><span class="nsub">↗</span></a>';
+const NAV_EDU='<a href="#" data-gw="sign" class="nav-edu" title="인사교육 (교육 자료 · 교육 서명부)"><span class="ni"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11"/></svg></span><span class="nl">인사교육</span><span class="nsub">↗</span></a>';
 let navC={};try{navC=JSON.parse(localStorage.getItem('hrb.navc')||'{}')}catch(e){}
 // 주소창은 항상 깨끗하게(#tasks 같은 꼬리 없이) — 화면 이동은 브라우저 기록에 담아 뒤로가기도 돼요
 const cleanUrl=()=>location.pathname+location.search;
@@ -2321,7 +2321,7 @@ function renderNav(){
   $('#nav').innerHTML=NAV_GROUPS.map(([g,ks])=>{const here=ks.includes(st.view),shut=navC[g]&&!here,sum=ks.reduce((s,k)=>s+(badge[k]?.[0]||0),0);
     if(!g)return `<div class="nav-grp nav-top"><div class="nav-items">${ks.map(item).join('')}</div></div>`;
     return `<div class="nav-grp${shut?' shut':''}"><button class="nav-gh" data-act="navTog" data-g="${g}" aria-expanded="${!shut}"><span>${g}</span>${shut&&sum?`<span class="cnt">${sum}</span>`:''}<span class="nchv">${shut?'▸':'▾'}</span></button><div class="nav-items">${ks.map(item).join('')}${g==='구성원'?NAV_EDU:''}</div></div>`}).join('')
-   +`<div class="nav-util"><a href="#" data-gw="start" title="처음 화면 (온보딩 교육 / 인사관리)">${ic('home',17)}<span>처음 화면</span></a>${NAV_UTIL.map(k=>`<a href="#${k}" class="${st.view===k?'on':''}" title="${VL[k]}">${ic(k,17)}<span>${VL[k]}</span></a>`).join('')}</div>`;
+   +`<div class="nav-util"><a href="#" data-gw="start" title="처음 화면 (인사교육 / 인사관리)">${ic('home',17)}<span>처음 화면</span></a>${NAV_UTIL.map(k=>`<a href="#${k}" class="${st.view===k?'on':''}" title="${VL[k]}">${ic(k,17)}<span>${VL[k]}</span></a>`).join('')}</div>`;
   // 위쪽 바로가기 두 개에 지금 숫자 표시
   const td=today(),openN=live().filter(x=>x.status!=='done').length,ym=td.slice(0,7),rt=live().filter(x=>x.rid&&x.due&&x.due.startsWith(ym));
   {const nR=live().filter(x=>x.rid&&x.status!=='done').length,nG=live().filter(x=>x.rid&&x.status==='doing').length;
@@ -5442,7 +5442,7 @@ function gwShow(mode){
   el.innerHTML=`<div class="gwin"><div class="gwhd"><span class="gwlogo"><i class="gwmark">HR</i><b>HR 업무 보드</b></span><span class="gwdate">${+td.slice(5,7)}월 ${+td.slice(8)}일 ${dow(td)}요일</span></div>
     <h1>${hi}.<br>어디로 갈까요?</h1>
     <div class="gwcards">
-      <button class="gwc learn" data-gw="learn"><span class="gwi">${gwSvg('learn')}</span><span class="gwt"><b>온보딩 교육</b><small>교육 사이트 · 신규 입사자 교육 자료 · 교육 서명부 작성 · 저장된 서명부 · 인원별 이수 기록</small></span><span class="gwa">시작하기 ›</span></button>
+      <button class="gwc learn" data-gw="learn"><span class="gwi">${gwSvg('learn')}</span><span class="gwt"><b>인사교육</b><small>신규 입사자 교육 자료 · 교육 서명부 작성 · 저장된 서명부 · 인원별 이수 기록</small></span><span class="gwa">시작하기 ›</span></button>
       <button class="gwc hr" data-gw="hr"><span class="gwi">${gwSvg('hr')}</span><span class="gwt"><b>인사관리</b><small>HR 업무 보드 · 업무 · 캘린더 · 정기업무 · 채용 · 구성원 관리</small></span><span class="gwa">들어가기 ›</span></button>
     </div></div>`;
 }
@@ -5451,6 +5451,11 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-gw]');if
   if(v==='hr'){try{sessionStorage.setItem(NS+'gw','1')}catch(_){}gwShow(null);if(st.view!=='home'&&!location.hash)goView(st.view||'home',false);return}
   gwShow(v)},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&GW.el?.classList.contains('learn'))gwShow('start')});
+/* 교육만 쓰는 사람(A): 이 브라우저에 인사보드 연결은 없고 교육 사이트 연결만 있으면 → 인사보드 대신 교육 사이트로 보내요.
+   (인사보드 자료는 hr-board-data 권한이 있어야만 열려요. 주소 끝에 ?hr 를 붙이면 이 이동 없이 인사보드 연결 화면이 열려요) */
+(()=>{if(PREVIEW||location.protocol==='file:'||/[?&]hr\b/.test(location.search))return;
+  let bc=null,ec=null;try{bc=JSON.parse(localStorage.getItem(GH_CFG)||'null');ec=JSON.parse(localStorage.getItem('hre.gh.cfg')||'null')}catch(_){}
+  if(!(bc&&bc.token)&&ec&&ec.token)location.replace(EDU_URL)})();
 (()=>{let seen=false;try{seen=!!sessionStorage.getItem(NS+'gw')}catch(_){}if(!seen&&!location.hash)gwShow('start')})();
 
 /* ---------------- 날짜·시간: 치는 숫자가 바로 보이고 알아서 맞춰요 (20261203 → 2026-12-03, 1800 → 18:00) */

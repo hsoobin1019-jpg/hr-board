@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>교육 · 온보딩</title>
+<title>인사교육</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>/* 시안(내 PC 파일)일 때만 첫 자료 불러오기 */if(location.protocol==='file:')document.write('<script src="edu-local.js"><\/script>')</script>
 <style>
@@ -174,7 +174,7 @@ table.t .cell::placeholder{color:#C9D1D5}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><i class="mark">EDU</i><b>교육</b></div>
+  <div class="brand"><i class="mark">EDU</i><b>인사교육</b></div>
   <nav class="tabs" role="tablist"><button data-go="deck" role="tab">교육 자료</button><button data-go="sign" role="tab">교육 서명부</button></nav>
   <span class="sp"></span>
   <span class="sync" id="sync" title=""><i></i><span>-</span></span>
@@ -196,7 +196,7 @@ table.t .cell::placeholder{color:#C9D1D5}
 const FILE=location.protocol==='file:';                 // 시안: 내 PC에서 파일로 열 때
 const NS='hre.',STORE=NS+'local.v1',CFG=NS+'gh.cfg',STATE=NS+'gh.state',DRAFT=NS+'draft';
 const BOARD_CFG='hrb.gh.cfg';
-const BOARD_URL=FILE?'HR 업무 보드 (시안).html':'./';
+const BOARD_URL=FILE?'HR 업무 보드 (시안).html#home':'./#home';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const pad=n=>String(n).padStart(2,'0');
@@ -533,7 +533,7 @@ function csv(name,rows){download(name,'﻿'+rows.map(r=>r.map(v=>{v=String(v??''
 
 /* ---------------- 연결 설정 ---------------- */
 function connectHtml(first){const b=boardCfg(),c=G.cfg||{};
-  return `<div class="${first?'connect':''}"><div class="card"><div class="ch"><span class="dot" style="background:var(--pv)"></span><h2>${first?'교육 사이트 연결':'연결 설정'}</h2></div>
+  return `<div class="${first?'connect':''}"><div class="card"><div class="ch"><span class="dot" style="background:var(--pv)"></span><h2>${first?'인사교육 연결':'연결 설정'}</h2></div>
   <p class="note" style="margin:-6px 0 14px">교육 자료와 서명부는 GitHub <b>비공개 저장소</b>에 보관해요. 받은 토큰으로 한 번만 연결하면 이 PC에서 계속 써요.</p>
   ${b?`<button class="btn acc" data-act="useBoard" style="width:100%;margin-bottom:14px">인사보드 연결 정보로 바로 연결 (${esc(b.owner)})</button>`:''}
   <div class="kv"><label for="cOwner">GitHub 계정</label><input class="inp" id="cOwner" value="${esc(c.owner||b?.owner||'')}" placeholder="예) my-account"><label for="cRepo">저장소</label><input class="inp" id="cRepo" value="${esc(c.repo||'hr-edu-data')}"><label for="cToken">토큰</label><input class="inp" id="cToken" type="password" value="${esc(c.token||'')}" placeholder="github_pat_… (교육 저장소 권한만 있는 토큰도 돼요)" autocomplete="off"></div>

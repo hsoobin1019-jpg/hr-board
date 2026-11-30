@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교육 · 온보딩</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>/* 시안(내 PC 파일)일 때만 첫 자료 불러오기 */if(location.protocol==='file:')document.write('<script src="edu-local.js"><\/script>')</script>
+<style>
+/* 인사보드와 같은 디자인: 흰·회색 바탕, 색은 파스텔 점·글자에만 */
+:root{
+  --bg:#F4F7F8;--paper:#fff;--col:#F6F8F8;--line:#E6EBEE;--line2:#EEF2F3;--field:#F5F8F9;
+  --ink:#16232A;--ink2:#46525A;--mute:#6B787F;--faint:#A3AEB4;
+  --acc:#4FBFCF;--acc-ink:#167F90;--acc-soft:#E4F6F8;--acc-line:#BDE6EC;
+  --pd:#7CCB9E;--pd-ink:#3E9F6A;--pd-soft:#E9F7EF;
+  --pl:#F29489;--pl-ink:#C9483E;--pl-soft:#FDEDEB;
+  --ps:#F4BE72;--ps-ink:#A8700F;--ps-soft:#FEF4E4;
+  --pv:#A496F2;--pv-ink:#6250D0;--pv-soft:#F1EEFE;
+  --sh:0 1px 2px rgba(22,35,42,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;font-size:14px;line-height:1.5;letter-spacing:-.1px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+
+/* 위쪽 줄 */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;height:60px;padding:0 20px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;white-space:nowrap}
+.mark{font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.3px;background:linear-gradient(135deg,#B9AEF6,#8E9CF3 50%,#6FD3E0);box-shadow:0 2px 6px rgba(142,156,243,.35)}
+.tabs{display:flex;gap:2px;background:var(--field);border:1px solid var(--line2);padding:3px;border-radius:12px;margin-left:8px}
+.tabs button{all:unset;cursor:pointer;padding:7px 16px;border-radius:9px;font-weight:700;font-size:14px;color:var(--mute)}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tabs button:focus-visible,.btn:focus-visible,.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sp{flex:1}
+.sync{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.sync.ok i{background:var(--pd)}.sync.wait i,.sync.busy i{background:var(--ps)}.sync.err i{background:var(--pl)}.sync.err{color:var(--pl-ink)}
+.toboard{font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--acc-soft);color:var(--acc-ink);white-space:nowrap}
+.toboard:hover{background:#D6F0F3}
+.icon{all:unset;cursor:pointer;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--mute)}
+.icon:hover{background:var(--field);color:var(--ink)}
+
+/* 화면 */
+#vDeck{position:fixed;top:60px;left:0;right:0;bottom:0;background:#fff}
+#vDeck iframe{width:100%;height:100%;border:0;display:block}
+.deckmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);padding:20px}
+.deckmsg b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+#vSign{max-width:1180px;margin:0 auto;padding:24px 20px 80px}
+.vh{display:flex;align-items:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.vh h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.5px}
+.vh p{margin:2px 0 0;color:var(--mute);font-size:13.5px}
+.seg{display:flex;gap:2px;background:#fff;border:1px solid var(--line);padding:3px;border-radius:12px;width:fit-content;flex-wrap:wrap;margin-bottom:16px}
+.seg button{all:unset;cursor:pointer;padding:7px 14px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--mute);display:inline-flex;gap:6px;align-items:center}
+.seg button em{font-style:normal;font-size:11.5px;color:var(--faint)}
+.seg button.on{background:var(--ink);color:#fff}.seg button.on em{color:#B7C0C4}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--sh);margin-bottom:14px}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.ch h2{margin:0;font-size:16px;font-weight:800}
+.ch .n{color:var(--mute);font-weight:600;font-size:13px}
+.ch .r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--faint)}
+.note{font-size:12.5px;color:var(--mute)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 15px;border-radius:11px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:13.5px;color:var(--ink2);white-space:nowrap}
+.btn:hover{border-color:#CCD5D9;background:#FBFCFC}
+.btn.sm{height:32px;padding:0 11px;font-size:12.5px;border-radius:9px}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}.btn.pri:hover{background:#26343B}
+.btn.acc{background:var(--acc-soft);border-color:var(--acc-line);color:var(--acc-ink)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--mute)}.btn.ghost:hover{background:var(--field)}
+.btn.del{color:var(--pl-ink)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* 서식 */
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 14px}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld.w2{grid-column:span 2}.fld.w4{grid-column:1/-1}
+.fld>label,.fld>.lb{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.inp{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 12px;outline:none;transition:border-color .15s,background .15s}
+.inp:focus{border-color:var(--acc);background:#fff;box-shadow:0 0 0 3px var(--acc-soft)}
+textarea.inp{height:auto;min-height:104px;padding:10px 12px;resize:vertical;line-height:1.6}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13px;cursor:pointer;color:var(--ink2);user-select:none}
+.chip input{display:none}
+.chip:has(input:checked){background:var(--acc-soft);border-color:var(--acc-line);color:var(--acc-ink)}
+.chip:has(input:checked)::before{content:'✓';font-weight:800}
+.mini-seg{display:inline-flex;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;height:40px}
+.mini-seg label{display:grid;place-items:center;padding:0 16px;border-radius:7px;cursor:pointer;font-weight:700;color:var(--mute)}
+.mini-seg input{display:none}
+.mini-seg label:has(input:checked){background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* 표 */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t th{background:#F7F9FA;color:var(--mute);font-weight:700;font-size:12.5px;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}
+table.t tr:last-child td{border-bottom:0}
+table.t td.c,table.t th.c{text-align:center}
+table.t td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t tr.on td{background:#FAFDFD}
+table.t .cell{width:100%;min-width:70px;height:36px;border:1px solid transparent;border-radius:8px;background:transparent;padding:0 8px;outline:none}
+table.t .cell:hover{background:var(--field)}
+table.t .cell:focus{border-color:var(--acc);background:#fff}
+table.t .cell::placeholder{color:#C9D1D5}
+.acts-c{display:inline-flex;gap:4px;align-items:center;justify-content:center;white-space:nowrap}
+.sigc{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:150px;height:46px;border-radius:10px;border:1px dashed #CBD5D9;background:#FBFCFC;color:var(--faint);font-size:12px;font-weight:600}
+.sigc:hover{border-color:var(--acc);color:var(--acc-ink);background:var(--acc-soft)}
+.sigc.has{border-style:solid;border-color:var(--line);background:#fff}
+.sigc img{max-width:136px;max-height:40px}
+.tog{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tog.on{background:var(--pd-soft);border-color:#CDEBD9;color:var(--pd-ink)}
+.tog i{width:7px;height:7px;border-radius:50%;background:var(--faint)}.tog.on i{background:var(--pd)}
+.x{all:unset;cursor:pointer;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--faint)}
+.x:hover{background:var(--pl-soft);color:var(--pl-ink)}
+.ck{width:17px;height:17px;accent-color:var(--acc-ink);cursor:pointer}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink2);margin-right:8px;white-space:nowrap}
+.tag::before{content:'';width:7px;height:7px;border-radius:2px;background:var(--tone,var(--faint))}
+.tag.t0{--tone:var(--pv)}.tag.t1{--tone:var(--ps)}.tag.t2{--tone:var(--acc)}.tag.t3{--tone:#B7C0C4}
+.pill{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+.pill.ok{background:var(--pd-soft);color:var(--pd-ink)}.pill.no{background:var(--pl-soft);color:var(--pl-ink)}
+.confirm{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--col);border:1px solid var(--line2);font-size:13.5px;color:var(--ink2)}
+.confirm .inp{width:170px;background:#fff}
+.bar{position:sticky;bottom:14px;z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1px solid var(--line);box-shadow:0 8px 24px rgba(22,35,42,.08)}
+.bar .st{font-size:12.5px;color:var(--mute);font-weight:600}
+.bar .st b{color:var(--pv-ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sh)}
+.kpi .lb{font-size:12.5px;color:var(--mute);font-weight:700}
+.kpi .v{font-size:28px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi .v small{font-size:13px;color:var(--mute);font-weight:700;margin-left:3px}
+.kpi.k1 .v{color:var(--pv-ink)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tools .inp{width:auto;min-width:200px;height:38px}
+.tools select.inp{min-width:110px}
+.selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;margin-bottom:12px;border-radius:14px;background:var(--pv-soft);border:1px solid #DCD5FB;font-size:13px;font-weight:700;color:var(--pv-ink)}
+.selbar[hidden]{display:none}
+.empty{padding:36px 12px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink2);font-size:15px;margin-bottom:4px}
+.pcard{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.phd{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer}
+.phd:hover{background:#FBFCFC}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--pv-soft);color:var(--pv-ink);font-weight:800;flex:none}
+.phd b{font-size:14.5px}.phd small{display:block;color:var(--mute);font-size:12.5px}
+.phd .r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.pbody{padding:0 16px 14px}
+.sigimg{max-height:30px;max-width:110px;vertical-align:middle}
+.stdt td{font-size:13.5px}
+.rules{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.rules li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink2)}
+.rules li i{font-style:normal;flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc-ink);font-weight:800;font-size:12px}
+.sum{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--col);font-weight:700;font-size:13.5px}
+
+/* 연결 · 서명 창 */
+#layer{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(22,35,42,.32);padding:16px}
+#layer.on{display:grid}
+.modal{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 20px 50px rgba(22,35,42,.2)}
+.modal.wide{width:min(820px,100%)}
+.modal h2{margin:0 0 4px;font-size:19px;font-weight:800}
+.modal p.s{margin:0 0 16px;color:var(--mute);font-size:13.5px}
+.modal .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.modal .acts .l{margin-right:auto}
+#sigCanvas{width:100%;height:auto;aspect-ratio:940/360;border:1px dashed #C9D4D9;border-radius:14px;background:#fff;touch-action:none;cursor:crosshair;display:block}
+.connect{max-width:560px;margin:60px auto}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:10px 12px;align-items:center}
+.kv label{font-size:13px;font-weight:700;color:var(--ink2)}
+.hint{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--col);font-size:12.5px;color:var(--mute);line-height:1.6}
+.hint b{color:var(--ink2)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;background:#1F2A30;color:#fff;font-weight:600;font-size:13.5px;padding:11px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.prog{height:6px;width:220px;border-radius:99px;background:#EAF0F2;overflow:hidden;margin:10px auto 0}.prog i{display:block;height:100%;background:var(--acc);transition:width .2s}
+@media (max-width:860px){.fgrid{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr}.top{gap:8px;padding:0 12px}.brand b{display:none}.sync span{display:none}}
+@media (max-width:560px){.fgrid{grid-template-columns:1fr}.fld.w2{grid-column:auto}.tabs button{padding:7px 10px}.toboard{padding:8px 10px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><i class="mark">EDU</i><b>교육</b></div>
+  <nav class="tabs" role="tablist"><button data-go="deck" role="tab">교육 자료</button><button data-go="sign" role="tab">교육 서명부</button></nav>
+  <span class="sp"></span>
+  <span class="sync" id="sync" title=""><i></i><span>-</span></span>
+  <a class="toboard" id="toBoard" hidden>인사보드 ›</a>
+  <button class="icon" data-act="settings" title="연결 설정" aria-label="연결 설정"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+<section id="vDeck" hidden><div class="deckmsg" id="deckMsg"></div><iframe id="deckFrame" title="온보딩 교육 자료" hidden></iframe></section>
+<main id="vSign" hidden></main>
+<div id="layer"></div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ======================================================================
+   교육 사이트 — 교육 자료 · 교육 서명부
+   · 자료는 GitHub 비공개 저장소(기본 hr-edu-data)에 저장: edu.json + materials/
+   · 이 페이지에는 회사 자료가 들어 있지 않아요 (연결한 토큰으로 불러와요)
+   · 인사보드는 같은 저장소를 읽어 교육 이수에 반영해요
+   ====================================================================== */
+const FILE=location.protocol==='file:';                 // 시안: 내 PC에서 파일로 열 때
+const NS='hre.',STORE=NS+'local.v1',CFG=NS+'gh.cfg',STATE=NS+'gh.state',DRAFT=NS+'draft';
+const BOARD_CFG='hrb.gh.cfg';
+const BOARD_URL=FILE?'HR 업무 보드 (시안).html':'./';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const nowISO=()=>new Date().toISOString();
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){toast('브라우저 저장 공간이 부족해요');return false}};
+const dotDate=s=>s?s.replace(/-/g,'.'):'';
+const fmtAt=s=>{if(!s)return '';const d=new Date(s);if(isNaN(d))return s;return `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2400)}
+
+/* ---------------- 자료 (이 PC) ---------------- */
+let D={signs:{},std:null,defaults:null};
+function loadLocal(){try{const o=JSON.parse(lsGet(STORE)||'null');if(o&&typeof o==='object')D={signs:{},std:null,defaults:null,...o}}catch(e){}
+  if(FILE&&window.EDU_SEED){D.std=D.std||EDU_SEED.std;D.defaults=D.defaults||EDU_SEED.defaults}}
+function saveLocal(){lsSet(STORE,JSON.stringify(D));ghLater()}
+
+/* ---------------- GitHub 비공개 저장소 동기화 (인사보드와 같은 방식) ---------------- */
+const canon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,q)=>(o[q]=x[q],o),{}):x);
+function merge3(b,l,r){const jb=canon(b),jl=canon(l),jr=canon(r);if(jl===jb)return r;if(jr===jb||jr===jl)return l;
+  const isO=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  if(isO(b)&&isO(l)&&isO(r)){const o={};for(const k of new Set([...Object.keys(b),...Object.keys(l),...Object.keys(r)])){const v=merge3(b[k],l[k],r[k]);if(v!==undefined)o[k]=v}return o}return l}
+const b64e=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(o)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const repoUrl=c=>`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}`;
+const fileUrl=(c,p)=>repoUrl(c)+'/contents/'+p.split('/').map(encodeURIComponent).join('/');
+const ghFetch=(c,url,opt={})=>fetch(url,{cache:'no-store',...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+c.token,...(opt.headers||{})}});
+async function ghErr(r){let m='';try{m=(await r.json()).message||''}catch(e){}
+  const e=new Error(r.status===401?'토큰이 맞지 않거나 만료됐어요':r.status===403?'권한이 없거나 요청 한도를 넘었어요':r.status===404?'저장소나 파일을 찾지 못했어요 (저장소 이름과 토큰 권한을 확인해 주세요)':'GitHub 오류 '+r.status+(m?': '+m:''));e.status=r.status;return e}
+async function ghGet(c){const u=fileUrl(c,c.path)+'?ref='+encodeURIComponent(c.branch);const r=await ghFetch(c,u);if(r.status===404)return null;if(!r.ok)throw await ghErr(r);
+  const j=await r.json();let txt;if(j.encoding==='base64'&&j.content)txt=b64d(j.content);else{const r2=await ghFetch(c,u,{headers:{Accept:'application/vnd.github.raw+json'}});if(!r2.ok)throw await ghErr(r2);txt=await r2.text()}
+  let o;try{o=JSON.parse(txt)}catch(e){throw new Error(c.path+' 파일이 교육 자료(JSON)가 아니에요')}return {sha:j.sha,data:o.data||{}}}
+async function ghPut(c,data,sha){const body={message:'교육 자료 저장 '+new Date().toLocaleString('ko-KR'),branch:c.branch,content:b64e(JSON.stringify({app:'HR 교육',v:1,savedAt:nowISO(),data},null,1))};if(sha)body.sha=sha;
+  const r=await ghFetch(c,fileUrl(c,c.path),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(r.status===409||r.status===422){const e=new Error('GitHub 쪽 자료가 먼저 바뀌었어요');e.conflict=true;throw e}if(!r.ok)throw await ghErr(r);return (await r.json()).content.sha}
+async function ghRaw(c,p,blob){const r=await ghFetch(c,fileUrl(c,p)+'?ref='+encodeURIComponent(c.branch),{headers:{Accept:'application/vnd.github.raw+json'}});if(!r.ok)throw await ghErr(r);return blob?r.blob():r.text()}
+const G={cfg:null,sha:null,base:null,timer:null,busy:false,again:false,stat:'off',msg:'',seen:new Set()};
+function loadG(){try{G.cfg=JSON.parse(lsGet(CFG)||'null')}catch(e){G.cfg=null}if(G.cfg){G.cfg={branch:'main',path:'edu.json',repo:'hr-edu-data',...G.cfg}}
+  try{const s=JSON.parse(lsGet(STATE)||'null');G.sha=s?.sha||null;G.base=s?.base||null}catch(e){}}
+const persistG=()=>lsSet(STATE,JSON.stringify({sha:G.sha,base:G.base}));
+const SL={ok:'GitHub에 저장됨',wait:'저장 대기',busy:'맞추는 중…',err:'동기화 오류',off:'연결 안 됨',local:'시안 · 이 PC에만 저장'};
+function setStat(s,m=''){G.stat=s;G.msg=m;const el=$('#sync');el.className='sync '+s;el.querySelector('span').textContent=SL[s]||s;el.title=m||''}
+function ghLater(){if(!G.cfg)return;clearTimeout(G.timer);if(!G.busy)setStat('wait');G.timer=setTimeout(ghSync,1500)}
+async function ghSync(){const c=G.cfg;if(!c)return;if(G.busy){G.again=true;return}clearTimeout(G.timer);G.busy=true;setStat('busy');
+  try{for(let i=0;;i++){const rem=await ghGet(c),local=JSON.parse(JSON.stringify(D));
+      const fresh=rem&&rem.sha!==G.sha&&!G.seen.has(rem.sha);
+      if(!fresh&&rem&&G.base&&canon(local)===canon(G.base))break;
+      /* 처음 연결할 때(기준 없음): 저장소 내용을 바탕으로, 이 PC에만 있던 서명부만 더해요 */
+      const merged=fresh?(G.base?merge3(G.base,local,rem.data):{...rem.data,signs:{...(rem.data.signs||{}),...(local.signs||{})},std:rem.data.std??local.std??null,defaults:rem.data.defaults??local.defaults??null}):local;
+      if(canon(merged)!==canon(local)){D={signs:{},std:null,defaults:null,...JSON.parse(JSON.stringify(merged))};lsSet(STORE,JSON.stringify(D));if(V.fresh&&D.defaults&&!hasInput()){V.draft=newDraft();V.fresh=false;saveDraft()}render()}
+      if(rem&&canon(merged)===canon(rem.data)){G.sha=rem.sha;G.base=JSON.parse(JSON.stringify(merged));break}
+      try{const sha=await ghPut(c,merged,rem?.sha);if(G.sha)G.seen.add(G.sha);if(rem?.sha)G.seen.add(rem.sha);G.sha=sha;G.base=JSON.parse(JSON.stringify(merged));break}
+      catch(e){if(e.conflict&&i<3){await sleep(1000*(i+1));continue}throw e}}
+    persistG();setStat('ok')}
+  catch(e){console.error(e);setStat('err',e.message||String(e))}
+  finally{G.busy=false;if(G.again){G.again=false;setTimeout(ghSync,300)}}}
+const typing=()=>{const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)};
+addEventListener('focus',()=>{if(G.cfg&&!typing())ghSync()});
+setInterval(()=>{if(G.cfg&&document.visibilityState==='visible'&&!typing())ghSync()},60000);
+addEventListener('beforeunload',e=>{if(G.cfg&&(G.stat==='wait'||G.stat==='busy')){e.preventDefault();e.returnValue=''}});
+
+/* ---------------- 인사보드 연동 (같은 PC에 인사보드가 있을 때) ---------------- */
+const boardCfg=()=>{try{return JSON.parse(lsGet(BOARD_CFG)||'null')}catch(e){return null}};
+const hasBoard=()=>FILE||!!boardCfg();
+function boardStaff(){for(const k of ['hrb.local.v1','hrb.pv.local.v1']){try{const o=JSON.parse(lsGet(k)||'null');if(o&&o.staff){const L=Object.values(o.staff).filter(s=>s&&s.name&&s.status!=='퇴사');if(L.length)return L}}catch(e){}}return []}
+
+/* ---------------- 화면 전환 ---------------- */
+const V={view:'deck',tab:'sheet',draft:null,editing:null,sel:new Set(),q:'',y:'',pq:'',open:new Set(),stdEdit:false,deckLoaded:false};
+function go(view,tab){V.view=view;if(tab)V.tab=tab;history.replaceState(null,'','#'+(view==='sign'?V.tab:'deck'));render()}
+function render(){
+  $$('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.go===V.view);b.setAttribute('aria-selected',b.dataset.go===V.view)});
+  const tb=$('#toBoard');tb.hidden=!hasBoard();tb.href=BOARD_URL;
+  if(!FILE&&!G.cfg){$('#vDeck').hidden=true;$('#vSign').hidden=false;$('#vSign').innerHTML=connectHtml(true);return}
+  $('#vDeck').hidden=V.view!=='deck';$('#vSign').hidden=V.view!=='sign';
+  if(V.view==='deck'){if(!V.deckLoaded)loadDeck();return}
+  const keepY=scrollY,act=document.activeElement,actKey=act&&act.dataset?.k;
+  $('#vSign').innerHTML=signHtml();
+  if(actKey){const n=document.querySelector(`[data-k="${CSS.escape(actKey)}"]`);if(n){n.focus();try{if(n.setSelectionRange&&n.type==='text')n.setSelectionRange(n.value.length,n.value.length)}catch(e){}}}
+  scrollTo(0,keepY);
+}
+
+/* ---------------- 교육 자료 ---------------- */
+async function loadDeck(){
+  V.deckLoaded=true;const f=$('#deckFrame'),msg=$('#deckMsg');
+  if(FILE){f.src='onboarding.html';f.hidden=false;msg.hidden=true;return}
+  f.hidden=true;msg.hidden=false;msg.innerHTML='<div><b>교육 자료를 불러오는 중이에요</b><span id="dmTxt">비공개 저장소에서 받는 중…</span><div class="prog"><i id="dmBar" style="width:5%"></i></div></div>';
+  try{
+    const c=G.cfg;let html=await ghRaw(c,'materials/onboarding.html');
+    const refs=[...new Set(html.match(/assets\/[A-Za-z0-9._-]+/g)||[])];let done=0;
+    let cache=null;try{cache=await caches.open('hre-mat-v1')}catch(e){}
+    const TYPE={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',svg:'image/svg+xml',webp:'image/webp',pdf:'application/pdf'};
+    const map={};
+    const one=async p=>{const key='https://hre.cache/'+encodeURIComponent(c.owner+'/'+c.repo)+'/'+p;let blob=null;
+      if(cache){const hit=await cache.match(key);if(hit)blob=await hit.blob()}
+      if(!blob){blob=await ghRaw(c,'materials/'+p,true);const ext=(p.split('.').pop()||'').toLowerCase();blob=new Blob([blob],{type:TYPE[ext]||blob.type||'application/octet-stream'});if(cache)try{await cache.put(key,new Response(blob))}catch(e){}}
+      map[p]=URL.createObjectURL(blob);done++;const b=$('#dmBar');if(b)b.style.width=Math.round(done/refs.length*100)+'%';const t=$('#dmTxt');if(t)t.textContent=`그림·자료 ${done}/${refs.length}`};
+    for(let i=0;i<refs.length;i+=6)await Promise.all(refs.slice(i,i+6).map(one));
+    html=html.replace(/assets\/[A-Za-z0-9._-]+/g,m=>map[m]||m);
+    f.srcdoc=html;f.hidden=false;msg.hidden=true;
+  }catch(e){V.deckLoaded=false;msg.innerHTML=`<div><b>교육 자료를 불러오지 못했어요</b>${esc(e.message||e)}<br><span class="note">비공개 저장소의 <b>materials</b> 폴더에 onboarding.html 과 assets 폴더가 있는지 확인해 주세요.</span><div style="margin-top:12px"><button class="btn sm" data-act="reloadDeck">다시 시도</button></div></div>`}
+}
+addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;
+  if(d.type==='hr-open-sign'&&e.source===$('#deckFrame').contentWindow){go('sign',d.tab||'sheet');scrollTo(0,0)}});
+
+/* ---------------- 교육 서명부 ---------------- */
+const blankAtt=()=>({dept:'',name:'',pos:'',joinDate:'',done:false,sig:'',note:''});
+const blankTr=()=>({org:'',pos:'',name:'',sig:''});
+function newDraft(){const d=D.defaults||{};return {meta:{title:d.title||'교육',date:today(),time:d.time||'',place:d.place||'',types:[...(d.types||[])],dept:d.dept||'',trainer:d.trainer||'',material:d.material||'유',content:d.content||'',confirmDate:today()},trainers:[blankTr(),blankTr(),blankTr()],attendees:[blankAtt(),blankAtt(),blankAtt()]}}
+function loadDraft(){try{const o=JSON.parse(lsGet(DRAFT)||'null');if(o&&o.d){V.draft=o.d;V.editing=o.id||null;return}}catch(e){}V.draft=newDraft();V.editing=null;V.fresh=!D.defaults}
+let dT=null;const saveDraft=()=>{clearTimeout(dT);dT=setTimeout(()=>lsSet(DRAFT,JSON.stringify({d:V.draft,id:V.editing})),300)};
+const recs=()=>Object.values(D.signs||{}).sort((a,b)=>(b.meta?.date||'').localeCompare(a.meta?.date||'')||(b.savedAt||'').localeCompare(a.savedAt||''));
+const typeTone=t=>{const o=(D.defaults?.typeOptions||['온보딩','안전보건교육','직무/OJT','기타']);const i=o.indexOf(t);return 't'+(i<0?3:Math.min(i,3))};
+const typesHtml=ts=>(ts||[]).map(t=>`<span class="tag ${typeTone(t)}">${esc(t)}</span>`).join('');
+
+function signHtml(){
+  const R=recs(),nAtt=R.reduce((a,r)=>a+(r.attendees||[]).length,0);
+  const T=[['std','교육기준',''],['sheet','서명부 작성',''],['records','저장된 서명부',R.length],['person','인원별 기록','']];
+  const body=V.tab==='std'?stdHtml():V.tab==='records'?recordsHtml(R):V.tab==='person'?personHtml(R):sheetHtml();
+  return `<div class="vh"><div><h1>교육 서명부</h1><p>교육 실시 확인과 참석자 서명을 받아 보관해요 · 저장하면 GitHub 비공개 저장소에 남고 인사보드 교육 이수에도 반영돼요</p></div></div>
+   <div class="seg" role="tablist">${T.map(([k,l,n])=>`<button class="${V.tab===k?'on':''}" data-tab="${k}" role="tab">${l}${n!==''?` <em>${n}</em>`:''}</button>`).join('')}</div>${body}`;
+}
+/* ⓪ 교육기준 */
+function stdHtml(){
+  const s=D.std;if(!s)return `<div class="card"><div class="empty"><b>교육기준 자료가 없어요</b>비공개 저장소의 edu.json 을 확인해 주세요.</div></div>`;
+  const E=V.stdEdit;
+  return `<div class="card"><div class="ch"><span class="dot" style="background:var(--acc)"></span><h2>${esc(s.title||'교육 일정 및 관리표')}</h2><div class="r">${E?'<button class="btn sm ghost" data-act="stdCancel">취소</button><button class="btn sm pri" data-act="stdSave">저장</button>':'<button class="btn sm" data-act="stdEdit">수정</button><button class="btn sm" data-act="printStd">인쇄</button>'}</div></div>
+   <div class="tw"><table class="t stdt"><thead><tr>${(s.head||[]).map((h,i)=>`<th${i===3?'':' class="c"'}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${(s.rows||[]).map((r,ri)=>`<tr>${r.map((v,ci)=>`<td${ci===3?'':' class="c"'}>${E?`<input class="cell" data-std="${ri}.${ci}" value="${esc(v)}">`:esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+   <div class="card"><div class="ch"><span class="dot"></span><h2>운영 원칙</h2></div><ol class="rules">${(s.rules||[]).map((r,i)=>`<li><i>${i+1}</i>${E?`<input class="inp" data-stdr="${i}" value="${esc(r)}">`:`<span>${esc(r)}</span>`}</li>`).join('')}</ol>
+   <div class="sum">${E?`<input class="inp" data-stds="1" value="${esc(s.summary||'')}">`:esc(s.summary||'')}</div></div>`;
+}
+/* ① 서명부 작성 */
+function sheetHtml(){
+  const d=V.draft,m=d.meta,opts=D.defaults?.typeOptions||['온보딩','안전보건교육','직무/OJT','기타'];
+  const staff=boardStaff();
+  const nm=d.attendees.filter(a=>a.name.trim()).length,nd=d.attendees.filter(a=>a.name.trim()&&a.done).length,ns=d.attendees.filter(a=>a.sig).length;
+  return `${staff.length?`<datalist id="staffList">${staff.map(s=>`<option value="${esc(s.name)}">${esc([s.team,s.rank].filter(Boolean).join(' · '))}</option>`).join('')}</datalist>`:''}
+  <div class="card"><div class="ch"><span class="dot" style="background:var(--pv)"></span><h2>교육 개요</h2>${V.editing?'<span class="pill" style="background:var(--pv-soft);color:var(--pv-ink)">저장된 서명부 수정 중</span>':''}</div>
+   <div class="fgrid">
+    <div class="fld w2"><label for="mTitle">교육명</label><input class="inp" id="mTitle" data-k="m.title" value="${esc(m.title)}"></div>
+    <div class="fld"><label for="mDate">교육일자</label><input class="inp" type="date" id="mDate" data-k="m.date" value="${esc(m.date)}"></div>
+    <div class="fld"><label for="mTime">교육시간</label><input class="inp" id="mTime" data-k="m.time" value="${esc(m.time)}"></div>
+    <div class="fld w2"><span class="lb">교육구분</span><div class="chips">${opts.map(t=>`<label class="chip"><input type="checkbox" data-type="${esc(t)}" ${m.types.includes(t)?'checked':''}>${esc(t)}</label>`).join('')}</div></div>
+    <div class="fld"><label for="mPlace">교육장소</label><input class="inp" id="mPlace" data-k="m.place" value="${esc(m.place)}"></div>
+    <div class="fld"><span class="lb">교육자료</span><div class="mini-seg">${['유','무'].map(v=>`<label><input type="radio" name="mat" data-mat="${v}" ${m.material===v?'checked':''}>${v}</label>`).join('')}</div></div>
+    <div class="fld w2"><label for="mDept">교육부서</label><input class="inp" id="mDept" data-k="m.dept" value="${esc(m.dept)}"></div>
+    <div class="fld w2"><label for="mTrainer">교육자</label><input class="inp" id="mTrainer" data-k="m.trainer" value="${esc(m.trainer)}"></div>
+    <div class="fld w4"><label for="mContent">교육내용</label><textarea class="inp" id="mContent" data-k="m.content" rows="4">${esc(m.content)}</textarea></div>
+   </div></div>
+  <div class="card"><div class="ch"><span class="dot" style="background:var(--ps)"></span><h2>교육자(강사) 확인</h2><div class="r"><button class="btn sm ghost" data-act="addTr">+ 교육자 추가</button></div></div>
+   <div class="tw"><table class="t"><thead><tr><th>소속</th><th>직위</th><th>성명</th><th class="c">서명</th><th></th></tr></thead><tbody>
+   ${d.trainers.map((t,i)=>`<tr><td><input class="cell" data-k="t.${i}.org" value="${esc(t.org)}" placeholder="소속"></td><td><input class="cell" data-k="t.${i}.pos" value="${esc(t.pos)}" placeholder="직위"></td><td><input class="cell" data-k="t.${i}.name" value="${esc(t.name)}" placeholder="성명"></td>
+     <td class="c"><button class="sigc ${t.sig?'has':''}" data-act="sig" data-w="t" data-i="${i}" aria-label="${esc(t.name||'교육자')} 서명">${t.sig?`<img src="${t.sig}" alt="서명">`:'눌러서 서명'}</button></td><td class="c"><button class="x" data-act="delTr" data-i="${i}" aria-label="교육자 줄 삭제">✕</button></td></tr>`).join('')}
+   </tbody></table></div>
+   <div class="confirm"><span>상기 교육을 계획된 내용과 시간에 따라 실시하였음을 확인합니다.</span><span class="sp"></span><label for="mConfirm" style="font-weight:700">확인일</label><input class="inp" type="date" id="mConfirm" data-k="m.confirmDate" value="${esc(m.confirmDate)}"></div></div>
+  <div class="card"><div class="ch"><span class="dot" style="background:var(--pd)"></span><h2>참석자 서명부</h2><span class="n">${nm}명 · 이수 ${nd} · 서명 ${ns}</span><div class="r">${staff.length?'<span class="note">이름을 치면 직원 명부에서 찾아 채워요</span>':''}<button class="btn sm" data-act="addAtt">+ 참석자 추가</button></div></div>
+   <div class="tw"><table class="t"><thead><tr><th class="c">No.</th><th>소속/부서</th><th>성명</th><th>직위</th><th>입사일</th><th class="c">이수</th><th class="c">서명</th><th>비고</th><th></th></tr></thead><tbody>
+   ${d.attendees.map((a,i)=>`<tr><td class="c num">${i+1}</td><td><input class="cell" data-k="a.${i}.dept" value="${esc(a.dept)}" placeholder="소속"></td><td><input class="cell" data-k="a.${i}.name" value="${esc(a.name)}" placeholder="성명" ${staff.length?'list="staffList"':''}></td><td><input class="cell" data-k="a.${i}.pos" value="${esc(a.pos)}" placeholder="직위"></td>
+     <td><input class="cell" type="date" data-k="a.${i}.joinDate" value="${esc(a.joinDate)}" style="min-width:130px"></td>
+     <td class="c"><button class="tog ${a.done?'on':''}" data-act="done" data-i="${i}" aria-pressed="${a.done}"><i></i>${a.done?'이수':'미이수'}</button></td>
+     <td class="c"><button class="sigc ${a.sig?'has':''}" data-act="sig" data-w="a" data-i="${i}" aria-label="${esc(a.name||'참석자')} 서명">${a.sig?`<img src="${a.sig}" alt="서명">`:'눌러서 서명'}</button></td>
+     <td><input class="cell" data-k="a.${i}.note" value="${esc(a.note)}" placeholder="비고"></td><td class="c"><button class="x" data-act="delAtt" data-i="${i}" aria-label="참석자 줄 삭제">✕</button></td></tr>`).join('')}
+   </tbody></table></div>
+   <p class="note" style="margin:10px 2px 0">서명 칸을 누르면 서명 창이 열려요(마우스·터치). 서명하면 이수로 바뀌어요 · ${esc(D.defaults?.privacy||'')}</p></div>
+  <div class="bar"><button class="btn ghost" data-act="newSheet">새 서명부</button><span class="st">${V.editing?'<b>불러온 서명부</b>를 고치는 중 · 저장하면 덮어써요':'작성 중인 내용은 이 PC에 임시 저장돼요'}</span><span class="sp"></span><button class="btn" data-act="printDraft">인쇄 · PDF</button><button class="btn pri" data-act="saveSheet">서명부 저장</button></div>`;
+}
+/* ② 저장된 서명부 */
+function recordsHtml(R){
+  const years=[...new Set(R.map(r=>(r.meta?.date||'').slice(0,4)).filter(Boolean))].sort().reverse();
+  const q=V.q.trim().toLowerCase();
+  const L=R.filter(r=>(!V.y||(r.meta?.date||'').startsWith(V.y))&&(!q||[r.meta?.title,r.meta?.place,...(r.attendees||[]).map(a=>a.name+' '+a.dept)].join(' ').toLowerCase().includes(q)));
+  [...V.sel].forEach(id=>{if(!D.signs[id])V.sel.delete(id)});
+  const nAtt=R.reduce((a,r)=>a+(r.attendees||[]).length,0),nDone=R.reduce((a,r)=>a+(r.attendees||[]).filter(x=>x.done).length,0);
+  const all=L.length&&L.every(r=>V.sel.has(r.id));
+  return `<div class="kpis"><div class="kpi k1"><div class="lb">저장된 서명부</div><div class="v">${R.length}<small>건</small></div></div><div class="kpi"><div class="lb">누적 참석 인원</div><div class="v">${nAtt}<small>명</small></div></div><div class="kpi"><div class="lb">누적 이수</div><div class="v">${nDone}<small>명</small></div></div></div>
+  <div class="card"><div class="tools"><input class="inp" type="search" data-k="q" placeholder="교육명 · 참석자 이름 검색" value="${esc(V.q)}" aria-label="검색"><select class="inp" data-k="y" aria-label="연도"><option value="">전체 연도</option>${years.map(y=>`<option ${V.y===y?'selected':''}>${y}</option>`).join('')}</select><span class="sp"></span><span class="note">${L.length}건</span><button class="btn sm" data-act="importOpen">가져오기</button><input type="file" id="impFile" accept=".json,application/json" hidden></div>
+   <div class="selbar" ${V.sel.size?'':'hidden'}><span>${V.sel.size}건 선택</span><span class="sp"></span><label class="note" style="display:inline-flex;gap:6px;align-items:center;color:var(--pv-ink)"><input type="checkbox" class="ck" id="withStd" ${V.withStd!==false?'checked':''}>관리표 함께</label><button class="btn sm" data-act="bulkPrint">일괄 인쇄 · PDF</button><button class="btn sm" data-act="bulkFile">파일로 저장</button><button class="btn sm" data-act="bulkCsv">엑셀(CSV) 저장</button><button class="btn sm ghost" data-act="selClear">선택 해제</button></div>
+   ${L.length?`<div class="tw"><table class="t"><thead><tr><th class="c" style="width:44px"><input type="checkbox" class="ck" data-act="selAll" ${all?'checked':''} aria-label="모두 선택"></th><th>교육일자</th><th>교육명</th><th>교육구분</th><th class="c">참석</th><th class="c">이수</th><th>저장일시</th><th class="c">관리</th></tr></thead><tbody>
+   ${L.map(r=>{const A=r.attendees||[];return `<tr class="${V.sel.has(r.id)?'on':''}"><td class="c"><input type="checkbox" class="ck" data-act="sel" data-id="${r.id}" ${V.sel.has(r.id)?'checked':''} aria-label="선택"></td>
+     <td class="num"><input class="cell" type="date" data-rdate="${r.id}" value="${esc(r.meta?.date)}" style="min-width:140px" aria-label="교육일자 고치기"></td><td><b>${esc(r.meta?.title)}</b><div class="note">${esc(A.map(a=>a.name).slice(0,4).join(', '))}${A.length>4?` 외 ${A.length-4}명`:''}</div></td><td>${typesHtml(r.meta?.types)}</td>
+     <td class="c num">${A.length}명</td><td class="c num">${A.filter(a=>a.done).length}명</td><td class="num note">${esc(fmtAt(r.savedAt))}</td>
+     <td class="c"><span class="acts-c"><button class="btn sm" data-act="openRec" data-id="${r.id}">열기</button><button class="btn sm" data-act="printRec" data-id="${r.id}">인쇄</button><button class="x" data-act="delRec" data-id="${r.id}" aria-label="삭제">✕</button></span></td></tr>`}).join('')}
+   </tbody></table></div>`:`<div class="empty"><b>${R.length?'검색 결과가 없어요':'저장된 서명부가 없어요'}</b>${R.length?'':'서명부 작성에서 저장하면 여기에 쌓여요.'}</div>`}
+   <p class="note" style="margin:12px 2px 0">열기를 누르면 작성 화면으로 불러와 고칠 수 있어요 · 여러 건을 골라 한 번에 인쇄하거나(PDF로 저장 가능) 파일·엑셀로 저장할 수 있어요.</p></div>`;
+}
+/* ③ 인원별 기록 */
+function personHtml(R){
+  const map=new Map();
+  R.forEach(r=>(r.attendees||[]).forEach(a=>{if(!a.name)return;const k=a.name+'|'+(a.dept||'');const p=map.get(k)||{name:a.name,dept:a.dept,joinDate:a.joinDate,rows:[]};if(!p.joinDate&&a.joinDate)p.joinDate=a.joinDate;p.rows.push({id:r.id,title:r.meta?.title,date:r.meta?.date,types:r.meta?.types,done:a.done,sig:a.sig,note:a.note});map.set(k,p)}));
+  const q=V.pq.trim();const L=[...map.values()].filter(p=>!q||p.name.includes(q)||(p.dept||'').includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+  return `<div class="card"><div class="tools"><input class="inp" type="search" data-k="pq" placeholder="이름 · 부서 검색" value="${esc(V.pq)}" aria-label="이름 검색"><span class="sp"></span><span class="note">${L.length}명</span><button class="btn sm" data-act="personCsv">엑셀(CSV) 저장</button></div>
+   ${L.length?L.map(p=>{const k=p.name+'|'+(p.dept||''),op=V.open.has(k)||!!q,nd=p.rows.filter(r=>r.done).length;return `<div class="pcard"><div class="phd" data-act="ptog" data-k2="${esc(k)}"><span class="av">${esc(p.name.slice(0,1))}</span><div><b>${esc(p.name)}</b><small>${esc(p.dept||'소속 미입력')} · 입사일 ${esc(dotDate(p.joinDate)||'—')}</small></div><div class="r"><span class="pill ${nd===p.rows.length?'ok':'no'}">이수 ${nd}/${p.rows.length}</span><span class="note">${op?'▾':'›'}</span></div></div>
+     ${op?`<div class="pbody"><div class="tw"><table class="t"><thead><tr><th>교육일자</th><th>교육명</th><th>구분</th><th class="c">이수</th><th class="c">서명</th><th>비고</th></tr></thead><tbody>${p.rows.sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(r=>`<tr><td class="num">${esc(dotDate(r.date))}</td><td>${esc(r.title)}</td><td>${typesHtml(r.types)}</td><td class="c">${r.done?'<span class="pill ok">이수</span>':'<span class="pill no">미이수</span>'}</td><td class="c">${r.sig?`<img class="sigimg" src="${r.sig}" alt="서명">`:'—'}</td><td>${esc(r.note||'')}</td></tr>`).join('')}</tbody></table></div></div>`:''}</div>`}).join(''):`<div class="empty"><b>${q?'검색 결과가 없어요':'아직 기록이 없어요'}</b>${q?'':'서명부를 저장하면 사람별로 자동으로 쌓여요.'}</div>`}</div>`;
+}
+
+/* ---------------- 입력 · 단추 ---------------- */
+function setK(k,v){const [w,i,f]=k.split('.');const d=V.draft;
+  if(w==='m')d.meta[i]=v;else if(w==='t')d.trainers[+i][f]=v;else if(w==='a')d.attendees[+i][f]=v;saveDraft()}
+document.addEventListener('input',e=>{const el=e.target;const k=el.dataset?.k;
+  if(k==='q'){V.q=el.value;render();return}if(k==='pq'){V.pq=el.value;render();return}
+  if(k&&/^[mta]\./.test(k))setK(k,el.value);
+  if(el.dataset?.std){const [r,c]=el.dataset.std.split('.');V.stdDraft.rows[+r][+c]=el.value}
+  if(el.dataset?.stdr){V.stdDraft.rules[+el.dataset.stdr]=el.value}
+  if(el.dataset?.stds){V.stdDraft.summary=el.value}});
+document.addEventListener('change',e=>{const el=e.target;const k=el.dataset?.k;
+  if(k==='y'){V.y=el.value;render();return}
+  if(el.dataset?.type!==undefined&&el.type==='checkbox'){const ts=V.draft.meta.types,t=el.dataset.type;if(el.checked&&!ts.includes(t))ts.push(t);if(!el.checked)V.draft.meta.types=ts.filter(x=>x!==t);saveDraft();return}
+  if(el.dataset?.mat){V.draft.meta.material=el.dataset.mat;saveDraft();return}
+  if(el.id==='withStd'){V.withStd=el.checked;return}
+  if(el.id==='impFile'&&el.files?.[0]){importSigns(el.files[0]);el.value='';return}
+  if(el.dataset?.rdate){const r=D.signs[el.dataset.rdate];if(!r)return;if(!el.value){el.value=r.meta.date||'';return}r.meta.date=el.value;saveLocal();toast('교육일자를 '+dotDate(el.value)+'로 바꿨어요');return}
+  // 이름을 고르면 직원 명부에서 소속·직위·입사일 채우기
+  if(k&&/^a\.\d+\.name$/.test(k)){const i=+k.split('.')[1],a=V.draft.attendees[i],s=boardStaff().find(x=>x.name===el.value.trim());
+    if(s){if(!a.dept)a.dept=s.team||'';if(!a.pos)a.pos=s.rank||'';if(!a.joinDate)a.joinDate=s.joinDate||'';saveDraft();render()}}});
+const ACT={
+  settings:()=>openSettings(),
+  reloadDeck:()=>loadDeck(),
+  addAtt:()=>{V.draft.attendees.push(blankAtt());saveDraft();render()},
+  delAtt:a=>{V.draft.attendees.splice(+a.dataset.i,1);if(!V.draft.attendees.length)V.draft.attendees.push(blankAtt());saveDraft();render()},
+  addTr:()=>{V.draft.trainers.push(blankTr());saveDraft();render()},
+  delTr:a=>{V.draft.trainers.splice(+a.dataset.i,1);if(!V.draft.trainers.length)V.draft.trainers.push(blankTr());saveDraft();render()},
+  done:a=>{const x=V.draft.attendees[+a.dataset.i];x.done=!x.done;saveDraft();render()},
+  sig:a=>{const w=a.dataset.w,i=+a.dataset.i,o=(w==='t'?V.draft.trainers:V.draft.attendees)[i];openSig((o.name||(w==='t'?'교육자':'참석자'))+' 서명',o.sig,url=>{o.sig=url;if(w==='a'&&url)o.done=true;saveDraft();render()})},
+  newSheet:()=>{if(hasInput()&&!confirm('작성 중인 내용을 지우고 새 서명부를 시작할까요?'))return;V.draft=newDraft();V.editing=null;saveDraft();render();toast('새 서명부를 시작해요')},
+  saveSheet:()=>{const d=V.draft,att=d.attendees.filter(a=>a.name.trim());
+    if(!d.meta.date){toast('교육일자를 넣어 주세요');$('#mDate')?.focus();return}
+    if(!att.length){toast('참석자 성명을 한 명 이상 넣어 주세요');return}
+    const id=V.editing||('s-'+uid());
+    D.signs[id]={id,savedAt:nowISO(),meta:JSON.parse(JSON.stringify(d.meta)),trainers:JSON.parse(JSON.stringify(d.trainers.filter(t=>t.name||t.org||t.sig))),attendees:JSON.parse(JSON.stringify(att))};
+    V.editing=id;saveDraft();saveLocal();render();toast(G.cfg?'서명부를 저장했어요 · GitHub에 올리는 중':'서명부를 저장했어요')},
+  printDraft:()=>{const d=V.draft;printRecs([{...d,attendees:d.attendees.filter(a=>a.name.trim()||a.sig),id:'draft'}],true)},
+  openRec:a=>{const r=D.signs[a.dataset.id];if(!r)return;if(hasInput()&&!V.editing&&!confirm('작성 중인 내용 대신 이 서명부를 불러올까요?'))return;
+    V.draft=JSON.parse(JSON.stringify({meta:r.meta,trainers:r.trainers?.length?r.trainers:[blankTr()],attendees:r.attendees?.length?r.attendees:[blankAtt()]}));V.draft.meta.types=V.draft.meta.types||[];V.editing=r.id;saveDraft();go('sign','sheet');scrollTo(0,0);toast('서명부를 불러왔어요 · 고친 뒤 저장하세요')},
+  printRec:a=>{const r=D.signs[a.dataset.id];if(r)printRecs([r],V.withStd!==false)},
+  delRec:a=>{const r=D.signs[a.dataset.id];if(!r||!confirm(`'${r.meta?.title}' (${dotDate(r.meta?.date)}) 서명부를 삭제할까요?`))return;delete D.signs[r.id];V.sel.delete(r.id);if(V.editing===r.id){V.editing=null;saveDraft()}saveLocal();render();toast('삭제했어요')},
+  sel:a=>{const id=a.dataset.id;V.sel.has(id)?V.sel.delete(id):V.sel.add(id);render()},
+  selAll:a=>{const q=V.q.trim().toLowerCase();const L=recs().filter(r=>(!V.y||(r.meta?.date||'').startsWith(V.y))&&(!q||[r.meta?.title,r.meta?.place,...(r.attendees||[]).map(x=>x.name+' '+x.dept)].join(' ').toLowerCase().includes(q)));
+    const all=L.every(r=>V.sel.has(r.id));L.forEach(r=>all?V.sel.delete(r.id):V.sel.add(r.id));render()},
+  selClear:()=>{V.sel.clear();render()},
+  bulkPrint:()=>printRecs(selRecs(),V.withStd!==false),
+  bulkFile:()=>{const L=selRecs();if(!L.length)return;download(`교육서명부_${today().replace(/-/g,'')}_${L.length}건.html`,printDoc(L,V.withStd!==false),'text/html');toast(`${L.length}건을 파일로 저장했어요 · 브라우저로 열어 인쇄할 수 있어요`)},
+  bulkCsv:()=>{const L=selRecs();if(!L.length)return;csv(`교육서명부_${today().replace(/-/g,'')}_${L.length}건.csv`,[['교육일자','교육명','교육구분','교육시간','교육장소','소속/부서','성명','직위','입사일','이수','서명','비고'],...L.flatMap(r=>(r.attendees||[]).map(a=>[r.meta?.date,r.meta?.title,(r.meta?.types||[]).join(' · '),r.meta?.time,r.meta?.place,a.dept,a.name,a.pos,a.joinDate,a.done?'이수':'미이수',a.sig?'서명함':'',a.note]))])},
+  personCsv:()=>{const R=recs();csv(`교육_인원별기록_${today().replace(/-/g,'')}.csv`,[['성명','소속/부서','입사일','교육일자','교육명','교육구분','이수','서명','비고'],...R.flatMap(r=>(r.attendees||[]).map(a=>[a.name,a.dept,a.joinDate,r.meta?.date,r.meta?.title,(r.meta?.types||[]).join(' · '),a.done?'이수':'미이수',a.sig?'서명함':'',a.note])).sort((x,y)=>String(x[0]).localeCompare(String(y[0]),'ko')||String(y[3]).localeCompare(String(x[3])))])},
+  ptog:a=>{const k=a.dataset.k2;V.open.has(k)?V.open.delete(k):V.open.add(k);render()},
+  stdEdit:()=>{V.stdEdit=true;V.stdDraft=JSON.parse(JSON.stringify(D.std));render()},
+  stdCancel:()=>{V.stdEdit=false;render()},
+  stdSave:()=>{D.std=V.stdDraft;V.stdEdit=false;saveLocal();render();toast('교육기준을 저장했어요')},
+  printStd:()=>printHtml(docWrap(stdPage(D.std))),
+  importOpen:()=>$('#impFile').click(),
+};
+const hasInput=()=>{const d=V.draft;return d&&(d.attendees.some(a=>a.name||a.sig)||d.trainers.some(t=>t.name||t.sig))};
+const selRecs=()=>recs().filter(r=>V.sel.has(r.id));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  const t=e.target.closest('[data-tab]');if(t&&t.closest('#vSign')){V.tab=t.dataset.tab;go('sign');return}
+  const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){if(a.tagName!=='INPUT')e.preventDefault();ACT[a.dataset.act](a,e)}});
+
+/* ---------------- 예전 서명부 가져오기 (원래 사이트에서 내려받은 파일) ----------------
+   원래 형식: 서명부 배열(또는 객체) · 저장일시는 '2026. 11. 3. 오전 9:57:37' 같은 글자 */
+function koAt(s){const m=String(s||'').match(/(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.\s*(오전|오후)?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?/);if(!m)return s||'';let h=+m[5];if(m[4]==='오후'&&h<12)h+=12;if(m[4]==='오전'&&h===12)h=0;
+  const d=new Date(+m[1],+m[2]-1,+m[3],h,+m[6],+(m[7]||0));return isNaN(d)?s:d.toISOString()}
+async function importSigns(file){
+  let o;try{o=JSON.parse(await file.text())}catch(e){toast('읽을 수 없는 파일이에요 (JSON이 아니에요)');return}
+  let v=o&&o.data!==undefined&&!o.signs?o.data:o;if(typeof v==='string'){try{v=JSON.parse(v)}catch(e){}}
+  if(v&&v.signs)v=v.signs;
+  const arr=x=>Array.isArray(x)?x:(x&&typeof x==='object'?Object.values(x):[]);
+  const list=arr(v).filter(r=>r&&r.meta&&r.attendees);
+  if(!list.length){toast('가져올 서명부가 없어요');return}
+  const inc={};let same=0;
+  list.forEach(r=>{const id='w-'+String(r.id||uid()).replace(/[^A-Za-z0-9_-]/g,'');
+    if(D.signs[id]){same++;return}
+    inc[id]={id,savedAt:koAt(r.savedAt)||nowISO(),src:'원래 사이트',meta:{...r.meta,types:arr(r.meta.types)},trainers:arr(r.trainers),attendees:arr(r.attendees).map(x=>({dept:'',name:'',pos:'',joinDate:'',note:'',sig:'',...x,done:!!x.done}))}});
+  const add=Object.keys(inc).length;
+  if(!add){toast(`이미 가져온 서명부예요 (${same}건)`);return}
+  const ppl=Object.values(inc).reduce((n,r)=>n+r.attendees.length,0);
+  if(!confirm(`서명부 ${add}건 (참석자 ${ppl}명)을 가져올까요?${same?` 이미 있는 ${same}건은 건너뛰어요.`:''}`))return;
+  Object.assign(D.signs,inc);saveLocal();V.tab='records';render();toast(`서명부 ${add}건을 가져왔어요${G.cfg?' · GitHub에 올리는 중':''}`)}
+
+/* ---------------- 서명 창 ---------------- */
+function openSig(title,cur,cb){
+  layer(`<div class="modal wide" role="dialog" aria-label="${esc(title)}"><h2>${esc(title)}</h2><p class="s">아래 칸에 마우스나 손가락으로 서명해 주세요.</p><canvas id="sigCanvas" width="940" height="360"></canvas>
+   <div class="acts">${cur?'<button class="btn del l" id="sgDel">서명 지우기</button>':''}<button class="btn ghost" id="sgClr">다시 쓰기</button><button class="btn" id="sgCan">취소</button><button class="btn pri" id="sgOk">서명 저장</button></div></div>`);
+  const cv=$('#sigCanvas'),cx=cv.getContext('2d');let ink=false,dn=false;
+  const clr=()=>{cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);ink=false};clr();
+  const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+  cv.addEventListener('pointerdown',e=>{dn=true;ink=true;cv.setPointerCapture(e.pointerId);const [x,y]=pos(e);cx.beginPath();cx.moveTo(x,y);cx.lineWidth=4;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#15233F';cx.lineTo(x+.1,y+.1);cx.stroke();e.preventDefault()});
+  cv.addEventListener('pointermove',e=>{if(!dn)return;const [x,y]=pos(e);cx.lineTo(x,y);cx.stroke();e.preventDefault()});
+  const up=()=>{dn=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  $('#sgClr').onclick=clr;$('#sgCan').onclick=closeLayer;
+  if($('#sgDel'))$('#sgDel').onclick=()=>{cb('');closeLayer()};
+  $('#sgOk').onclick=()=>{if(!ink){toast('서명을 입력해 주세요');return}cb(compressSig(cv));closeLayer()};
+}
+/* 서명 압축: 절반 크기 JPEG (판독에 충분 · 용량은 약 1/10) */
+function compressSig(src){try{const c=document.createElement('canvas');c.width=470;c.height=180;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)}catch(e){return src.toDataURL('image/png')}}
+function layer(h){const l=$('#layer');l.innerHTML=h;l.classList.add('on')}
+function closeLayer(){const l=$('#layer');l.classList.remove('on');l.innerHTML=''}
+$('#layer').addEventListener('click',e=>{if(e.target.id==='layer')closeLayer()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#layer').classList.contains('on'))closeLayer()});
+
+/* ---------------- 인쇄 · 파일 저장 (양식) ---------------- */
+const P=s=>esc(s??'');
+function stdPage(s){if(!s)return '';return `<section class="pg"><h1>${P(s.title)}</h1><table><thead><tr>${(s.head||[]).map(h=>`<th>${P(h)}</th>`).join('')}</tr></thead><tbody>${(s.rows||[]).map(r=>`<tr>${r.map((v,i)=>`<td${i===3?' class="l"':''}>${P(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  <div class="band">운영 원칙</div><table><tbody>${(s.rules||[]).map((r,i)=>`<tr><th style="width:34px">${i+1}</th><td class="l">${P(r)}</td></tr>`).join('')}</tbody></table>
+  <div class="band">교육 일정 요약</div><table><tbody><tr><td class="l" style="font-weight:700">${P(s.summary)}</td></tr></tbody></table></section>`}
+function sheetPage(r){const m=r.meta||{},df=D.defaults||{},opts=df.typeOptions||['온보딩','안전보건교육','직무/OJT','기타'];
+  const tr=(r.trainers||[]).length?r.trainers:[{},{},{}];const at=[...(r.attendees||[])];while(at.length<15)at.push({});
+  return `<section class="pg"><h1>신규 입사자 교육 실시 및 서명부</h1>
+  <table class="form"><tr><th>교육명</th><td>${P(m.title)}</td><th>교육일자</th><td>${P(dotDate(m.date))}</td><th>교육시간</th><td>${P(m.time)}</td><th>교육장소</th><td>${P(m.place)}</td></tr>
+  <tr><th>교육구분</th><td colspan="3" class="l">${opts.map(t=>`${(m.types||[]).includes(t)?'☑':'☐'} ${P(t)}`).join('&nbsp;&nbsp; ')}</td><th>교육부서</th><td>${P(m.dept)}</td><th>교육자</th><td>${P(m.trainer)}</td></tr>
+  <tr><th>교육자료</th><td>${m.material==='무'?'☐ 유 ☑ 무':'☑ 유 ☐ 무'}</td><th>교육내용</th><td colspan="5" class="l pre">${P(m.content)}</td></tr></table>
+  <div class="band">교육자(강사) 확인</div><table><tbody>${tr.map(t=>`<tr><th>소속</th><td>${P(t.org)}</td><th>직위</th><td>${P(t.pos)}</td><th>성명</th><td>${P(t.name)}</td><th>서명</th><td class="sg">${t.sig?`<img src="${t.sig}" alt="서명">`:''}</td></tr>`).join('')}
+  <tr><th>실시 확인</th><td colspan="7">상기 교육을 계획된 내용과 시간에 따라 실시하였음을 확인합니다.</td></tr><tr><th>확인일</th><td colspan="7" class="l">${P(dotDate(m.confirmDate))}</td></tr></tbody></table>
+  <div class="band">교육참석자 서명부</div><table><thead><tr><th style="width:34px">No.</th><th>소속/부서</th><th>성명</th><th>직위</th><th>입사일</th><th>이수 확인</th><th style="width:120px">서명</th><th>비고</th></tr></thead><tbody>
+  ${at.map((a,i)=>`<tr><td>${i+1}</td><td>${P(a.dept)}</td><td>${P(a.name)}</td><td>${P(a.pos)}</td><td>${P(dotDate(a.joinDate))}</td><td>${a.name?(a.done?'☑ 이수':'☐ 이수'):''}</td><td class="sg">${a.sig?`<img src="${a.sig}" alt="서명">`:''}</td><td>${P(a.note)}</td></tr>`).join('')}</tbody></table>
+  <table><tbody><tr><th style="width:90px">개인정보<br>이용 안내</th><td colspan="3" class="l">${P(df.privacy||'')}</td></tr><tr><th>보관 담당</th><td class="l">${P(df.keeper||'')}</td><th style="width:80px">보관 기간</th><td class="l">${P(df.keepTerm||'')}</td></tr></tbody></table></section>`}
+function docWrap(body,title='교육 서명부'){return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${P(title)}</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style>
+@page{size:A4;margin:11mm 10mm}*{box-sizing:border-box}body{margin:0;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:#111;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{page-break-after:always;padding:2px}.pg:last-child{page-break-after:auto}
+h1{text-align:center;font-size:19px;letter-spacing:1.5px;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid #111}
+table{width:100%;border-collapse:collapse;margin-top:6px}th,td{border:1px solid #444;padding:5px 6px;text-align:center;vertical-align:middle}th{background:#EEF2F5;font-weight:700;white-space:nowrap}
+td.l{text-align:left}td.pre{white-space:pre-line}.band{margin-top:10px;background:#E7EEF4;border:1px solid #444;border-bottom:0;padding:5px;text-align:center;font-weight:800}
+.band+table{margin-top:0}td.sg{height:34px;padding:2px}td.sg img{max-height:30px;max-width:115px}
+@media screen{body{background:#eef1f3;padding:20px}.pg{background:#fff;max-width:800px;margin:0 auto 20px;padding:28px;box-shadow:0 2px 10px rgba(0,0,0,.08)}}
+</style></head><body>${body}</body></html>`}
+const printDoc=(L,withStd)=>docWrap(L.map(r=>(withStd?stdPage(D.std):'')+sheetPage(r)).join(''),L.length>1?`교육 서명부 ${L.length}건`:'교육 서명부');
+function printRecs(L,withStd){if(!L.length)return;printHtml(printDoc(L,withStd))}
+function printHtml(html){const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.append(f);
+  const d=f.contentWindow.document;d.open();d.write(html);d.close();
+  const go=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('인쇄 창을 열지 못했어요')}setTimeout(()=>f.remove(),60000)};
+  const imgs=[...d.images];Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>setTimeout(go,250))}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+function csv(name,rows){download(name,'﻿'+rows.map(r=>r.map(v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n'),'text/csv');toast('엑셀(CSV)로 저장했어요')}
+
+/* ---------------- 연결 설정 ---------------- */
+function connectHtml(first){const b=boardCfg(),c=G.cfg||{};
+  return `<div class="${first?'connect':''}"><div class="card"><div class="ch"><span class="dot" style="background:var(--pv)"></span><h2>${first?'교육 사이트 연결':'연결 설정'}</h2></div>
+  <p class="note" style="margin:-6px 0 14px">교육 자료와 서명부는 GitHub <b>비공개 저장소</b>에 보관해요. 받은 토큰으로 한 번만 연결하면 이 PC에서 계속 써요.</p>
+  ${b?`<button class="btn acc" data-act="useBoard" style="width:100%;margin-bottom:14px">인사보드 연결 정보로 바로 연결 (${esc(b.owner)})</button>`:''}
+  <div class="kv"><label for="cOwner">GitHub 계정</label><input class="inp" id="cOwner" value="${esc(c.owner||b?.owner||'')}" placeholder="예) my-account"><label for="cRepo">저장소</label><input class="inp" id="cRepo" value="${esc(c.repo||'hr-edu-data')}"><label for="cToken">토큰</label><input class="inp" id="cToken" type="password" value="${esc(c.token||'')}" placeholder="github_pat_… (교육 저장소 권한만 있는 토큰도 돼요)" autocomplete="off"></div>
+  <div class="hint"><b>교육만 쓰는 사람</b>은 hr-edu-data 저장소 권한만 있는 토큰으로 연결해요. 인사보드 자료는 볼 수 없어요.<br><b>인사보드도 쓰는 사람</b>은 두 저장소 권한이 다 있는 토큰이면 위 단추로 바로 연결돼요.</div>
+  <div class="acts" style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap">${G.cfg?'<button class="btn del" data-act="disconnect" style="margin-right:auto">연결 끊기</button><button class="btn" data-act="clearCache">교육 자료 새로 받기</button>':''}${first?'':'<button class="btn" data-act="closeSet">닫기</button>'}<button class="btn pri" data-act="connect">연결 확인 · 저장</button></div></div></div>`}
+function openSettings(){if(FILE){layer(`<div class="modal"><h2>시안 모드</h2><p class="s">지금은 내 PC의 파일로 연 시안이라 GitHub 대신 이 PC(브라우저)에만 저장해요. 정식 사이트에서는 여기서 비공개 저장소를 연결해요.</p><div class="acts"><button class="btn pri" data-act="closeSet">닫기</button></div></div>`);return}layer(`<div class="modal">${connectHtml(false)}</div>`)}
+Object.assign(ACT,{
+  closeSet:()=>closeLayer(),
+  useBoard:()=>{const b=boardCfg();if(!b)return;$('#cOwner').value=b.owner||'';$('#cToken').value=b.token||'';ACT.connect()},
+  connect:async()=>{const cfg={owner:$('#cOwner').value.trim(),repo:$('#cRepo').value.trim()||'hr-edu-data',branch:'main',path:'edu.json',token:$('#cToken').value.trim()};
+    if(!cfg.owner||!cfg.token){toast('GitHub 계정과 토큰을 넣어 주세요');return}
+    try{const r=await ghFetch(cfg,repoUrl(cfg));if(!r.ok)throw await ghErr(r);const j=await r.json();if(!j.private&&!confirm('이 저장소는 공개 저장소예요. 서명·이름이 누구에게나 보일 수 있어요. 그래도 연결할까요?'))return;
+      const reset=!G.cfg||G.cfg.owner!==cfg.owner||G.cfg.repo!==cfg.repo;lsSet(CFG,JSON.stringify(cfg));if(reset){G.sha=null;G.base=null;persistG()}loadG();closeLayer();toast('연결했어요');V.deckLoaded=false;render();ghSync()}
+    catch(e){toast('연결하지 못했어요: '+(e.message||e))}},
+  disconnect:()=>{if(!confirm('이 PC에서 연결을 끊을까요? (GitHub에 저장된 자료는 그대로 남아요)'))return;localStorage.removeItem(CFG);localStorage.removeItem(STATE);G.cfg=null;G.sha=null;G.base=null;closeLayer();setStat('off');render()},
+  clearCache:async()=>{try{await caches.delete('hre-mat-v1')}catch(e){}V.deckLoaded=false;closeLayer();go('deck');toast('교육 자료를 새로 받아요')},
+});
+
+/* ---------------- 시작 ---------------- */
+loadLocal();loadG();loadDraft();
+setStat(FILE?'local':G.cfg?'ok':'off');
+const h=location.hash.slice(1);if(['std','sheet','records','person'].includes(h)){V.view='sign';V.tab=h}else if(h==='sign'){V.view='sign'}
+render();
+if(G.cfg)ghSync().then(()=>{if(V.fresh&&D.defaults&&!hasInput()){V.draft=newDraft();V.fresh=false}render()});
+addEventListener('storage',e=>{if(e.key===STORE){loadLocal();render()}});
+</script>
+</body>
+</html>

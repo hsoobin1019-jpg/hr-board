@@ -1763,7 +1763,7 @@ const STORE_KEY = NS+'local.v1';
 const DEFAULT_NAMES = {'me@local':['나','#1f6fe5']};
 const PALETTE = ['#2563eb','#16a34a','#7c3aed','#ea7a2a','#0ea5e9','#db2777','#0d9488','#a16207','#64748b'];
 const CATS = ['급여','4대보험','세무신고','근태','연차','입·퇴사','평가·보상','교육','계약·갱신','노사','기타'];
-const DATA_VER = 8; // 8: 급여 업무 5개로 나눔 ·2: HR 기본 자료로 새로 시작 · 3: 정기업무 체크리스트 · 4: 입·퇴사 후속 업무를 한 업무로 합침 · 5: 급여(10일)·기안·원천세 정기업무 · 6: 법정 업무 보강·정밀검진·송년회 · 7: 정기업무 중요 표시
+const DATA_VER = 9; // 8·9: 급여 업무를 기안별로 나눔 (그룹웨어 기안 날짜 기준) · 2: HR 기본 자료로 새로 시작 · 3: 정기업무 체크리스트 · 4: 입·퇴사 후속 업무를 한 업무로 합침 · 5: 급여(10일)·기안·원천세 정기업무 · 6: 법정 업무 보강·정밀검진·송년회 · 7: 정기업무 중요 표시
 const HOLIDAYS = {
  '2026-01-01':'신정','2026-02-16':'설날','2026-02-17':'설날','2026-02-18':'설날','2026-03-01':'삼일절','2026-03-02':'대체공휴일','2026-05-01':'노동절','2026-05-05':'어린이날','2026-05-24':'부처님오신날','2026-05-25':'대체공휴일','2026-06-03':'지방선거','2026-06-06':'현충일','2026-08-15':'광복절','2026-08-17':'대체공휴일','2026-09-24':'추석','2026-09-25':'추석','2026-09-26':'추석','2026-10-03':'개천절','2026-10-05':'대체공휴일','2026-10-09':'한글날','2026-12-25':'성탄절',
  '2027-01-01':'신정','2027-02-06':'설날','2027-02-07':'설날','2027-02-08':'설날','2027-02-09':'대체공휴일','2027-03-01':'삼일절','2027-05-01':'노동절','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일','2027-08-15':'광복절','2027-08-16':'대체공휴일','2027-09-14':'추석','2027-09-15':'추석','2027-09-16':'추석','2027-10-03':'개천절','2027-10-04':'대체공휴일','2027-10-09':'한글날','2027-10-11':'대체공휴일','2027-12-25':'성탄절','2027-12-27':'대체공휴일'
@@ -1777,11 +1777,12 @@ const TPL = {
    기한이 주말·공휴일이면 신고·납부·제출은 다음 근무일, 나머지는 앞 근무일로 자동으로 옮겨요. */
 // 매월: [구분, 업무, 일, 메모, 사용]
 const SEED_EVERY = [
- ['인사','임직원 급여 지급',10,'매월 10일 · 휴일이면 앞 근무일 · 기안은 6일(지급 4일 전)까지 결재'],
- ['인사','도급비용 지급',10,'매월 10일 · 휴일이면 앞 근무일 · 기안은 6일까지 결재'],
- ['인사','프리랜서 및 실습생 비용 지급',10,'매월 10일 · 사업소득 3.3% 원천징수 · 기안은 6일까지 결재'],
- ['인사','교통여비 지급',10,'매월 10일 · 휴일이면 앞 근무일 · 기안은 6일까지 결재'],
- ['인사','원천세 및 4대보험 납부 기안','last','다음 달 10일 납부 전에 결재 · 기안명: 원천세 및 4대보험 납부건'],
+ ['인사','원천세 및 4대보험 납부 기안',2,'매월 2일 기안 · 10일 납부 · 전전월 귀속분 (예: 10월 기안 = 08월 귀속)'],
+ ['인사','CEO 급여 지급',10,'매월 2일 기안 · 10일 지급 (휴일이면 앞 근무일) · 전월분'],
+ ['인사','임직원 급여 지급',10,'매월 6일 기안 · 10일 지급 (휴일이면 앞 근무일) · 전월분'],
+ ['인사','도급비용 지급',10,'매월 6일 기안 · 10일 지급 (휴일이면 앞 근무일) · 전월분'],
+ ['인사','프리랜서 및 실습생 비용 지급',10,'매월 6일 기안 · 10일 지급 · 사업소득 3.3% 원천징수 · 전월분'],
+ ['인사','교통여비 지급',10,'매월 6일 기안 · 10일 지급 (휴일이면 앞 근무일) · 전월분'],
  ['인사','원천세·지방소득세·주민세(종업원분) 신고·납부',10,'전월 지급분 · 홈택스(원천세) + 위택스(지방소득세·주민세)'],
  ['인사','4대보험료 납부',10,'건강·국민연금·고용·산재 · 전월분'],
  ['인사','4대보험 취득·상실·변동 신고 확인',15,'입·퇴사, 보수 변경 누락 확인'],
@@ -1820,11 +1821,13 @@ const SEED_YEARLY = [
 ];
 // 분기: [구분, 업무, 월, 일, 메모]
 const SEED_CHK = {
- '임직원 급여 지급':['근태·수당 자료 취합','급여 계산·검토','기안: CEO 급여 (6일까지 결재)','기안: 임직원 급여 (6일까지 결재)','이체: CEO','이체: 임직원','급여명세서 발송','급여대장 보관'],
- '도급비용 지급':['도급 업체 청구 내역·세금계산서 확인','기안: 도급비용 (6일까지 결재)','이체','증빙 보관'],
- '프리랜서 및 실습생 비용 지급':['지급 대상·금액 확인','사업소득 3.3% 원천징수 계산','기안: 프리랜서 & 실습생 (6일까지 결재)','이체','지급 내역 정리 (간이지급명세서용)'],
- '교통여비 지급':['교통여비 신청 내역 취합·확인','기안: 교통여비 (6일까지 결재)','이체'],
- '원천세 및 4대보험 납부 기안':['원천세·지방소득세 금액 확인 (급여대장)','주민세(종업원분) 금액 확인','4대보험 고지액 확인 (건강·국민·고용·산재)','기안: 원천세 및 4대보험 납부건 상신','결재 완료 확인'],
+ // {전월}·{전전월}은 업무가 만들어질 때 'YYYY년 MM월'로, 끝의 '@N일'은 그 달 N일 마감 날짜로 바뀌어요
+ '원천세 및 4대보험 납부 기안':['원천세·지방소득세 금액 확인 (급여대장)','주민세(종업원분) 금액 확인','4대보험 고지액 확인 (건강·국민·고용·산재)','기안: 원천세 및 4대 보험 납부 건 ({전전월} 귀속) @2일','결재 완료 확인'],
+ 'CEO 급여 지급':['급여 계산·검토','기안: {전월}분 CEO 급여 지급 건 @2일','결재 완료 확인','이체 (10일)','급여대장 보관'],
+ '임직원 급여 지급':['근태·수당 자료 취합','급여 계산·검토','기안: {전월} 임직원 급여 지급 건 @6일','결재 완료 확인','이체 (10일)','급여명세서 발송','급여대장 보관'],
+ '도급비용 지급':['도급 업체 청구 내역·세금계산서 확인','기안: {전월} 도급 비용 지급의 건 @6일','결재 완료 확인','이체 (10일)','증빙 보관'],
+ '프리랜서 및 실습생 비용 지급':['지급 대상·금액 확인','사업소득 3.3% 원천징수 계산','기안: {전월}분 프리랜서 및 설계실습생 지급의 건 @6일','결재 완료 확인','이체 (10일)','지급 내역 정리 (간이지급명세서용)'],
+ '교통여비 지급':['교통여비 신청 내역 취합·확인','기안: {전월} 교통여비 지급 건 @6일','결재 완료 확인','이체 (10일)'],
  '급여 기안(품의) 상신·결재':['근태·수당 자료 취합','급여 계산·검토','기안: CEO 급여','기안: 임직원 급여','기안: 프리랜서 & 실습생','기안: 도급','기안: 교통여비','결재 완료 확인 (지급 4일 전까지)'],
  '급여 지급':['기안 결재 완료 확인','이체: CEO · 임직원','이체: 프리랜서 & 실습생 · 도급','이체: 교통여비','급여명세서 발송','급여대장 보관'],
  '원천세·4대보험 납부 기안(품의)':['원천세·지방소득세 금액 확인 (급여대장)','주민세(종업원분) 금액 확인','4대보험 고지액 확인 (건강·국민·고용·산재)','기안: 원천세 및 4대보험 납부건 상신','결재 완료 확인'],
@@ -1851,7 +1854,7 @@ const SEED_QUARTERLY = [
  ['인사','산업안전보건위원회 정기회의',[3,6,9,12],'last','상시 100인 이상(제조업 일부 50인) · 분기 1회 · 회의록 보관'],
  ['인사','안전보건관리체계 반기 점검 (중대재해처벌법)',[6,12],'last','상시 5인 이상 · 반기 1회 이상 점검 후 대표이사 보고']
 ];
-const PAY_RT=/^(임직원 급여 지급|도급비용 지급|프리랜서 및 실습생 비용 지급|교통여비 지급)$/;
+const PAY_RT=/^(CEO 급여 지급|임직원 급여 지급|도급비용 지급|프리랜서 및 실습생 비용 지급|교통여비 지급)$/;
 function guessCat(t){
   if(PAY_RT.test(t)||/^원천세 및 4대보험 납부/.test(t)) return '급여';
   if(/근태|근로자의 날/.test(t)) return '근태';
@@ -3045,7 +3048,7 @@ function openRoutine(id,pre={}){
     <div class="g2"><div class="fld"><label for="rShift">마감일이 주말·공휴일이면</label><select class="inp" id="rShift"><option value="before" ${r.shift==='before'?'selected':''}>앞 평일로 당김</option><option value="after" ${r.shift==='after'?'selected':''}>다음 평일로 미룸 (신고·납부)</option><option value="none" ${r.shift==='none'?'selected':''}>그대로</option></select></div>
      <div class="fld"><label for="rLead">업무 목록에 미리 만들기</label><select class="inp" id="rLead">${[3,7,10,14,21,30,45,60].map(n=>`<option value="${n}" ${+r.lead===n?'selected':''}>마감 ${n}일 전</option>`).join('')}</select></div></div>
     <div class="fld"><label for="rMemo">메모</label><input class="inp" id="rMemo" value="${esc(r.memo||'')}"></div>
-    <div class="fld"><label for="rChk">체크리스트 · 한 줄에 한 단계 (만들어지는 업무에 그대로 들어가요)</label><textarea class="inp" id="rChk" rows="3" placeholder="예) 급여대장 확인 / 신고서 작성 / 홈택스 제출">${esc((r.chk||[]).join('\n'))}</textarea></div>
+    <div class="fld"><label for="rChk">체크리스트 · 한 줄에 한 단계 ({전월}·{전전월}은 'YYYY년 MM월'로, 끝에 '@6일'을 붙이면 그 달 6일 마감으로 들어가요)</label><textarea class="inp" id="rChk" rows="3" placeholder="예) 급여대장 확인 / 신고서 작성 / 홈택스 제출">${esc((r.chk||[]).join('\n'))}</textarea></div>
     <div class="fld"><label><input type="checkbox" id="rStar" ${r.star?'checked':''}> ★ 중요 업무 (만들어지는 업무가 업무 보드 '중요' 칸에 들어가요)</label></div>
     <div class="fld"><label><input type="checkbox" id="rActive" ${r.active!==false?'checked':''}> 사용 (끄면 업무가 더 만들어지지 않아요)</label></div>
     ${id?`<div class="fld"><label><input type="checkbox" id="rApply" checked> 이미 만들어진 미완료 업무에도 업무명·분류 반영</label></div>`:''}
@@ -3362,7 +3365,15 @@ function doSearch(v){
 }
 
 /* ---------------- 체크리스트 (업무 안 세부 단계) ---------------- */
-function routineTaskData(r,o){return {title:r.title,cat:r.cat||'',side:r.side||'',owner:r.owner||'',helpers:r.helpers||[],start:o.start,due:o.due,status:'todo',star:!!r.star,remind:3,memo:r.memo||'',rid:r.id,src:'정기업무',chk:(r.chk||[]).map(t=>({t,done:false})),createdAt:nowISO(),createdBy:'자동',hist:[{at:nowISO(),by:'',t:'정기업무에서 자동 생성'}]}}
+// 정기업무 체크리스트 한 줄 → 업무 체크리스트 ({전월}·{전전월} = 마감 달 기준 'YYYY년 MM월', 끝의 '@N일' = 그 달 N일 마감 · 휴일이면 앞 근무일)
+function rtChk(s,due){
+  const d=pD(due),ym=k=>{const x=new Date(d.getFullYear(),d.getMonth()-k,1);return x.getFullYear()+'년 '+pad(x.getMonth()+1)+'월'};
+  let t=String(s).replace(/\{전전월\}/g,ym(2)).replace(/\{전월\}/g,ym(1)),cd='';
+  const m=t.match(/\s*@(\d{1,2})일?\s*$/);
+  if(m){t=t.slice(0,m.index);cd=shiftDay(ymd(new Date(d.getFullYear(),d.getMonth(),Math.min(+m[1],lastDay(d.getFullYear(),d.getMonth()+1)))),'before')}
+  return cd?{t,done:false,due:cd}:{t,done:false};
+}
+function routineTaskData(r,o){return {title:r.title,cat:r.cat||'',side:r.side||'',owner:r.owner||'',helpers:r.helpers||[],start:o.start,due:o.due,status:'todo',star:!!r.star,remind:3,memo:r.memo||'',rid:r.id,src:'정기업무',chk:(r.chk||[]).map(t=>rtChk(t,o.due)),createdAt:nowISO(),createdBy:'자동',hist:[{at:nowISO(),by:'',t:'정기업무에서 자동 생성'}]}}
 function chkHtml(t){const c=t.chk||[],d=c.filter(x=>x.done).length;
   return `<h4>체크리스트 ${c.length?`<span class="note">${d}/${c.length}</span>`:''}</h4>${c.length?`<div class="prog" style="margin:0 0 8px"><i style="width:${Math.round(d/c.length*100)}%"></i></div>`:''}
   ${c.map((x,i)=>`<div class="ckl ${x.done?'done':''}"><button type="button" class="ckc ${x.done?'on':''}" data-act="chkToggle" data-id="${t.id}" data-i="${i}" aria-label="완료">${x.done?'✓':''}</button><span class="ckt" data-act="chkTxt" data-k="d" data-id="${t.id}" data-i="${i}" title="눌러서 고치기">${esc(x.t)}</span>${chkDue(x,t.id,i,'d')}<button type="button" class="icon-btn" data-act="chkDel" data-id="${t.id}" data-i="${i}" aria-label="삭제">✕</button></div>`).join('')}
@@ -3468,7 +3479,7 @@ async function migrate6(){
   if((S().dataVer||0)<DATA_VER)migrate7();else maybeGen();
 }
 // v7: 돈·가산세가 걸린 정기업무는 기본으로 '중요' (만들어진 미완료 업무에도 반영)
-const STAR_RT=/^(급여 기안|급여 지급|임직원 급여 지급|도급비용 지급|프리랜서 및 실습생 비용 지급|교통여비 지급|원천세|4대보험료 납부|사업·기타소득 간이지급명세서|연차 사용촉진|근로·퇴직·사업소득 지급명세서|근로소득 연말정산)/;
+const STAR_RT=/^(급여 기안|급여 지급|CEO 급여 지급|임직원 급여 지급|도급비용 지급|프리랜서 및 실습생 비용 지급|교통여비 지급|원천세|4대보험료 납부|사업·기타소득 간이지급명세서|연차 사용촉진|근로·퇴직·사업소득 지급명세서|근로소득 연말정산)/;
 async function migrate7(){
   if(st.migrating)return;st.migrating=true;
   try{
@@ -3491,17 +3502,17 @@ async function migrate8(){
     const seed=t=>{const s=SEED_EVERY.find(x=>x[1]===t);return{title:t,side:'인사',cat:'급여',owner:'',helpers:[],shift:shiftFor(t),memo:s[3],active:true,src:'기본',star:true,chk:[...SEED_CHK[t]],freq:'monthly',day:s[2],lead:PAY_RT.test(t)?21:14}};
     const untouched=t=>t.status!=='done'&&!t.deleted&&!(t.chk||[]).some(x=>x.done)&&(t.due||'')>=td;
     const clearTasks=rid=>T.forEach(([tid,t])=>{if(t.rid===rid&&untouched(t))ops.push({c:'tasks',id:tid,del:true})});
-    const pay=find(/^급여 지급$/),gian=find(/^급여 기안\(품의\)/),tax=find(/^원천세·4대보험 납부 기안/);
-    const PAYS=['임직원 급여 지급','도급비용 지급','프리랜서 및 실습생 비용 지급','교통여비 지급'];
-    if(pay){const s=seed(PAYS[0]);ops.push({c:'routines',id:pay[0],d:{title:s.title,cat:'급여',memo:s.memo,chk:s.chk,lead:21,star:true}});clearTasks(pay[0])}
-    PAYS.forEach((t,i)=>{if(i===0&&pay)return;if(R.some(([,r])=>r.title===t))return;ops.push({c:'routines',id:'hm8-'+i,d:seed(t)})});
+    // 실제 그룹웨어 기안 기준: 2일 CEO 급여 · 원천세 및 4대 보험 / 6일 임직원 급여 · 도급 · 프리랜서 및 설계실습생 · (교통여비) / 10일 지급
+    const PAYS=[['원천세 및 4대보험 납부 기안',/^원천세·4대보험 납부 기안|^원천세 및 4대보험 납부 기안$/,'tax'],['CEO 급여 지급',/^CEO 급여 지급$/,'ceo'],['임직원 급여 지급',/^급여 지급$|^임직원 급여 지급$/,'emp'],
+      ['도급비용 지급',/^도급비용 지급$/,'1'],['프리랜서 및 실습생 비용 지급',/^프리랜서 및 실습생 비용 지급$/,'2'],['교통여비 지급',/^교통여비 지급$/,'3']];
+    PAYS.forEach(([t,re,k])=>{const ex=find(re),s=seed(t);
+      if(!ex){ops.push({c:'routines',id:'hm8-'+k,d:s});return}
+      ops.push({c:'routines',id:ex[0],d:{title:t,cat:'급여',memo:s.memo,chk:s.chk,day:s.day,shift:s.shift,lead:s.lead,star:true}});
+      T.forEach(([tid,x])=>{if(x.rid!==ex[0]||x.deleted||x.status==='done')return;if(untouched(x))ops.push({c:'tasks',id:tid,del:true});else if(x.title!==t)ops.push({c:'tasks',id:tid,d:{title:t,cat:'급여'}})})});
+    const gian=find(/^급여 기안\(품의\)/);
     if(gian){ops.push({c:'routines',id:gian[0],del:true});clearTasks(gian[0])}
-    const taxT='원천세 및 4대보험 납부 기안';
-    if(tax){ops.push({c:'routines',id:tax[0],d:{title:taxT,cat:'급여',memo:seed(taxT).memo,star:true}});
-      T.forEach(([tid,t])=>{if(t.rid===tax[0]&&!t.deleted&&t.status!=='done')ops.push({c:'tasks',id:tid,d:{title:taxT,cat:'급여'}})})}
-    else if(!R.some(([,r])=>r.title===taxT))ops.push({c:'routines',id:'hm8-tax',d:seed(taxT)});
     ops.push({c:'settings',id:'main',d:{dataVer:DATA_VER}});
-    await st.api.batch(ops);addLog('급여 업무 정리: 임직원 급여 · 도급비용 · 프리랜서 및 실습생 비용 · 교통여비 지급 · 원천세 및 4대보험 납부 기안');
+    await st.api.batch(ops);addLog('급여 업무 정리: 2일 CEO 급여 · 원천세 및 4대보험 기안 / 6일 임직원 급여 · 도급 · 프리랜서 및 실습생 · 교통여비 기안 / 10일 지급');
   }catch(e){console.error(e)}
   st.migrating=false;maybeGen();
 }

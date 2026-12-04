@@ -1182,38 +1182,6 @@ body{color:var(--ink)}
 .kev:hover{border-color:#CFC6FF;border-left-color:#7B61FF}
 .kevd{flex:none;width:36px;text-align:center;line-height:1.1}.kevd b{display:block;font-size:16px}.kevd small{font-size:11px;color:var(--mute)}
 .kevd.now b,.kevd.now small{color:#5B47D6;font-weight:700}
-/* ===== 첫 화면 (온보딩 교육 / 인사관리) ===== */
-html.gw-on,html.gw-on body{overflow:hidden}
-#gw{display:none}
-#gw.on{display:block;position:fixed;inset:0;z-index:2000;background:#F4F7F8}
-#gw.start{background:radial-gradient(1200px 600px at 15% -10%,#E3F4F7 0%,rgba(227,244,247,0) 60%),radial-gradient(900px 500px at 100% 110%,#EFEBFE 0%,rgba(239,235,254,0) 60%),#F6F8F9;overflow:auto}
-.gwin{max-width:980px;margin:0 auto;padding:56px 24px 40px;min-height:100%;display:flex;flex-direction:column;justify-content:center}
-.gwhd{display:flex;align-items:center;gap:12px;margin-bottom:34px}
-.gwlogo{display:inline-flex;align-items:center;gap:10px}.gwlogo b{font-size:16px;font-weight:800;color:#16232A}.gwmark{font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:12.5px;font-weight:800;background:linear-gradient(135deg,#6FD3E0,#4FA8F0 55%,#A496F2);box-shadow:0 2px 6px rgba(79,168,240,.3)}
-.gwdate{margin-left:auto;font-size:14px;color:#6B787F;font-weight:600}
-#gw h1{font-size:34px;line-height:1.3;letter-spacing:-.6px;margin:0 0 28px;color:#16232A;font-weight:800}
-.gwcards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.gwc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:16px;min-height:250px;padding:28px;border-radius:24px;background:#fff;border:1px solid #E3EAEC;box-shadow:0 2px 10px rgba(22,35,42,.05);transition:transform .15s,box-shadow .15s,border-color .15s}
-.gwc:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(22,35,42,.09)}
-.gwc:focus-visible{outline:3px solid #4FBFCF;outline-offset:3px}
-.gwi{width:58px;height:58px;border-radius:17px;display:grid;place-items:center}
-.gwc.learn .gwi{background:#F1EEFE;color:#7564DC}.gwc.learn:hover{border-color:#D8D1FB}
-.gwc.hr .gwi{background:#E4F6F8;color:#1E93A5}.gwc.hr:hover{border-color:#BDE6EC}
-.gwt{display:flex;flex-direction:column;gap:8px}
-.gwt b{font-size:24px;font-weight:800;color:#16232A;letter-spacing:-.4px}
-.gwt small{font-size:14px;line-height:1.55;color:#6B787F;font-weight:500}
-.gwa{margin-top:auto;align-self:flex-start;font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px}
-.gwc.learn .gwa{background:#F1EEFE;color:#6250D0}.gwc.hr .gwa{background:#E4F6F8;color:#167F90}
-#gw.learn{display:flex;flex-direction:column;background:#fff}
-.gwbar{display:flex;align-items:center;gap:12px;height:52px;padding:0 14px;border-bottom:1px solid #E6EBEE;background:#fff;flex:none}
-.gwbar b{font-size:15px}.gwbar .sp{flex:1}
-.gwback,.gwgo{all:unset;cursor:pointer;font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:10px;color:#46525A}
-.gwback:hover,.gwgo:hover{background:#F1F4F5}
-.gwgo{color:#167F90;background:#E4F6F8}.gwgo:hover{background:#D6F0F3}
-.gwframe{flex:1;width:100%;border:0}
-@media (max-width:720px){.gwcards{grid-template-columns:1fr}.gwc{min-height:0;padding:22px}#gw h1{font-size:26px}.gwin{padding:28px 16px}}
-.nav-util{grid-template-columns:repeat(4,1fr)!important}
-
 /* ===== 왼쪽 색 줄 없애기 (보드·캘린더·주간·표 전체): 색은 작은 점으로만 ===== */
 .ce{border-left:0!important;padding-left:6px;--dc:var(--c,#B7C0C4)}
 .ce::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--dc);margin-right:5px;vertical-align:1px}
@@ -2289,7 +2257,6 @@ async function createTask(d,quiet){
 const VIEWS=[['home','홈'],['tasks','업무'],['calendar','캘린더'],['routines','정기업무'],['report','업무 분석'],['plan','인원계획'],['recruit','채용 관리'],['people','입퇴사 현황'],['staff','직원 명부'],['org','조직도'],['hrstat','인사 통계'],['onoff','온보딩 · 오프보딩'],['track','수습 · 계약'],['intern','산학 협력'],['edu','교육 이수'],['talk','면담'],['monthly','월간 리포트'],['ops','운영 점검'],['history','기록'],['settings','설정']];
 const NAV_GROUPS=[['채용 · 입퇴사',['plan','recruit','people','onoff','track','intern']],['구성원',['staff','org','edu','talk']],['분석 · 리포트',['hrstat','report','monthly']]];
 const NAV_UTIL=['ops','history','settings'];
-const NAV_EDU='<a href="#" data-gw="sign" class="nav-edu" title="인사교육 (교육 자료 · 교육 서명부)"><span class="ni"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11"/></svg></span><span class="nl">인사교육</span><span class="nsub">↗</span></a>';
 let navC={};try{navC=JSON.parse(localStorage.getItem('hrb.navc')||'{}')}catch(e){}
 // 주소창은 항상 깨끗하게(#tasks 같은 꼬리 없이) — 화면 이동은 브라우저 기록에 담아 뒤로가기도 돼요
 const cleanUrl=()=>location.pathname+location.search;
@@ -2320,8 +2287,8 @@ function renderNav(){
   const item=k=>`<a href="#${k}" class="${st.view===k?'on':''}"><span class="ni">${ic(k,17)}</span><span class="nl">${VL[k]}</span>${badge[k]?.[0]?`<span class="cnt ${k==='track'||k==='intern'?'amb':''}" title="${badge[k][1]}">${badge[k][0]}</span>`:sub[k]?`<span class="nsub">${sub[k]}</span>`:''}</a>`;
   $('#nav').innerHTML=NAV_GROUPS.map(([g,ks])=>{const here=ks.includes(st.view),shut=navC[g]&&!here,sum=ks.reduce((s,k)=>s+(badge[k]?.[0]||0),0);
     if(!g)return `<div class="nav-grp nav-top"><div class="nav-items">${ks.map(item).join('')}</div></div>`;
-    return `<div class="nav-grp${shut?' shut':''}"><button class="nav-gh" data-act="navTog" data-g="${g}" aria-expanded="${!shut}"><span>${g}</span>${shut&&sum?`<span class="cnt">${sum}</span>`:''}<span class="nchv">${shut?'▸':'▾'}</span></button><div class="nav-items">${ks.map(item).join('')}${g==='구성원'?NAV_EDU:''}</div></div>`}).join('')
-   +`<div class="nav-util"><a href="#" data-gw="start" title="처음 화면 (인사교육 / 인사관리)">${ic('home',17)}<span>처음 화면</span></a>${NAV_UTIL.map(k=>`<a href="#${k}" class="${st.view===k?'on':''}" title="${VL[k]}">${ic(k,17)}<span>${VL[k]}</span></a>`).join('')}</div>`;
+    return `<div class="nav-grp${shut?' shut':''}"><button class="nav-gh" data-act="navTog" data-g="${g}" aria-expanded="${!shut}"><span>${g}</span>${shut&&sum?`<span class="cnt">${sum}</span>`:''}<span class="nchv">${shut?'▸':'▾'}</span></button><div class="nav-items">${ks.map(item).join('')}</div></div>`}).join('')
+   +`<div class="nav-util">${NAV_UTIL.map(k=>`<a href="#${k}" class="${st.view===k?'on':''}" title="${VL[k]}">${ic(k,17)}<span>${VL[k]}</span></a>`).join('')}</div>`;
   // 위쪽 바로가기 두 개에 지금 숫자 표시
   const td=today(),openN=live().filter(x=>x.status!=='done').length,ym=td.slice(0,7),rt=live().filter(x=>x.rid&&x.due&&x.due.startsWith(ym));
   {const nR=live().filter(x=>x.rid&&x.status!=='done').length,nG=live().filter(x=>x.rid&&x.status==='doing').length;
@@ -4883,7 +4850,7 @@ const eduRow=(e={})=>`<tr data-eid="${e.id||''}">${EDU_COLS.map(([f])=>f==='kind
 /* 교육 이수 탭: 기본은 보기, '수정'을 눌러야 고쳐요 */
 const eduHistTxt=e=>(e.hist||[]).map(h=>(h.start||'').replace(/-/g,'.')).filter(Boolean).sort().reverse().join(', ');
 function openEduTab(id,edit){
-  const s=st.staff.get(id);if(!s)return;const L=edit?eduOf(s):eduOf(s).concat(eduSignRows().filter(e=>e.sid===s.id||(!e.sid&&e.name===s.name))).sort((a,b)=>(b.start||'').localeCompare(a.start||''));
+  const s=st.staff.get(id);if(!s)return;const L=eduOf(s);
   const view=()=>L.length?`<div class="rtw"><table class="cvt edv"><thead><tr><th>교육명</th><th>구분</th><th>기간</th><th>교육기관</th><th>시간</th><th>비고</th><th>출처</th></tr></thead><tbody>${L.map(e=>`<tr>
      <td><b>${esc(e.title)}</b>${(e.times||1)>1?` <span class="cc t-c" title="이전: ${esc(eduHistTxt(e))}">총 ${e.times}회</span>`:''}${(e.start||'')>today()?' <span class="cc t-a">예정</span>':''}${eduPreJoin(e,s)?' <span class="cc t-a" title="입사일보다 60일 넘게 이른 교육이에요. 동명이인이면 지워 주세요">입사 전 · 확인</span>':''}${(e.times||1)>1?`<small class="sub">이전: ${esc(eduHistTxt(e))}</small>`:''}</td>
      <td>${e.kind?`<span class="cc ${e.kind==='법정의무'?'t-a':'t-s'}">${esc(e.kind)}</span>`:'—'}</td><td class="nw">${eduSpan(e)||'—'}</td><td>${esc(e.org||'—')}</td><td>${e.hours?esc(e.hours)+'시간':'—'}</td><td class="mm2">${esc(e.note||'')||'<span class="na">—</span>'}</td>
@@ -4905,7 +4872,7 @@ async function saveEduForm(){
 /* 같은 사람의 중복 · 유사 교육(같은 묶음)은 최근 날짜 1건으로 합쳐요. 나머지 날짜 · 출처는 hist 에 남겨 다시 가져올 때 중복되지 않게 */
 /* 비고는 특이사항만: 온라인 / 오프라인 + 확인 필요 같은 메모. 문서번호 · 참가비 · 장소는 따로 보관 */
 const EDU_ONLINE=/온라인|비대면|화상|zoom|줌|실시간|원격|이러닝|e-?learning|사이버|웨비나|webinar|동영상|인터넷/i;
-const isDocNo=x=>/-\d{8}-\d{2,4}$|^[A-Za-z]+systems-|^\S+-\S+-\d{6,}/.test(x.trim());
+const isDocNo=x=>/-\d{8}-\d{2,4}$|^SPsystems-|^\S+-\S+-\d{6,}/.test(x.trim());
 function eduNoteClean(e){
   const parts=String(e.note||'').split(/\s*·\s*/).map(x=>x.trim()).filter(Boolean);
   let docNo=e.docNo||'',fee=e.fee||'',place=e.place||'';const keep=[];
@@ -4937,7 +4904,7 @@ async function eduNormAll(){
 /* --- 교육 이수 메뉴 (전체) --- */
 function vEdu(){
   const y=st.eduY||today().slice(0,4),fk=st.eduK||'',q=(st.eduQ||'').toLowerCase();
-  loadEduSigns();const A=eduAll().concat(eduSignRows()),years=[...new Set(A.map(e=>(e.start||'').slice(0,4)).filter(Boolean).concat(today().slice(0,4)))].sort().reverse();
+  const A=eduAll(),years=[...new Set(A.map(e=>(e.start||'').slice(0,4)).filter(Boolean).concat(today().slice(0,4)))].sort().reverse();
   const lt=st.eduLt!==false;let L0=A.filter(e=>(y==='all'||(e.start||'').startsWith(y))&&(!fk||e.kind===fk)&&(!q||[e.name,e.title,e.org,e.note].join(' ').toLowerCase().includes(q)));
   if(lt){const g=new Map();L0.forEach(e=>{const k=e.sid||e.name;(g.get(k)||g.set(k,[]).get(k)).push(e)});L0=[...g.values()].flatMap(eduLatest)}
   const L=L0.sort((a,b)=>(b.start||'').localeCompare(a.start||'')||(a.name||'').localeCompare(b.name||''));
@@ -5392,71 +5359,6 @@ function toast(msg,undoable){
   $('#undoBtn')?.addEventListener('click',()=>{$('#toastRoot').innerHTML='';doUndo()});
   tTimer=setTimeout(()=>$('#toastRoot').innerHTML='',undoable?6000:2600);
 }
-
-
-/* ---------------- 교육 사이트 연동 ----------------
-   교육 자료 · 교육 서명부는 별도 '교육 사이트'(edu.html)에서 봐요.
-   서명부 자료는 GitHub 비공개 저장소 hr-edu-data/edu.json 에 있고, 인사보드는 읽기만 해서 교육 이수에 보여 줘요.
-   (시안: 같은 PC 브라우저에 저장된 교육 사이트 자료를 읽어요) */
-const EDU_URL=location.protocol==='file:'?'교육 사이트 (시안).html':'edu.html';
-const EDU={signs:[],at:0,busy:false,err:''};
-async function loadEduSigns(force){
-  if(EDU.busy||(!force&&Date.now()-EDU.at<60000))return;EDU.busy=true;
-  try{
-    let cfg=null;try{cfg=JSON.parse(localStorage.getItem(GH_CFG)||'null')}catch(e){}
-    let data=null;
-    if(cfg&&cfg.token&&location.protocol!=='file:'){const r=await ghGet({...cfg,repo:(st.settings?.eduRepo)||'hr-edu-data',path:'edu.json',branch:cfg.branch||'main'});data=r?.data||null}
-    else{try{data=JSON.parse(localStorage.getItem('hre.local.v1')||'null')}catch(e){}}
-    const next=Object.values(data?.signs||{});const changed=JSON.stringify(next.map(r=>[r.id,r.savedAt]))!==JSON.stringify(EDU.signs.map(r=>[r.id,r.savedAt]));
-    EDU.signs=next;EDU.err='';EDU.at=Date.now();if(changed)render();
-  }catch(e){EDU.err=e.message||String(e);EDU.at=Date.now()}finally{EDU.busy=false}
-}
-/* 서명부에서 '이수'로 확인된 사람 → 교육 이수 줄 (보기 전용 · 보드 자료에는 저장하지 않아요) */
-function eduSignRows(){
-  const out=[];const hrs=t=>{const m=String(t||'').match(/(\d+(?:\.\d+)?)\s*시간/);return m?m[1]:''};
-  EDU.signs.forEach(r=>(r.attendees||[]).forEach((a,i)=>{if(!a.done||!a.name)return;const nm=a.name.trim();
-    const cand=staffAll().filter(s=>s.name===nm),s=cand.length>1?(cand.find(x=>(x.team||'')===(a.dept||''))||cand[0]):cand[0];
-    out.push({id:'sg-'+r.id+'-'+i,virt:true,sid:s?.id||'',name:nm,empNo:s?.empNo||'',title:r.meta?.title||'교육',kind:'사내',start:r.meta?.date||'',end:r.meta?.date||'',org:'사내',hours:hrs(r.meta?.time),note:[(r.meta?.types||[]).join(' · '),a.note].filter(Boolean).join(' · '),src:'서명부'})}));
-  return out;
-}
-setTimeout(()=>loadEduSigns(true),2500);setInterval(()=>{if(document.visibilityState==='visible')loadEduSigns(true)},5*60000);
-addEventListener('storage',e=>{if(e.key==='hre.local.v1')loadEduSigns(true)});
-/* ---------------- 첫 화면: 온보딩 교육 / 인사관리 ----------------
-   새 탭으로 처음 들어오면 두 갈래 화면을 먼저 보여 줘요. (같은 탭에서 새로고침하면 보던 화면 그대로)
-   온보딩 교육은 같은 폴더의 onboarding.html(인사교육자료 사본)을 화면 가득 띄워요. */
-const GW={el:null};
-function gwSvg(k){return k==='learn'
-  ?'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11"/><path d="M21.5 9v5"/></svg>'
-  :'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M3.5 9h17M8 13.5h3M8 16.5h6"/><path d="m14.5 13.2 1.2 1.2 2.3-2.4"/></svg>'}
-function gwShow(mode){
-  if(!GW.el){GW.el=document.createElement('div');GW.el.id='gw';document.body.append(GW.el)}
-  const el=GW.el;document.documentElement.classList.toggle('gw-on',!!mode);
-  if(!mode){el.className='';el.innerHTML='';return}
-  if(mode==='learn'){
-    el.className='on learn';
-    el.innerHTML=`<div class="gwbar"><button class="gwback" data-gw="start" aria-label="처음 화면으로">‹ 처음 화면</button><b>온보딩 교육</b><span class="sp"></span><button class="gwgo" data-gw="hr">인사관리로 가기 ›</button></div><iframe class="gwframe" src="onboarding.html" title="온보딩 교육"></iframe>`;
-    return;
-  }
-  const td=today(),h=+new Date().getHours(),hi=h<12?'좋은 아침이에요':h<18?'좋은 오후예요':'오늘도 수고 많으셨어요';
-  el.className='on start';
-  el.innerHTML=`<div class="gwin"><div class="gwhd"><span class="gwlogo"><i class="gwmark">HR</i><b>HR 업무 보드</b></span><span class="gwdate">${+td.slice(5,7)}월 ${+td.slice(8)}일 ${dow(td)}요일</span></div>
-    <h1>${hi}.<br>어디로 갈까요?</h1>
-    <div class="gwcards">
-      <button class="gwc learn" data-gw="learn"><span class="gwi">${gwSvg('learn')}</span><span class="gwt"><b>인사교육</b><small>신규 입사자 교육 자료 · 교육 서명부 작성 · 저장된 서명부 · 인원별 이수 기록</small></span><span class="gwa">시작하기 ›</span></button>
-      <button class="gwc hr" data-gw="hr"><span class="gwi">${gwSvg('hr')}</span><span class="gwt"><b>인사관리</b><small>HR 업무 보드 · 업무 · 캘린더 · 정기업무 · 채용 · 구성원 관리</small></span><span class="gwa">들어가기 ›</span></button>
-    </div></div>`;
-}
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-gw]');if(!b)return;e.preventDefault();e.stopPropagation();const v=b.dataset.gw;
-  if(v==='learn'||v==='sign'){location.href=EDU_URL+(v==='sign'?'#records':'');return}
-  if(v==='hr'){try{sessionStorage.setItem(NS+'gw','1')}catch(_){}gwShow(null);if(st.view!=='home'&&!location.hash)goView(st.view||'home',false);return}
-  gwShow(v)},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&GW.el?.classList.contains('learn'))gwShow('start')});
-/* 교육만 쓰는 사람(A): 이 브라우저에 인사보드 연결은 없고 교육 사이트 연결만 있으면 → 인사보드 대신 교육 사이트로 보내요.
-   (인사보드 자료는 hr-board-data 권한이 있어야만 열려요. 주소 끝에 ?hr 를 붙이면 이 이동 없이 인사보드 연결 화면이 열려요) */
-(()=>{if(PREVIEW||location.protocol==='file:'||/[?&]hr\b/.test(location.search))return;
-  let bc=null,ec=null;try{bc=JSON.parse(localStorage.getItem(GH_CFG)||'null');ec=JSON.parse(localStorage.getItem('hre.gh.cfg')||'null')}catch(_){}
-  if(!(bc&&bc.token)&&ec&&ec.token)location.replace(EDU_URL)})();
-(()=>{let seen=false;try{seen=!!sessionStorage.getItem(NS+'gw')}catch(_){}if(!seen&&!location.hash)gwShow('start')})();
 
 /* ---------------- 날짜·시간: 치는 숫자가 바로 보이고 알아서 맞춰요 (20261203 → 2026-12-03, 1800 → 18:00) */
 function dtPick(el){ // 달력 아이콘: 브라우저 달력을 띄워 고른 날짜를 칸에 넣어요

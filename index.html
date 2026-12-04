@@ -1182,6 +1182,38 @@ body{color:var(--ink)}
 .kev:hover{border-color:#CFC6FF;border-left-color:#7B61FF}
 .kevd{flex:none;width:36px;text-align:center;line-height:1.1}.kevd b{display:block;font-size:16px}.kevd small{font-size:11px;color:var(--mute)}
 .kevd.now b,.kevd.now small{color:#5B47D6;font-weight:700}
+/* ===== 첫 화면 (온보딩 교육 / 인사관리) ===== */
+html.gw-on,html.gw-on body{overflow:hidden}
+#gw{display:none}
+#gw.on{display:block;position:fixed;inset:0;z-index:2000;background:#F4F7F8}
+#gw.start{background:radial-gradient(1200px 600px at 15% -10%,#E3F4F7 0%,rgba(227,244,247,0) 60%),radial-gradient(900px 500px at 100% 110%,#EFEBFE 0%,rgba(239,235,254,0) 60%),#F6F8F9;overflow:auto}
+.gwin{max-width:980px;margin:0 auto;padding:56px 24px 40px;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.gwhd{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.gwlogo{display:inline-flex;align-items:center;gap:10px}.gwlogo b{font-size:16px;font-weight:800;color:#16232A}.gwmark{font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:12.5px;font-weight:800;background:linear-gradient(135deg,#6FD3E0,#4FA8F0 55%,#A496F2);box-shadow:0 2px 6px rgba(79,168,240,.3)}
+.gwdate{margin-left:auto;font-size:14px;color:#6B787F;font-weight:600}
+#gw h1{font-size:34px;line-height:1.3;letter-spacing:-.6px;margin:0 0 28px;color:#16232A;font-weight:800}
+.gwcards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.gwc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:16px;min-height:250px;padding:28px;border-radius:24px;background:#fff;border:1px solid #E3EAEC;box-shadow:0 2px 10px rgba(22,35,42,.05);transition:transform .15s,box-shadow .15s,border-color .15s}
+.gwc:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(22,35,42,.09)}
+.gwc:focus-visible{outline:3px solid #4FBFCF;outline-offset:3px}
+.gwi{width:58px;height:58px;border-radius:17px;display:grid;place-items:center}
+.gwc.learn .gwi{background:#F1EEFE;color:#7564DC}.gwc.learn:hover{border-color:#D8D1FB}
+.gwc.hr .gwi{background:#E4F6F8;color:#1E93A5}.gwc.hr:hover{border-color:#BDE6EC}
+.gwt{display:flex;flex-direction:column;gap:8px}
+.gwt b{font-size:24px;font-weight:800;color:#16232A;letter-spacing:-.4px}
+.gwt small{font-size:14px;line-height:1.55;color:#6B787F;font-weight:500}
+.gwa{margin-top:auto;align-self:flex-start;font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px}
+.gwc.learn .gwa{background:#F1EEFE;color:#6250D0}.gwc.hr .gwa{background:#E4F6F8;color:#167F90}
+#gw.learn{display:flex;flex-direction:column;background:#fff}
+.gwbar{display:flex;align-items:center;gap:12px;height:52px;padding:0 14px;border-bottom:1px solid #E6EBEE;background:#fff;flex:none}
+.gwbar b{font-size:15px}.gwbar .sp{flex:1}
+.gwback,.gwgo{all:unset;cursor:pointer;font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:10px;color:#46525A}
+.gwback:hover,.gwgo:hover{background:#F1F4F5}
+.gwgo{color:#167F90;background:#E4F6F8}.gwgo:hover{background:#D6F0F3}
+.gwframe{flex:1;width:100%;border:0}
+@media (max-width:720px){.gwcards{grid-template-columns:1fr}.gwc{min-height:0;padding:22px}#gw h1{font-size:26px}.gwin{padding:28px 16px}}
+.nav-util{grid-template-columns:repeat(4,1fr)!important}
+
 /* ===== 왼쪽 색 줄 없애기 (보드·캘린더·주간·표 전체): 색은 작은 점으로만 ===== */
 .ce{border-left:0!important;padding-left:6px;--dc:var(--c,#B7C0C4)}
 .ce::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--dc);margin-right:5px;vertical-align:1px}
@@ -1638,6 +1670,53 @@ input[type=checkbox]{accent-color:var(--pri);width:16px;height:16px;vertical-ali
   .hero h1{font-size:21px}
   .kv{grid-template-columns:1fr}
 }
+</style>
+<style>
+/* 수습 · 계약 단계 */
+.tkhint{font-size:12.5px;color:var(--mute);margin:-6px 0 12px;line-height:1.6}
+.tkw{display:grid;gap:12px}
+.tkp{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 16px}
+.tkp-h{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:12px}
+.tkp-h .nm{font-size:15px;font-weight:800;cursor:pointer}
+.tkp-h .nm:hover{text-decoration:underline}
+.tkp-h .sub{color:var(--mute);font-size:12.5px}
+.tkp-h .per{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.tkp-h .sp{flex:1}
+.tkbar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tkbar span{display:block;width:84px;height:6px;border-radius:99px;background:var(--line2);overflow:hidden}
+.tkbar span i{display:block;height:100%;background:#4FBFCF;border-radius:99px}
+.tks{display:grid;grid-template-columns:repeat(var(--n,4),minmax(132px,1fr));gap:8px;overflow-x:auto;padding-bottom:2px}
+.tkst{border:1px solid var(--line);border-radius:12px;padding:10px 11px;display:flex;flex-direction:column;gap:5px;background:#FBFCFD;min-height:92px}
+.tkst.done{background:#F3FBF7;border-color:#D3EDDF}
+.tkst.now{border-color:#F4CF94;background:#FFFBF2}
+.tkst.over{border-color:#F4AAA2;background:#FFF7F6}
+.tkst .t{font-size:13px;font-weight:700;display:flex;gap:7px;align-items:center;color:var(--ink)}
+.tkst .d{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
+.tkst .d .dday{font-size:11px;padding:1px 6px}
+.tkst .x{font-size:11.5px;color:var(--ink2);line-height:1.5}
+.tkst.done .x{color:var(--mute)}
+.tkck{all:unset;cursor:pointer;box-sizing:border-box;width:20px;height:20px;border-radius:6px;border:1.5px solid #C3CDD2;display:grid;place-items:center;flex:0 0 20px;font-size:12px;font-weight:800;color:#fff;background:#fff}
+.tkck:hover{border-color:#4FBFCF}
+.tkst.done .tkck{background:#3BAA6E;border-color:#3BAA6E}
+.tkck.ro{cursor:default;border-style:dashed}
+.tkop{display:flex;gap:4px;flex-wrap:wrap;margin-top:auto;padding-top:2px}
+.tkop button{border:1px solid var(--line);background:#fff;border-radius:8px;font-size:11.5px;font-weight:700;padding:3px 8px;cursor:pointer;color:var(--ink2)}
+.tkop button:hover{border-color:#4FBFCF;color:var(--ink)}
+.tkop button.on{background:#16232A;color:#fff;border-color:#16232A}
+.tkwarn{font-size:12px;color:#8A5300;background:#FFF6E2;border-radius:8px;padding:7px 10px;margin-top:10px;line-height:1.5}
+.tkres{font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;background:#EDF7F1;color:#257A4D}
+.tkres.no{background:#FFF0F0;color:#B42323}.tkres.ext{background:#FFF6E2;color:#8A5300}
+.tkfil{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.tkfil button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.tkfil button b{margin-left:5px;color:var(--mute);font-weight:700}
+.tkfil button.on{background:#16232A;border-color:#16232A;color:#fff}.tkfil button.on b{color:#C9D3D8}
+.tkper{display:flex;flex-direction:column;gap:3px;align-items:flex-start;cursor:pointer}
+.tkper .cc{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tkper small{font-size:11.5px;color:var(--mute);white-space:nowrap}
+.tkper small.soon{color:#A15F00;font-weight:700}.tkper small.over{color:#B42323;font-weight:700}
+.tkdo td .tkck{vertical-align:middle}
+.tkpd{font-size:12.5px;color:var(--ink2);line-height:1.55;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ce.tk.st{opacity:.85}
 </style>
 </head>
 <body>
@@ -2257,6 +2336,7 @@ async function createTask(d,quiet){
 const VIEWS=[['home','홈'],['tasks','업무'],['calendar','캘린더'],['routines','정기업무'],['report','업무 분석'],['plan','인원계획'],['recruit','채용 관리'],['people','입퇴사 현황'],['staff','직원 명부'],['org','조직도'],['hrstat','인사 통계'],['onoff','온보딩 · 오프보딩'],['track','수습 · 계약'],['intern','산학 협력'],['edu','교육 이수'],['talk','면담'],['monthly','월간 리포트'],['ops','운영 점검'],['history','기록'],['settings','설정']];
 const NAV_GROUPS=[['채용 · 입퇴사',['plan','recruit','people','onoff','track','intern']],['구성원',['staff','org','edu','talk']],['분석 · 리포트',['hrstat','report','monthly']]];
 const NAV_UTIL=['ops','history','settings'];
+const NAV_EDU='<a href="#" data-gw="sign" class="nav-edu" title="인사교육 (교육 자료 · 교육 서명부)"><span class="ni"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11"/></svg></span><span class="nl">인사교육</span><span class="nsub">↗</span></a>';
 let navC={};try{navC=JSON.parse(localStorage.getItem('hrb.navc')||'{}')}catch(e){}
 // 주소창은 항상 깨끗하게(#tasks 같은 꼬리 없이) — 화면 이동은 브라우저 기록에 담아 뒤로가기도 돼요
 const cleanUrl=()=>location.pathname+location.search;
@@ -2281,14 +2361,14 @@ function route(){
 }
 function renderNav(){
   const late=live().filter(t=>isLate(t)&&mine(t)).length;
-  const VL=Object.fromEntries(VIEWS),tkn=trackItems().filter(x=>diffD(x.d,today())<=30).length,badge={tasks:[late,'기한 지난 업무'],track:[tkn,'30일 안 수습 종료·계약 만료'],intern:[trnAll().filter(trnNeedDec).length,'채용 여부를 정할 대학생인턴']};
+  const VL=Object.fromEntries(VIEWS),tkn=trkTodo(14).length,badge={tasks:[late,'기한 지난 업무'],track:[tkn,'다가오는 수습 · 계약 일정'],intern:[trnAll().filter(trnNeedDec).length,'채용 여부를 정할 대학생인턴']};
   const td0=today(),wsd0=weekStart(td0),opn0=live().filter(x=>x.status!=='done'),dT0=opn0.filter(x=>x.due===td0).length;
   const sub={tasks:opn0.length?opn0.length+'건':'',calendar:dT0?'오늘 '+dT0:''};
   const item=k=>`<a href="#${k}" class="${st.view===k?'on':''}"><span class="ni">${ic(k,17)}</span><span class="nl">${VL[k]}</span>${badge[k]?.[0]?`<span class="cnt ${k==='track'||k==='intern'?'amb':''}" title="${badge[k][1]}">${badge[k][0]}</span>`:sub[k]?`<span class="nsub">${sub[k]}</span>`:''}</a>`;
   $('#nav').innerHTML=NAV_GROUPS.map(([g,ks])=>{const here=ks.includes(st.view),shut=navC[g]&&!here,sum=ks.reduce((s,k)=>s+(badge[k]?.[0]||0),0);
     if(!g)return `<div class="nav-grp nav-top"><div class="nav-items">${ks.map(item).join('')}</div></div>`;
-    return `<div class="nav-grp${shut?' shut':''}"><button class="nav-gh" data-act="navTog" data-g="${g}" aria-expanded="${!shut}"><span>${g}</span>${shut&&sum?`<span class="cnt">${sum}</span>`:''}<span class="nchv">${shut?'▸':'▾'}</span></button><div class="nav-items">${ks.map(item).join('')}</div></div>`}).join('')
-   +`<div class="nav-util">${NAV_UTIL.map(k=>`<a href="#${k}" class="${st.view===k?'on':''}" title="${VL[k]}">${ic(k,17)}<span>${VL[k]}</span></a>`).join('')}</div>`;
+    return `<div class="nav-grp${shut?' shut':''}"><button class="nav-gh" data-act="navTog" data-g="${g}" aria-expanded="${!shut}"><span>${g}</span>${shut&&sum?`<span class="cnt">${sum}</span>`:''}<span class="nchv">${shut?'▸':'▾'}</span></button><div class="nav-items">${ks.map(item).join('')}${g==='구성원'?NAV_EDU:''}</div></div>`}).join('')
+   +`<div class="nav-util"><a href="#" data-gw="start" title="처음 화면 (인사교육 / 인사관리)">${ic('home',17)}<span>처음 화면</span></a>${NAV_UTIL.map(k=>`<a href="#${k}" class="${st.view===k?'on':''}" title="${VL[k]}">${ic(k,17)}<span>${VL[k]}</span></a>`).join('')}</div>`;
   // 위쪽 바로가기 두 개에 지금 숫자 표시
   const td=today(),openN=live().filter(x=>x.status!=='done').length,ym=td.slice(0,7),rt=live().filter(x=>x.rid&&x.due&&x.due.startsWith(ym));
   {const nR=live().filter(x=>x.rid&&x.status!=='done').length,nG=live().filter(x=>x.rid&&x.status==='doing').length;
@@ -2355,6 +2435,7 @@ function suggest(){
     if(o&&!st.tasks.has('r-'+r.id+'-'+o.key))out.push({ic:'routines',tone:'s',t:`곧 다가오는 연간 업무 · ${esc(r.title)}`,s:`${md(o.due)}(${dow(o.due)}) 마감 · ${diffD(o.due,t)}일 남음`,b:'살펴보기',a:`data-rt="${r.id}"`,low:1})});
   if(!PREVIEW&&!st.api.gh?.info().cfg){const lb=lsGet(NS+'local.lastBackup');const d=lb?diffD(t,ymd(new Date(lb))):null;if(d===null||d>=14)
     out.push({ic:'cloud',tone:'s',t:'자료를 백업해 두세요',s:d===null?'아직 백업한 적이 없어요 · GitHub 연동을 켜면 자동으로 저장돼요':`마지막 백업 ${d}일 전`,b:'백업하기',a:'data-act="backup"',low:1})}
+  trkTodo(7).filter(({x})=>!x.f).slice(0,3).forEach(({p,x})=>{const n=diffD(x.d,t);out.push({ic:'people',tone:n<0?'r':'a',t:`${esc(p.s.name)} ${esc(x.t)} ${dfmt(n)}`,s:`${esc(p.s.team||'')} · ${p.kind} · ${md(x.d)}`,b:'보기',a:'data-act="goTrack"'})});
   trackItems().filter(x=>diffD(x.d,t)<=30).slice(0,3).forEach(x=>{const n=diffD(x.d,t);out.push({ic:'people',tone:n<0?'r':'a',t:`${esc(x.s.name)} ${x.kind} ${dfmt(n)}`,s:`${esc(x.s.team||'')} · ${md(x.d)} · 결과를 정해 주세요`,b:'처리',a:'data-act="goTrack"'})});
   const nw=addD(weekStart(t),7),nn=open.filter(x=>x.due&&x.due>=nw&&x.due<=addD(nw,6)).sort(byDue);
   if(out.filter(x=>!x.low).length<3&&nn.length)out.push({ic:'calendar',tone:'b',t:`다음 주 마감 ${nn.length}건 미리 보기`,s:more(nn,x=>esc(x.title)),b:'보기',a:'data-quick="nextweek"',low:1});
@@ -2632,7 +2713,9 @@ function calItems(d){
     out.push({k:'person',html:`<span class="ce ${p.type}${ok?' pok':''}" data-person="${p.id}" title="${esc(prog)}">${ok?'✓ ':''}${lb} ${esc(p.name)}${lt&&!ok&&ck?`<i class="pck">${ck}</i>`:''}</span>`,row:`<div class="cdr" data-person="${p.id}"><span class="cdk k-${p.type}">${lb}</span><div class="tt"><b>${esc(p.name)}</b><small>${esc([p.team,p.rank,prog].filter(Boolean).join(' · '))}</small></div></div>`})});
   if(K.has('iv'))cands().filter(c=>c.date===d&&ivRes(c)!=='불참').forEach(c=>out.push({k:'iv',html:`<span class="ce iv" data-cand="${c.id}">면접 ${esc(c.time||'')} ${esc(c.name)}</span>`,row:`<div class="cdr" data-cand="${c.id}"><span class="cdk k-iv">면접</span><div class="tt"><b>${esc(c.name)}</b><small>${esc([c.time,c.team,c.position].filter(Boolean).join(' · '))}</small></div></div>`}));
   if(K.has('track'))staffOn().forEach(s=>{const it=(lb)=>out.push({k:'track',html:`<span class="ce tk" data-staff="${s.id}">${lb} ${esc(s.name)}</span>`,row:`<div class="cdr" data-staff="${s.id}"><span class="cdk k-tk">${lb}</span><div class="tt"><b>${esc(s.name)}</b><small>${esc([s.team,s.rank].filter(Boolean).join(' · '))}</small></div></div>`});
-    if(s.prob&&!s.probRes&&s.joinDate&&probEnd(s)===d)it('수습 종료');if(s.etype==='계약'&&!s.cDec&&s.cEnd===d)it('계약 만료')});
+    if(s.prob&&!s.probRes&&s.joinDate&&probEnd(s)===d)it('수습 종료');if(s.etype==='계약'&&!cDecOf(s)&&s.cEnd===d)it('계약 만료')});
+  if(K.has('track'))trkPlans().forEach(p=>p.steps.forEach(x=>{if(x.done||x.d!==d||x.k==='pf'||x.k==='cf')return;const s=p.s;
+    out.push({k:'track',html:`<span class="ce tk st" data-act="goTrack">${esc(x.t)} ${esc(s.name)}</span>`,row:`<div class="cdr" data-act="goTrack"><span class="cdk k-tk">${p.kind}</span><div class="tt"><b>${esc(s.name)} · ${esc(x.t)}</b><small>${esc([s.team,s.rank].filter(Boolean).join(' · '))}</small></div></div>`})}));
   if(K.has('talk'))talkList().filter(k=>k.date===d).forEach(k=>out.push({k:'talk',html:`<span class="ce tl" data-talk="${k.id}">면담 ${esc(k.name)}</span>`,row:`<div class="cdr" data-talk="${k.id}"><span class="cdk k-tl">면담</span><div class="tt"><b>${esc(k.name)}</b><small>${esc(k.kind||'')}</small></div></div>`}));
   return out;
 }
@@ -3576,9 +3659,10 @@ function vIvTable(){
 function vInTable(){
   const P=[...st.people.values()].filter(p=>p.type==='in'),L=recFilter(P,p=>p.date),td=today();
   return `<section class="card rec">${recBar(L.length,yearsOf(P.map(p=>p.date)))}
-   ${L.length?`<div class="rtw"><table class="rtab"><thead><tr><th>입사일</th><th>이름</th><th>부서</th><th>직급</th><th>직무</th><th class="c">입사서류 안내</th><th class="c">기숙사</th><th class="c">통근</th><th>메모</th></tr></thead><tbody>
+   ${L.length?`<div class="rtw"><table class="rtab"><thead><tr><th>입사일</th><th>이름</th><th>부서</th><th>직급</th><th>직무</th><th>수습 · 계약 기간</th><th class="c">입사서류 안내</th><th class="c">기숙사</th><th class="c">통근</th><th>메모</th></tr></thead><tbody>
    ${L.map(p=>`<tr class="${p.date>td?'up':''}"><td class="dt" data-person="${p.id}">${md(p.date)} <span>${dow(p.date)}</span>${p.date>td?`<em class="upb">D-${diffD(p.date,td)}</em>`:''}</td>
      <td class="nm" data-person="${p.id}"><b>${esc(p.name)}</b>${p.career?`<small>${esc(p.career)}</small>`:''}</td><td>${esc(p.team||'—')}</td><td>${esc(p.rank||'—')}</td><td>${esc(p.dept||'—')}</td>
+     <td>${trkCell(staffAll().find(s=>s.pid===p.id)||staffAll().find(s=>s.name===p.name&&s.joinDate===p.date)||{name:p.name,joinDate:p.date,prob:!!p.prob,probM:p.probM,etype:p.etype,cEnd:p.cEnd})}</td>
      <td class="c">${mkb('people',p.id,'docs',p.docs,p.docsAt,'안내')}</td><td class="c">${mkb('people',p.id,'dorm',p.dorm,'','이용')}</td><td class="c">${mkb('people',p.id,'bus',p.bus,'','이용')}</td>
      <td class="mm2">${esc(p.memo||'')}</td></tr>`).join('')}
    </tbody></table></div>`:`<div class="empty">${P.length?'조건에 맞는 입사 기록이 없어요.':'입사 기록이 없어요. 위의 + 입사 등록으로 추가하세요.'}</div>`}</section>`;
@@ -3721,9 +3805,88 @@ function trackItems(){
   const out=[];
   staffOn().forEach(s=>{
     if(s.prob&&!s.probRes&&s.joinDate)out.push({s,kind:'수습 종료',d:probEnd(s),f:'probRes',opts:PROB_RES});
-    if(s.etype==='계약'&&s.cEnd&&!s.cDec)out.push({s,kind:'계약 만료',d:s.cEnd,f:'cDec',opts:CON_DEC});
+    if(s.etype==='계약'&&s.cEnd&&!cDecOf(s))out.push({s,kind:'계약 만료',d:s.cEnd,f:'cDec',opts:CON_DEC});
   });
   return out.sort((a,b)=>a.d.localeCompare(b.d));
+}
+/* ---------- 수습 · 계약 단계별 일정 ----------
+   수습: 수습 안내 → 1·2·3차 면담·평가 → 결과 결정 → 결과 통지(종료 2주 전, 3개월 넘는 수습은 30일 전) → 마무리
+   계약: 근무 평가(만료 60일 전) → 결정(45일 전) → 통지(30일 전) → 마무리(만료일)
+   체크한 날짜는 직원 정보에 남아요: 수습 ptk{단계:날짜}, 계약 ctk{계약 종료일:{단계:날짜}} */
+const cDecOf=s=>s&&s.cDec&&(!s.cDecEnd||s.cDecEnd===s.cEnd)?s.cDec:'';
+const clampD=(d,a,b)=>d<a?a:d>b?b:d;
+const ymdS=d=>d?d.slice(2).replace(/-/g,'.'):'';
+function trkFin(p){p.steps.forEach(x=>{x.done=x.f?!!(x.f==='cDec'?cDecOf(p.s):p.s[x.f]):!!x.at});p.doneN=p.steps.filter(x=>x.done).length;p.next=p.steps.find(x=>!x.done)||null;p.fin=!p.next;return p}
+function probPlan(s){
+  if(!s||!s.prob||!s.joinDate)return null;
+  const J=s.joinDate,E=probEnd(s),m=probM(s),lead=m<=3?14:30,N=clampD(addD(E,-lead),addD(J,7),E),cnt=Math.max(1,Math.min(3,m)),span=Math.max(cnt*7,diffD(N,J)-6),k=s.ptk||{},res=s.probRes||'';
+  const steps=[{k:'pi',t:'수습 안내',d:addD(J,3),x:'수습 기간 · 평가 기준 · 면담 일정을 본인에게 알려요 (근로계약서 수습 조항 확인)'}];
+  for(let i=1;i<=cnt;i++){const last=i===cnt;steps.push({k:'p'+i,ev:1,t:cnt===1?'면담 · 최종 평가':last?i+'차 최종 평가':i+'차 면담 · 평가',d:clampD(addD(J,Math.round(span*i/cnt)),J,N),
+    x:last?'팀장 종합 의견 · 평가 점수를 확정하고 본인 의견도 들어요':'팀장 평가표를 받고, 면담으로 적응도를 확인해 보완할 점을 알려요'})}
+  steps.push({k:'pd',t:'결과 결정',d:clampD(addD(N,-3),J,N),f:'probRes',dec:PROB_RES,x:'평가 기록을 근거로 통과 · 연장 · 미통과를 정해요'});
+  steps.push({k:'pn',t:'결과 통지',d:N,ntc:1,x:res==='미통과'?'본채용 거절 사유와 종료일을 적어 서면으로 알려요 (서면 통지 필수)':res==='연장'?'연장 기간 · 사유를 알리고 본인 서면 동의를 받아요':res==='통과'?'본채용 확정과 정규 근로조건을 안내해요':`본인이 준비할 수 있게 수습 종료 ${lead}일 전까지 서면으로 알려요`});
+  steps.push({k:'pf',t:'마무리',d:E,x:res==='통과'?'정규 전환 반영 (급여 · 인사기록 · 근로조건)':res==='연장'?'직원 정보에서 수습 기간을 늘리면 새 일정이 잡혀요':res==='미통과'?'입퇴사에서 퇴사 등록 · 서류 정리':'결과에 따라 전환 · 연장 · 퇴사를 처리해요'});
+  steps.forEach(x=>{x.at=k[x.k]||''});
+  return trkFin({s,kind:'수습',key:'p',start:J,end:E,lead,res,steps});
+}
+function conPlan(s){
+  if(!s||s.etype!=='계약'||!s.cEnd)return null;
+  const C=s.cEnd,S0=s.cStart||s.joinDate||'',S=S0&&S0<C?S0:addD(C,-364),k=(s.ctk||{})[C]||{},res=cDecOf(s),at=n=>clampD(addD(C,-n),S,C);
+  const steps=[{k:'ce',ev:1,t:'근무 평가 · 팀장 의견',d:at(60),x:'계약 기간 근무 평가와 팀장 의견을 받아요'},
+   {k:'cd',t:'갱신 · 전환 · 종료 결정',d:at(45),f:'cDec',dec:CON_DEC,x:'평가와 인원계획을 보고 정해요'},
+   {k:'cn',t:'결과 통지',d:at(30),ntc:1,x:res==='종료'?'만료 30일 전까지 계약 종료를 서면으로 알려요':res==='갱신'?'갱신 기간 · 근로조건을 안내해요':res==='정규 전환'?'정규직 전환 조건을 안내해요':'만료 30일 전까지 본인에게 결과를 서면으로 알려요'},
+   {k:'cf',t:'마무리',d:C,x:res==='갱신'?'새 근로계약서를 쓰고 직원 정보의 계약 종료일을 바꿔요':res==='정규 전환'?'정규직 근로계약서 · 고용형태를 정규로 바꿔요':res==='종료'?'입퇴사에서 퇴사 등록 · 서류 정리':'결과에 따라 계약서 · 퇴사를 처리해요'}];
+  steps.forEach(x=>{x.at=k[x.k]||''});
+  const len=Math.max(30,diffD(C,S)),warn=s.joinDate&&res!=='정규 전환'&&res!=='종료'&&diffD(addD(C,len),s.joinDate)>730?'같은 기간으로 한 번 더 갱신하면 입사 후 2년을 넘어요. 2년을 넘겨 기간제로 쓰면 무기계약(정규)으로 봐요 (기간제법 제4조).':'';
+  return trkFin({s,kind:'계약',key:'c',start:S,end:C,res,warn,steps});
+}
+function trkPlans(){
+  const out=[];
+  staffOn().forEach(s=>{
+    const p=probPlan(s);if(p&&!p.fin&&(!s.probRes||Object.keys(s.ptk||{}).length))out.push(p);
+    const c=conPlan(s);if(c&&!c.fin&&(!cDecOf(s)||Object.keys((s.ctk||{})[s.cEnd]||{}).length))out.push(c);
+  });
+  return out.sort((a,b)=>(a.next?.d||'').localeCompare(b.next?.d||''));
+}
+const trkTodo=(days=14)=>{const td=today();return trkPlans().flatMap(p=>p.steps.filter(x=>!x.done&&diffD(x.d,td)<=days).map(x=>({p,x}))).sort((a,b)=>a.x.d.localeCompare(b.x.d))};
+// 입사 표 · 명부에서 쓰는 '수습 · 계약 기간' 칸
+function trkCell(s){
+  if(!s)return '—';const td=today(),o=[];
+  const sub=p=>{if(!p)return '';if(p.fin||!p.next)return '';const n=diffD(p.next.d,td);return `<small class="${n<0?'over':n<=7?'soon':''}">다음 · ${p.next.t} ${md(p.next.d)} (${dfmt(n)})</small>`};
+  if(s.prob&&s.joinDate){const p=probPlan(s);o.push(`<span class="cc ${s.probRes?'t-s':'t-a'}">수습 ${ymdS(s.joinDate)} ~ ${ymdS(probEnd(s))}${s.probRes?' · '+esc(s.probRes):''}</span>`+sub(p))}
+  if(s.etype==='계약'&&s.cEnd){const p=conPlan(s),dc=cDecOf(s);o.push(`<span class="cc ${dc?'t-s':'t-c'}">계약 ${ymdS(p.start)} ~ ${ymdS(s.cEnd)}${dc?' · '+esc(dc):''}</span>`+sub(p))}
+  return o.length?`<div class="tkper" data-act="goTrack" title="수습 · 계약 일정 보기">${o.join('')}</div>`:'—';
+}
+// 결과 통지서 (빈칸은 직접 채워 출력 · 회사 정보는 넣지 않아요)
+function trkNotice(id,kind){
+  const s=st.staff.get(id);if(!s)return;const p=kind==='c'?conPlan(s):probPlan(s);if(!p)return;
+  const w=window.open('','_blank');if(!w){toast('팝업이 막혔어요. 이 사이트의 팝업을 허용해 주세요');return}
+  const D=d=>d?`${d.slice(0,4)}년 ${+d.slice(5,7)}월 ${+d.slice(8,10)}일`:'____년 __월 __일',B='<span class="bl"></span>',res=p.res;
+  let title,body;
+  if(kind==='c'){
+    title=res==='갱신'?'근로계약 갱신 안내':res==='정규 전환'?'정규직 전환 안내':res==='종료'?'근로계약 기간 만료 통지서':'근로계약 기간 만료 안내';
+    body=res==='갱신'?`<p>귀하와 체결한 근로계약이 ${D(p.end)} 만료됨에 따라, 아래와 같이 계약을 갱신하고자 알려 드립니다.</p><table class="t2"><tr><th>갱신 계약 기간</th><td>${D(addD(p.end,1))} ~ ${B}</td></tr><tr><th>근로조건</th><td>${B}</td></tr></table><p>갱신 근로계약서는 ${B} 까지 작성할 예정입니다.</p>`
+     :res==='정규 전환'?`<p>귀하와 체결한 근로계약이 ${D(p.end)} 만료됨에 따라, ${D(addD(p.end,1))}부터 정규직(기간의 정함이 없는 근로계약)으로 전환함을 알려 드립니다.</p><table class="t2"><tr><th>전환일</th><td>${D(addD(p.end,1))}</td></tr><tr><th>근로조건</th><td>${B}</td></tr></table>`
+     :res==='종료'?`<p>귀하와 체결한 근로계약은 계약 기간 만료로 아래 날짜에 종료됨을 알려 드립니다.</p><table class="t2"><tr><th>근로관계 종료일</th><td>${D(p.end)}</td></tr><tr><th>안내 사항</th><td>${B}</td></tr></table><p>그동안의 노고에 감사드립니다.</p>`
+     :`<p>귀하와 체결한 근로계약이 ${D(p.end)} 만료될 예정이며, 계약 처리 결과를 아래와 같이 알려 드립니다.</p><table class="t2"><tr><th>결과</th><td>□ 갱신 &nbsp; □ 정규직 전환 &nbsp; □ 계약 종료</td></tr><tr><th>내용</th><td>${B}</td></tr></table>`;
+  }else{
+    title='수습 평가 결과 통지서';
+    body=res==='통과'?`<p>귀하의 수습 기간 평가 결과, 본채용이 확정되었음을 알려 드립니다. 수습 기간이 끝나는 다음 날인 ${D(addD(p.end,1))}부터 정규 근로조건이 적용됩니다.</p>`
+     :res==='연장'?`<p>귀하의 수습 기간 평가 결과, 아래와 같이 수습 기간을 연장하고자 합니다.</p><table class="t2"><tr><th>연장 기간</th><td>${D(addD(p.end,1))} ~ ${B}</td></tr><tr><th>연장 사유</th><td class="tall">${B}</td></tr></table><p>위 내용에 동의합니다. &nbsp; 본인 ${B} (서명)</p>`
+     :res==='미통과'?`<p>귀하의 수습 기간 평가 결과, 본채용을 하지 않기로 결정하였음을 알려 드립니다.</p><table class="t2"><tr><th>근로관계 종료일</th><td>${D(p.end)}</td></tr><tr><th>사유 (구체적으로)</th><td class="tall">${B}</td></tr></table>`
+     :`<p>귀하의 수습 기간 평가 결과를 아래와 같이 알려 드립니다.</p><table class="t2"><tr><th>결과</th><td>□ 본채용 확정 &nbsp; □ 수습 기간 연장 &nbsp; □ 본채용 거절</td></tr><tr><th>내용 · 사유</th><td class="tall">${B}</td></tr></table>`;
+  }
+  const info=`<table class="t1"><tr><th>성명</th><td>${esc(s.name)}</td><th>부서 · 직급</th><td>${esc([s.team,s.rank].filter(Boolean).join(' · ')||'')}</td></tr><tr><th>입사일</th><td>${D(s.joinDate)}</td><th>${kind==='c'?'계약 기간':'수습 기간'}</th><td>${D(p.start)} ~ ${D(p.end)}</td></tr></table>`;
+  w.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${title}_${esc(s.name)}</title><style>
+   @page{size:A4;margin:22mm 20mm}body{font-family:'Malgun Gothic','맑은 고딕',sans-serif;color:#111;font-size:14px;line-height:1.8;max-width:720px;margin:30px auto;padding:0 20px}
+   h1{text-align:center;font-size:24px;letter-spacing:4px;margin:10px 0 34px}table{width:100%;border-collapse:collapse;margin:14px 0 22px}th,td{border:1px solid #333;padding:9px 12px;text-align:left;vertical-align:top}th{background:#f3f3f3;width:120px;font-weight:600}
+   .t1 th{width:90px}.tall{height:90px}.bl{display:inline-block;min-width:160px;border-bottom:1px solid #333;height:1.2em;vertical-align:bottom}
+   .dt{text-align:center;margin:40px 0 30px}.sg{text-align:right;line-height:2.4}.rc{margin-top:46px;border-top:1px dashed #999;padding-top:14px;font-size:13px}
+   .tip{background:#fff8e6;border:1px solid #f1d9a6;border-radius:8px;padding:10px 14px;font-size:12.5px;margin-bottom:20px}@media print{.tip{display:none}}
+  </style></head><body><div class="tip">빈칸을 채워 출력하세요. 회사명 · 대표자는 직접 적어 주세요. (이 안내는 인쇄되지 않아요)</div><h1>${title}</h1>${info}${body}
+   <p class="dt">${D(today())}</p><div class="sg">회 사 명 : ${B}<br>대 표 자 : ${B} (인)</div>
+   <div class="rc">위 내용을 통지받았음을 확인합니다. &nbsp;&nbsp; 수령일 : ____년 __월 __일 &nbsp;&nbsp; 성명 : ${esc(s.name)} &nbsp; ${B} (서명)</div>
+   <script>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.close();
 }
 function vStaff(){
   const tab=st.stab||'list',tk=trackItems(),soon=tk.filter(x=>diffD(x.d,today())<=30).length;
@@ -3876,16 +4039,28 @@ async function orgFindInHistory(){
   return null;
 }
 function vTrack(){
-  const td=today(),T=trackItems();
-  const doneL=staffAll().flatMap(s=>[...(s.probRes?[{s,kind:'수습',d:probEnd(s),v:s.probRes}]:[]),...(s.cDec?[{s,kind:'계약',d:s.cEnd,v:s.cDec}]:[])]).sort((a,b)=>(b.d||'').localeCompare(a.d||'')).slice(0,20);
-  return `<section class="card rec"><div class="card-h"><h2>다가오는 수습 종료 · 계약 만료</h2><span class="tc">${T.length}</span></div>
-   <p class="note" style="margin:-6px 0 12px">수습은 입사일부터 정한 기간(기본 3개월)이에요. 종료 전에 평가하고 결과를 정해 주세요. 계약직은 만료 30일 전까지 갱신·전환·종료를 정해 알려 주는 게 좋아요.</p>
-   ${T.length?`<div class="rtw"><table class="rtab"><thead><tr><th>D-day</th><th>구분</th><th>이름</th><th>부서 · 직급</th><th>기준일</th><th>결과 정하기</th></tr></thead><tbody>
-   ${T.map(x=>{const n=diffD(x.d,td);return `<tr><td><span class="dday ${n<0?'over':n<=30?'soon':''}">${dfmt(n)}</span></td><td><span class="cc ${x.kind==='수습 종료'?'t-a':'t-c'}">${x.kind}</span></td>
-     <td class="nm" data-staff="${x.s.id}"><b>${esc(x.s.name)}</b></td><td>${esc([x.s.team,x.s.rank].filter(Boolean).join(' · ')||'—')}</td><td>${x.d.replace(/-/g,'.')}</td>
-     <td class="trk">${x.opts.map(o=>`<button class="mkb" data-act="trkSet" data-id="${x.s.id}" data-fld="${x.f}" data-v="${o}">${o}</button>`).join('')}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">결정할 수습 종료·계약 만료가 없어요. 직원 정보에서 수습 적용이나 계약 종료일을 넣으면 여기에 떠요.</div>'}
-  </section>
-  <section class="card rec"><div class="card-h"><h2>지난 결정</h2></div>${doneL.length?`<div class="rtw"><table class="rtab"><thead><tr><th>기준일</th><th>구분</th><th>이름</th><th>부서</th><th>결과</th></tr></thead><tbody>${doneL.map(x=>`<tr><td>${(x.d||'').replace(/-/g,'.')}</td><td>${x.kind}</td><td class="nm" data-staff="${x.s.id}"><b>${esc(x.s.name)}</b></td><td>${esc(x.s.team||'—')}</td><td><span class="cc t-s">${esc(x.v)}</span></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">아직 기록이 없어요.</div>'}</section>`;
+  const td=today(),P=trkPlans(),f=['prob','con'].includes(st.tkf)?st.tkf:'all',L=P.filter(p=>f==='all'||(f==='prob'?p.kind==='수습':p.kind==='계약')),todo=trkTodo(14);
+  const hist=staffAll().flatMap(s=>[...(s.pHist||[]).map(h=>({s,kind:'수습',d:h.end,v:h.res})),...(s.probRes?[{s,kind:'수습',d:probEnd(s),v:s.probRes}]:[]),...(s.cHist||[]).filter(h=>h.dec).map(h=>({s,kind:'계약',d:h.end,v:h.dec})),...(cDecOf(s)?[{s,kind:'계약',d:s.cEnd,v:cDecOf(s)}]:[])]).sort((a,b)=>(b.d||'').localeCompare(a.d||'')).slice(0,30);
+  const resCls=v=>v==='미통과'||v==='종료'?'no':v==='연장'?'ext':'';
+  const ck=(p,x)=>x.f?`<span class="tkck ro" title="아래에서 결과를 고르면 체크돼요">${x.done?'✓':''}</span>`:`<button class="tkck" data-act="trkStep" data-id="${p.s.id}" data-c="${p.key}" data-k="${x.k}" aria-label="${esc(x.t)} ${x.done?'완료 취소':'완료'}" title="${x.done?'완료 '+(x.at||'').replace(/-/g,'.')+' · 누르면 취소':'눌러서 완료'}">${x.done?'✓':''}</button>`;
+  const stepBox=p=>x=>{const n=diffD(x.d,td),cls=x.done?'done':n<0?'over':n<=7?'now':'';
+    const ops=[];
+    if(x.dec)x.dec.forEach(o=>ops.push(`<button class="${(x.f==='cDec'?cDecOf(p.s):p.s[x.f])===o?'on':''}" data-act="trkSet" data-id="${p.s.id}" data-fld="${x.f}" data-v="${o}">${o}</button>`));
+    if(x.ntc)ops.push(`<button data-act="trkNotice" data-id="${p.s.id}" data-c="${p.key}">통지서 출력</button>`);
+    if(x.ev)ops.push(`<button data-act="trkTalk" data-id="${p.s.id}" data-t="${esc(x.t)}">면담 기록</button>`);
+    return `<div class="tkst ${cls}"><div class="t">${ck(p,x)}<span>${esc(x.t)}</span></div><div class="d">${x.done&&x.at?'완료 '+md(x.at):md(x.d)+' '+dow(x.d)}${x.done?'':` <span class="dday ${n<0?'over':n<=7?'soon':''}">${dfmt(n)}</span>`}</div><div class="x">${esc(x.x)}</div>${ops.length?`<div class="tkop">${ops.join('')}</div>`:''}</div>`};
+  const card=p=>{const n=diffD(p.end,td);return `<div class="tkp"><div class="tkp-h"><span class="cc ${p.kind==='수습'?'t-a':'t-c'}">${p.kind}${p.kind==='수습'?' '+probM(p.s)+'개월':''}</span><span class="nm" data-staff="${p.s.id}">${esc(p.s.name)}</span><span class="sub">${esc([p.s.team,p.s.rank].filter(Boolean).join(' · '))}</span>
+     <span class="per">시작 ${p.start.replace(/-/g,'.')} · 종료 ${p.end.replace(/-/g,'.')} <span class="dday ${n<0?'over':n<=30?'soon':''}">${dfmt(n)}</span></span>${p.res?`<span class="tkres ${resCls(p.res)}">${esc(p.res)}</span>`:''}<span class="sp"></span>
+     <span class="tkbar"><span><i style="width:${Math.round(p.doneN/p.steps.length*100)}%"></i></span>${p.doneN}/${p.steps.length}</span></div>
+     <div class="tks" style="--n:${p.steps.length}">${p.steps.map(stepBox(p)).join('')}</div>${p.warn?`<div class="tkwarn">⚠ ${esc(p.warn)}</div>`:''}</div>`};
+  return `<section class="card rec"><div class="card-h"><h2>다가오는 일정</h2><span class="tc ${todo.some(t=>t.x.d<td)?'red':''}">${todo.length}</span></div>
+   <p class="tkhint">앞으로 2주 일정과 놓친 일정을 모아 보여 줘요. 체크하면 완료 날짜가 남고 다음 단계로 넘어가요.</p>
+   ${todo.length?`<div class="rtw"><table class="rtab tkdo"><thead><tr><th>D-day</th><th>할 일</th><th>날짜</th><th>이름</th><th>구분</th><th>수습 · 계약 기간</th><th></th></tr></thead><tbody>${todo.map(({p,x})=>{const n=diffD(x.d,td);return `<tr><td><span class="dday ${n<0?'over':n<=7?'soon':''}">${dfmt(n)}</span></td><td><b>${esc(x.t)}</b></td><td>${md(x.d)} ${dow(x.d)}</td><td class="nm" data-staff="${p.s.id}"><b>${esc(p.s.name)}</b> <span class="note">${esc(p.s.team||'')}</span></td><td><span class="cc ${p.kind==='수습'?'t-a':'t-c'}">${p.kind}</span></td><td class="tkpd">시작 ${p.start.replace(/-/g,'.')}<br>종료 ${p.end.replace(/-/g,'.')}</td><td>${x.f?'<span class="note">아래 카드에서 결과 선택</span>':ck(p,x)}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">앞으로 2주 동안 챙길 일정이 없어요.</div>'}</section>
+  <section class="card rec"><div class="card-h"><h2>진행 중인 수습 · 계약</h2><span class="tc">${P.length}</span></div>
+   <p class="tkhint">수습은 입사일부터 정한 기간이에요. 면담 · 평가를 3번 하고, 본인이 준비할 수 있게 종료 2주 전(3개월 넘는 수습은 30일 전)까지 결과를 알려요.<br>계약직은 만료 60일 전에 평가하고, 45일 전에 정하고, 30일 전까지 알려요. 수습 · 계약 기간은 직원 정보에서 바꿀 수 있어요.</p>
+   <div class="tkfil">${[['all','전체',P.length],['prob','수습',P.filter(p=>p.kind==='수습').length],['con','계약',P.filter(p=>p.kind==='계약').length]].map(([k,l,c])=>`<button class="${f===k?'on':''}" data-act="tkf" data-v="${k}">${l}<b>${c}</b></button>`).join('')}</div>
+   ${L.length?`<div class="tkw">${L.map(card).join('')}</div>`:'<div class="empty">진행 중인 수습 · 계약이 없어요. 직원 정보에서 수습 적용이나 계약 종료일을 넣으면 여기에 떠요.</div>'}</section>
+  <section class="card rec"><div class="card-h"><h2>지난 결정</h2></div>${hist.length?`<div class="rtw"><table class="rtab"><thead><tr><th>기준일</th><th>구분</th><th>이름</th><th>부서</th><th>결과</th></tr></thead><tbody>${hist.map(x=>`<tr><td>${(x.d||'').replace(/-/g,'.')}</td><td>${x.kind}</td><td class="nm" data-staff="${x.s.id}"><b>${esc(x.s.name)}</b></td><td>${esc(x.s.team||'—')}</td><td><span class="tkres ${resCls(x.v)}">${esc(x.v)}</span></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">아직 기록이 없어요.</div>'}</section>`;
 }
 /* 인원계획 */
 const planDoc=y=>st.plans.get('plan-'+y)||{depts:{}};
@@ -4230,7 +4405,7 @@ function openStaff(id,pre={}){
      <div class="fld"><label for="sProbRes">수습 결과</label>${sel('sProbRes',PROB_RES,s.probRes||'','미정')}</div>
      <div class="fld"><label>수습 종료일</label><div class="inp ro">${s.joinDate&&s.prob?probEnd(s).replace(/-/g,'.'):'—'}</div></div></div>
     <div class="g2"><div class="fld"><label for="sCEnd">계약 종료일 (계약직)</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="sCEnd" value="${s.cEnd||''}"></div>
-     <div class="fld"><label for="sCDec">계약 결정</label>${sel('sCDec',CON_DEC,s.cDec||'','미정')}</div></div>
+     <div class="fld"><label for="sCDec">계약 결정</label>${sel('sCDec',CON_DEC,cDecOf(s),'미정')}</div></div>
     <div class="g2"><div class="fld"><label>상태</label>${seg('sStatus',['재직','휴직','퇴사'],s._status||s.status||'재직')}</div>
      <div class="fld"><label for="sLeave">퇴사일</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="sLeave" value="${s.leaveDate||''}"></div></div>
     <div class="fld"><label for="sMemo">메모</label><input class="inp" id="sMemo" value="${esc(s.memo||'')}"></div>
@@ -4244,6 +4419,12 @@ async function saveStaffForm(){
   if(!d.name){toast('이름을 적어 주세요');return}
   {const mate=staffAll().find(s=>s.id!==id&&s.team===d.team&&s.tord!=null);d.tord=mate?mate.tord:(id?st.staff.get(id)?.tord??null:null)}
   if(d.status==='퇴사'&&!d.leaveDate)d.leaveDate=today();
+  {const o=id?st.staff.get(id):null;
+   if(o){
+    if(d.etype==='계약'&&o.cEnd&&d.cEnd&&d.cEnd!==o.cEnd){d.cHist=[...(o.cHist||[]),{start:o.cStart||o.joinDate||'',end:o.cEnd,dec:cDecOf(o)}];if(d.cEnd>o.cEnd)d.cStart=addD(o.cEnd,1);if(d.cDec===cDecOf(o))d.cDec='';d.cDecEnd=d.cDec?d.cEnd:''}
+    else if(d.cDec!==cDecOf(o))d.cDecEnd=d.cDec?d.cEnd:'';
+    if(o.probRes==='연장'&&d.probRes==='연장'&&d.probM!==probM(o)){d.pHist=[...(o.pHist||[]),{end:probEnd(o),res:'연장'}];d.probRes='';d.ptk={pi:(o.ptk||{}).pi||today()}}
+   }else if(d.cDec)d.cDecEnd=d.cEnd}
   await st.api.put('staff',id||'s-'+uid(),id?d:{...d,createdAt:nowISO()});
   addLog(`직원 명부 ${id?'수정':'추가'} · ${d.name}`);closeLayer();toast('저장했어요');
 }
@@ -4850,7 +5031,7 @@ const eduRow=(e={})=>`<tr data-eid="${e.id||''}">${EDU_COLS.map(([f])=>f==='kind
 /* 교육 이수 탭: 기본은 보기, '수정'을 눌러야 고쳐요 */
 const eduHistTxt=e=>(e.hist||[]).map(h=>(h.start||'').replace(/-/g,'.')).filter(Boolean).sort().reverse().join(', ');
 function openEduTab(id,edit){
-  const s=st.staff.get(id);if(!s)return;const L=eduOf(s);
+  const s=st.staff.get(id);if(!s)return;const L=edit?eduOf(s):eduOf(s).concat(eduSignRows().filter(e=>e.sid===s.id||(!e.sid&&e.name===s.name))).sort((a,b)=>(b.start||'').localeCompare(a.start||''));
   const view=()=>L.length?`<div class="rtw"><table class="cvt edv"><thead><tr><th>교육명</th><th>구분</th><th>기간</th><th>교육기관</th><th>시간</th><th>비고</th><th>출처</th></tr></thead><tbody>${L.map(e=>`<tr>
      <td><b>${esc(e.title)}</b>${(e.times||1)>1?` <span class="cc t-c" title="이전: ${esc(eduHistTxt(e))}">총 ${e.times}회</span>`:''}${(e.start||'')>today()?' <span class="cc t-a">예정</span>':''}${eduPreJoin(e,s)?' <span class="cc t-a" title="입사일보다 60일 넘게 이른 교육이에요. 동명이인이면 지워 주세요">입사 전 · 확인</span>':''}${(e.times||1)>1?`<small class="sub">이전: ${esc(eduHistTxt(e))}</small>`:''}</td>
      <td>${e.kind?`<span class="cc ${e.kind==='법정의무'?'t-a':'t-s'}">${esc(e.kind)}</span>`:'—'}</td><td class="nw">${eduSpan(e)||'—'}</td><td>${esc(e.org||'—')}</td><td>${e.hours?esc(e.hours)+'시간':'—'}</td><td class="mm2">${esc(e.note||'')||'<span class="na">—</span>'}</td>
@@ -4872,7 +5053,7 @@ async function saveEduForm(){
 /* 같은 사람의 중복 · 유사 교육(같은 묶음)은 최근 날짜 1건으로 합쳐요. 나머지 날짜 · 출처는 hist 에 남겨 다시 가져올 때 중복되지 않게 */
 /* 비고는 특이사항만: 온라인 / 오프라인 + 확인 필요 같은 메모. 문서번호 · 참가비 · 장소는 따로 보관 */
 const EDU_ONLINE=/온라인|비대면|화상|zoom|줌|실시간|원격|이러닝|e-?learning|사이버|웨비나|webinar|동영상|인터넷/i;
-const isDocNo=x=>/-\d{8}-\d{2,4}$|^SPsystems-|^\S+-\S+-\d{6,}/.test(x.trim());
+const isDocNo=x=>/-\d{8}-\d{2,4}$|^[A-Za-z]+systems-|^\S+-\S+-\d{6,}/.test(x.trim());
 function eduNoteClean(e){
   const parts=String(e.note||'').split(/\s*·\s*/).map(x=>x.trim()).filter(Boolean);
   let docNo=e.docNo||'',fee=e.fee||'',place=e.place||'';const keep=[];
@@ -4904,7 +5085,7 @@ async function eduNormAll(){
 /* --- 교육 이수 메뉴 (전체) --- */
 function vEdu(){
   const y=st.eduY||today().slice(0,4),fk=st.eduK||'',q=(st.eduQ||'').toLowerCase();
-  const A=eduAll(),years=[...new Set(A.map(e=>(e.start||'').slice(0,4)).filter(Boolean).concat(today().slice(0,4)))].sort().reverse();
+  loadEduSigns();const A=eduAll().concat(eduSignRows()),years=[...new Set(A.map(e=>(e.start||'').slice(0,4)).filter(Boolean).concat(today().slice(0,4)))].sort().reverse();
   const lt=st.eduLt!==false;let L0=A.filter(e=>(y==='all'||(e.start||'').startsWith(y))&&(!fk||e.kind===fk)&&(!q||[e.name,e.title,e.org,e.note].join(' ').toLowerCase().includes(q)));
   if(lt){const g=new Map();L0.forEach(e=>{const k=e.sid||e.name;(g.get(k)||g.set(k,[]).get(k)).push(e)});L0=[...g.values()].flatMap(eduLatest)}
   const L=L0.sort((a,b)=>(b.start||'').localeCompare(a.start||'')||(a.name||'').localeCompare(b.name||''));
@@ -5125,7 +5306,7 @@ const vph=(t,desc,btn='')=>`<div class="ph"><h1>${t}</h1><span class="sp"></span
 const vtabs=(act,cur,list)=>`<div class="segs ptabs">${list.map(([k,l,n])=>`<button class="${cur===k?'on':''}" data-act="${act}" data-v="${k}">${l}${n!=null?`<span class="tc">${n}</span>`:''}</button>`).join('')}</div>`;
 function vStaffList(){return vph('직원 명부','재직자 명부예요. 채용·입퇴사에서 입사·퇴사를 저장하면 자동으로 반영돼요. 엑셀에서 복사해 한 번에 넣을 수 있어요.','<button class="btn" data-act="staffPaste">붙여넣기 일괄 등록</button><button class="btn pri" data-act="newStaff">+ 직원 추가</button>')+vRoster()}
 function vOrgView(){return vph('조직도','직원 명부를 부서별로 묶어 보여 줘요. 팀장은 직원 정보에서 정해요.','<button class="btn pri" data-act="newStaff">+ 직원 추가</button>')+vOrg()}
-function vTrackView(){return vph('수습 · 계약','수습 종료(입사일 + 수습 기간)와 계약 만료를 D-day로 챙겨요. 결과를 누르면 목록에서 빠지고 기록으로 남아요.')+vTrack()}
+function vTrackView(){return vph('수습 · 계약','수습 · 계약 직원마다 면담 · 평가 → 결과 결정 → 통지 → 마무리 일정을 잡아 줘요. 단계를 체크하면 다음 할 일이 올라와요.')+vTrack()}
 function vPlanView(){return vph('인원계획','인력 현황표 양식(지난 해 末 · 올해 경영목표 · 실적 · 목표대비 · 앞으로의 계획)으로 보고 바로 고쳐요. 실적은 직원 명부로 자동 계산되고, 엑셀 현황표를 그대로 붙여넣을 수 있어요.')+vPlan()}
 function vRecruit(){
   const tab=st.rct==='iv'?'iv':'req';
@@ -5271,7 +5452,16 @@ const ACT={
   staffPaste:()=>openStaffPaste(),
   staffPasteGo:()=>staffPasteGo(),
   csvStaff:()=>{dl(`직원명부_${today()}.csv`,[['이름','부서','직급','직무','고용형태','입사일','근속','수습','수습 기간','수습 종료일','수습 결과','계약 종료일','계약 결정','팀장','상태','퇴사일','메모'],...staffAll().sort((a,b)=>teamOf(a).localeCompare(teamOf(b))).map(s=>[s.name,s.team||'',s.rank||'',s.job||'',s.etype||'정규',s.joinDate||'',tenure(s.joinDate,s.status==='퇴사'?(s.leaveDate||today()):today()),s.prob?'Y':'',s.prob?probM(s)+'개월':'',s.prob?probEnd(s):'',s.probRes||'',s.cEnd||'',s.cDec||'',s.leader?'Y':'',s.status||'재직',s.leaveDate||'',s.memo||''])]);toast('직원 명부를 내려받았어요')},
-  trkSet:async a=>{const s=st.staff.get(a.dataset.id);if(!s)return;await st.api.put('staff',s.id,{[a.dataset.fld]:a.dataset.v,updatedAt:nowISO()});addLog(`${s.name} ${a.dataset.fld==='probRes'?'수습':'계약'} 결과 · ${a.dataset.v}`);toast(`${s.name} · ${a.dataset.v}`)},
+  trkSet:async a=>{const s=st.staff.get(a.dataset.id);if(!s)return;const f=a.dataset.fld,cur=f==='cDec'?cDecOf(s):s[f],v=cur===a.dataset.v?'':a.dataset.v;
+    await st.api.put('staff',s.id,{[f]:v,...(f==='cDec'?{cDecEnd:v?s.cEnd:''}:{}),updatedAt:nowISO()});addLog(`${s.name} ${f==='probRes'?'수습':'계약'} 결과 · ${v||'취소'}`);toast(v?`${s.name} · ${v}`:`${s.name} · 결과를 지웠어요`)},
+  trkStep:async a=>{const s=st.staff.get(a.dataset.id);if(!s)return;const k=a.dataset.k,c=a.dataset.c==='c';
+    let patch;if(c){const all={...(s.ctk||{})},cur={...(all[s.cEnd]||{})};if(cur[k])delete cur[k];else cur[k]=today();all[s.cEnd]=cur;patch={ctk:all}}
+    else{const cur={...(s.ptk||{})};if(cur[k])delete cur[k];else cur[k]=today();patch={ptk:cur}}
+    await st.api.put('staff',s.id,{...patch,updatedAt:nowISO()});const p=c?conPlan(st.staff.get(s.id)):probPlan(st.staff.get(s.id)),x=p?.steps.find(y=>y.k===k);
+    if(x?.done){addLog(`${s.name} ${p.kind} · ${x.t} 완료`);toast(`${s.name} · ${x.t} 완료${p.next?' → 다음: '+p.next.t:''}`)}},
+  trkNotice:a=>trkNotice(a.dataset.id,a.dataset.c),
+  trkTalk:a=>{const s=st.staff.get(a.dataset.id);if(!s)return;openTalk(null,{name:s.name,team:s.team||'',type:'수습 면담',date:today()})},
+  tkf:a=>{st.tkf=a.dataset.v;render()},
   goTrack:()=>goView('track'),
   goPeople:a=>{st.ptab=a.dataset.v;goView('people');render()},
   py:a=>{st.py=(st.py||+today().slice(0,4))+(+a.dataset.v);render()},
@@ -5359,6 +5549,71 @@ function toast(msg,undoable){
   $('#undoBtn')?.addEventListener('click',()=>{$('#toastRoot').innerHTML='';doUndo()});
   tTimer=setTimeout(()=>$('#toastRoot').innerHTML='',undoable?6000:2600);
 }
+
+
+/* ---------------- 교육 사이트 연동 ----------------
+   교육 자료 · 교육 서명부는 별도 '교육 사이트'(edu.html)에서 봐요.
+   서명부 자료는 GitHub 비공개 저장소 hr-edu-data/edu.json 에 있고, 인사보드는 읽기만 해서 교육 이수에 보여 줘요.
+   (시안: 같은 PC 브라우저에 저장된 교육 사이트 자료를 읽어요) */
+const EDU_URL=location.protocol==='file:'?'교육 사이트 (시안).html':'edu.html';
+const EDU={signs:[],at:0,busy:false,err:''};
+async function loadEduSigns(force){
+  if(EDU.busy||(!force&&Date.now()-EDU.at<60000))return;EDU.busy=true;
+  try{
+    let cfg=null;try{cfg=JSON.parse(localStorage.getItem(GH_CFG)||'null')}catch(e){}
+    let data=null;
+    if(cfg&&cfg.token&&location.protocol!=='file:'){const r=await ghGet({...cfg,repo:(st.settings?.eduRepo)||'hr-edu-data',path:'edu.json',branch:cfg.branch||'main'});data=r?.data||null}
+    else{try{data=JSON.parse(localStorage.getItem('hre.local.v1')||'null')}catch(e){}}
+    const next=Object.values(data?.signs||{});const changed=JSON.stringify(next.map(r=>[r.id,r.savedAt]))!==JSON.stringify(EDU.signs.map(r=>[r.id,r.savedAt]));
+    EDU.signs=next;EDU.err='';EDU.at=Date.now();if(changed)render();
+  }catch(e){EDU.err=e.message||String(e);EDU.at=Date.now()}finally{EDU.busy=false}
+}
+/* 서명부에서 '이수'로 확인된 사람 → 교육 이수 줄 (보기 전용 · 보드 자료에는 저장하지 않아요) */
+function eduSignRows(){
+  const out=[];const hrs=t=>{const m=String(t||'').match(/(\d+(?:\.\d+)?)\s*시간/);return m?m[1]:''};
+  EDU.signs.forEach(r=>(r.attendees||[]).forEach((a,i)=>{if(!a.done||!a.name)return;const nm=a.name.trim();
+    const cand=staffAll().filter(s=>s.name===nm),s=cand.length>1?(cand.find(x=>(x.team||'')===(a.dept||''))||cand[0]):cand[0];
+    out.push({id:'sg-'+r.id+'-'+i,virt:true,sid:s?.id||'',name:nm,empNo:s?.empNo||'',title:r.meta?.title||'교육',kind:'사내',start:r.meta?.date||'',end:r.meta?.date||'',org:'사내',hours:hrs(r.meta?.time),note:[(r.meta?.types||[]).join(' · '),a.note].filter(Boolean).join(' · '),src:'서명부'})}));
+  return out;
+}
+setTimeout(()=>loadEduSigns(true),2500);setInterval(()=>{if(document.visibilityState==='visible')loadEduSigns(true)},5*60000);
+addEventListener('storage',e=>{if(e.key==='hre.local.v1')loadEduSigns(true)});
+/* ---------------- 첫 화면: 온보딩 교육 / 인사관리 ----------------
+   새 탭으로 처음 들어오면 두 갈래 화면을 먼저 보여 줘요. (같은 탭에서 새로고침하면 보던 화면 그대로)
+   온보딩 교육은 같은 폴더의 onboarding.html(인사교육자료 사본)을 화면 가득 띄워요. */
+const GW={el:null};
+function gwSvg(k){return k==='learn'
+  ?'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11"/><path d="M21.5 9v5"/></svg>'
+  :'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M3.5 9h17M8 13.5h3M8 16.5h6"/><path d="m14.5 13.2 1.2 1.2 2.3-2.4"/></svg>'}
+function gwShow(mode){
+  if(!GW.el){GW.el=document.createElement('div');GW.el.id='gw';document.body.append(GW.el)}
+  const el=GW.el;document.documentElement.classList.toggle('gw-on',!!mode);
+  if(!mode){el.className='';el.innerHTML='';return}
+  if(mode==='learn'){
+    el.className='on learn';
+    el.innerHTML=`<div class="gwbar"><button class="gwback" data-gw="start" aria-label="처음 화면으로">‹ 처음 화면</button><b>온보딩 교육</b><span class="sp"></span><button class="gwgo" data-gw="hr">인사관리로 가기 ›</button></div><iframe class="gwframe" src="onboarding.html" title="온보딩 교육"></iframe>`;
+    return;
+  }
+  const td=today(),h=+new Date().getHours(),hi=h<12?'좋은 아침이에요':h<18?'좋은 오후예요':'오늘도 수고 많으셨어요';
+  el.className='on start';
+  el.innerHTML=`<div class="gwin"><div class="gwhd"><span class="gwlogo"><i class="gwmark">HR</i><b>HR 업무 보드</b></span><span class="gwdate">${+td.slice(5,7)}월 ${+td.slice(8)}일 ${dow(td)}요일</span></div>
+    <h1>${hi}.<br>어디로 갈까요?</h1>
+    <div class="gwcards">
+      <button class="gwc learn" data-gw="learn"><span class="gwi">${gwSvg('learn')}</span><span class="gwt"><b>인사교육</b><small>신규 입사자 교육 자료 · 교육 서명부 작성 · 저장된 서명부 · 인원별 이수 기록</small></span><span class="gwa">시작하기 ›</span></button>
+      <button class="gwc hr" data-gw="hr"><span class="gwi">${gwSvg('hr')}</span><span class="gwt"><b>인사관리</b><small>HR 업무 보드 · 업무 · 캘린더 · 정기업무 · 채용 · 구성원 관리</small></span><span class="gwa">들어가기 ›</span></button>
+    </div></div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-gw]');if(!b)return;e.preventDefault();e.stopPropagation();const v=b.dataset.gw;
+  if(v==='learn'||v==='sign'){location.href=EDU_URL+(v==='sign'?'#records':'');return}
+  if(v==='hr'){try{sessionStorage.setItem(NS+'gw','1')}catch(_){}gwShow(null);if(st.view!=='home'&&!location.hash)goView(st.view||'home',false);return}
+  gwShow(v)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&GW.el?.classList.contains('learn'))gwShow('start')});
+/* 교육만 쓰는 사람(A): 이 브라우저에 인사보드 연결은 없고 교육 사이트 연결만 있으면 → 인사보드 대신 교육 사이트로 보내요.
+   (인사보드 자료는 hr-board-data 권한이 있어야만 열려요. 주소 끝에 ?hr 를 붙이면 이 이동 없이 인사보드 연결 화면이 열려요) */
+(()=>{if(PREVIEW||location.protocol==='file:'||/[?&]hr\b/.test(location.search))return;
+  let bc=null,ec=null;try{bc=JSON.parse(localStorage.getItem(GH_CFG)||'null');ec=JSON.parse(localStorage.getItem('hre.gh.cfg')||'null')}catch(_){}
+  if(!(bc&&bc.token)&&ec&&ec.token)location.replace(EDU_URL)})();
+(()=>{let seen=false;try{seen=!!sessionStorage.getItem(NS+'gw')}catch(_){}if(!seen&&!location.hash)gwShow('start')})();
 
 /* ---------------- 날짜·시간: 치는 숫자가 바로 보이고 알아서 맞춰요 (20261203 → 2026-12-03, 1800 → 18:00) */
 function dtPick(el){ // 달력 아이콘: 브라우저 달력을 띄워 고른 날짜를 칸에 넣어요

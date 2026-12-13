@@ -200,6 +200,10 @@ select.inp{padding-right:30px}
 .pop .pi.on{font-weight:700}
 .pop .pi .ck2{margin-left:auto;color:var(--pri);font-weight:800}
 .pop .ph3{font-size:12px;color:var(--mute);font-weight:600;padding:8px 10px 4px}
+.pop .pirow{display:flex;flex-wrap:wrap;gap:2px;padding:0 4px 4px}
+.pop .pirow .pi{width:auto;padding:5px 4px}
+.pop .pirow .pi .pill{opacity:.55}
+.pop .pirow .pi.on .pill{opacity:1;box-shadow:0 0 0 2px currentColor}
 .pop .pbody{padding:6px 6px 4px;display:flex;flex-direction:column;gap:10px;min-width:260px}
 .pop .pbody .r2{display:flex;gap:8px;align-items:center}
 .pop .pbody .inp{height:40px}
@@ -422,7 +426,30 @@ body{background:#fff;letter-spacing:-.2px}
 .schk-i i{font-style:normal;color:#B4BEC3;font-size:18px}
 .ros-sub{margin-top:14px;gap:8px;flex-wrap:wrap}
 .ros-cnt{font-size:14px;color:var(--ink2)}
-.segs.ssm button{font-size:13px;padding:0 12px}
+.segs.ssm button,.segs.ssv button{font-size:13px;padding:0 12px}
+/* 직원 명부: 상세 조건 · 사원신상 보기 */
+.ros-f .fsel.sxs{height:34px;max-width:170px}.ros-f .fsel.sxs.on{border-color:#00A1B9;background:#F0FAFC;color:#008197}
+.ssat{font-size:12px;font-weight:700;color:#008197;background:#E6F6F9;border-radius:99px;padding:3px 10px}
+.ssnone{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#F5F8FF;font-size:13px;color:var(--ink2)}
+.rtab.ros td.sst{white-space:normal;vertical-align:middle}
+.rtab.ros td.sst span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;min-width:70px;max-width:160px;font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.rtab.ros td.sst.w span{min-width:120px;max-width:230px}
+.rtab.ros td.sst .na{font-style:normal;color:#C2CBD0}
+.ssdet{margin-top:4px;border-top:1px dashed var(--line);padding-top:10px}.ssdet summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink2);padding:4px 0}.ssdet summary .note{font-weight:500;margin-left:8px}.ssdet[open] summary{margin-bottom:8px}.ssdet textarea.inp{height:auto;min-height:60px;padding-top:10px;resize:vertical}
+/* 사원신상 가져오기 */
+.ssstep{margin:2px 0 12px;padding-left:20px;font-size:13.5px;color:var(--ink2);line-height:1.75}
+#ssTxt{height:auto;min-height:92px;padding-top:10px;font-size:12.5px;resize:vertical}
+.ssum{margin:14px 0 2px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.ssum b{font-size:15px}
+.sserr{margin:12px 0 0;color:#C42626;font-size:13.5px}
+.sssec{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:8px 12px 10px}
+.sssec-h{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}.sssec-h .chkl{height:32px}.sssec-h b{font-size:14px}.sssec-h .note{font-size:12px}
+.ssl{display:flex;flex-direction:column;gap:1px;max-height:210px;overflow:auto}
+.ssi{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:8px;font-size:13.5px;cursor:pointer;flex-wrap:wrap}.ssi:hover{background:#F6F9FA}
+.ssi b{min-width:58px}.ssi span{color:var(--ink2)}.ssi strong{color:var(--ink);font-weight:700}.ssi em{font-style:normal;font-size:11.5px;font-weight:700;color:#B86E00;background:#FFF4DF;border-radius:6px;padding:1px 6px}.ssi .ar{font-style:normal;color:#00A1B9;font-weight:700;margin:0 4px}
+.ssi input{width:16px;height:16px;accent-color:#00A1B9}
+.ssw{font-size:12px;color:#B86E00}
+.ssgd{display:flex;align-items:center;gap:8px;margin:2px 0 6px;font-size:13px;color:var(--ink2);flex-wrap:wrap}.ssgd .inp{width:150px;height:34px}
+.ssfoot{margin:10px 0 0;font-size:12.5px;color:var(--mute)}
 .rtab.ros tr.rg-d td{padding:16px 8px 6px;border-bottom:0;background:none}
 .rtab.ros tr.rg-d b{font-size:15px}.rtab.ros tr.rg-d span{margin-left:8px;font-size:12.5px;color:var(--ink2)}
 .rtab.ros tr.rg-t td{background:#F6F9FA;border-left:3px solid #00A1B9;padding:7px 10px}
@@ -979,7 +1006,12 @@ body{color:var(--ink)}
 .mkb.on{border:1px solid transparent;background:var(--green-soft);color:var(--green)}
 .mkb.on small{font-weight:500;opacity:.8}
 .mkb.cy.mid{border:1px solid transparent;background:#FFF8E6;color:#B86E00}
-.pill.rs-fail{background:#FFF0F0;color:#C42626}.pill.rs-no{background:#F0F3F5;color:#7C8A91}
+.pill.rs-fail{background:#FFF0F0;color:#C42626}.pill.rs-no{background:#F0F3F5;color:#7C8A91}.pill.rs-dec{background:#FFF4DF;color:#9A5B00}
+/* 면접 1 · 2차 */
+.ivr{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;vertical-align:1px}.ivr.s-done{background:#E6F6EC;color:#169C55}.ivr.rs-fail{background:#FFF0F0;color:#C42626}.ivr.rs-no{background:#F0F3F5;color:#7C8A91}
+.ivrd{border:1px solid var(--line);border-radius:14px;padding:12px 14px 4px;margin-bottom:14px;background:#FBFCFD}
+.ivtwo{height:auto!important;margin:2px 0 12px}.ivtwo .note{font-weight:500;margin-left:6px}
+.pin{margin:2px 10px 6px;font-size:12px;color:var(--mute)}.pi.pi2{margin-top:6px;border-top:1px solid var(--line);border-radius:0;color:#008197;font-weight:700}
 .rtab .pill{height:28px;padding:0 12px;font-size:12.5px;cursor:pointer}
 .chkrow{display:flex;gap:18px;flex-wrap:wrap;margin:2px 0 14px}
 .chkl{display:inline-flex!important;align-items:center;gap:7px;font-size:14px!important;font-weight:600;color:var(--ink2);cursor:pointer;height:46px}
@@ -1009,6 +1041,7 @@ body{color:var(--ink)}
 .sc li i{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:#F0F3F5;color:#5F6E75;white-space:nowrap;flex:none}
 .sc li i.s-done{background:var(--green-soft);color:var(--green)}.sc li i.s-todo{background:var(--pri-soft);color:var(--mint-700)}
 .sc li i.rs-fail{background:#FFF0F0;color:#C42626}
+.sc li i.rs-dec{background:#FFF4DF;color:#9A5B00}
 .scm{font-size:12px;color:var(--mute);padding:4px 4px 0}
 .sce{font-size:13px;color:#C2CBD0;padding:4px}
 .sc.net{min-height:0;display:flex;align-items:baseline;gap:10px;padding:10px 14px}
@@ -1211,6 +1244,19 @@ html.gw-on,html.gw-on body{overflow:hidden}
 .gwback:hover,.gwgo:hover{background:#F1F4F5}
 .gwgo{color:#167F90;background:#E4F6F8}.gwgo:hover{background:#D6F0F3}
 .gwframe{flex:1;width:100%;border:0}
+/* 인사관리 잠금 */
+html.hr-lock #app,html.hr-lock #layer,html.hr-lock #popRoot{display:none!important}
+#gw.gwlock .gwin{max-width:460px}
+.gwlk{background:#fff;border:1px solid #E3EAEC;border-radius:24px;box-shadow:0 2px 10px rgba(22,35,42,.05);padding:30px 28px 18px;display:flex;flex-direction:column;gap:10px}
+.gwlic{width:52px;height:52px;border-radius:16px;background:#E4F6F8;color:#1E93A5;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.gwlk h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.3px;color:#16232A}
+.gwlk p{margin:0;font-size:13.5px;color:#5B6770;line-height:1.6;word-break:keep-all}
+.gwlf{display:flex;gap:8px;margin-top:8px}.gwlf.col{flex-direction:column}
+.gwlf .inp{flex:1;height:46px;font-size:15px;border-radius:12px}.gwlf.col .inp{flex:none}.gwlf .btn{height:46px;padding:0 20px;border-radius:12px;font-size:14px}
+.gwln{font-size:12.5px!important;color:#8B949C!important}
+.gwlerr{color:#D92D20!important;font-weight:600;font-size:13px!important;min-height:20px}
+.gwlx{display:flex;justify-content:space-between;border-top:1px solid #EEF2F4;padding-top:10px}
+.gwlx button{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:#5B6770;padding:6px 8px;border-radius:8px}.gwlx button:hover{background:#F1F4F5;color:#16232A}.gwlx button:focus-visible{outline:2px solid #4FBFCF}
 @media (max-width:720px){.gwcards{grid-template-columns:1fr}.gwc{min-height:0;padding:22px}#gw h1{font-size:26px}.gwin{padding:28px 16px}}
 .nav-util{grid-template-columns:repeat(4,1fr)!important}
 
@@ -1498,7 +1544,7 @@ button.oc-who:hover{background:#E5EAF4}
 .orgc .oc-g{align-items:center}
 .orgc .oc-g .oc-who{margin-left:auto;background:#F1F3F8;border:0;border-radius:99px;padding:3px 10px;font-size:12.5px;color:var(--ink);font-weight:600}
 .orgc .oc-g .oc-who em{color:#008197}
-/* 헤더 담당자 칸: 영업본부 담당(진성봉 전무)과 같은 크기 · 위아래 가운데 · 마우스 올려도 둥근 모양 그대로 */
+/* 헤더 담당자 칸: 다른 담당자 칸과 같은 크기 · 위아래 가운데 · 마우스 올려도 둥근 모양 그대로 */
 .orgc .oc-uh{justify-content:center;padding:10px 8px}
 .orgc .oc-uhd{display:flex;justify-content:center;line-height:1}
 .orgc .oc-uhd .oc-who,.orgc .oc-g .oc-who{font-size:12.5px;padding:4px 10px;line-height:1.3;border-radius:99px;display:inline-flex;align-items:center;gap:3px}
@@ -1877,6 +1923,10 @@ input[type=checkbox]{accent-color:var(--pri);width:16px;height:16px;vertical-ali
 // 이 파일 하나로 동작하는 로컬 버전 — 데이터는 이 PC 브라우저(localStorage)에 저장돼요.
 const PREVIEW = false; // 시안 사이트는 true, 실제 사이트는 false (올릴 때 바꿔요)
 const NS = PREVIEW ? 'hrb.pv.' : 'hrb.'; // 시안은 저장 칸을 따로 써서 실제 보드 자료를 건드리지 않아요
+// 인사관리 잠금: 비밀번호를 넣기 전엔 보드를 그리지 않아요 (자세한 건 맨 아래 '인사관리 비밀번호')
+//  nolock은 시안 자동 테스트에서만 써요. 실제 사이트(PREVIEW=false)에선 항상 잠겨서 시작해요.
+const HL={open:PREVIEW&&(()=>{try{return sessionStorage.getItem('hrb.pv.nolock')==='1'}catch(_){return false}})()};
+document.documentElement.classList.toggle('hr-lock',!HL.open);
 const STORE_KEY = NS+'local.v1';
 
 const DEFAULT_NAMES = {'me@local':['나','#1f6fe5']};
@@ -2531,7 +2581,7 @@ function renderNav(){
   $('#nav').innerHTML=NAV_GROUPS.map(([g,ks])=>{const here=ks.includes(st.view),shut=navC[g]&&!here,sum=ks.reduce((s,k)=>s+(badge[k]?.[0]||0),0);
     if(!g)return `<div class="nav-grp nav-top"><div class="nav-items">${ks.map(item).join('')}</div></div>`;
     return `<div class="nav-grp${shut?' shut':''}"><button class="nav-gh" data-act="navTog" data-g="${g}" aria-expanded="${!shut}"><span>${g}</span>${shut&&sum?`<span class="cnt">${sum}</span>`:''}<span class="nchv">${shut?'▸':'▾'}</span></button><div class="nav-items">${ks.map(item).join('')}${g==='구성원'?NAV_EDU:''}</div></div>`}).join('')
-   +`<div class="nav-util"><a href="#" data-gw="start" title="처음 화면 (인사교육 / 인사관리)">${ic('home',17)}<span>처음 화면</span></a>${NAV_UTIL.map(k=>`<a href="#${k}" class="${st.view===k?'on':''}" title="${VL[k]}">${ic(k,17)}<span>${VL[k]}</span></a>`).join('')}</div>`;
+   +`<div class="nav-util"><a href="#" data-gw="start" title="처음 화면 (인사교육 / 인사관리) · 인사관리는 다시 잠겨요">${ic('home',17)}<span>처음 화면</span></a>${NAV_UTIL.map(k=>`<a href="#${k}" class="${st.view===k?'on':''}" title="${VL[k]}">${ic(k,17)}<span>${VL[k]}</span></a>`).join('')}</div>`;
   // 위쪽 바로가기 두 개에 지금 숫자 표시
   const td=today(),openN=live().filter(x=>x.status!=='done').length,ym=td.slice(0,7),rt=live().filter(x=>x.rid&&x.due&&x.due.startsWith(ym));
   {const nR=live().filter(x=>x.rid&&x.status!=='done').length,nG=live().filter(x=>x.rid&&x.status==='doing').length;
@@ -2550,7 +2600,7 @@ function renderNav(){
 let rTimer=null;
 function render(){cancelAnimationFrame(rTimer);rTimer=requestAnimationFrame(renderNow)}
 function renderNow(){
-  if($('#app').hidden)return;
+  if($('#app').hidden||!HL.open)return;
   renderNav();
   if(!st.ready.settings||!st.ready.tasks){$('#view').innerHTML='<div class="loading">불러오는 중…</div>';return}
   const keepFocus=document.activeElement?.id; const pos=document.activeElement?.selectionStart;
@@ -2874,7 +2924,8 @@ function calItems(d){
   if(K.has('person'))[...st.people.values()].filter(p=>p.date===d).forEach(p=>{const lt=live().find(x=>x.pid===p.id&&x.due===d),ok=lt&&lt.status==='done',ck=lt?.chk?.length?`${lt.chk.filter(s=>s.done).length}/${lt.chk.length}`:'',lb=p.type==='in'?'입사':'퇴사';
     const prog=lt?(ok?`${lb} 처리 완료`:`${lb} 처리${ck?' '+ck:' 진행 중'}`):'';
     out.push({k:'person',html:`<span class="ce ${p.type}${ok?' pok':''}" data-person="${p.id}" title="${esc(prog)}">${ok?'✓ ':''}${lb} ${esc(p.name)}${lt&&!ok&&ck?`<i class="pck">${ck}</i>`:''}</span>`,row:`<div class="cdr" data-person="${p.id}"><span class="cdk k-${p.type}">${lb}</span><div class="tt"><b>${esc(p.name)}</b><small>${esc([p.team,p.rank,prog].filter(Boolean).join(' · '))}</small></div></div>`})});
-  if(K.has('iv'))cands().filter(c=>c.date===d&&ivRes(c)!=='불참').forEach(c=>out.push({k:'iv',html:`<span class="ce iv" data-cand="${c.id}">면접 ${esc(c.time||'')} ${esc(c.name)}</span>`,row:`<div class="cdr" data-cand="${c.id}"><span class="cdk k-iv">면접</span><div class="tt"><b>${esc(c.name)}</b><small>${esc([c.time,c.team,c.position].filter(Boolean).join(' · '))}</small></div></div>`}));
+  if(K.has('iv'))cands().forEach(c=>{const R=ivRounds(c);[[c.date,R.two?'1차 면접':'면접',R.r1==='불참'],[R.two?c.date2:'','2차 면접',R.r2==='불참']].forEach(([dd,lb,no])=>{if(!dd||dd!==d||no)return;
+    out.push({k:'iv',html:`<span class="ce iv" data-cand="${c.id}">${lb} ${esc(c.time||'')} ${esc(c.name)}</span>`,row:`<div class="cdr" data-cand="${c.id}"><span class="cdk k-iv">${lb}</span><div class="tt"><b>${esc(c.name)}</b><small>${esc([c.time,c.team,c.position].filter(Boolean).join(' · '))}</small></div></div>`})})});
   if(K.has('track'))staffOn().forEach(s=>{const it=(lb)=>out.push({k:'track',html:`<span class="ce tk" data-staff="${s.id}">${lb} ${esc(s.name)}</span>`,row:`<div class="cdr" data-staff="${s.id}"><span class="cdk k-tk">${lb}</span><div class="tt"><b>${esc(s.name)}</b><small>${esc([s.team,s.rank].filter(Boolean).join(' · '))}</small></div></div>`});
     if(s.prob&&!s.probRes&&s.joinDate&&probEnd(s)===d)it('수습 종료');if(s.etype==='계약'&&!cDecOf(s)&&s.cEnd===d)it('계약 만료')});
   if(K.has('track'))trkPlans().forEach(p=>p.steps.forEach(x=>{if(x.done||x.d!==d||x.k==='pf'||x.k==='cf')return;const s=p.s;
@@ -3046,6 +3097,10 @@ function vSettings(){
    <div style="margin-top:10px"><button class="btn pri" data-act="saveHol">공휴일 저장</button></div>
   </section>
   ${PREVIEW?vPreviewCard():vGithub()}
+  <section class="card"><div class="card-h"><h2>인사관리 비밀번호</h2></div>
+   <p class="note" style="margin:0 0 12px">인사관리에 들어올 때마다(처음 화면에서 들어올 때 · 새로고침 · 새 탭) 비밀번호를 물어봐요. 처음 화면으로 나가면 다시 잠겨요.<br>비밀번호는 이 PC 브라우저마다 따로 정해요. 잊으면 잠금 화면의 '비밀번호를 잊었어요'에서 GitHub 토큰으로 다시 정할 수 있어요.</p>
+   <button class="btn" data-act="hlChange">비밀번호 바꾸기</button> <button class="btn" data-act="hlLockNow">지금 잠그기</button>
+  </section>
   <section class="card"><div class="card-h"><h2>백업 · 옮기기</h2><span class="sp"></span><span class="note">사용 중 ${Math.round((st.api.usage?.()||0)/1024)}KB / 약 5,000KB</span></div>
    <p class="note" style="margin:0 0 14px">자료는 <b>이 PC의 이 브라우저</b>에 저장돼요${st.api.gh?.info().cfg?' (GitHub에도 함께 저장 중)':''}. 브라우저 기록(사이트 데이터)을 지우면 함께 지워지니 GitHub 연동을 켜거나 주기적으로 백업 파일을 받아 두세요.</p>
    <button class="btn pri" data-act="backup">백업 파일 내려받기 (JSON)</button> <button class="btn" data-act="restorePick">백업 불러오기</button>
@@ -3232,7 +3287,7 @@ function openPerson(id,pre={}){
    <div class="fld"><label>구분</label><div class="segs" id="pType"><button type="button" class="${!o?'on':''}" data-v="in">입사</button><button type="button" class="${o?'on':''}" data-v="out">퇴사</button></div></div>
    <div class="g2"><div class="fld"><label for="pName">이름</label><input class="inp" id="pName" value="${esc(p.name)}" required></div><div class="fld"><label for="pDate" id="pDateL">${o?'퇴사일':'입사일'}</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="pDate" value="${p.date||''}"></div></div>
    <div class="g3"><div class="fld"><label for="pTeam">부서</label><input class="inp" id="pTeam" list="teamList2" value="${esc(p.team||'')}"><datalist id="teamList2">${ivTeams().concat(staffAll().map(x=>x.team)).filter((v,i,a)=>v&&a.indexOf(v)===i).map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div><div class="fld"><label for="pRank">직급</label><input class="inp" id="pRank" list="rankList2" value="${esc(p.rank||'')}"><datalist id="rankList2">${RANKS.map(r=>`<option value="${r}">`).join('')}</datalist></div><div class="fld"><label for="pDept">직무</label><input class="inp" id="pDept" value="${esc(p.dept||'')}"></div></div>
-   <div id="pInF" ${o?'hidden':''}><div class="g2"><div class="fld"><label>고용형태</label><div class="segs pick" id="pEtype">${ETYPES.map(x=>`<button type="button" class="${(p.etype||'정규')===x?'on':''}" data-v="${x}">${x}</button>`).join('')}</div></div><div class="fld"><label for="pCEnd">계약 종료일 (계약직)</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="pCEnd" value="${p.cEnd||''}"></div></div><div class="chkrow"><span class="probw">${cb('pProb',p.prob!==false,'수습 적용')}${probSel('pProbM',p.probM)}${cb('pProb90',p.prob90,'급여 90%')}</span>${cb('pDocs',p.docs,'입사서류 안내 완료')}${cb('pDorm',p.dorm,'기숙사 이용')}${cb('pBus',p.bus,'통근 이용')}</div></div>
+   <div id="pInF" ${o?'hidden':''}><div class="g2"><div class="fld"><label>고용형태</label><div class="segs pick" id="pEtype">${ETYPES.map(x=>`<button type="button" class="${(p.etype||'정규')===x?'on':''}" data-v="${x}">${x}</button>`).join('')}</div></div><div class="fld"><label for="pCEnd">계약 종료일 (계약직)</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="pCEnd" value="${p.cEnd||''}"></div></div><div class="chkrow"><span class="probw">${cb('pProb',p.prob!==false,'수습 적용')}${probSel('pProbM',p.probM)}${cb('pProb90',p.prob90,'급여 90%')}${p90Sel('pP90M',p.p90M)}</span>${cb('pDocs',p.docs,'입사서류 안내 완료')}${cb('pDorm',p.dorm,'기숙사 이용')}${cb('pBus',p.bus,'통근 이용')}</div></div>
    <div id="pOutF" ${o?'':'hidden'}>
     <div class="g2"><div class="fld"><label for="pJoin">입사일 (재직기간 계산용)</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="pJoin" value="${p.joinDate||''}"></div>
      <div class="fld"><label for="pReason">퇴사 사유</label><select class="inp" id="pReason"><option value="">-</option>${OUT_REASON.map(r=>`<option ${p.reason===r?'selected':''}>${r}</option>`).join('')}</select></div></div>
@@ -3250,7 +3305,7 @@ async function savePersonForm(){
   const id=$('#fPerson').dataset.id;
   const ty=$('#pType .on').dataset.v,old=id?st.people.get(id):{},ck=(k,el)=>{const v=!!$(el)?.checked;return {[k]:v,[k+'At']:v?(old[k]?old[k+'At']||'':today()):''}};
   const d={type:ty,name:$('#pName').value.trim(),date:$('#pDate').value,dept:$('#pDept').value.trim(),team:$('#pTeam').value.trim(),rank:$('#pRank').value.trim(),owner:me(),memo:$('#pMemo').value,updatedAt:nowISO(),updatedBy:me(),
-    ...(ty==='in'?{...ck('docs','#pDocs'),dorm:!!$('#pDorm').checked,bus:!!$('#pBus')?.checked,etype:$('#pEtype .on')?.dataset.v||'정규',prob:!!$('#pProb')?.checked,probM:+($('#pProbM')?.value||3),prob90:!!$('#pProb')?.checked&&!!$('#pProb90')?.checked,cEnd:$('#pCEnd')?.value||''}:{joinDate:$('#pJoin').value,reason:$('#pReason').value,...ck('mtgLead','#pLead'),...ck('mtgHr','#pHr'),...ck('agreed','#pAgreed'),resign:$('#pResign').value})};
+    ...(ty==='in'?{...ck('docs','#pDocs'),dorm:!!$('#pDorm').checked,bus:!!$('#pBus')?.checked,etype:$('#pEtype .on')?.dataset.v||'정규',prob:!!$('#pProb')?.checked,probM:+($('#pProbM')?.value||3),prob90:!!$('#pProb')?.checked&&!!$('#pProb90')?.checked,p90M:$('#pProb')?.checked&&$('#pProb90')?.checked?+($('#pP90M')?.value||0):0,cEnd:$('#pCEnd')?.value||''}:{joinDate:$('#pJoin').value,reason:$('#pReason').value,...ck('mtgLead','#pLead'),...ck('mtgHr','#pHr'),...ck('agreed','#pAgreed'),resign:$('#pResign').value})};
   if(ty==='out'&&!d.joinDate){const sm=staffAll().find(s=>s.name===d.name&&s.status!=='퇴사');if(sm?.joinDate)d.joinDate=sm.joinDate}
   if(!d.name||!d.date){toast('이름과 날짜를 적어주세요');return}
   const pid=id||'p-'+uid();
@@ -3431,6 +3486,9 @@ document.addEventListener('change',e=>{
   if(T.classList.contains('ssAll')){const S=st.ssel||(st.ssel=new Set());[...document.querySelectorAll('.ssOne')].forEach(x=>T.checked?S.add(x.dataset.id):S.delete(x.dataset.id));render();return}
   if(T.id==='ooAll'){st.ooAll=T.checked;render();return}
   if(T.id==='sFt'){st.sft=T.value;render();return}
+  if(T.matches('[data-sx]')){(st.sx||(st.sx={}))[T.dataset.sx]=T.value;render();return}
+  if(T.id==='cTwo'){const bx=$('#cR2box');if(bx)bx.style.display=T.checked?'':'none';return}
+  if(T.matches('[data-ssall]')){document.querySelectorAll(`[data-ssk^="${T.dataset.ssall}:"]`).forEach(x=>{x.checked=T.checked});return}
   if(T.id==='kLead'){const bx=$('#kLeadBox');bx.hidden=!T.checked;if(T.checked){if(!$('#kLeadName').value)$('#kLeadName').value=teamLeadOf($('#kName').value.trim());if(!$('#kLeadDate').value)$('#kLeadDate').value=$('#kDate').value||today()}return}
   if(T.id==='eduY'){st.eduY=T.value;render();return}
   if(T.id==='pvF'){st.pvF=+T.value;render();return}
@@ -3447,6 +3505,7 @@ document.addEventListener('input',e=>{
   if(e.target.id==='q')doSearch(e.target.value);
   if(e.target.id==='qa')qaPreview();
   if(e.target.id==='sQ'){st.sq=e.target.value;clearTimeout(st.qt);st.qt=setTimeout(render,200)}
+  if(e.target.id==='ssTxt'){clearTimeout(st.sst);st.sst=setTimeout(ssPreview,150)}
   if(e.target.id==='eduQ'){st.eduQ=e.target.value;clearTimeout(st.qt);st.qt=setTimeout(render,200)}
   if(e.target.id==='schQ'){st.schQ=e.target.value;clearTimeout(st.qt);st.qt=setTimeout(render,200)}
   if(e.target.id==='trnQ'){st.trnQ=e.target.value;clearTimeout(st.qt);st.qt=setTimeout(render,200)}
@@ -3467,6 +3526,8 @@ document.addEventListener('submit',async e=>{
   if(f.id==='fNotice'){const v=$('#nText').value.trim();if(!v)return;await st.api.add('notices',{at:nowISO(),by:me(),text:v});$('#nText').value=''}
   if(f.id==='fTLu'){const pw=$('#tlPw').value;if(!pw)return;const b=f.querySelector('button');b.disabled=true;b.textContent='확인 중…';const ok=await tlUnlock(pw);if(ok){toast('열었어요');render()}else{b.disabled=false;b.textContent='열기';$('#tlPw').value='';$('#tlPw').focus();toast('비밀번호가 맞지 않아요')}return}
   if(f.id==='fTL'){tlSave();return}
+  if(f.id==='fHL'){hlSubmit(f);return}
+  if(f.id==='fHLc'){ACT.hlChangeSave();return}
   if(f.id==='fCat'){const v=$('#newCat').value.trim();if(v)await st.api.put('settings','main',{cats:[...new Set([...(S().cats||CATS),v])]})}
   if(f.id==='fTask')saveTaskForm();
   if(f.id==='fGh')ghConnectForm();
@@ -3937,9 +3998,24 @@ const cands=()=>[...st.cands.values()];
 function ivStepsHtml(c){const s=c.steps||[];return `<span class="ivdots" title="안내 ${s.filter(x=>x.done).length}/${s.length}">${s.map(x=>`<i class="${x.done?'on':''}" title="${esc(x.t)}${x.done?' · 완료':''}"></i>`).join('')}</span>`}
 // 면접 카드 (단계 칸 · 시간표 공용)
 /* 채용 · 입퇴사 기록 (보고 관리하는 표) */
-const IV_RES=['진행 중','합격','불합격','불참'];
-const ivRes=c=>c.result||({pass:'합격',hired:'합격',declined:'합격',fail:'불합격',noshow:'불참'}[c.status]||'진행 중');
-const RES_CLS={'진행 중':'s-todo','합격':'s-done','불합격':'rs-fail','불참':'rs-no'};
+// 입사 포기 = 면접은 합격했지만 본인이 입사를 안 하기로 한 경우. 합격률엔 합격으로 세고, 입사 인원엔 안 들어가요
+const IV_RES=['진행 중','합격','입사 포기','불합격','불참'];
+const ivRes=c=>c.result||({pass:'합격',hired:'합격',declined:'입사 포기',fail:'불합격',noshow:'불참'}[c.status]||'진행 중');
+const ivPass=r=>r==='합격'||r==='입사 포기';
+const RES_CLS={'진행 중':'s-todo','합격':'s-done','입사 포기':'rs-dec','불합격':'rs-fail','불참':'rs-no'};
+/* 면접 단계: 1차 → (2차를 보는 사람만) 2차. 단계마다 대기 · 합격 · 탈락 · 불참을 적고, 최종 결과(result)는 단계 결과로 정해요
+   result 값은 예전과 같아요(진행 중 · 합격 · 입사 포기 · 불합격 · 불참). 화면에는 불합격을 '탈락'으로 보여 줘요 */
+const IV_RR=[['','대기','s-todo'],['합격','합격','s-done'],['탈락','탈락','rs-fail'],['불참','불참','rs-no']];
+const ivRounds=c=>{if(c.res1!=null||c.two)return {two:!!c.two,r1:c.res1||'',r2:c.two?(c.res2||''):''};
+  const r=ivRes(c);return {two:false,r1:ivPass(r)?'합격':r==='불합격'?'탈락':r==='불참'?'불참':'',r2:''}};
+const ivAt2=R=>R.two&&R.r1==='합격';
+function ivFinal(R,dec){const x=ivAt2(R)?R.r2:R.r1,res=x==='탈락'?'불합격':x==='불참'?'불참':x==='합격'?'합격':'진행 중';return dec&&res==='합격'?'입사 포기':res}
+function ivLabel(c){const r=ivRes(c);if(r==='입사 포기')return r;
+  if(c.res1==null&&!c.two)return r==='불합격'?'탈락':r;
+  const R=ivRounds(c),n=ivAt2(R)?'2차':'1차';
+  return r==='불합격'?n+' 탈락':r==='불참'?n+' 불참':r==='합격'?(R.two?'최종 합격':'합격'):ivAt2(R)?'2차 대기':'진행 중'}
+// 아직 결과가 없는 단계의 면접일 (2차는 1차 합격 뒤에만)
+const ivPendDate=c=>ivRes(c)!=='진행 중'?'':ivAt2(ivRounds(c))?(c.date2||''):(c.date||'');
 function tenure(a,b){if(!a||!b||b<a)return '';const A=pD(a),B=pD(b);let m=(B.getFullYear()-A.getFullYear())*12+B.getMonth()-A.getMonth();if(B.getDate()<A.getDate())m--;const y=Math.floor(m/12),r=m%12;return y?`${y}년${r?' '+r+'개월':''}`:`${r}개월`}
 // ✓ 칸 (눌러서 표시·해제)
 const mkb=(c,id,f,on,at,lbl='✓')=>`<button class="mkb ${on?'on':''}" data-act="rtog" data-c="${c}" data-id="${id}" data-fld="${f}" title="눌러서 ${on?'해제':'완료 표시'}">${on?`${lbl}${at?` <small>${md(at)}</small>`:''}`:'—'}</button>`;
@@ -3951,16 +4027,17 @@ const yearsOf=arr=>[...new Set(arr.filter(Boolean).map(d=>d.slice(0,4)))].sort()
 function vIvTable(){
   const C=cands(),L=recFilter(C,c=>c.date),td=today();
   return `<section class="card rec">${recBar(L.length,yearsOf(C.map(c=>c.date)))}
-   ${L.length?`<div class="rtw"><table class="rtab"><thead><tr><th>1차 면접일</th><th>이름</th><th>부서</th><th>직무</th><th>신입/경력</th><th class="c">역량평가</th><th class="c">처우협의</th><th>입사일</th><th class="c">결과</th></tr></thead><tbody>
-   ${L.map(c=>{const r=ivRes(c);return `<tr class="${c.date>=td&&r==='진행 중'?'up':''}">
-     <td class="dt" data-cand="${c.id}">${c.date?`${md(c.date)} <span>${dow(c.date)}</span>`:'—'}${c.date>=td&&r==='진행 중'?'<em class="upb">예정</em>':''}</td>
+   ${L.length?`<div class="rtw"><table class="rtab"><thead><tr><th>1차 면접일</th><th>이름</th><th>부서</th><th>직무</th><th>신입/경력</th><th>2차 면접</th><th class="c">역량평가</th><th class="c">처우협의</th><th>입사일</th><th class="c">결과</th></tr></thead><tbody>
+   ${L.map(c=>{const r=ivRes(c),R=ivRounds(c),pd=ivPendDate(c),up=!!pd&&pd>=td,rr=v=>v?`<small class="ivr ${(IV_RR.find(x=>x[0]===v)||[])[2]||''}">${v}</small>`:'';return `<tr class="${up?'up':''}">
+     <td class="dt" data-cand="${c.id}">${c.date?`${md(c.date)} <span>${dow(c.date)}</span>`:'—'}${R.two?rr(R.r1):''}${up&&!ivAt2(R)?'<em class="upb">예정</em>':''}</td>
      <td class="nm" data-cand="${c.id}"><b>${esc(c.name)}</b>${c.memo?`<small title="${esc(c.memo)}">${esc(c.memo.slice(0,24))}</small>`:''}</td>
      <td>${esc(c.team||'—')}</td><td>${esc(c.position||'—')}</td>
      <td>${c.career?`<span class="cc ${c.career==='경력'?'t-a':'t-b'}">${esc(c.career)}</span>`:'—'}</td>
+     ${R.two?`<td class="dt" data-cand="${c.id}" title="눌러서 2차 면접일 · 결과 고치기">${c.date2?`${md(c.date2)} <span>${dow(c.date2)}</span>`:'<span class="note">날짜 미정</span>'}${rr(R.r2)}${up&&ivAt2(R)?'<em class="upb">예정</em>':''}</td>`:`<td><button class="mkb" data-act="iv2Tog" data-id="${c.id}" title="이 지원자는 2차 면접을 안 봐요 · 누르면 2차 면접을 추가해요">없음</button></td>`}
      <td class="c">${mkb('candidates',c.id,'assess',c.assess,c.assessAt,'실시')}</td>
      <td class="c">${cyb('candidates',c.id,'offer',c.offer,['협의 중','완료'])}</td>
      <td>${c.joinDate?md(c.joinDate)+(c.pid?' <span class="note">· 입사 기록</span>':''):'—'}</td>
-     <td class="c"><button class="pill ${RES_CLS[r]}" data-act="resPick" data-id="${c.id}">${r} ▾</button></td></tr>`}).join('')}
+     <td class="c"><button class="pill ${RES_CLS[r]}" data-act="resPick" data-id="${c.id}">${ivLabel(c)} ▾</button></td></tr>`}).join('')}
    </tbody></table></div>`:`<div class="empty">${C.length?'조건에 맞는 면접 기록이 없어요.':'면접 기록이 없어요. 위의 + 면접 등록으로 추가하세요.'}</div>`}</section>`;
 }
 function vInTable(){
@@ -3969,7 +4046,7 @@ function vInTable(){
    ${L.length?`<div class="rtw"><table class="rtab"><thead><tr><th>입사일</th><th>이름</th><th>부서</th><th>직급</th><th>직무</th><th>수습 · 계약 기간</th><th class="c">입사서류 안내</th><th class="c">기숙사</th><th class="c">통근</th><th>메모</th></tr></thead><tbody>
    ${L.map(p=>`<tr class="${p.date>td?'up':''}"><td class="dt" data-person="${p.id}">${md(p.date)} <span>${dow(p.date)}</span>${p.date>td?`<em class="upb">D-${diffD(p.date,td)}</em>`:''}</td>
      <td class="nm" data-person="${p.id}"><b>${esc(p.name)}</b>${p.career?`<small>${esc(p.career)}</small>`:''}</td><td>${esc(p.team||'—')}</td><td>${esc(p.rank||'—')}</td><td>${esc(p.dept||'—')}</td>
-     <td>${trkCell(staffAll().find(s=>s.pid===p.id)||staffAll().find(s=>s.name===p.name&&s.joinDate===p.date)||{name:p.name,joinDate:p.date,prob:!!p.prob,probM:p.probM,prob90:!!p.prob90,etype:p.etype,cEnd:p.cEnd})}</td>
+     <td>${trkCell(staffAll().find(s=>s.pid===p.id)||staffAll().find(s=>s.name===p.name&&s.joinDate===p.date)||{name:p.name,joinDate:p.date,prob:!!p.prob,probM:p.probM,prob90:!!p.prob90,p90M:p.p90M,etype:p.etype,cEnd:p.cEnd})}</td>
      <td class="c">${mkb('people',p.id,'docs',p.docs,p.docsAt,'안내')}</td><td class="c">${mkb('people',p.id,'dorm',p.dorm,'','이용')}</td><td class="c">${mkb('people',p.id,'bus',p.bus,'','이용')}</td>
      <td class="mm2">${esc(p.memo||'')}</td></tr>`).join('')}
    </tbody></table></div>`:`<div class="empty">${P.length?'조건에 맞는 입사 기록이 없어요.':'입사 기록이 없어요. 위의 + 입사 등록으로 추가하세요.'}</div>`}</section>`;
@@ -3996,15 +4073,16 @@ function hrMonthChart(){
 function vHrStats(){
   const [a,b,lbl]=hrRange();
   const C=cands().filter(c=>c.date>=a&&c.date<=b),P=[...st.people.values()].filter(p=>p.date>=a&&p.date<=b);
-  const r=k=>C.filter(c=>ivRes(c)===k).length,ok=r('합격'),ng=r('불합격'),held=C.length-r('불참');
+  // ok = 면접 합격(입사 포기 포함), dec = 그중 입사 포기
+  const r=k=>C.filter(c=>ivRes(c)===k).length,dec=r('입사 포기'),ok=r('합격')+dec,ng=r('불합격'),ng2=C.filter(c=>ivLabel(c)==='2차 탈락').length,held=C.length-r('불참');
   const ins=P.filter(p=>p.type==='in'),outs=P.filter(p=>p.type==='out');
   const ten=outs.filter(p=>p.joinDate).map(p=>diffD(p.date,p.joinDate)/30.44),avgT=ten.length?ten.reduce((s,x)=>s+x,0)/ten.length:null;
-  const KP=[['면접',held+'건',`${lbl} · 불참 제외`],['합격률',pct(ok,ok+ng),`합격 ${ok} / 결정 ${ok+ng}`],['탈락률',pct(ng,ok+ng),`불합격 ${ng}건`],['경력 비율',pct(C.filter(c=>c.career==='경력').length,C.filter(c=>c.career).length),'신입/경력 입력한 면접 중'],['입사 · 퇴사',`${ins.length} · ${outs.length}`,`순증 ${ins.length-outs.length>=0?'+':''}${ins.length-outs.length}명`],['평균 재직기간',avgT===null?'–':(avgT>=12?(avgT/12).toFixed(1)+'년':Math.round(avgT)+'개월'),'퇴사자 기준 (입사일 입력 시)']];
+  const KP=[['면접',held+'건',`${lbl} · 불참 제외`],['합격률',pct(ok,ok+ng),`합격 ${ok} · 탈락 ${ng}${ng2?` (2차 ${ng2})`:''}`],['입사 포기',pct(dec,ok),`합격 ${ok}명 중 ${dec}명`],['경력 비율',pct(C.filter(c=>c.career==='경력').length,C.filter(c=>c.career).length),'신입/경력 입력한 면접 중'],['입사 · 퇴사',`${ins.length} · ${outs.length}`,`순증 ${ins.length-outs.length>=0?'+':''}${ins.length-outs.length}명`],['평균 재직기간',avgT===null?'–':(avgT>=12?(avgT/12).toFixed(1)+'년':Math.round(avgT)+'개월'),'퇴사자 기준 (입사일 입력 시)']];
   const teams=[...new Set(C.map(c=>c.team||'미지정').concat(P.map(p=>p.team||'미지정')))];
-  const tRows=teams.map(t=>{const L=C.filter(c=>(c.team||'미지정')===t),o=L.filter(c=>ivRes(c)==='합격').length,n=L.filter(c=>ivRes(c)==='불합격').length;
-    return {t,iv:L.filter(c=>ivRes(c)!=='불참').length,o,n,rate:pct(o,o+n),hin:P.filter(p=>(p.team||'미지정')===t&&p.type==='in').length,hout:P.filter(p=>(p.team||'미지정')===t&&p.type==='out').length}}).sort((x,y)=>y.iv-x.iv||y.hin-x.hin);
+  const tRows=teams.map(t=>{const L=C.filter(c=>(c.team||'미지정')===t),o=L.filter(c=>ivPass(ivRes(c))).length,d=L.filter(c=>ivRes(c)==='입사 포기').length,n=L.filter(c=>ivRes(c)==='불합격').length;
+    return {t,iv:L.filter(c=>ivRes(c)!=='불참').length,o,d,n,rate:pct(o,o+n),hin:P.filter(p=>(p.team||'미지정')===t&&p.type==='in').length,hout:P.filter(p=>(p.team||'미지정')===t&&p.type==='out').length}}).sort((x,y)=>y.iv-x.iv||y.hin-x.hin);
   const mx=Math.max(1,...tRows.map(x=>x.iv));
-  const resParts=[{label:'합격',n:ok,color:'#00A1B9'},{label:'불합격',n:ng,color:'#eb6834'},{label:'불참',n:r('불참'),color:'#e87ba4'},{label:'진행 중',n:r('진행 중'),color:'#A8B4BA'}];
+  const resParts=[{label:'합격',n:ok-dec,color:'#00A1B9'},{label:'입사 포기',n:dec,color:'#86D3DF'},{label:'탈락',n:ng,color:'#eb6834'},{label:'불참',n:r('불참'),color:'#e87ba4'},{label:'진행 중',n:r('진행 중'),color:'#A8B4BA'}];
   const carParts=[{label:'신입',n:C.filter(c=>c.career==='신입').length,color:'#3D5BD9'},{label:'경력',n:C.filter(c=>c.career==='경력').length,color:'#eda100'}];
   const RS_C={'자발적 퇴사':'#00A1B9','계약 만료':'#eb6834','권고사직':'#3D5BD9','정년':'#eda100','기타':'#e87ba4'};
   const rsParts=OUT_REASON.map(k=>({label:k,n:outs.filter(p=>(p.reason||'기타')===k).length,color:RS_C[k]}));
@@ -4012,7 +4090,7 @@ function vHrStats(){
      <span class="sp" style="flex:1"></span><button class="btn sm" data-act="csvIv">면접 기록 CSV</button><button class="btn sm" data-act="csvHr">입·퇴사 기록 CSV</button></div>
    <div class="kpis">${KP.map(([l,v,s])=>`<div class="kp"><span>${l}</span><b>${v}</b><small>${s}</small></div>`).join('')}</div>
    <section class="card"><div class="card-h"><h2>부서별</h2><span class="sp"></span><span class="note">${lbl}</span></div>
-    ${tRows.length?`<table class="btab"><thead><tr><th>부서</th><th class="bcol">면접 수</th><th class="num">합격</th><th class="num">불합격</th><th class="num">합격률</th><th class="num">입사</th><th class="num">퇴사</th></tr></thead><tbody>${tRows.map(x=>`<tr><td class="bl">${esc(x.t)}</td><td class="bcol"><div class="bw" title="${esc(x.t)} · 면접 ${x.iv}건"><div class="bt"><i style="width:${Math.max(2,Math.round(x.iv/mx*100))}%"></i></div><b>${x.iv}</b></div></td><td class="num">${x.o}</td><td class="num">${x.n}</td><td class="num">${x.rate}</td><td class="num">${x.hin}</td><td class="num">${x.hout}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">이 기간에 기록이 없어요.</div>'}</section>
+    ${tRows.length?`<table class="btab"><thead><tr><th>부서</th><th class="bcol">면접 수</th><th class="num" title="입사 포기 포함">합격</th><th class="num">입사 포기</th><th class="num">탈락</th><th class="num">합격률</th><th class="num">입사</th><th class="num">퇴사</th></tr></thead><tbody>${tRows.map(x=>`<tr><td class="bl">${esc(x.t)}</td><td class="bcol"><div class="bw" title="${esc(x.t)} · 면접 ${x.iv}건"><div class="bt"><i style="width:${Math.max(2,Math.round(x.iv/mx*100))}%"></i></div><b>${x.iv}</b></div></td><td class="num">${x.o}</td><td class="num">${x.d||'–'}</td><td class="num">${x.n}</td><td class="num">${x.rate}</td><td class="num">${x.hin}</td><td class="num">${x.hout}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">이 기간에 기록이 없어요.</div>'}</section>
    <div class="hg hg3">
     <section class="card"><div class="card-h"><h2>면접 결과</h2><span class="sp"></span><span class="note">${lbl}</span></div>${C.length?donut(resParts,C.length,'전체 면접'):'<div class="empty">면접 기록이 없어요.</div>'}</section>
     <section class="card"><div class="card-h"><h2>신입 · 경력</h2><span class="sp"></span><span class="note">${lbl}</span></div>${stackBar(carParts)}</section>
@@ -4028,7 +4106,7 @@ function vHrSum(){
   const by=(a,b)=>(a.date||'').localeCompare(b.date||'');
   const R=[
     {k:'iv',l:'면접',u:'건',get:ym=>C.filter(c=>(c.date||'').startsWith(ym)&&ivRes(c)!=='불참').sort(by),attr:'cand',
-     sub:L=>{const o=L.filter(c=>ivRes(c)==='합격').length,n=L.filter(c=>ivRes(c)==='불합격').length;return `합격 ${o} · 불합격 ${n}`},tag:c=>ivRes(c)},
+     sub:L=>{const o=L.filter(c=>ivRes(c)==='합격').length,d=L.filter(c=>ivRes(c)==='입사 포기').length,n=L.filter(c=>ivRes(c)==='불합격').length;return `합격 ${o} · 탈락 ${n}${d?` · 입사 포기 ${d}`:''}`},tag:c=>ivLabel(c)},
     {k:'in',l:'입사',u:'명',get:ym=>P.filter(p=>p.type==='in'&&(p.date||'').startsWith(ym)).sort(by),attr:'person',
      sub:L=>L.length?`서류 안내 ${L.filter(p=>p.docs).length}/${L.length}`:'',tag:p=>[p.dorm?'기숙사':'',p.bus?'통근':''].filter(Boolean).join(' · ')},
     {k:'out',l:'퇴사',u:'명',get:ym=>P.filter(p=>p.type==='out'&&(p.date||'').startsWith(ym)).sort(by),attr:'person',
@@ -4037,7 +4115,7 @@ function vHrSum(){
   const D=R.map(r=>M.map(m=>r.get(m.ym)));
   const cell=(r,L,i)=>`<div class="sc ${i===1?'cur':''}">
      <div class="scn"><b>${L.length}</b><span>${r.u}</span><small>${r.sub(L)}</small></div>
-     ${L.length?`<ul>${L.slice(0,5).map(x=>{const t=r.tag(x);return `<li data-${r.attr}="${x.id}"><em>${md(x.date)}</em><b>${esc(x.name)}</b><small>${esc(x.team||'')}</small>${t?`<i class="${r.k==='iv'?RES_CLS[t]:''}">${esc(t)}</i>`:''}</li>`}).join('')}</ul>${L.length>5?`<div class="scm">외 ${L.length-5}${r.u}</div>`:''}`:'<div class="sce">없음</div>'}
+     ${L.length?`<ul>${L.slice(0,5).map(x=>{const t=r.tag(x);return `<li data-${r.attr}="${x.id}"><em>${md(x.date)}</em><b>${esc(x.name)}</b><small>${esc(x.team||'')}</small>${t?`<i class="${r.k==='iv'?RES_CLS[ivRes(x)]:''}">${esc(t)}</i>`:''}</li>`}).join('')}</ul>${L.length>5?`<div class="scm">외 ${L.length-5}${r.u}</div>`:''}`:'<div class="sce">없음</div>'}
     </div>`;
   const net=M.map((m,i)=>D[1][i].length-D[2][i].length);
   return `<section class="card sum"><div class="sumg">
@@ -4058,18 +4136,23 @@ function vPeople(){
 function openCand(id,pre={}){
   const c=id?st.cands.get(id):{name:'',team:'',position:'',career:'신입',date:today(),assess:false,offer:'',joinDate:'',result:'진행 중',memo:'',...pre};
   if(!c)return;
-  const r=ivRes(c),seg=(idn,arr,v)=>`<div class="segs pick" id="${idn}">${arr.map(x=>`<button type="button" class="${x===v?'on':''}" data-v="${x}">${x}</button>`).join('')}</div>`;
+  const r=ivRes(c),R=ivRounds(c),seg=(idn,arr,v)=>`<div class="segs pick" id="${idn}">${arr.map(x=>`<button type="button" class="${x===v?'on':''}" data-v="${x}">${x}</button>`).join('')}</div>`;
+  const segV=(idn,v)=>`<div class="segs pick" id="${idn}">${IV_RR.map(([x,l])=>`<button type="button" class="${x===v?'on':''}" data-v="${x}">${l}</button>`).join('')}</div>`;
   openLayer(`<div class="modal" role="dialog" aria-label="면접"><h2>${id?'면접 기록':'면접 등록'}</h2>
    <form id="fCand" data-id="${id||''}">
     <div class="g2"><div class="fld"><label for="cName">이름</label><input class="inp" id="cName" value="${esc(c.name)}" required></div>
      <div class="fld"><label>신입 / 경력</label>${seg('cCareer',['신입','경력'],c.career||'신입')}</div></div>
     <div class="g2"><div class="fld"><label for="cTeam">부서</label><input class="inp" id="cTeam" list="teamList" value="${esc(c.team||'')}"><datalist id="teamList">${ivTeams().map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div>
      <div class="fld"><label for="cPos">직무</label><input class="inp" id="cPos" value="${esc(c.position||'')}" placeholder="예) 기계설계"></div></div>
-    <div class="g2"><div class="fld"><label for="cDate">면접 날짜 (1차)</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="cDate" value="${c.date||''}"></div>
-     <div class="fld"><label for="cJoin">입사 날짜</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="cJoin" value="${c.joinDate||''}"></div></div>
+    <div class="ivrd"><div class="g2"><div class="fld"><label for="cDate">1차 면접일</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="cDate" value="${c.date||''}"></div>
+      <div class="fld"><label>1차 결과</label>${segV('cR1',R.r1)}</div></div>
+     <label class="chkl ivtwo"><input type="checkbox" id="cTwo" ${R.two?'checked':''}> 2차 면접 보기 <span class="note">2차를 안 보는 사람은 1차 합격이 최종 합격이에요</span></label>
+     <div class="g2" id="cR2box" style="${R.two?'':'display:none'}"><div class="fld"><label for="cDate2">2차 면접일</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="cDate2" value="${c.date2||''}"></div>
+      <div class="fld"><label>2차 결과 <span class="note">1차 합격 뒤에 적어요</span></label>${segV('cR2',R.r2)}</div></div></div>
+    <div class="g2"><div class="fld"><label for="cJoin">입사 날짜</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="cJoin" value="${c.joinDate||''}"></div>
+     <div class="fld"><label>&nbsp;</label><label class="chkl"><input type="checkbox" id="cDec" ${r==='입사 포기'?'checked':''}> 합격 후 입사 포기</label></div></div>
     <div class="g2"><div class="fld"><label for="cOffer">처우협의</label><select class="inp" id="cOffer">${[['','미진행'],['협의 중','협의 중'],['완료','완료']].map(([v,l])=>`<option value="${v}" ${(c.offer||'')===v?'selected':''}>${l}</option>`).join('')}</select></div>
      <div class="fld"><label>&nbsp;</label><label class="chkl"><input type="checkbox" id="cAssess" ${c.assess?'checked':''}> 역량평가 실시</label></div></div>
-    <div class="fld"><label>결과</label>${seg('cRes',IV_RES,r)}</div>
     <div class="fld"><label for="cReq">채용 요청 연결</label><select class="inp" id="cReq"><option value="">없음</option>${[...st.reqs.values()].map(r=>`<option value="${r.id}" ${c.req===r.id?'selected':''}>${esc(r.team||'')} · ${esc(r.pos||'')}${r.status==='완료'?' (완료)':''}</option>`).join('')}</select></div>
     <div class="fld"><label for="cMemo">메모</label><input class="inp" id="cMemo" value="${esc(c.memo||'')}"></div>
    </form>
@@ -4079,12 +4162,14 @@ function openCand(id,pre={}){
 async function saveCandForm(){
   const f=$('#fCand'),id=f.dataset.id,old=id?st.cands.get(id):{};
   const assess=$('#cAssess').checked;
-  const d={name:$('#cName').value.trim(),career:$('#cCareer .on')?.dataset.v||'',team:$('#cTeam').value.trim(),position:$('#cPos').value.trim(),date:$('#cDate').value,joinDate:$('#cJoin').value,offer:$('#cOffer').value,assess,assessAt:assess?(old.assess?old.assessAt||'':today()):'',result:$('#cRes .on')?.dataset.v||'진행 중',memo:$('#cMemo').value,req:$('#cReq')?.value||'',updatedAt:nowISO()};
+  // 1 · 2차 결과로 최종 결과를 정해요 (2차 결과는 1차 합격일 때만 써요)
+  const two=!!$('#cTwo')?.checked,R={two,r1:$('#cR1 .on')?.dataset.v||'',r2:''};if(two&&R.r1==='합격')R.r2=$('#cR2 .on')?.dataset.v||'';
+  const d={name:$('#cName').value.trim(),career:$('#cCareer .on')?.dataset.v||'',team:$('#cTeam').value.trim(),position:$('#cPos').value.trim(),date:$('#cDate').value,two,date2:two?($('#cDate2')?.value||''):'',res1:R.r1,res2:R.r2,joinDate:$('#cJoin').value,offer:$('#cOffer').value,assess,assessAt:assess?(old.assess?old.assessAt||'':today()):'',result:ivFinal(R,!!$('#cDec')?.checked),memo:$('#cMemo').value,req:$('#cReq')?.value||'',updatedAt:nowISO()};
   if(!d.name){toast('이름을 적어 주세요');return}
   if(!d.date){toast('면접 날짜를 정해 주세요');return}
   await st.api.put('candidates',id||'c-'+uid(),id?d:{...d,createdAt:nowISO()});
   addLog(`면접 기록 ${id?'수정':'등록'} · ${d.name}`);
-  closeLayer();toast('저장했어요');
+  closeLayer();toast(d.result==='입사 포기'&&old.pid&&st.people.get(old.pid)?'저장했어요 — 온보딩에 만든 입사 기록은 따로 지워 주세요':'저장했어요');
 }
 /* =====================================================================
    인력: 직원 명부 · 조직도 · 수습·계약 · 인원계획 · 인사 통계
@@ -4101,6 +4186,10 @@ const addMonths=(d,n)=>{const x=pD(d);return ymd(new Date(x.getFullYear(),x.getM
 const probM=s=>Math.min(12,Math.max(1,+s.probM||3));
 const probEnd=s=>s.joinDate?addD(addMonths(s.joinDate,probM(s)),-1):'';
 const probSel=(id,v)=>`<select class="inp probm" id="${id}" aria-label="수습 기간">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${(+v||3)===n?'selected':''}>${n}개월</option>`).join('')}</select>`;
+// 급여 90% 기간: 0(빈값) = 수습 내내, n = 입사 후 n개월만 (예: 수습 6개월 중 3개월만 90%)
+const p90Part=s=>{const n=+s.p90M||0;return !!s.prob90&&n>0&&n<probM(s)};
+const p90End=s=>p90Part(s)?addD(addMonths(s.joinDate,+s.p90M),-1):probEnd(s);
+const p90Sel=(id,v)=>`<select class="inp probm" id="${id}" aria-label="급여 90% 기간" title="급여 90%를 적용하는 기간 (수습 기간보다 짧으면 그 기간만)">${[0,1,2,3,4,5,6].map(n=>`<option value="${n||''}" ${(+v||0)===n?'selected':''}>${n?n+'개월':'수습 내내'}</option>`).join('')}</select>`;
 const dfmt=n=>n<0?`D+${-n}`:n===0?'D-DAY':`D-${n}`;
 const tenureY=(a,b)=>a?Math.max(0,diffD(b||today(),a))/365.25:null;
 const teamOf=s=>s.team||'부서 미정';
@@ -4132,7 +4221,9 @@ function probPlan(s){
     x:last?'팀장 종합 의견 · 평가 점수를 확정하고 본인 의견도 들어요':'팀장 평가표를 받고, 면담으로 적응도를 확인해 보완할 점을 알려요'})}
   steps.push({k:'pd',t:'결과 결정',d:clampD(addD(N,-3),J,N),f:'probRes',dec:PROB_RES,x:'평가 기록을 근거로 통과 · 연장 · 미통과를 정해요'});
   steps.push({k:'pn',t:'결과 통지',d:N,ntc:1,x:res==='미통과'?'본채용 거절 사유와 종료일을 적어 서면으로 알려요 (서면 통지 필수)':res==='연장'?'연장 기간 · 사유를 알리고 본인 서면 동의를 받아요':res==='통과'?'본채용 확정과 정규 근로조건을 안내해요':`본인이 준비할 수 있게 수습 종료 ${lead}일 전까지 서면으로 알려요`});
-  steps.push({k:'pf',t:'마무리',d:E,x:res==='통과'?(s.prob90?'정규 전환 반영 (급여 90% → 100% · 인사기록 · 근로조건)':'정규 전환 반영 (급여 · 인사기록 · 근로조건)'):res==='연장'?'직원 정보에서 수습 기간을 늘리면 새 일정이 잡혀요':res==='미통과'?'입퇴사에서 퇴사 등록 · 서류 정리':'결과에 따라 전환 · 연장 · 퇴사를 처리해요'});
+  // 급여 90%가 수습보다 먼저 끝나면(예: 수습 6개월 중 3개월만 90%) 그날을 따로 챙겨요
+  if(p90Part(s)){const E9=p90End(s),st9={k:'p9',t:'급여 100% 전환',d:E9,x:`급여 90% ${+s.p90M}개월이 끝나요. ${md(addD(E9,1))}부터 100%로 급여 대장에 반영해요`},i9=steps.findIndex((x,i)=>i>0&&x.d>E9);steps.splice(i9<0?steps.length:i9,0,st9)}
+  steps.push({k:'pf',t:'마무리',d:E,x:res==='통과'?(s.prob90&&!p90Part(s)?'정규 전환 반영 (급여 90% → 100% · 인사기록 · 근로조건)':'정규 전환 반영 (급여 · 인사기록 · 근로조건)'):res==='연장'?'직원 정보에서 수습 기간을 늘리면 새 일정이 잡혀요':res==='미통과'?'입퇴사에서 퇴사 등록 · 서류 정리':'결과에 따라 전환 · 연장 · 퇴사를 처리해요'});
   steps.forEach(x=>{x.at=k[x.k]||''});
   return trkFin({s,kind:'수습',key:'p',start:J,end:E,lead,res,steps});
 }
@@ -4160,7 +4251,7 @@ const trkTodo=(days=14)=>{const td=today();return trkPlans().flatMap(p=>p.steps.
 function trkCell(s){
   if(!s)return '—';const td=today(),o=[];
   const sub=p=>{if(!p)return '';if(p.fin||!p.next)return '';const n=diffD(p.next.d,td);return `<small class="${n<0?'over':n<=7?'soon':''}">다음 · ${p.next.t} ${md(p.next.d)} (${dfmt(n)})</small>`};
-  if(s.prob&&s.joinDate){const p=probPlan(s);o.push(`<span class="cc ${s.probRes?'t-s':'t-a'}">수습 ${ymdS(s.joinDate)} ~ ${ymdS(probEnd(s))}${s.prob90&&!s.probRes?' · 급여 90%':''}${s.probRes?' · '+esc(s.probRes):''}</span>`+sub(p))}
+  if(s.prob&&s.joinDate){const p=probPlan(s);o.push(`<span class="cc ${s.probRes?'t-s':'t-a'}">수습 ${ymdS(s.joinDate)} ~ ${ymdS(probEnd(s))}${s.prob90&&!s.probRes?' · 급여 90%'+(p90Part(s)?' ~'+md(p90End(s)):''):''}${s.probRes?' · '+esc(s.probRes):''}</span>`+sub(p))}
   if(s.etype==='계약'&&s.cEnd){const p=conPlan(s),dc=cDecOf(s);o.push(`<span class="cc ${dc?'t-s':'t-c'}">계약 ${ymdS(p.start)} ~ ${ymdS(s.cEnd)}${dc?' · '+esc(dc):''}</span>`+sub(p))}
   return o.length?`<div class="tkper" data-act="goTrack" title="수습 · 계약 일정 보기">${o.join('')}</div>`:'—';
 }
@@ -4197,7 +4288,7 @@ function trkNotice(id,kind){
 }
 function vStaff(){
   const tab=st.stab||'list',tk=trackItems(),soon=tk.filter(x=>diffD(x.d,today())<=30).length;
-  const btn={list:'<button class="btn" data-act="staffPaste">붙여넣기 일괄 등록</button><button class="btn pri" data-act="newStaff">+ 직원 추가</button>',org:'<button class="btn pri" data-act="newStaff">+ 직원 추가</button>'}[tab]||'';
+  const btn={list:'<button class="btn" data-act="ssImport">사원신상 가져오기</button><button class="btn" data-act="staffPaste">붙여넣기 일괄 등록</button><button class="btn pri" data-act="newStaff">+ 직원 추가</button>',org:'<button class="btn pri" data-act="newStaff">+ 직원 추가</button>'}[tab]||'';
   return `<div class="ph"><h1>인력</h1><span class="sp"></span>${btn}<div class="desc">직원 명부를 바탕으로 조직도 · 수습·계약 · 인원계획 · 인사 통계를 보여 줘요. 채용·입퇴사에서 입사·퇴사를 저장하면 명부에도 자동으로 반영돼요.</div></div>
    <div class="segs ptabs">${[['list','직원 명부',staffOn().length],['org','조직도',null],['track','수습 · 계약',soon],['plan','인원계획',null],['stat','인사 통계',null]].map(([k,l,n])=>`<button class="${tab===k?'on':''}" data-act="stab" data-v="${k}">${l}${n!=null?`<span class="tc ${k==='track'&&n?'red':''}">${n}</span>`:''}</button>`).join('')}</div>
    ${tab==='org'?vOrg():tab==='track'?vTrack():tab==='plan'?vPlan():tab==='stat'?vStaffStat():vRoster()}`;
@@ -4207,10 +4298,20 @@ const rkOf=s=>{const i=RANKS.indexOf(s.rank);return i<0?-1:i};
 const divRank=s=>{const k=DIV_ORDER.indexOf(s.div||'');return s.div?(k<0?50:k):99};
 const tordOf=s=>s.tord==null||s.tord===''?9999:+s.tord;
 const orgCmp=(a,b)=>tordOf(a)-tordOf(b)||divRank(a)-divRank(b)||teamOf(a).localeCompare(teamOf(b))||(b.leader?1:0)-(a.leader?1:0)||rkOf(b)-rkOf(a)||(a.joinDate||'').localeCompare(b.joinDate||'');
-const RS_COLS={name:['이름',s=>s.name||''],team:['부서',s=>teamOf(s)],rank:['직급',s=>rkOf(s)],job:['직무',s=>s.job||''],etype:['고용형태',s=>s.etype||'정규'],join:['입사일',s=>s.joinDate||''],ten:['근속',s=>s.joinDate?-new Date(s.joinDate).getTime():1],status:['상태',s=>['재직','휴직','퇴사'].indexOf(s.status||'재직')]};
-function rosterCmp(){const so=st.ssort;if(!so||!RS_COLS[so.k])return orgCmp;const f=RS_COLS[so.k][1],d=so.d==='desc'?-1:1;
+const RS_COLS={name:['이름',s=>s.name||''],team:['부서',s=>teamOf(s)],rank:['직급',s=>rkOf(s)],job:['직무',s=>s.job||''],etype:['고용형태',s=>s.etype||'정규'],join:['입사일',s=>s.joinDate||''],ten:['근속',s=>s.joinDate?-new Date(s.joinDate).getTime():1],status:['상태',s=>['재직','휴직','퇴사'].indexOf(s.status||'재직')],leave:['퇴사일',s=>s.leaveDate||''],move:['인사이동일',s=>s.moveDate||'']};
+// 퇴사자 보기는 따로 정하지 않으면 퇴사일 최근 순
+const rosterSort=()=>st.ssort||(st.sfs==='퇴사'?{k:'leave',d:'desc'}:null);
+function rosterCmp(so=rosterSort()){if(!so||!RS_COLS[so.k])return orgCmp;const f=RS_COLS[so.k][1],d=so.d==='desc'?-1:1;
   return (a,b)=>{const x=f(a),y=f(b);const c=typeof x==='number'?x-y:String(x).localeCompare(String(y),'ko');return c*d||orgCmp(a,b)}}
-const rsTh=k=>{const so=st.ssort,on=so&&so.k===k;return `<th class="srt ${on?'on':''}"><button data-act="ssort" data-k="${k}" aria-label="${RS_COLS[k][0]} 정렬">${RS_COLS[k][0]}<i>${on?(so.d==='desc'?'▼':'▲'):'↕'}</i></button></th>`};
+const rsTh=k=>{const so=rosterSort(),on=so&&so.k===k;return `<th class="srt ${on?'on':''}"><button data-act="ssort" data-k="${k}" aria-label="${RS_COLS[k][0]} 정렬">${RS_COLS[k][0]}<i>${on?(so.d==='desc'?'▼':'▲'):'↕'}</i></button></th>`};
+/* 사원신상 항목: 엑셀 사원신상에서 가져오거나 직원 정보에서 입력 (생년월일은 저장 안 함) */
+const ssOf=s=>(s&&s.ss)||{};
+const ssTxt=v=>String(v||'').replace(/\s*\n\s*/g,', ').trim();
+const SCH_LV=['고교','전문대','대학교','대학원','기타'];
+const schLv=s=>{const t=String(ssOf(s).school||'').replace(/\s+/g,'');if(!t||t==='-')return '';if(/대학원/.test(t))return '대학원';if(/고등학교|고교|고$/.test(t))return '고교';if(/전문대|폴리텍|기능대|대학$/.test(t))return '전문대';if(/대학교|대$/.test(t))return '대학교';return '기타'};
+const TEN_B=[['0','1년 미만',0,1],['1','1~3년',1,3],['3','3~5년',3,5],['5','5~10년',5,10],['10','10~20년',10,20],['20','20년 이상',20,999]];
+const SS_TAGS=['재입사','휴직·복직','실습생','부서 이동','비고 있음'];
+const ssTags=s=>{const n=ssOf(s).note||'',t=[];if(/재입사/.test(n))t.push('재입사');if(s.status==='휴직'||/휴직/.test(n))t.push('휴직·복직');if(/실습/.test(n))t.push('실습생');if(/[>→]/.test(n))t.push('부서 이동');if(n.trim())t.push('비고 있음');return t};
 /* 직원 명부 필터: 사업부 · 팀장만 · 조직도(설정의 조직 구조) */
 function orgFilterTree(){
   const o=S().orgTree;if(!o)return [];const tm=it=>typeof it==='string'?[it]:(it.people||it.subs||it.lead)?[it.lead,...(it.people||[]),...(it.subs||[]).flatMap(x=>x.people||[])].filter(Boolean).map(n=>'@'+ocName(n)):(it.teams&&it.teams.length?it.teams:[]);
@@ -4222,7 +4323,7 @@ function orgFilterTree(){
   return out;
 }
 function vRoster(){
-  const q=(st.sq||'').toLowerCase(),fs=['재직','수습','휴직','퇴사','전체'].includes(st.sfs)?st.sfs:'재직',ft=st.sft||'';
+  const q=(st.sq||'').toLowerCase(),fs=['재직','수습','휴직','퇴사','전체'].includes(st.sfs)?st.sfs:'재직',ft=st.sft||'',vw=(st.sview||(st.sview=lsGet(NS+'sview')||'base'))==='ss'?'ss':'base',X=st.sx||(st.sx={});
   const A=staffAll(),td=today();
   const inProb=s=>(s.status||'재직')==='재직'&&s.prob&&!s.probRes&&s.joinDate;
   const SF={재직:s=>(s.status||'재직')==='재직',수습:inProb,휴직:s=>s.status==='휴직',퇴사:s=>s.status==='퇴사',전체:()=>true};
@@ -4235,35 +4336,59 @@ function vRoster(){
   const dv=st.sdiv||'',ldr=!!st.sldr,B=A.filter(SF[fs]);
   const divs=[...new Set(B.map(s=>s.div||''))].filter(Boolean).sort((a,b)=>B.filter(s=>s.div===b).length-B.filter(s=>s.div===a).length);
   const pass=(s,skip)=>(skip==='div'||!dv||(s.div||'')===dv)&&(skip==='ldr'||!ldr||s.leader)&&(skip==='org'||inOrg(s));
-  const L=A.filter(s=>SF[fs](s)&&pass(s)&&(!ft||teamOf(s)===ft)&&(!q||[s.name,s.team,s.div,s.rank,s.job,s.memo,s.empNo].join(' ').toLowerCase().includes(q)))
+  // 상세 조건: 직급 · 근속 · 입사(퇴사) 연도 · 학교 · 자격증 · 비고
+  const endOf=s=>s.status==='퇴사'?(s.leaveDate||td):td,yrOf=s=>((fs==='퇴사'?s.leaveDate:s.joinDate)||'').slice(0,4);
+  const inTen=(s,k)=>{const b=TEN_B.find(x=>x[0]===k),y=tenureY(s.joinDate,endOf(s));return !!b&&y!==null&&y>=b[2]&&y<b[3]};
+  const hasLic=s=>!!ssTxt(ssOf(s).lic);
+  const xpass=(s,skip)=>(skip==='rank'||!X.rank||(s.rank||'')===X.rank)&&(skip==='ten'||!X.ten||inTen(s,X.ten))&&(skip==='yr'||!X.yr||yrOf(s)===X.yr)
+    &&(skip==='sch'||!X.sch||(X.sch==='none'?!schLv(s):schLv(s)===X.sch))&&(skip==='lic'||!X.lic||(X.lic==='y')===hasLic(s))&&(skip==='tag'||!X.tag||ssTags(s).includes(X.tag));
+  const hay=s=>{const x=ssOf(s);return [s.name,s.team,s.div,s.rank,s.job,s.memo,s.empNo,x.school,x.major,x.lic,x.career,x.note].join(' ').toLowerCase()};
+  const L=A.filter(s=>SF[fs](s)&&pass(s)&&xpass(s)&&(!ft||teamOf(s)===ft)&&(!q||hay(s).includes(q)))
     .sort(rosterCmp());
-  const so=st.ssort,smode=!so?'org':so.k==='rank'&&so.d==='desc'?'rank':so.k==='name'&&so.d==='asc'?'name':so.k==='join'&&so.d==='asc'?'join':'';
-  const grouped=!so;
+  const so=rosterSort(),smode=!so||so.k==='org'?'org':so.k==='rank'&&so.d==='desc'?'rank':so.k==='name'&&so.d==='asc'?'name':so.k==='join'&&so.d==='asc'?'join':so.k==='leave'&&so.d==='desc'?'leave':'';
+  const grouped=!so||so.k==='org',NC=vw==='ss'?14:12;
+  const B2=B.filter(s=>pass(s)&&(!ft||teamOf(s)===ft)),cntX=(k,f)=>B2.filter(s=>xpass(s,k)&&f(s)).length;
+  const xsel=(k,label,list)=>{const v=X[k]||'';return `<select class="fsel sxs ${v?'on':''}" data-sx="${k}" aria-label="${label}"><option value="">${label} 전체</option>${list.map(([val,l,n])=>`<option value="${esc(val)}" ${v===val?'selected':''}>${esc(l)}${n!=null?` (${n})`:''}</option>`).join('')}</select>`};
+  const rks=[...new Set(B2.map(s=>s.rank||''))].filter(Boolean).sort((a,b)=>{const i=RANKS.indexOf(a),j=RANKS.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b)});
+  const yrs=[...new Set(B2.map(yrOf))].filter(Boolean).sort().reverse();
+  const anyX=Object.values(X).some(Boolean);
+  const xrow=`<div class="rfr"><span class="rfl">조건</span>${xsel('rank','직급',rks.map(r=>[r,r,cntX('rank',s=>s.rank===r)]))}${xsel('ten','근속',TEN_B.map(b=>[b[0],b[1],cntX('ten',s=>inTen(s,b[0]))]))}${xsel('yr',fs==='퇴사'?'퇴사 연도':'입사 연도',yrs.map(y=>[y,y+'년',cntX('yr',s=>yrOf(s)===y)]))}
+    ${xsel('sch','학교',[...SCH_LV.map(l=>[l,l,cntX('sch',s=>schLv(s)===l)]),['none','미입력',cntX('sch',s=>!schLv(s))]].filter(x=>x[2]||X.sch===x[0]))}${xsel('lic','자격증',[['y','있음',cntX('lic',hasLic)],['n','없음',cntX('lic',s=>!hasLic(s))]])}${xsel('tag','비고',SS_TAGS.map(t=>[t,t,cntX('tag',s=>ssTags(s).includes(t))]).filter(x=>x[2]||X.tag===x[0]))}</div>`;
+  const xlbl=[X.rank,X.ten&&TEN_B.find(b=>b[0]===X.ten)?.[1],X.yr&&X.yr+'년 '+(fs==='퇴사'?'퇴사':'입사'),X.sch&&(X.sch==='none'?'학교 미입력':X.sch),X.lic&&'자격증 '+(X.lic==='y'?'있음':'없음'),X.tag];
   const chk=trackItems().filter(x=>diffD(x.d,td)<=14).sort((a,b)=>a.d.localeCompare(b.d));
   const rows=[];let pd=null,pt=null;
   L.forEach(s=>{if(grouped){const dv=s.div||'',t=teamOf(s);
-      if(dv!==pd){pd=dv;pt=null;if(dv)rows.push(`<tr class="rg-d"><td colspan="13"><b>${esc(dv)}</b><span>${L.filter(x=>(x.div||'')===dv).length}명</span></td></tr>`)}
-      if(t!==pt){pt=t;rows.push(`<tr class="rg-t"><td colspan="13"><b>${esc(t)}</b><span>${L.filter(x=>teamOf(x)===t&&(x.div||'')===dv).length}명</span></td></tr>`)}}
+      if(dv!==pd){pd=dv;pt=null;if(dv)rows.push(`<tr class="rg-d"><td colspan="${NC}"><b>${esc(dv)}</b><span>${L.filter(x=>(x.div||'')===dv).length}명</span></td></tr>`)}
+      if(t!==pt){pt=t;rows.push(`<tr class="rg-t"><td colspan="${NC}"><b>${esc(t)}</b><span>${L.filter(x=>teamOf(x)===t&&(x.div||'')===dv).length}명</span></td></tr>`)}}
     rows.push(s)});
   st.rosterIds=L.map(s=>s.id);
-  const chips=s=>{const c=[];if(s.prob&&!s.probRes)c.push(`<span class="cc t-a">수습 ~${md(probEnd(s))}${s.prob90?' · 90%':''}</span>`);else if(s.prob&&s.probRes)c.push(`<span class="cc t-s">수습 ${esc(s.probRes)}</span>`);
+  const chips=s=>{const c=[];if(s.prob&&!s.probRes)c.push(`<span class="cc t-a">수습 ~${md(probEnd(s))}${s.prob90?' · 90%'+(p90Part(s)?' ~'+md(p90End(s)):''):''}</span>`);else if(s.prob&&s.probRes)c.push(`<span class="cc t-s">수습 ${esc(s.probRes)}</span>`);
     if(s.etype==='계약'&&s.cEnd)c.push(`<span class="cc ${s.cDec?'t-s':'t-c'}">계약 ~${md(s.cEnd)}${s.cDec?' · '+esc(s.cDec):''}</span>`);return c.join(' ')||'—'};
   return `<section class="card rec"><div class="recbar ros-top"><label class="ssearch">${ic('search',18)}<input id="sQ" placeholder="이름, 부서, 직급, 사번으로 검색" value="${esc(st.sq||'')}"></label>
     <div class="schips">${['재직','수습','휴직','퇴사','전체'].map(x=>`<button class="schip ${fs===x?'on':''}" data-act="sfs" data-v="${x}">${x}<b>${A.filter(SF[x]).length}</b></button>`).join('')}</div>
     <select class="fsel" id="sFt" aria-label="부서"><option value="">부서 전체</option>${teams.filter(t=>t===ft||B.some(s=>teamOf(s)===t&&pass(s))).map(t=>`<option ${ft===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
    <div class="ros-f"><div class="rfr"><span class="rfl">사업부</span><div class="segs">${['',...divs].map(d=>`<button class="${dv===d?'on':''}" data-act="sdiv" data-v="${esc(d)}">${d?esc(d.replace(/사업부$/,'')):'전체'}<span class="tc">${B.filter(s=>(!d||s.div===d)&&pass(s,'div')).length}</span></button>`).join('')}</div>
-    <button class="rtog ${ldr?'on':''}" data-act="sldr" aria-pressed="${ldr}">팀장만<span class="tc">${B.filter(s=>s.leader&&pass(s,'ldr')).length}</span></button>${dv||ldr||og?'<button class="btn sm" data-act="sfClr">필터 해제</button>':''}</div>
+    <button class="rtog ${ldr?'on':''}" data-act="sldr" aria-pressed="${ldr}">팀장만<span class="tc">${B.filter(s=>s.leader&&pass(s,'ldr')).length}</span></button>${dv||ldr||og||anyX||ft?'<button class="btn sm" data-act="sfClr">필터 해제</button>':''}</div>
     ${OT.length?`<div class="rfr"><span class="rfl">조직</span><div class="segs">${[{key:'',label:'전체'},...OT].map(u=>{const on=u.key?(og===u.key||og.startsWith(u.key+'g')):!og;const n=u.key?B.filter(s=>hasM(u.teams,s)&&pass(s,'org')).length:null;return n===0&&!on?'':`<button class="${on?'on':''}" data-act="sorg" data-v="${u.key}">${esc(u.label)}${n!=null?`<span class="tc">${n}</span>`:''}</button>`}).join('')}${(()=>{const n=B.filter(s=>!hasM(known,s)&&pass(s,'org')).length;return n?`<button class="${og==='etc'?'on':''}" data-act="sorg" data-v="etc" title="조직 구조에 없는 부서">미분류<span class="tc">${n}</span></button>`:''})()}</div></div>`:''}
     ${ou&&ou.subs.length?`<div class="segs rsub">${[{key:ou.key,label:'전체'},...ou.subs].map(g=>`<button class="${og===g.key?'on':''}" data-act="sorg" data-v="${g.key}">${esc(g.label)}<span class="tc">${B.filter(s=>hasM(g.teams||ou.teams,s)&&pass(s,'org')).length}</span></button>`).join('')}</div>`:''}
+    ${xrow}
     </div>
    ${chk.length?`<div class="schk"><div class="schk-h">확인이 필요해요</div><div class="schk-l">${chk.slice(0,4).map(x=>{const n=diffD(x.d,td);return `<button class="schk-i" data-act="goTrack"><span><b>${esc(x.s.name)}</b><em>${x.kind}${n<0?'됨 · 결과 필요':` ${dfmt(n)}`}</em><small>${esc([x.s.team,x.s.rank].filter(Boolean).join(' · '))}</small></span><i>›</i></button>`}).join('')}</div>${chk.length>4?`<button class="sgmore" data-act="goTrack">${chk.length-4}건 더 보기</button>`:''}</div>`:''}
-   <div class="recbar ros-sub"><b class="ros-cnt">${fs==='전체'?'전체':fs} ${L.length}명</b>${[dv&&dv.replace(/사업부$/,' 사업부'),ldr&&'팀장만',og&&(osub?ou.label+' › '+osub.label:og==='etc'?'미분류':ou?.label),ft].filter(Boolean).map(x=>`<span class="note">${esc(x)}</span>`).join(' · ')}<span class="sp" style="flex:1"></span>
+   <div class="recbar ros-sub"><b class="ros-cnt">${fs==='전체'?'전체':fs} ${L.length}명</b>${[dv&&dv.replace(/사업부$/,' 사업부'),ldr&&'팀장만',og&&(osub?ou.label+' › '+osub.label:og==='etc'?'미분류':ou?.label),ft,...xlbl].filter(Boolean).map(x=>`<span class="note">${esc(x)}</span>`).join(' · ')}${S().ssAt?`<span class="ssat" title="마지막으로 가져온 사원신상 기준일">사원신상 ${ymdS(S().ssAt)} 기준</span>`:''}<span class="sp" style="flex:1"></span>
     ${sel.size?`<span class="ssbar"><b>${sel.size}명 선택</b><button class="btn sm dan" data-act="ssDel">선택 삭제</button><button class="btn sm" data-act="ssClr">해제</button></span>`:''}<button class="btn sm" data-act="cardBulk">인사카드 출력 · 저장</button>
-    <div class="segs ssm">${[['org','사업부·부서순'],['rank','직급순'],['name','가나다순'],['join','입사일순']].map(([k,l])=>`<button class="${smode===k?'on':''}" data-act="ssMode" data-v="${k}">${l}</button>`).join('')}</div><button class="btn sm" data-act="csvStaff">CSV</button></div>
-   ${L.length?`<div class="rtw"><table class="rtab ros"><thead><tr><th class="ck"><input type="checkbox" class="ssAll" aria-label="모두 선택" ${L.length&&L.every(s=>sel.has(s.id))?'checked':''}></th>${['name','team','rank','job','etype','join','ten'].map(rsTh).join('')}<th>수습 · 계약</th>${rsTh('status')}<th>메모</th><th></th></tr></thead><tbody>
-   ${rows.map(s=>typeof s==='string'?s:`<tr class="${sel.has(s.id)?'on':''}"><td class="ck"><input type="checkbox" class="ssOne" data-id="${s.id}" aria-label="선택" ${sel.has(s.id)?'checked':''}></td><td class="nm" data-staff="${s.id}"><b>${esc(s.name)}</b>${s.leader?'<small>팀장</small>':''}</td><td>${esc(s.team||'—')}</td><td>${esc(s.rank||'—')}</td><td>${esc(s.job||'—')}</td><td>${esc(s.etype||'정규')}</td>
-     <td>${s.joinDate?s.joinDate.replace(/-/g,'.'):'—'}</td><td>${tenure(s.joinDate,s.status==='퇴사'?(s.leaveDate||today()):today())||'—'}</td><td>${chips(s)}</td>
-     <td>${s.status==='퇴사'?`<span class="cc t-s">퇴사${s.leaveDate?' '+md(s.leaveDate):''}</span>`:s.status==='휴직'?'<span class="cc t-a">휴직</span>':s.leavePlan?`<span class="cc t-g">재직</span> <span class="cc t-a" title="퇴사 처리됨 · 퇴사일이 지나면 자동으로 퇴사로 바뀌어요">퇴사 예정 ${md(s.leaveDate)}</span>`:'<span class="cc t-g">재직</span>'}</td><td class="mm2">${esc(s.memo||'')}</td><td class="ck"><button class="sdel" data-act="ssDelOne" data-id="${s.id}" title="삭제" aria-label="${esc(s.name)} 삭제">${ic('trash',16)}</button></td></tr>`).join('')}
+    <div class="segs ssv" role="group" aria-label="보기">${[['base','기본'],['ss','사원신상']].map(([k,l])=>`<button class="${vw===k?'on':''}" data-act="sview" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="segs ssm">${[['org','사업부·부서순'],['rank','직급순'],['name','가나다순'],['join','입사일순'],...(fs==='퇴사'?[['leave','퇴사일순']]:[])].map(([k,l])=>`<button class="${smode===k?'on':''}" data-act="ssMode" data-v="${k}">${l}</button>`).join('')}</div><button class="btn sm" data-act="csvStaff" title="지금 보이는 ${L.length}명을 엑셀(CSV)로 내려받아요">CSV</button></div>
+   ${vw==='ss'&&!A.some(s=>s.ss)?`<div class="ssnone">아직 가져온 사원신상이 없어요. 위의 <b>사원신상 가져오기</b>에 엑셀 시트를 붙여넣으면 학교 · 전공 · 자격증 · 경력 · 비고 · 인사이동일이 채워져요.</div>`:''}
+   ${L.length?`<div class="rtw"><table class="rtab ros ${vw==='ss'?'rss':''}"><thead><tr><th class="ck"><input type="checkbox" class="ssAll" aria-label="모두 선택" ${L.length&&L.every(s=>sel.has(s.id))?'checked':''}></th>${vw==='ss'
+      ?`${['name','team','rank','join','ten','move'].map(rsTh).join('')}<th>출신학교</th><th>전공</th><th>자격증</th><th>경력사항</th><th>비고</th>${rsTh('status')}`
+      :`${['name','team','rank','job','etype','join','ten'].map(rsTh).join('')}${fs==='퇴사'?rsTh('leave'):'<th>수습 · 계약</th>'}${rsTh('status')}<th>메모</th>`}<th></th></tr></thead><tbody>
+   ${rows.map(s=>{if(typeof s==='string')return s;const x=ssOf(s),cl=(v,w)=>`<td class="sst ${w?'w':''}">${v&&v!=='-'?`<span title="${esc(v)}">${esc(ssTxt(v))}</span>`:'<i class="na">—</i>'}</td>`;
+     const stc=s.status==='퇴사'?`<span class="cc t-s">퇴사${s.leaveDate?' '+ymdS(s.leaveDate):''}</span>`:s.status==='휴직'?'<span class="cc t-a">휴직</span>':s.leavePlan?`<span class="cc t-g">재직</span> <span class="cc t-a" title="퇴사 처리됨 · 퇴사일이 지나면 자동으로 퇴사로 바뀌어요">퇴사 예정 ${md(s.leaveDate)}</span>`:'<span class="cc t-g">재직</span>';
+     const head=`<tr class="${sel.has(s.id)?'on':''}"><td class="ck"><input type="checkbox" class="ssOne" data-id="${s.id}" aria-label="선택" ${sel.has(s.id)?'checked':''}></td><td class="nm" data-staff="${s.id}"><b>${esc(s.name)}</b>${s.leader?'<small>팀장</small>':''}</td><td>${esc(s.team||'—')}</td><td>${esc(s.rank||'—')}</td>`;
+     const tail=`<td class="ck"><button class="sdel" data-act="ssDelOne" data-id="${s.id}" title="삭제" aria-label="${esc(s.name)} 삭제">${ic('trash',16)}</button></td></tr>`;
+     const jn=`<td>${s.joinDate?s.joinDate.replace(/-/g,'.'):'—'}</td><td>${tenure(s.joinDate,s.status==='퇴사'?(s.leaveDate||today()):today())||'—'}</td>`;
+     return vw==='ss'?head+jn+`<td>${s.moveDate?s.moveDate.replace(/-/g,'.'):'—'}</td>${cl(x.school)}${cl(x.major)}${cl(x.lic,1)}${cl(x.career,1)}${cl(x.note)}<td>${stc}</td>`+tail
+      :head+`<td>${esc(s.job||'—')}</td><td>${esc(s.etype||'정규')}</td>`+jn+`<td>${fs==='퇴사'?(s.leaveDate?s.leaveDate.replace(/-/g,'.'):'—'):chips(s)}</td><td>${stc}</td><td class="mm2">${esc(s.memo||'')}</td>`+tail}).join('')}
    </tbody></table></div>`:`<div class="empty">${staffAll().length?'조건에 맞는 직원이 없어요.':'직원 명부가 비어 있어요. + 직원 추가나 붙여넣기 일괄 등록(엑셀 복사)으로 시작하세요.'}</div>`}</section>`;
 }
 function vOrg(){
@@ -4708,22 +4833,29 @@ function openStaff(id,pre={}){
      <div class="fld"><label for="sJoin">입사일</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="sJoin" value="${s.joinDate||''}"></div>
      <div class="fld"><label>&nbsp;</label><label class="chkl"><input type="checkbox" id="sLeader" ${s.leader?'checked':''}> 팀장</label></div></div>
     <div class="fld"><label>고용형태</label>${seg('sEtype',ETYPES,s.etype||'정규')}</div>
-    <div class="g3"><div class="fld"><label>&nbsp;</label><span class="probw"><label class="chkl"><input type="checkbox" id="sProb" ${s.prob?'checked':''}> 수습 적용</label>${probSel('sProbM',s.probM)}<label class="chkl"><input type="checkbox" id="sProb90" ${s.prob90?'checked':''}> 급여 90%</label></span></div>
-     <div class="fld"><label for="sProbRes">수습 결과</label>${sel('sProbRes',PROB_RES,s.probRes||'','미정')}</div>
+    <div class="fld"><label>수습</label><span class="probw"><label class="chkl"><input type="checkbox" id="sProb" ${s.prob?'checked':''}> 수습 적용</label>${probSel('sProbM',s.probM)}<label class="chkl" style="margin-left:10px"><input type="checkbox" id="sProb90" ${s.prob90?'checked':''}> 급여 90%</label>${p90Sel('sP90M',s.p90M)}</span></div>
+    <div class="g2"><div class="fld"><label for="sProbRes">수습 결과</label>${sel('sProbRes',PROB_RES,s.probRes||'','미정')}</div>
      <div class="fld"><label>수습 종료일</label><div class="inp ro">${s.joinDate&&s.prob?probEnd(s).replace(/-/g,'.'):'—'}</div></div></div>
     <div class="g2"><div class="fld"><label for="sCEnd">계약 종료일 (계약직)</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="sCEnd" value="${s.cEnd||''}"></div>
      <div class="fld"><label for="sCDec">계약 결정</label>${sel('sCDec',CON_DEC,cDecOf(s),'미정')}</div></div>
     <div class="g2"><div class="fld"><label>상태</label>${seg('sStatus',['재직','휴직','퇴사'],s._status||s.status||'재직')}</div>
      <div class="fld"><label for="sLeave">퇴사일</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="sLeave" value="${s.leaveDate||''}"></div></div>
     <div class="fld"><label for="sMemo">메모</label><input class="inp" id="sMemo" value="${esc(s.memo||'')}"></div>
+    ${(x=>`<details class="ssdet" ${x.school||x.lic||x.career||x.note||s.moveDate?'open':''}><summary>사원신상 항목<span class="note">인사이동일 · 출신학교 · 전공 · 자격증 · 경력 · 비고${x.at?' · '+ymdS(x.at)+' 사원신상에서 가져옴':''}</span></summary>
+     <div class="g3"><div class="fld"><label for="sMove">인사이동일</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="sMove" value="${s.moveDate||''}"></div>
+      <div class="fld"><label for="sSch">출신학교</label><input class="inp" id="sSch" value="${esc(x.school||'')}"></div><div class="fld"><label for="sMaj">전공</label><input class="inp" id="sMaj" value="${esc(x.major||'')}"></div></div>
+     <div class="g2"><div class="fld"><label for="sLic">자격증</label><textarea class="inp" id="sLic" rows="2">${esc(x.lic||'')}</textarea></div><div class="fld"><label for="sCar">경력사항</label><textarea class="inp" id="sCar" rows="2">${esc(x.career||'')}</textarea></div></div>
+     <div class="fld"><label for="sSsNote">비고</label><input class="inp" id="sSsNote" value="${esc(x.note||'')}" placeholder="예) 재입사 · 육아휴직 (복직 예정일) · 부서 이동"></div></details>`)(ssOf(s))}
    </form>
    <div class="acts">${id?`<button class="btn dan" data-act="delStaff" data-id="${id}" style="margin-right:auto">삭제</button>`:''}<button class="btn" data-act="closeLayer">취소</button><button class="btn pri" data-act="saveStaff">저장</button></div></div>`);
   setTimeout(()=>{if(!id)$('#sName')?.focus()},30);
 }
 async function saveStaffForm(){
   const id=$('#fStaff').dataset.id;
-  const d={name:$('#sName').value.trim(),team:$('#sTeam').value.trim(),div:$('#sDiv').value.trim(),rank:$('#sRank').value.trim(),job:$('#sJob').value.trim(),joinDate:$('#sJoin').value,leader:$('#sLeader').checked,etype:$('#sEtype .on')?.dataset.v||'정규',prob:$('#sProb').checked,probM:+($('#sProbM')?.value||3),prob90:$('#sProb').checked&&!!$('#sProb90')?.checked,probRes:$('#sProbRes').value,cEnd:$('#sCEnd').value,cDec:$('#sCDec').value,status:$('#sStatus .on')?.dataset.v||'재직',leaveDate:$('#sLeave').value,memo:$('#sMemo').value,updatedAt:nowISO()};
+  const d={name:$('#sName').value.trim(),team:$('#sTeam').value.trim(),div:$('#sDiv').value.trim(),rank:$('#sRank').value.trim(),job:$('#sJob').value.trim(),joinDate:$('#sJoin').value,leader:$('#sLeader').checked,etype:$('#sEtype .on')?.dataset.v||'정규',prob:$('#sProb').checked,probM:+($('#sProbM')?.value||3),prob90:$('#sProb').checked&&!!$('#sProb90')?.checked,p90M:$('#sProb').checked&&$('#sProb90')?.checked?+($('#sP90M')?.value||0):0,probRes:$('#sProbRes').value,cEnd:$('#sCEnd').value,cDec:$('#sCDec').value,status:$('#sStatus .on')?.dataset.v||'재직',leaveDate:$('#sLeave').value,memo:$('#sMemo').value,updatedAt:nowISO()};
   if(!d.name){toast('이름을 적어 주세요');return}
+  if($('#sSch')){const o=id?st.staff.get(id):null,x={...ssOf(o),school:$('#sSch').value.trim(),major:$('#sMaj').value.trim(),lic:$('#sLic').value.trim(),career:$('#sCar').value.trim(),note:$('#sSsNote').value.trim()};
+    if(o?.ss||[x.school,x.major,x.lic,x.career,x.note].some(Boolean))d.ss=x;d.moveDate=$('#sMove').value||''}
   {const mate=staffAll().find(s=>s.id!==id&&s.team===d.team&&s.tord!=null);d.tord=mate?mate.tord:(id?st.staff.get(id)?.tord??null:null)}
   if(d.status==='퇴사'&&!d.leaveDate)d.leaveDate=today();
   {const o=id?st.staff.get(id):null;
@@ -4758,12 +4890,135 @@ async function staffPasteGo(){
   const gone=replace?all.filter(s=>!used.has(s.id)):[];gone.forEach(s=>ops.push({c:'staff',id:s.id,del:true}));
   await st.api.batch(ops);addLog(`직원 명부 붙여넣기 ${rows.length}명${gone.length?` · 명단에 없던 ${gone.length}명 정리`:''}`,rows.length);closeLayer();toast(`${rows.length}명을 명부에 넣었어요${gone.length?` · 명단에 없던 ${gone.length}명은 지웠어요`:''}`);
 }
+/* ---------------- 사원신상 가져오기 ----------------
+   엑셀 사원신상 시트를 통째로 복사(Ctrl+A → Ctrl+C)해 붙여넣으면 머리글(성명 · 소속 · 직급 · 입사일자 …)을 찾아 읽어요.
+   - 보드에 넣는 것: 이름 · 소속 · 직급 · 입사일 · 인사이동일 · 퇴사일 · 출신학교 · 전공 · 경력 · 자격증 · 비고
+   - 생년월일 칸은 읽지 않아요 (주민번호 · 주소 · 연락처 · 가족 · 사진처럼 보드에 저장 안 함)
+   - 명부와 비교해 새 사람 · 바뀐 정보 · 휴직/복직/퇴사를 미리 보여 주고, 고른 것만 반영해요 */
+const SS_HEAD=[['no',/^(no\.?|번호|순번)$/i],['name',/^(성명|이름)$/],['birth',/^(생년월일|생일)$/],['school',/^(출신학교|최종학교|학교|학교명)$/],['major',/^(전공|학과)$/],['team',/^(소속|부서|소속부서)$/],['career',/^경력(사항)?$/],['join',/^입사(일자|일)$/],['rank',/^(직급|직위)$/],['move',/^인사이동(일자|일)?$/],['leave',/^퇴사(일자|일)$/],['lic',/^자격(증)?(보유사항|사항)?$/],['note',/^(비고|메모)$/]];
+const SS_LBL={name:'성명',school:'출신학교',major:'전공',team:'소속',career:'경력사항',join:'입사일자',rank:'직급',move:'인사이동일',leave:'퇴사일',lic:'자격증',note:'비고'};
+// 엑셀 복사본: 탭으로 칸을 나누고, 줄바꿈이 든 칸은 "…"로 감싸요
+function tsvParse(t){const R=[];let row=[],cell='',q=false;t=String(t||'').replace(/\r\n?/g,'\n');
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){cell+='"';i++}else q=false}else cell+=ch;continue}
+    if(ch==='"'&&cell===''){q=true;continue}
+    if(ch==='\t'){row.push(cell);cell='';continue}
+    if(ch==='\n'){row.push(cell);R.push(row);row=[];cell='';continue}
+    cell+=ch}
+  if(cell!==''||row.length){row.push(cell);R.push(row)}
+  return R.map(r=>r.map(c=>c.trim()))}
+// 90.07.27 · 2026.12.11 · 2026-12-11 → YYYY-MM-DD (두 자리 연도는 올해+1 이하면 20xx)
+function ssDate(v){const s=String(v||'').trim().replace(/[.\-/\s]+/g,'.').replace(/^\.|\.$/g,'');if(!s)return '';
+  let m=s.match(/^(\d{4})\.(\d{1,2})\.(\d{1,2})/),y;if(m)y=+m[1];else{m=s.match(/^(\d{2})\.(\d{1,2})\.(\d{1,2})/);if(!m)return '';const yy=+m[1];y=yy<=(+today().slice(2,4))+1?2000+yy:1900+yy}
+  const mo=+m[2],d=+m[3];return mo>=1&&mo<=12&&d>=1&&d<=31?y+'-'+pad(mo)+'-'+pad(d):''}
+function ssParse(text){
+  const R=tsvParse(text),nz=c=>String(c||'').replace(/\s+/g,'');
+  const hi=R.findIndex(r=>r.some(c=>SS_HEAD[1][1].test(nz(c)))&&r.some(c=>/^(소속|부서|소속부서|입사일자|입사일|직급)$/.test(nz(c))));
+  if(hi<0)return null;
+  const H={};R[hi].forEach((c,i)=>{const n=nz(c);for(const [k,re] of SS_HEAD)if(H[k]==null&&re.test(n)){H[k]=i;break}});
+  const top=R.slice(0,hi).flat().filter(Boolean);
+  const at=(top.map(c=>/^\d{2,4}[.\-/]\d{1,2}[.\-/]\d{1,2}$/.test(c)?ssDate(c):'').find(Boolean))||'';
+  const left=H.leave!=null||top.some(c=>/퇴사자/.test(c));
+  const g=(r,k)=>{const v=H[k]==null?'':String(r[H[k]]||'').trim();return v==='-'?'':v};
+  const rows=R.slice(hi+1).map(r=>({name:g(r,'name').replace(/\s+/g,' '),team:g(r,'team'),rank:g(r,'rank'),joinDate:ssDate(g(r,'join')),moveDate:ssDate(g(r,'move')),leaveDate:ssDate(g(r,'leave')),school:g(r,'school'),major:g(r,'major'),career:g(r,'career'),lic:g(r,'lic'),note:g(r,'note')}))
+    .filter(x=>x.name&&!/^(성명|이름)$/.test(nz(x.name))&&(x.team||x.rank||x.joinDate));
+  return {at,left,birth:H.birth!=null,cols:Object.keys(SS_LBL).filter(k=>H[k]!=null),rows};
+}
+// 비고의 휴직: '육아휴직 (26.12.15 복직예정)'은 휴직 중, '육아휴직 복직(26.07.01)'은 복직
+function ssLeaveInfo(n,at){n=String(n||'');if(!/휴직/.test(n))return null;
+  if(/복직\s*예정|예정\s*복직/.test(n)){const back=(n.match(/\d{2,4}[.\-/]\d{1,2}[.\-/]\d{1,2}/g)||[]).map(ssDate).find(Boolean)||'';return back&&back<=(at||today())?null:{back}}
+  return /복직/.test(n)?null:{back:''}}
+function ssPlan(P){
+  const all=staffAll().filter(s=>!s.deleted),used=new Set(),at=P.at||today(),td=today();
+  const X={add:[],chg:[],stat:[],gone:[],skip:[],info:[],same:0};
+  // 같은 사람 찾기: 이름+입사일 → (재직 명단이면) 재직 중인 같은 이름 → 이름이 하나뿐 → 이름+부서. 예전 기록이 퇴사이고 새 입사일이 그 뒤면 재입사(새 기록)
+  const pick=r=>{const nm=all.filter(s=>!used.has(s.id)&&s.name===r.name);if(!nm.length)return {};
+    const ex=r.joinDate&&nm.find(s=>s.joinDate===r.joinDate);if(ex)return {ex};
+    const byTeam=L=>{const t=L.filter(s=>(s.team||'')===r.team);return t.length===1?{ex:t[0]}:{amb:true}};
+    if(!P.left){const live=nm.filter(s=>(s.status||'재직')!=='퇴사');
+      if(!live.length&&r.joinDate&&nm.every(s=>s.leaveDate&&r.joinDate>s.leaveDate))return {rejoin:true};
+      if(live.length===1)return {ex:live[0]};if(live.length>1)return byTeam(live)}
+    return nm.length===1?{ex:nm[0]}:byTeam(nm)};
+  P.rows.forEach(r=>{
+    const m=pick(r);if(m.amb){X.skip.push(r);return}
+    const ss={school:r.school,major:r.major,career:r.career,lic:r.lic,note:r.note,at},lv=P.left?null:ssLeaveInfo(r.note,at);
+    if(!m.ex){
+      const d={name:r.name,team:r.team,rank:r.rank,joinDate:r.joinDate,etype:/실습/.test(r.note)?'파견·기타':'정규',status:P.left?'퇴사':lv?'휴직':'재직',ss,prob:!P.left&&!!r.joinDate&&diffD(td,r.joinDate)<92};
+      if(r.moveDate)d.moveDate=r.moveDate;if(P.left)d.leaveDate=r.leaveDate||at;
+      const mate=all.find(s=>s.team===r.team&&s.tord!=null);if(mate)d.tord=mate.tord;
+      X.add.push({r,d,rejoin:!!m.rejoin});return}
+    const s=m.ex;used.add(s.id);
+    const f={},txt=[];
+    if(r.team&&r.team!==(s.team||'')){f.team=r.team;txt.push(['부서',s.team||'—',r.team])}
+    if(r.rank&&r.rank!==(s.rank||'')){f.rank=r.rank;txt.push(['직급',s.rank||'—',r.rank])}
+    if(r.joinDate&&r.joinDate!==(s.joinDate||'')){f.joinDate=r.joinDate;txt.push(['입사일',ymdS(s.joinDate)||'—',ymdS(r.joinDate)])}
+    if(txt.length)X.chg.push({s,d:f,txt});
+    const cur=s.status||'재직';let sc=null;
+    if(P.left){if(cur!=='퇴사')sc={d:{status:'퇴사',leaveDate:r.leaveDate||at},txt:[cur,'퇴사 '+ymdS(r.leaveDate||at)],on:true}}
+    else if(cur==='퇴사')sc={d:{status:'재직',leaveDate:''},txt:['퇴사','재직'],on:false,warn:'명부엔 퇴사로 되어 있어요 · 같은 사람인지 확인하세요'};
+    else if(lv&&cur==='재직')sc={d:{status:'휴직'},txt:['재직','휴직'+(lv.back?` (복직 예정 ${md(lv.back)})`:'')],on:true};
+    else if(!lv&&cur==='휴직')sc={d:{status:'재직'},txt:['휴직','재직 (복직)'],on:true};
+    if(sc)X.stat.push({s,...sc});
+    const info={ss:{...ssOf(s),...ss}};if(r.moveDate)info.moveDate=r.moveDate;if(P.left&&!sc&&r.leaveDate&&!s.leaveDate)info.leaveDate=r.leaveDate;
+    X.info.push({id:s.id,d:info});
+    if(!txt.length&&!sc)X.same++});
+  // 재직 명단에 없는 재직 · 휴직자 (기준일 뒤에 들어온 사람은 빼요)
+  const skipN=new Set(X.skip.map(r=>r.name));
+  if(!P.left)X.gone=all.filter(s=>!used.has(s.id)&&!skipN.has(s.name)&&(s.status||'재직')!=='퇴사'&&!(s.joinDate&&s.joinDate>at)).sort(orgCmp);
+  return X;
+}
+function openSsImport(){st.ssP=null;st.ssX=null;
+  openLayer(`<div class="modal xwide" role="dialog" aria-label="사원신상 가져오기"><h2>사원신상 가져오기</h2>
+   <ol class="ssstep"><li>엑셀 사원신상 파일에서 가져올 시트(예: 2026.12)를 열고 <b>Ctrl+A → Ctrl+C</b></li><li>아래 칸을 누르고 <b>Ctrl+V</b> — 제목 · 기준일 줄까지 통째로 붙여도 돼요</li><li>명부와 달라지는 점을 확인하고, 반영할 것만 골라 <b>반영</b></li></ol>
+   <textarea class="inp" id="ssTxt" rows="4" placeholder="여기에 붙여넣기 (Ctrl+V)"></textarea>
+   <div id="ssPrev"></div>
+   <p class="note" style="margin-top:10px">생년월일 칸은 읽지 않아요. 퇴사자 시트(퇴사일 칸이 있는 시트)를 붙이면 퇴사자 명부로 넣어요. 시안에서는 해 봐도 실제 보드에 저장되지 않아요.</p>
+   <div class="acts"><button class="btn" data-act="closeLayer">취소</button><button class="btn pri" data-act="ssApply" id="ssGo" disabled>반영</button></div></div>`);
+  setTimeout(()=>$('#ssTxt')?.focus(),30);
+}
+function ssPreview(){
+  const t=$('#ssTxt')?.value||'',P=t.trim()?ssParse(t):null;st.ssP=P;st.ssX=P&&P.rows.length?ssPlan(P):null;
+  const el=$('#ssPrev');if(el)el.innerHTML=t.trim()?ssPrevHtml(P,st.ssX):'';const b=$('#ssGo');if(b)b.disabled=!st.ssX;
+}
+function ssPrevHtml(P,X){
+  if(!P)return '<p class="sserr">머리글(성명 · 소속 · 직급 · 입사일자 …)을 못 찾았어요. 시트를 Ctrl+A로 통째로 복사해 주세요.</p>';
+  if(!X)return '<p class="sserr">머리글은 찾았는데 사람이 없어요. 아래 명단까지 함께 복사해 주세요.</p>';
+  const ck=(k,on)=>`<input type="checkbox" data-ssk="${k}" ${on?'checked':''}>`,ar='<i class="ar">→</i>';
+  const who=s=>esc([s.team,s.rank].filter(Boolean).join(' · '));
+  const sec=(key,title,n,body,{all=true,on=true,sub=''}={})=>n?`<div class="sssec"><div class="sssec-h">${all?`<label class="chkl"><input type="checkbox" data-ssall="${key}" ${on?'checked':''}> ${title}</label>`:`<b>${title}</b>`}<span class="tc">${n}</span>${sub?`<span class="note">${sub}</span>`:''}</div>${body}</div>`:'';
+  const nC=X.chg.length,nS=X.stat.length;
+  return `<div class="ssum"><b>${P.at?P.at.replace(/-/g,'.')+' 기준 · ':''}${P.left?'퇴사자':'재직'} 명단 ${P.rows.length}명</b><span class="note">읽은 칸: ${P.cols.map(k=>SS_LBL[k]).join(' · ')}${P.birth?' · 생년월일은 건너뜀':''}</span></div>
+   ${sec('add',P.left?'새 퇴사자 기록':'새로 등록',X.add.length,`<div class="ssl">${X.add.map((a,i)=>`<label class="ssi">${ck('add:'+i,true)}<b>${esc(a.r.name)}</b><span>${esc([a.r.team,a.r.rank].filter(Boolean).join(' · '))} · 입사 ${ymdS(a.r.joinDate)||'—'}${P.left?` · 퇴사 ${ymdS(a.d.leaveDate)}`:''}</span>${a.rejoin?'<em>재입사</em>':''}${a.d.status==='휴직'?'<em>휴직</em>':''}</label>`).join('')}</div>`,{sub:P.left?'명부에 없던 퇴사자예요':'명부에 없던 사람이에요'})}
+   ${sec('chg','정보가 바뀐 사람',nC,`<div class="ssl">${X.chg.map((c,i)=>`<label class="ssi">${ck('chg:'+i,true)}<b>${esc(c.s.name)}</b><span>${c.txt.map(([l,a,b])=>`${l} ${esc(a)}${ar}<strong>${esc(b)}</strong>`).join(' · ')}</span></label>`).join('')}</div>`,{sub:'체크한 사람만 바꿔요'})}
+   ${sec('stat','상태가 바뀌는 사람',nS,`<div class="ssl">${X.stat.map((c,i)=>`<label class="ssi">${ck('stat:'+i,c.on)}<b>${esc(c.s.name)}</b><span>${who(c.s)} · ${esc(c.txt[0])}${ar}<strong>${esc(c.txt[1])}</strong></span>${c.warn?`<small class="ssw">${esc(c.warn)}</small>`:''}</label>`).join('')}</div>`,{on:X.stat.every(c=>c.on)})}
+   ${sec('gone','명단에 없는 재직자',X.gone.length,`<div class="ssgd">체크한 사람을 퇴사로 바꿔요 · 퇴사일 <input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" id="ssGoneDate" value="${P.at||today()}"></div><div class="ssl">${X.gone.map((s,i)=>`<label class="ssi">${ck('gone:'+i,false)}<b>${esc(s.name)}</b><span>${who(s)}${s.joinDate?' · 입사 '+ymdS(s.joinDate):''}${s.status==='휴직'?' · 휴직':''}</span></label>`).join('')}</div>`,{on:false,sub:'다른 사업장(창원 · 산막 등) 직원이면 체크하지 마세요'})}
+   ${sec('skip','같은 이름이 여러 명이라 건너뛴 사람',X.skip.length,`<div class="ssl">${X.skip.map(r=>`<div class="ssi"><b>${esc(r.name)}</b><span>${esc([r.team,r.rank].filter(Boolean).join(' · '))} · 입사 ${ymdS(r.joinDate)||'—'}</span></div>`).join('')}</div>`,{all:false,sub:'직원 정보에서 직접 고쳐 주세요'})}
+   <p class="ssfoot">명부와 같은 사람 ${X.same}명${X.info.length?` · 맞춘 ${X.info.length}명의 학교 · 전공 · 자격증 · 경력 · ${P.left?'비고는':'비고 · 인사이동일은'} 이 시트 내용으로 바꿔요`:''}</p>`;
+}
+async function ssApply(){
+  const P=st.ssP,X=st.ssX;if(!P||!X)return;
+  const on=k=>!!document.querySelector(`[data-ssk="${k}"]`)?.checked,now=nowISO();
+  const M=new Map(),up=(id,d)=>M.set(id,{...(M.get(id)||{}),...d});
+  X.info.forEach(x=>up(x.id,x.d));
+  const nC=X.chg.filter((c,i)=>on('chg:'+i)&&(up(c.s.id,c.d),1)).length;
+  const nS=X.stat.filter((c,i)=>on('stat:'+i)&&(up(c.s.id,c.d),1)).length;
+  const gd=parseDateLoose($('#ssGoneDate')?.value)||P.at||today();
+  const nG=X.gone.filter((s,i)=>on('gone:'+i)&&(up(s.id,{status:'퇴사',leaveDate:gd}),1)).length;
+  const ops=[...M].map(([id,d])=>({c:'staff',id,d:{...d,updatedAt:now}}));
+  let nA=0;X.add.forEach((a,i)=>{if(on('add:'+i)){nA++;ops.push({c:'staff',id:'s-'+uid(),d:{...a.d,createdAt:now,updatedAt:now}})}});
+  if(!ops.length){toast('반영할 내용이 없어요');return}
+  await st.api.batch(ops);
+  if(!P.left&&P.at&&(!S().ssAt||P.at>=S().ssAt))await st.api.put('settings','main',{ssAt:P.at,ssN:P.rows.length});
+  addLog(`사원신상 가져오기${P.at?' ('+ymdS(P.at)+' 기준'+(P.left?' 퇴사자':'')+')':''} · 새로 ${nA} · 정보 ${nC} · 상태 ${nS+nG}`,P.rows.length);
+  closeLayer();st.sview='ss';lsSet(NS+'sview','ss');if(P.left)st.sfs='퇴사';render();
+  toast(`반영했어요 · 새로 ${nA}명 · 정보 바뀜 ${nC}명 · 상태 바뀜 ${nS+nG}명`);
+}
 // 입사·퇴사 기록 → 명부
 async function syncStaff(pid,d){
   const all=staffAll(),same=all.find(s=>s.pid===pid)||all.find(s=>s.name===d.name&&(!d.team||!s.team||s.team===d.team)&&(d.type==='in'||s.status!=='퇴사'));
   if(d.type==='in'){
     const tm=d.team||same?.team||'',mate=all.find(s=>s.team===tm&&s.tord!=null);
-    const v={tord:mate?mate.tord:(same?.tord??null),name:d.name,team:d.team||same?.team||'',rank:d.rank||same?.rank||'',job:d.dept||same?.job||'',etype:d.etype||'정규',joinDate:d.date,prob:d.prob!==false,probM:d.probM||same?.probM||3,prob90:d.prob!==false&&!!d.prob90,cEnd:d.cEnd||'',pid,status:'재직',updatedAt:nowISO()};
+    const v={tord:mate?mate.tord:(same?.tord??null),name:d.name,team:d.team||same?.team||'',rank:d.rank||same?.rank||'',job:d.dept||same?.job||'',etype:d.etype||'정규',joinDate:d.date,prob:d.prob!==false,probM:d.probM||same?.probM||3,prob90:d.prob!==false&&!!d.prob90,p90M:d.prob!==false&&d.prob90?(+d.p90M||0):0,cEnd:d.cEnd||'',pid,status:'재직',updatedAt:nowISO()};
     await st.api.put('staff',same?.id||'s-'+uid(),same?v:{...v,createdAt:nowISO()});
   }else if(same){await st.api.put('staff',same.id,{status:'퇴사',leaveDate:d.date,updatedAt:nowISO()})}
 }
@@ -4774,10 +5029,10 @@ function vReqs(){
   const C=cands();
   return `<section class="card rec"><p class="note" style="margin:0 0 10px">포지션 단위로 채용 요청 → 진행 중 → 완료를 관리해요. 면접 기록에서 요청을 연결하면 면접·합격 수가 자동으로 세져요.</p>
    ${L.length?`<div class="rtw"><table class="rtab"><thead><tr><th>부서</th><th>포지션 · 직무</th><th class="c">인원</th><th>목표 입사</th><th class="c">진행 상태</th><th class="c">면접 · 합격</th><th>비고</th><th class="c">인원계획</th></tr></thead><tbody>
-   ${L.map(r=>{const M=C.filter(c=>c.req===r.id),ok=M.filter(c=>ivRes(c)==='합격').length,s=r.status||'요청';return `<tr>
+   ${L.map(r=>{const M=C.filter(c=>c.req===r.id),ok=M.filter(c=>ivRes(c)==='합격').length,dk=M.filter(c=>ivRes(c)==='입사 포기').length,s=r.status||'요청';return `<tr>
      <td class="nm" data-req="${r.id}"><b>${esc(r.team||'—')}</b></td><td class="nm" data-req="${r.id}">${esc(r.pos||'—')}</td><td class="c">${r.n||1}명</td><td>${r.month?r.month.replace('-','년 ')+'월':'—'}</td>
      <td class="c"><button class="mkb ${s==='완료'?'on':s==='진행 중'?'cy mid':''}" data-act="reqSt" data-id="${r.id}">${s}</button></td>
-     <td class="c">${M.length?`${M.length} · <b class="${ok>=(r.n||1)?'okc':''}">${ok}</b>`:'—'}</td><td class="mm2">${esc(r.note||'')}</td>
+     <td class="c">${M.length?`${M.length} · <b class="${ok>=(r.n||1)?'okc':''}">${ok}</b>${dk?` <small class="note" title="합격했지만 입사 포기">포기 ${dk}</small>`:''}`:'—'}</td><td class="mm2">${esc(r.note||'')}</td>
      <td class="c">${r.planned?'<span class="cc t-g">반영됨</span>':r.month?`<button class="mkb" data-act="reqPlan" data-id="${r.id}">반영</button>`:'—'}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">채용 요청이 없어요. + 채용 요청으로 포지션을 등록하세요.</div>'}</section>`;
 }
 function openReq(id){
@@ -5570,7 +5825,7 @@ function vMonthly(){
     <div class="mrg">
      <section class="card"><div class="card-h"><h2>입사자</h2><span class="tc">${ins.length}</span></div>${list(ins,p=>`<li><em>${md(p.date)}</em><b>${esc(p.name)}</b><span>${esc([p.team,p.dept,p.etype].filter(Boolean).join(' · '))}</span>${p.docs?'':'<i>서류 안내 전</i>'}</li>`)}</section>
      <section class="card"><div class="card-h"><h2>퇴사자</h2><span class="tc">${outs.length}</span></div>${list(outs,p=>`<li><em>${md(p.date)}</em><b>${esc(p.name)}</b><span>${esc([p.team,tenure(p.joinDate,p.date),p.reason].filter(Boolean).join(' · '))}</span>${p.resign==='결재 완료'?'':'<i>사직서 '+(p.resign||'미상신')+'</i>'}</li>`)}</section>
-     <section class="card"><div class="card-h"><h2>채용</h2></div><p class="mrp">면접 <b>${C.length}</b>건 · 합격 <b>${cr('합격')}</b> · 불합격 <b>${cr('불합격')}</b> · 불참 <b>${cr('불참')}</b> · 진행 중 <b>${cr('진행 중')}</b> · 합격률 <b>${pct(cr('합격'),cr('합격')+cr('불합격'))}</b></p>
+     <section class="card"><div class="card-h"><h2>채용</h2></div><p class="mrp">면접 <b>${C.length}</b>건 · 합격 <b>${cr('합격')}</b>${cr('입사 포기')?` · 입사 포기 <b>${cr('입사 포기')}</b>`:''} · 탈락 <b>${cr('불합격')}</b> · 불참 <b>${cr('불참')}</b> · 진행 중 <b>${cr('진행 중')}</b> · 합격률 <b>${pct(cr('합격')+cr('입사 포기'),cr('합격')+cr('입사 포기')+cr('불합격'))}</b></p>
       ${R.length?`<h4 class="tgh">진행 중인 채용 요청</h4>${list(R,r=>`<li><b>${esc(r.team)}</b><span>${esc(r.pos||'')} ${r.n||1}명${r.month?' · '+r.month.replace('-','.')+' 목표':''}</span><i>${esc(r.status||'요청')}</i></li>`)}`:''}</section>
      <section class="card"><div class="card-h"><h2>수습 · 계약 (다음 달까지)</h2><span class="tc">${T.length}</span></div>${list(T,x=>`<li><em>${md(x.d)}</em><b>${esc(x.s.name)}</b><span>${esc(x.s.team||'')} · ${x.kind}</span><i>${dfmt(diffD(x.d,today()))}</i></li>`)}</section>
      <section class="card"><div class="card-h"><h2>업무 처리</h2></div><p class="mrp">이 달 마감 <b>${L.length}</b>건 · 완료 <b>${D.length}</b> · 기한 내 <b>${ontime}</b> · 지연 중 <b>${late.length}</b> · 정기업무 <b>${rt.filter(t=>t.status==='done').length}/${rt.length}</b></p>${late.length?`<h4 class="tgh">지연 중인 업무</h4>${list(late.slice(0,8),t=>`<li><em>${md(t.due)}</em><b>${esc(t.title)}</b><i>${-diffD(t.due,today())}일 지남</i></li>`)}`:''}</section>
@@ -5584,7 +5839,7 @@ function opsChecks(){
   const inNoStaff=P.filter(p=>p.type==='in'&&!S2.some(s=>s.pid===p.id||s.name===p.name));
   const outActive=P.filter(p=>p.type==='out'&&p.date<=td&&S2.some(s=>s.name===p.name&&s.status!=='퇴사'));
   return [
-   ['면접일이 지났는데 결과가 없는 면접',C.filter(c=>c.date<td&&ivRes(c)==='진행 중'),'recruit',x=>x.name],
+   ['면접일이 지났는데 결과가 없는 면접',C.filter(c=>(p=>!!p&&p<td)(ivPendDate(c))),'recruit',x=>x.name],
    ['입사 기록은 있는데 명부에 없는 사람',inNoStaff,'staff',x=>x.name],
    ['퇴사했는데 명부에 재직으로 남은 사람',outActive,'staff',x=>x.name],
    ['재직기간을 못 구하는 퇴사자 (입사일 없음)',P.filter(p=>p.type==='out'&&!p.joinDate),'people',x=>x.name],
@@ -5611,7 +5866,7 @@ const atabs=()=>`<div class="segs ptabs">${[['task','업무 분석'],['month','�
 /* ---------------- 메뉴별 화면 (묶음 메뉴) ---------------- */
 const vph=(t,desc,btn='')=>`<div class="ph"><h1>${t}</h1><span class="sp"></span>${btn}<div class="desc">${desc}</div></div>`;
 const vtabs=(act,cur,list)=>`<div class="segs ptabs">${list.map(([k,l,n])=>`<button class="${cur===k?'on':''}" data-act="${act}" data-v="${k}">${l}${n!=null?`<span class="tc">${n}</span>`:''}</button>`).join('')}</div>`;
-function vStaffList(){return vph('직원 명부','재직자 명부예요. 채용·입퇴사에서 입사·퇴사를 저장하면 자동으로 반영돼요. 엑셀에서 복사해 한 번에 넣을 수 있어요.','<button class="btn" data-act="staffPaste">붙여넣기 일괄 등록</button><button class="btn pri" data-act="newStaff">+ 직원 추가</button>')+vRoster()}
+function vStaffList(){return vph('직원 명부','재직자 · 퇴사자 명부예요. 채용·입퇴사에서 입사·퇴사를 저장하면 자동으로 반영돼요. 엑셀 사원신상 시트를 붙여넣으면 바뀐 사람만 골라 맞춰 줘요.','<button class="btn" data-act="ssImport">사원신상 가져오기</button><button class="btn" data-act="staffPaste">붙여넣기 일괄 등록</button><button class="btn pri" data-act="newStaff">+ 직원 추가</button>')+vRoster()}
 function vOrgView(){return vph('조직도','직원 명부를 부서별로 묶어 보여 줘요. 팀장은 직원 정보에서 정해요.','<button class="btn pri" data-act="newStaff">+ 직원 추가</button>')+vOrg()}
 function vTrackView(){return vph('수습 · 계약','수습 · 계약 직원마다 면담 · 평가 → 결과 결정 → 통지 → 마무리 일정을 잡아 줘요. 단계를 체크하면 다음 할 일이 올라와요.')+vTrack()}
 function vPlanView(){return vph('인원계획','인력 현황표 양식(지난 해 末 · 올해 경영목표 · 실적 · 목표대비 · 앞으로의 계획)으로 보고 바로 고쳐요. 실적은 직원 명부로 자동 계산되고, 엑셀 현황표를 그대로 붙여넣을 수 있어요.')+vPlan()}
@@ -5667,11 +5922,12 @@ const PAY_TAX=/^(원천세|4대보험료 납부|4대보험 취득·상실·변�
 // 특정 달에만 하는 급여·신고 업무 (년간 정기업무 중)
 const PAY_YEAR=/^(연말정산 안내|근로소득 연말정산|연차 부여 및 전년도 미사용 연차 정산|내년 최저임금 확인|연말정산 사전 안내|퇴직연금 부담금 납입 확인|최저임금 게시|근로소득 간이지급명세서 제출 \((전년 하반기|상반기)\)|장애인 고용현황|이자·배당·기타소득 지급명세서|근로·퇴직·사업소득 지급명세서|건강보험 보수총액|고용·산재보험 보수총액|건강보험료 연말정산분|국민연금 기준소득월액)/;
 const PAY_SHORT={'원천세 및 4대보험 납부 기안':'원천세·4대보험 납부 기안','CEO 급여 지급':'CEO 급여','임직원 급여 지급':'임직원 급여','도급비용 지급':'도급비용','프리랜서 및 실습생 비용 지급':'프리랜서·실습생','교통여비 지급':'교통여비','원천세·지방소득세·주민세(종업원분) 신고·납부':'원천세 신고·납부','4대보험료 납부':'4대보험료 납부','4대보험 취득·상실·변동 신고 확인':'4대보험 취득·상실·변동 신고','사업·기타소득 간이지급명세서 제출':'간이지급명세서 (사업·기타소득)','근로소득 간이지급명세서 제출 (매월)':'간이지급명세서 (근로소득)','근로소득 간이지급명세서 제출 (전년 하반기)':'간이지급명세서 (근로소득 · 하반기)','근로소득 간이지급명세서 제출 (상반기)':'간이지급명세서 (근로소득 · 상반기)'};
-// 수습 급여 90% → 100%: 수습이 끝난 다음 날(정상 급여 시작일)이 그 급여의 귀속월(지급월의 전월)에 있는 사람
-//  입사 등록 · 직원 정보에서 '급여 90%'를 체크한 수습 직원만. 미통과(수습 끝에 퇴사)는 빼요
+// 수습 급여 90% → 100%: 90%가 끝난 다음 날(정상 급여 시작일)이 그 급여의 귀속월(지급월의 전월)에 있는 사람
+//  입사 등록 · 직원 정보에서 '급여 90%'를 체크한 수습 직원만. 90% 기간을 따로 고르면(예: 수습 6개월 중 3개월) 그 기간 끝을 봐요
+//  수습 내내 90%인데 미통과(수습 끝에 퇴사)면 빼요
 const PROB_CHK='수습 종료 금액 확인';
 function probPayList(ym){const pv=ymPrev(ym),pym=pv.y+'-'+pad(pv.m);
-  return staffAll().filter(s=>!s.deleted&&s.prob&&s.prob90&&s.joinDate&&s.probRes!=='미통과').map(s=>{const end=probEnd(s);return {s,end,full:addD(end,1)}})
+  return staffAll().filter(s=>!s.deleted&&s.prob&&s.prob90&&s.joinDate&&(p90Part(s)||s.probRes!=='미통과')).map(s=>{const end=p90End(s);return {s,end,full:addD(end,1),part:p90Part(s)}})
     .filter(x=>x.full.startsWith(pym)&&!(x.s.status==='퇴사'&&(x.s.leaveDate||'')<=x.end)).sort((a,b)=>a.full.localeCompare(b.full)||(a.s.name||'').localeCompare(b.s.name||''))}
 const PAY_LINK=['급여 대장 추가','연차수당 계산','퇴직금 계산','퇴직금 지급 (퇴직 후 14일 이내)','퇴직연금 안내'];
 const isPayRt=r=>!!r&&!r.deleted&&r.active!==false&&((r.freq==='monthly'&&(r.cat==='급여'||PAY_ORDER.includes(r.title)||PAY_TAX.test(r.title||'')))||(r.freq==='yearly'&&PAY_YEAR.test(r.title||'')));
@@ -5716,7 +5972,9 @@ function payMonthSum(ym,R){const I=payItems(ym,R),L=payLinks(ym).filter(x=>!x.s)
   // 업무 종합 보드와 같은 카드 · 칸 디자인. 체크 항목은 누를 때마다 ✓ 완료 → − 필요 없음 → 빈칸
   // '수습 종료 금액 확인' 아래에 이번 급여(귀속월)에서 90% → 100%로 바뀌는 사람을 보여 줘요
   const PL=probPayList(sel);
-  const probSub=done=>PL.length?`<div class="kcsub ${done?'':'warn'}">${PL.map(x=>`<span title="수습 ${md(x.s.joinDate)} ~ ${md(x.end)} · 급여 90%">${esc(x.s.name)} · ${md(x.full)}부터 100% <small>(수습 ~${md(x.end)}${x.s.probRes==='연장'?' · 연장':''})</small></span>`).join('')}</div>`:`<div class="kcsub">${pv.m}월에 수습 끝나는 90% 적용자 없음</div>`;
+  const probSub=done=>PL.length?`<div class="kcsub ${done?'':'warn'}">${PL.map(x=>x.part
+    ?`<span title="급여 90% ${md(x.s.joinDate)} ~ ${md(x.end)} (${+x.s.p90M}개월) · 수습 ~${md(probEnd(x.s))}">${esc(x.s.name)} · ${md(x.full)}부터 100% <small>(90% ${+x.s.p90M}개월 ~${md(x.end)} · 수습 ${probM(x.s)}개월)</small></span>`
+    :`<span title="수습 ${md(x.s.joinDate)} ~ ${md(x.end)} · 급여 90%">${esc(x.s.name)} · ${md(x.full)}부터 100% <small>(수습 ~${md(x.end)}${x.s.probRes==='연장'?' · 연장':''})</small></span>`).join('')}</div>`:`<div class="kcsub">${pv.m}월에 90% 끝나는 수습 직원 없음</div>`;
   const probFlag=has=>has&&PL.length?`<span class="pprb">수습 종료 ${PL.length}명</span>`:'';
   const kci=(t,c,i)=>{const late=!c.done&&c.due&&c.due<td;
     return `<div class="kci ${c.done?'done':''} ${c.na?'na':''}"><button class="ckc ${c.done?'on':''} ${c.na?'na':''}" data-act="ooStep" data-id="${t.id}" data-i="${i}" title="누를 때마다 ✓ 완료 → − 필요 없음 → 빈칸">${c.na?'−':c.done?'✓':''}</button><span>${esc(c.t)}</span>${c.na?'<em class="kcd">필요 없음</em>':c.done?(c.at?`<em class="kcd">${md(c.at)}</em>`:''):c.due?`<em class="kcd ${late?'late':''}">${md(c.due)}</em>`:''}</div>${c.t===PROB_CHK&&!c.na?probSub(c.done):''}`};
@@ -5760,7 +6018,8 @@ function payMonthSum(ym,R){const I=payItems(ym,R),L=payLinks(ym).filter(x=>!x.s)
   const persons=[...new Map(links.map(x=>[x.p.id,x.p])).values()].sort((a,b)=>(pSt(a).ok?1:0)-(pSt(b).ok?1:0)||(a.date||'').localeCompare(b.date||''));
   const pcard=p=>{const {L,C,nd,ok}=pSt(p),k='p:'+p.id,op=isOpen(k);
     const sp=p.type==='in'?staffAll().find(s=>s.pid===p.id):null,p90=p.type==='in'&&(sp?sp.prob&&sp.prob90:p.prob!==false&&p.prob90);
-    return `<div class="kc pkc np ${op?'open':''} ${ok?'done':''}" data-person="${p.id}">${xbtn(k,op)}<div class="ktt"><b>${esc(p.name)}</b>${p90?'<span class="tag p90" title="수습 기간 급여 90% · 급여 대장에 90%로 넣어요">수습 90%</span>':''}<span class="tag">${p.type==='in'?'입사':'퇴사'} ${md(p.date)}</span></div>
+    const p9m=p90?(+(sp?sp.p90M:p.p90M)||0):0,p9part=p9m>0&&p9m<probM(sp||p);
+    return `<div class="kc pkc np ${op?'open':''} ${ok?'done':''}" data-person="${p.id}">${xbtn(k,op)}<div class="ktt"><b>${esc(p.name)}</b>${p90?`<span class="tag p90" title="${p9part?`입사 후 ${p9m}개월 급여 90% (수습 ${probM(sp||p)}개월)`:'수습 기간 급여 90%'} · 급여 대장에 90%로 넣어요">수습 90%${p9part?' '+p9m+'개월':''}</span>`:''}<span class="tag">${p.type==='in'?'입사':'퇴사'} ${md(p.date)}</span></div>
       <div class="kfoot">${p.type==='out'?`<span>${p.joinDate?'근속 '+svcInfo(p.joinDate,p.date).txt:'입사일 없음'}</span>`:''}${C.length?`<span class="kchk ${ok?'all':''}">☑ ${nd}/${C.length}</span>`:''}</div>
       ${op?`<div class="kchl">${L.map(x=>x.s?`<div class="kci done na"><span class="ckc na">−</span><span>${esc(x.s.t)}</span><em class="kcd">필요 없음</em></div>`:kci(x.t,x.c,x.i)).join('')}</div>`:kbar(nd,C.length,ok)}</div>`};
   const prow=p=>{const {C,nd,ok}=pSt(p);
@@ -5786,7 +6045,7 @@ function payMonthSum(ym,R){const I=payItems(ym,R),L=payLinks(ym).filter(x=>!x.s)
       ${col('hr','done','입퇴사 반영',persons,pcard,prow,persons.length?`${pDone}/${persons.length}`:'',`${pv.m}월 입·퇴사자가 없어요.`)}
       ${col('yr','ev','연간 업무',yr,kcard,krow,cntOf(yr),`${mm}월엔 연간 업무가 없어요.`)}
     </div>
-    <p class="note" style="margin:12px 2px 0">카드 오른쪽 위 <b>화살표</b>를 누르면 체크리스트가 접히고 펼쳐져요. 칸 제목 옆 단추로 <b>한 줄 보기 → 제목만</b>으로 칸을 접을 수 있어요. 접은 상태는 다음 달에도 그대로예요.<br>연간 업무 칸엔 1년에 한 번 하는 일(연말정산 · 지급명세서 · 보수총액 등)이 그 달에만 보여요. 급여 지급일이 주말·공휴일이면 앞 평일로 마감이 잡혀요.<br>입사 등록 · 직원 정보에서 수습 옆 <b>급여 90%</b>를 체크한 사람은 수습이 끝나는 달 급여 카드의 '수습 종료 금액 확인' 아래에 이름이 떠요.<br>항목을 누를 때마다 <b>✓ 완료 → − 필요 없음 → 빈칸</b> 순서로 바뀌어요. 이번 달에 없는 일(예: 교통여비)은 '−'로 표시하세요. 끝낸 카드는 칸 아래로 내려가요.</p></section>`;
+    <p class="note" style="margin:12px 2px 0">카드 오른쪽 위 <b>화살표</b>를 누르면 체크리스트가 접히고 펼쳐져요. 칸 제목 옆 단추로 <b>한 줄 보기 → 제목만</b>으로 칸을 접을 수 있어요. 접은 상태는 다음 달에도 그대로예요.<br>연간 업무 칸엔 1년에 한 번 하는 일(연말정산 · 지급명세서 · 보수총액 등)이 그 달에만 보여요. 급여 지급일이 주말·공휴일이면 앞 평일로 마감이 잡혀요.<br>입사 등록 · 직원 정보에서 수습 옆 <b>급여 90%</b>를 체크한 사람은 90%가 끝나는 달 급여 카드의 '수습 종료 금액 확인' 아래에 이름이 떠요. 수습 6개월 중 3개월만 90%라면 급여 90% 옆에서 <b>3개월</b>을 고르세요.<br>항목을 누를 때마다 <b>✓ 완료 → − 필요 없음 → 빈칸</b> 순서로 바뀌어요. 이번 달에 없는 일(예: 교통여비)은 '−'로 표시하세요. 끝낸 카드는 칸 아래로 내려가요.</p></section>`;
   return vph('급여 작업','매달 하는 급여 · 신고 업무를 달별로 모아 봐요. 위에서 달을 누르면 그 달 업무가 보이고, 끝낸 달도 그대로 기록으로 남아요. 업무 화면과 같은 체크리스트라 어느 쪽에서 체크해도 같이 바뀌어요.',`<button class="btn" data-act="printRep">인쇄</button><a class="btn" href="#routines">정기업무</a>`)+monthBar+board;
 }
 const ACT={
@@ -5889,12 +6148,26 @@ const ACT={
   ivNext:async a=>{const c=st.cands.get(a.dataset.id);if(!c)return;const s=structuredClone(c.steps||[]),x=s.find(y=>!y.done);if(!x)return;x.done=true;x.at=today();
     await st.api.put('candidates',c.id,{steps:s,updatedAt:nowISO()});toast(`${c.name} · '${x.t}' 완료`)},
   candToHire:a=>{const c=st.cands.get(a.dataset.id);if(!c)return;closeLayer();st.pendingCand=c.id;openPerson(null,{type:'in',name:c.name,team:c.team||'',dept:c.position||'',date:c.joinDate||today(),career:c.career||'',memo:''})},
-  csvIv:()=>{dl(`면접기록_${today()}.csv`,[['1차 면접일','이름','부서','직무','신입/경력','역량평가','처우협의','입사일','결과','메모'],...cands().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(c=>[c.date,c.name,c.team,c.position,c.career||'',c.assess?'실시':'',c.offer||'',c.joinDate||'',ivRes(c),c.memo||''])]);toast('면접 기록을 내려받았어요')},
+  csvIv:()=>{dl(`면접기록_${today()}.csv`,[['1차 면접일','1차 결과','2차 면접','2차 면접일','2차 결과','이름','부서','직무','신입/경력','역량평가','처우협의','입사일','최종 결과','메모'],...cands().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(c=>{const R=ivRounds(c);return [c.date,R.r1||'대기',R.two?'Y':'',R.two?c.date2||'':'',R.two?(R.r1==='합격'?R.r2||'대기':''):'',c.name,c.team,c.position,c.career||'',c.assess?'실시':'',c.offer||'',c.joinDate||'',ivLabel(c),c.memo||'']})]);toast('면접 기록을 내려받았어요')},
   csvHr:()=>{dl(`입퇴사기록_${today()}.csv`,[['구분','이름','부서','직급','직무','입사일/퇴사일','입사서류 안내','기숙사','통근','입사일(퇴사자)','재직기간','팀장면담','인사면담','퇴사일 협의','사직서','퇴사 사유','메모'],...[...st.people.values()].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(p=>[p.type==='in'?'입사':'퇴사',p.name,p.team||'',p.rank||'',p.dept||'',p.date,p.docs?'Y':'',p.dorm?'Y':'',p.bus?'Y':'',p.joinDate||'',p.type==='out'?tenure(p.joinDate,p.date):'',p.mtgLead?'Y':'',p.mtgHr?'Y':'',p.agreed?'Y':'',p.resign||'',p.reason||'',p.memo||''])]);toast('입·퇴사 기록을 내려받았어요')},
   rtog:async a=>{const col=a.dataset.c,x=colMap(col).get(a.dataset.id),k=a.dataset.fld;if(!x)return;const v=!x[k];await st.api.put(col,x.id,{[k]:v,[k+'At']:v?today():'',updatedAt:nowISO()})},
   rcyc:async a=>{const col=a.dataset.c,x=colMap(col).get(a.dataset.id),k=a.dataset.fld,o=['',...a.dataset.opts.split('|')];if(!x)return;await st.api.put(col,x.id,{[k]:o[(o.indexOf(x[k]||'')+1)%o.length],updatedAt:nowISO()})},
-  resPick:a=>{const c=st.cands.get(a.dataset.id);if(!c)return;const r=ivRes(c);openPop(a,`<div class="ph3">결과</div>${IV_RES.map(k=>`<button class="pi ${r===k?'on':''}" data-act="resSet" data-id="${c.id}" data-v="${k}"><span class="pill ${RES_CLS[k]}">${k}</span>${r===k?'<span class="ck2">✓</span>':''}</button>`).join('')}`,{type:'res',anchor:a})},
-  resSet:async a=>{const c=st.cands.get(a.dataset.id),v=a.dataset.v;closePop();if(!c||ivRes(c)===v)return;await st.api.put('candidates',c.id,{result:v,updatedAt:nowISO()});addLog(`면접 결과 · ${c.name}: ${v}`);toast(`${c.name} · ${v}`)},
+  // 결과 ▾: 1차 · (2차를 보면) 2차 결과를 고르고, 합격이면 입사 포기도 표시해요
+  resPick:a=>{const c=st.cands.get(a.dataset.id);if(!c)return;const R=ivRounds(c),fin=ivRes(c);
+    const it=(k,v,l,on,cls)=>`<button class="pi ${on?'on':''}" data-act="resSet" data-id="${c.id}" data-k="${k}" data-v="${v}"><span class="pill ${cls}">${l}</span>${on?'<span class="ck2">✓</span>':''}</button>`;
+    const grp=(k,t,cur)=>R.two?`<div class="ph3">${t}</div><div class="pirow">${IV_RR.map(([v,l,cls])=>it(k,v,l,cur===v,cls).replace('<span class="ck2">✓</span>','')).join('')}</div>`:`<div class="ph3">${t}</div>${IV_RR.map(([v,l,cls])=>it(k,v,l,cur===v,cls)).join('')}`;
+    openPop(a,`${grp('r1',R.two?'1차 면접':'면접 결과',R.r1)}${R.two?(R.r1==='합격'?grp('r2','2차 면접',R.r2):'<div class="ph3">2차 면접</div><p class="pin">1차 합격 뒤에 고를 수 있어요</p>'):''}
+      ${ivPass(fin)?`<div class="ph3">합격 뒤</div>${it('dec',fin==='입사 포기'?'':'1','입사 포기',fin==='입사 포기','rs-dec')}`:''}
+      <button class="pi pi2" data-act="iv2Tog" data-id="${c.id}">${R.two?'2차 면접 없애기':'+ 2차 면접 추가'}</button>`,{type:'res',anchor:a})},
+  resSet:async a=>{const c=st.cands.get(a.dataset.id),k=a.dataset.k,v=a.dataset.v||'';closePop();if(!c)return;
+    const R0=ivRounds(c),R={...R0};let dec=ivRes(c)==='입사 포기';
+    if(k==='r1'){R.r1=v;if(v!=='합격')R.r2=''}else if(k==='r2')R.r2=v;else if(k==='dec')dec=v==='1';
+    const result=ivFinal(R,dec),nc={...c,two:R.two,res1:R.r1,res2:R.r2,result};if(result===ivRes(c)&&R.r1===R0.r1&&R.r2===R0.r2)return;
+    await st.api.put('candidates',c.id,{two:R.two,res1:R.r1,res2:R.r2,result,updatedAt:nowISO()});const lb=ivLabel(nc);addLog(`면접 결과 · ${c.name}: ${lb}`);
+    toast(`${c.name} · ${lb}`+(result==='입사 포기'&&c.pid&&st.people.get(c.pid)?' — 온보딩에 만든 입사 기록은 따로 지워 주세요':''))},
+  iv2Tog:async a=>{const c=st.cands.get(a.dataset.id);closePop();if(!c)return;const R=ivRounds(c);R.two=!R.two;if(!R.two)R.r2='';
+    const result=ivFinal(R,ivRes(c)==='입사 포기');await st.api.put('candidates',c.id,{two:R.two,res1:R.r1,res2:R.r2,...(R.two?{}:{date2:''}),result,updatedAt:nowISO()});
+    addLog(`면접 · ${c.name}: 2차 면접 ${R.two?'추가':'없앰'}`);toast(R.two?`${c.name} · 2차 면접을 추가했어요 · 2차 칸을 눌러 날짜를 정하세요`:`${c.name} · 2차 면접을 없앴어요`)},
   stab:a=>{st.stab=a.dataset.v;render()},
   sfs:a=>{st.sfs=a.dataset.v;render()},
   newStaff:()=>openStaff(null),
@@ -5902,7 +6175,9 @@ const ACT={
   delStaff:a=>{const id=a.dataset.id;openConfirm('이 직원을 명부에서 삭제할까요? 입사·퇴사 기록은 남아 있어요.',async()=>{await st.api.remove('staff',id);toast('삭제했어요')})},
   staffPaste:()=>openStaffPaste(),
   staffPasteGo:()=>staffPasteGo(),
-  csvStaff:()=>{dl(`직원명부_${today()}.csv`,[['이름','부서','직급','직무','고용형태','입사일','근속','수습','수습 기간','수습 종료일','수습 결과','계약 종료일','계약 결정','팀장','상태','퇴사일','메모'],...staffAll().sort((a,b)=>teamOf(a).localeCompare(teamOf(b))).map(s=>[s.name,s.team||'',s.rank||'',s.job||'',s.etype||'정규',s.joinDate||'',tenure(s.joinDate,s.status==='퇴사'?(s.leaveDate||today()):today()),s.prob?'Y':'',s.prob?probM(s)+'개월':'',s.prob?probEnd(s):'',s.probRes||'',s.cEnd||'',s.cDec||'',s.leader?'Y':'',s.status||'재직',s.leaveDate||'',s.memo||''])]);toast('직원 명부를 내려받았어요')},
+  // 지금 화면에 보이는 목록(상태 · 필터 · 정렬 그대로)을 내려받아요
+  csvStaff:()=>{const L=st.rosterIds?st.rosterIds.map(id=>st.staff.get(id)).filter(Boolean):staffAll().sort(orgCmp);if(!L.length){toast('내려받을 직원이 없어요');return}
+    dl(`직원명부_${today()}.csv`,[['이름','사업부','부서','직급','직무','고용형태','입사일','근속','인사이동일','출신학교','전공','자격증','경력사항','비고(사원신상)','수습','수습 기간','수습 종료일','수습 결과','계약 종료일','계약 결정','팀장','상태','퇴사일','메모'],...L.map(s=>{const x=ssOf(s);return [s.name,s.div||'',s.team||'',s.rank||'',s.job||'',s.etype||'정규',s.joinDate||'',tenure(s.joinDate,s.status==='퇴사'?(s.leaveDate||today()):today()),s.moveDate||'',x.school||'',x.major||'',ssTxt(x.lic),ssTxt(x.career),ssTxt(x.note),s.prob?'Y':'',s.prob?probM(s)+'개월':'',s.prob?probEnd(s):'',s.probRes||'',s.cEnd||'',s.cDec||'',s.leader?'Y':'',s.status||'재직',s.leaveDate||'',s.memo||'']})]);toast(`직원 명부 ${L.length}명을 내려받았어요`)},
   trkSet:async a=>{const s=st.staff.get(a.dataset.id);if(!s)return;const f=a.dataset.fld,cur=f==='cDec'?cDecOf(s):s[f],v=cur===a.dataset.v?'':a.dataset.v;
     await st.api.put('staff',s.id,{[f]:v,...(f==='cDec'?{cDecEnd:v?s.cEnd:''}:{}),updatedAt:nowISO()});addLog(`${s.name} ${f==='probRes'?'수습':'계약'} 결과 · ${v||'취소'}`);toast(v?`${s.name} · ${v}`:`${s.name} · 결과를 지웠어요`)},
   trkStep:async a=>{const s=st.staff.get(a.dataset.id);if(!s)return;const k=a.dataset.k,c=a.dataset.c==='c';
@@ -5929,7 +6204,7 @@ const ACT={
   tkt:a=>{st.tkt=a.dataset.v;render()},
   newTrn:()=>openTrn(null),saveTrn:()=>saveTrnForm(),trnPaste:()=>openTrnPaste(),trnPasteGo:()=>trnPasteGo(),
   trnTab:a=>{st.trnTab=a.dataset.v;render()},
-  sdiv:a=>{st.sdiv=a.dataset.v;render()},sldr:()=>{st.sldr=!st.sldr;render()},sorg:a=>{st.sorg=a.dataset.v;st.sft='';render()},sfClr:()=>{st.sdiv='';st.sldr=false;st.sorg='';st.sft='';render()},
+  sdiv:a=>{st.sdiv=a.dataset.v;render()},sldr:()=>{st.sldr=!st.sldr;render()},sorg:a=>{st.sorg=a.dataset.v;st.sft='';render()},sfClr:()=>{st.sdiv='';st.sldr=false;st.sorg='';st.sft='';st.sx={};render()},
   stTab:a=>{const id=a.dataset.id,v=a.dataset.v;if(v==='info')openStaff(id);else if(v==='card')openCard(id);else openEduTab(id)},
   cardImport:a=>cardImportOne(a.dataset.id),cardEdit:a=>openCard(a.dataset.id,null,true),cardView:a=>openCard(a.dataset.id),cardPrint:a=>cardPrint([a.dataset.id]),cardWord:a=>cardWord([a.dataset.id]),saveCard:()=>saveCardForm(),
   cardDir:async a=>{const ok=FS.dir?await cardDirGet(true):null;if(!ok&&!await cardDirPick())return;FS.list=null;FS.photos=null;await cardAutoSync(false);if(a.dataset.id&&st.staff.get(a.dataset.id))openCard(a.dataset.id);else render()},
@@ -5959,10 +6234,13 @@ const ACT={
     if(!o){const b=a;if(b){b.disabled=true;b.textContent='GitHub 기록에서 찾는 중…'}try{const f=await orgFindInHistory();if(f){o=f.tree;at=f.at}}catch(e){toast('찾지 못했어요: '+e.message)}finally{if(b){b.disabled=false;b.textContent='이전 조직 구조 되살리기'}}}
     if(!o){toast('되살릴 조직 구조를 찾지 못했어요. 조직 구조 설정에서 붙여넣어 주세요');return}
     openConfirm(`${at?new Date(at).toLocaleString('ko-KR')+' 저장본의 ':'보관해 둔 '}조직 구조(${(o.units||[]).map(u=>u.name).join(', ')})로 되돌릴까요?`,async()=>{await st.api.put('settings','main',{orgTree:o});addLog('조직 구조 되살리기');toast('이전 조직 구조로 되돌렸어요')})},
-  ssort:a=>{const k=a.dataset.k,so=st.ssort;st.ssort=!so||so.k!==k?{k,d:k==='rank'||k==='ten'?'desc':'asc'}:so.d==='asc'?{k,d:'desc'}:so.d==='desc'&&(k==='rank'||k==='ten')?{k,d:'asc'}:null;
-    if(st.ssort&&(k==='rank'||k==='ten')&&so&&so.k===k&&so.d==='asc')st.ssort=null;render()},
+  // 머리글을 누를 때마다: 기본 방향 → 반대 방향 → 정렬 해제 (직급 · 근속 · 퇴사일 · 인사이동일은 큰 값부터)
+  ssort:a=>{const k=a.dataset.k,so=rosterSort(),df=['rank','ten','leave','move'].includes(k)?'desc':'asc';st.ssort=!so||so.k!==k?{k,d:df}:so.d===df?{k,d:df==='desc'?'asc':'desc'}:null;render()},
   ssortReset:()=>{st.ssort=null;render()},
-  ssMode:a=>{st.ssort={org:null,rank:{k:'rank',d:'desc'},name:{k:'name',d:'asc'},join:{k:'join',d:'asc'}}[a.dataset.v]||null;render()},
+  ssMode:a=>{st.ssort={org:st.sfs==='퇴사'?{k:'org'}:null,rank:{k:'rank',d:'desc'},name:{k:'name',d:'asc'},join:{k:'join',d:'asc'},leave:{k:'leave',d:'desc'}}[a.dataset.v]||null;render()},
+  sview:a=>{st.sview=a.dataset.v==='ss'?'ss':'base';lsSet(NS+'sview',st.sview);render()},
+  ssImport:()=>openSsImport(),
+  ssApply:()=>ssApply(),
   ssDel:()=>{const ids=[...(st.ssel||[])];if(!ids.length)return;openConfirm(`선택한 ${ids.length}명을 명부에서 삭제할까요? 입사·퇴사 기록과 업무는 남아 있어요.`,async()=>{await st.api.batch(ids.map(id=>({c:'staff',id,del:true})));st.ssel.clear();addLog(`직원 명부 삭제 ${ids.length}명`,ids.length);toast(`${ids.length}명을 삭제했어요`)})},
   ssDelOne:a=>{const s=st.staff.get(a.dataset.id);if(!s)return;openConfirm(`'${esc(s.name)}' 님을 명부에서 삭제할까요? 입사·퇴사 기록과 업무는 남아 있어요.`,async()=>{await st.api.remove('staff',s.id);st.ssel?.delete(s.id);addLog(`직원 명부 삭제 · ${s.name}`);toast('삭제했어요')})},
   hst:a=>{st.hst=a.dataset.v;render()},
@@ -5994,6 +6272,18 @@ const ACT={
   genNow:async()=>{await genTasks();toast('정기업무에서 업무를 만들었어요')},
   newPerson:a=>{st.pendingCand=null;openPerson(null,a?.dataset?.type?{type:a.dataset.type}:{})},
   savePerson:()=>savePersonForm(),
+  // 인사관리 비밀번호 (설정)
+  hlLockNow:()=>{hlLock();gwShow('lock')},
+  hlChange:()=>{openLayer(`<div class="modal" role="dialog" aria-label="인사관리 비밀번호 바꾸기"><h2>인사관리 비밀번호 바꾸기</h2>
+    <form id="fHLc"><div class="fld"><label for="hlcOld">지금 비밀번호</label><input class="inp" type="password" id="hlcOld" autocomplete="current-password"></div>
+     <div class="fld"><label for="hlcNew">새 비밀번호 <span class="note">${HL_MIN}자 이상</span></label><input class="inp" type="password" id="hlcNew" autocomplete="new-password"></div>
+     <div class="fld"><label for="hlcNew2">한 번 더</label><input class="inp" type="password" id="hlcNew2" autocomplete="new-password"></div><button hidden></button></form>
+    <div class="acts"><button class="btn" data-act="closeLayer">취소</button><button class="btn pri" data-act="hlChangeSave">바꾸기</button></div></div>`);setTimeout(()=>$('#hlcOld')?.focus(),30)},
+  hlChangeSave:async()=>{const o=$('#hlcOld')?.value||'',n=$('#hlcNew')?.value||'',n2=$('#hlcNew2')?.value||'';
+    if(!(await hlCheck(o))){toast('지금 비밀번호가 맞지 않아요');$('#hlcOld').value='';$('#hlcOld').focus();return}
+    if(n.length<HL_MIN){toast(`비밀번호는 ${HL_MIN}자 이상으로 정해 주세요`);return}
+    if(n!==n2){toast('두 비밀번호가 달라요');return}
+    await hlMake(n);addLog('인사관리 비밀번호 바꿈');closeLayer();toast('비밀번호를 바꿨어요')},
   delPerson:a=>{const id=a.dataset.id;openConfirm('이 입·퇴사 기록을 삭제할까요? 후속 업무는 남아 있어요.',async()=>{await st.api.remove('people',id);toast('삭제했어요')})},
   paste:()=>openPaste(),
   pasteGo:async()=>{const r=parsePaste();if(!r.length){toast('붙여넣은 내용이 없어요');return}
@@ -6065,6 +6355,7 @@ function gwShow(mode){
     return;
   }
   const td=today(),h=+new Date().getHours(),hi=h<12?'좋은 아침이에요':h<18?'좋은 오후예요':'오늘도 수고 많으셨어요';
+  if(mode==='lock'||mode==='reset'){el.className='on start gwlock';el.innerHTML=hlScreen(mode,td);setTimeout(()=>el.querySelector('input')?.focus(),30);return}
   el.className='on start';
   el.innerHTML=`<div class="gwin"><div class="gwhd"><span class="gwlogo"><i class="gwmark">HR</i><b>HR 업무 보드</b></span><span class="gwdate">${+td.slice(5,7)}월 ${+td.slice(8)}일 ${dow(td)}요일</span></div>
     <h1>${hi}.<br>어디로 갈까요?</h1>
@@ -6075,15 +6366,65 @@ function gwShow(mode){
 }
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-gw]');if(!b)return;e.preventDefault();e.stopPropagation();const v=b.dataset.gw;
   if(v==='learn'||v==='sign'){location.href=EDU_URL+(v==='sign'?'#records':'');return}
-  if(v==='hr'){try{sessionStorage.setItem(NS+'gw','1')}catch(_){}gwShow(null);if(st.view!=='home'&&!location.hash)goView(st.view||'home',false);return}
+  if(v==='hr'){hrEnter();return}
+  if(v==='start')hlLock(); // 처음 화면으로 나가면 다시 잠가요
   gwShow(v)},true);
+/* ---------------- 인사관리 비밀번호 ----------------
+   인사관리에 들어올 때마다 비밀번호를 물어봐요: 처음 화면에서 들어올 때 · 새로고침 · 새 탭 · 주소로 바로 열 때 모두.
+   비밀번호 자체는 어디에도 저장하지 않아요. 비밀번호로 만든 열쇠로 확인용 글자를 암호화한 값만 이 브라우저에 둬요 (면담 잠금과 같은 방식).
+   PC(브라우저)마다 처음 들어올 때 한 번 정해요. 이 PC에 GitHub 연동이 있으면 정할 때 · 잊었을 때 그 토큰을 같이 넣어야 해요.
+   ※ 화면 잠금이에요. 자료는 이 브라우저에 그대로 있어서 개발자 도구를 다룰 줄 아는 사람까지 막지는 못해요. */
+const HL_KEY=NS+'hrlock',HL_MIN=4;
+const hlGet=()=>{try{return JSON.parse(localStorage.getItem(HL_KEY)||'null')}catch(_){return null}};
+const hlTok=()=>ghCfgAny()?.token||'';
+async function hlMake(pw){const salt=u8b64(crypto.getRandomValues(new Uint8Array(16)));const k=await tlDerive(pw,salt);localStorage.setItem(HL_KEY,JSON.stringify({salt,check:await tlEncWith(k,'hrb-ok'),at:nowISO()}))}
+async function hlCheck(pw){const L=hlGet();if(!L||!pw)return false;try{return (await tlDecWith(await tlDerive(pw,L.salt),L.check))==='hrb-ok'}catch(_){return false}}
+function hlApply(){document.documentElement.classList.toggle('hr-lock',!HL.open)}
+function hlLock(){HL.open=false;hlApply();try{closeLayer()}catch(_){}try{closePop()}catch(_){}const v=$('#view');if(v)v.innerHTML=''}
+function hrEnter(){
+  if(!HL.open){gwShow('lock');return}
+  try{sessionStorage.setItem(NS+'gw','1')}catch(_){}
+  gwShow(null);hlApply();if(st.view!=='home'&&!location.hash)goView(st.view||'home',false);render();
+}
+function hlScreen(mode,td){
+  const L=hlGet(),tk=hlTok(),m=mode==='reset'?'reset':L?'lock':'set';
+  const ico='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>';
+  const pw=(id,ph,ac)=>`<input class="inp" type="password" id="${id}" placeholder="${ph}" aria-label="${ph}" autocomplete="${ac}" spellcheck="false">`;
+  const tok=`<input class="inp" type="password" id="hlTok" placeholder="GitHub 토큰 (github_pat_로 시작)" aria-label="GitHub 토큰" autocomplete="off" spellcheck="false">`;
+  const body=m==='lock'
+    ?`<h2>인사관리 비밀번호</h2><p>인사관리에 들어올 때마다 비밀번호를 물어봐요.</p>
+      <form id="fHL" data-mode="lock" class="gwlf">${pw('hlPw','비밀번호','current-password')}<button class="btn pri">들어가기</button></form>`
+    :m==='set'
+    ?`<h2>인사관리 비밀번호 정하기</h2><p>이 PC에서 인사관리에 들어올 때마다 이 비밀번호를 물어봐요. ${HL_MIN}자 이상으로 정해 주세요.${tk?'<br>이 PC에 연결된 <b>GitHub 토큰</b>도 같이 넣어 주세요 (담당자 확인용).':''}</p>
+      <form id="fHL" data-mode="set" class="gwlf col">${tk?tok:''}${pw('hlNew','새 비밀번호','new-password')}${pw('hlNew2','새 비밀번호 한 번 더','new-password')}<button class="btn pri">정하고 들어가기</button></form>
+      <p class="gwln">비밀번호는 어디에도 저장되지 않아요. 따로 적어 두세요.</p>`
+    :tk?`<h2>비밀번호 다시 정하기</h2><p>이 PC에 연결된 <b>GitHub 토큰</b>을 넣으면 새 비밀번호를 정할 수 있어요.</p>
+      <form id="fHL" data-mode="reset" class="gwlf col">${tok}${pw('hlNew','새 비밀번호','new-password')}${pw('hlNew2','새 비밀번호 한 번 더','new-password')}<button class="btn pri">다시 정하고 들어가기</button></form>`
+    :`<h2>비밀번호 다시 정하기</h2><p>이 PC엔 GitHub 연동이 없어서 담당자 확인을 할 수 없어요. 브라우저의 이 사이트 데이터를 지우면 처음부터 다시 정할 수 있지만, 이 PC에 있는 보드 자료도 함께 지워져요.</p>`;
+  return `<div class="gwin"><div class="gwhd"><span class="gwlogo"><i class="gwmark">HR</i><b>HR 업무 보드</b></span><span class="gwdate">${+td.slice(5,7)}월 ${+td.slice(8)}일 ${dow(td)}요일</span></div>
+    <div class="gwlk"><div class="gwlic">${ico}</div>${body}<p class="gwlerr" role="alert"></p>
+      <div class="gwlx"><button type="button" data-gw="${m==='reset'?'lock':'start'}">‹ ${m==='reset'?'돌아가기':'처음 화면'}</button>${m==='lock'?'<button type="button" data-gw="reset">비밀번호를 잊었어요</button>':''}</div></div></div>`;
+}
+async function hlSubmit(f){
+  const m=f.dataset.mode,b=f.querySelector('button'),err=t=>{const e=$('#gw .gwlerr');if(e)e.textContent=t||''};
+  const busy=on=>{if(!b.dataset.t)b.dataset.t=b.textContent;b.disabled=on;b.textContent=on?'확인 중…':b.dataset.t};
+  if(m==='lock'){const p=$('#hlPw');if(!p.value)return;busy(true);const ok=await hlCheck(p.value);busy(false);
+    if(ok){HL.open=true;hrEnter()}else{p.value='';p.focus();err('비밀번호가 맞지 않아요')}return}
+  const t=$('#hlTok'),nw=$('#hlNew').value,nw2=$('#hlNew2').value;
+  if(t&&t.value.trim()!==hlTok()){err('GitHub 토큰이 이 PC에 연결된 것과 달라요');t.focus();return}
+  if(nw.length<HL_MIN){err(`비밀번호는 ${HL_MIN}자 이상으로 정해 주세요`);return}
+  if(nw!==nw2){err('두 비밀번호가 달라요');$('#hlNew2').value='';$('#hlNew2').focus();return}
+  busy(true);await hlMake(nw);busy(false);HL.open=true;
+  try{addLog(m==='reset'?'인사관리 비밀번호 다시 정함':'인사관리 비밀번호 정함')}catch(_){}
+  hrEnter();toast(m==='reset'?'새 비밀번호로 바꿨어요':'비밀번호를 정했어요');
+}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&GW.el?.classList.contains('learn'))gwShow('start')});
 /* 교육만 쓰는 사람(A): 이 브라우저에 인사보드 연결은 없고 교육 사이트 연결만 있으면 → 인사보드 대신 교육 사이트로 보내요.
    (인사보드 자료는 hr-board-data 권한이 있어야만 열려요. 주소 끝에 ?hr 를 붙이면 이 이동 없이 인사보드 연결 화면이 열려요) */
 (()=>{if(PREVIEW||location.protocol==='file:'||/[?&]hr\b/.test(location.search))return;
   let bc=null,ec=null;try{bc=JSON.parse(localStorage.getItem(GH_CFG)||'null');ec=JSON.parse(localStorage.getItem('hre.gh.cfg')||'null')}catch(_){}
   if(!(bc&&bc.token)&&ec&&ec.token)location.replace(EDU_URL)})();
-(()=>{let seen=false;try{seen=!!sessionStorage.getItem(NS+'gw')}catch(_){}if(!seen&&!location.hash)gwShow('start')})();
+(()=>{let seen=false;try{seen=!!sessionStorage.getItem(NS+'gw')}catch(_){}hlApply();if(!seen&&!location.hash)gwShow('start');else if(!HL.open)gwShow('lock')})();
 
 /* ---------------- 날짜·시간: 치는 숫자가 바로 보이고 알아서 맞춰요 (20261203 → 2026-12-03, 1800 → 18:00) */
 function dtPick(el){ // 달력 아이콘: 브라우저 달력을 띄워 고른 날짜를 칸에 넣어요

@@ -1011,7 +1011,7 @@ body{color:var(--ink)}
 .ivr{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;vertical-align:1px}.ivr.s-done{background:#E6F6EC;color:#169C55}.ivr.rs-fail{background:#FFF0F0;color:#C42626}.ivr.rs-no{background:#F0F3F5;color:#7C8A91}
 .ivrd{border:1px solid var(--line);border-radius:14px;padding:12px 14px 4px;margin-bottom:14px;background:#FBFCFD}
 .ivtwo{height:auto!important;margin:2px 0 12px}.ivtwo .note{font-weight:500;margin-left:6px}
-.pin{margin:2px 10px 6px;font-size:12px;color:var(--mute)}.pi.pi2{margin-top:6px;border-top:1px solid var(--line);border-radius:0;color:#008197;font-weight:700}
+.pop .pih{margin:2px 10px 6px;font-size:12px;color:var(--mute)}.pi.pi2{margin-top:6px;border-top:1px solid var(--line);border-radius:0;color:#008197;font-weight:700}
 .rtab .pill{height:28px;padding:0 12px;font-size:12.5px;cursor:pointer}
 .chkrow{display:flex;gap:18px;flex-wrap:wrap;margin:2px 0 14px}
 .chkl{display:inline-flex!important;align-items:center;gap:7px;font-size:14px!important;font-weight:600;color:var(--ink2);cursor:pointer;height:46px}
@@ -1456,7 +1456,8 @@ button.oc-who:hover{background:#E5EAF4}
 .pved .pvt td .pin{border-color:#DCE6EC;background:#fff}.pved .pvt td.auto .pin{background:#FBFCFD}.pved .rtab .pin{border-color:#C9DAE3}
 .pvch .bc.est{fill:#1F6FD1;opacity:.45;stroke:#1F6FD1;stroke-dasharray:4 3}.pvch text.estl{font-size:10.5px;fill:var(--mute);font-weight:700}.pvt small.est{font-size:10.5px;color:#7A868D;font-weight:600;margin-left:2px}
 .pvlg i.tgk{height:0;width:14px;border-radius:0;border-top:2px dashed #1B2B36;background:none}.pvlg i.pvsc{background:#1F6FD1}.pvlg i.pvss{background:#E07B2E}
-#pvTip{position:fixed;z-index:999;background:#1B2B36;color:#fff;font-size:12.5px;line-height:1.45;padding:7px 10px;border-radius:8px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.18);max-width:340px}
+#pvTip{position:fixed;z-index:999;background:#1B2B36;color:#fff;font-size:12.5px;line-height:1.5;padding:7px 10px;border-radius:8px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.18);max-width:380px;white-space:pre-line;word-break:keep-all}
+.pvt td[data-tip]{cursor:default}
 .pvhelp{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--mute);margin:-2px 0 10px}.pvhelp i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.pvhelp .k1{background:#1B2B36}.pvhelp .k2{background:#B7C2C8}.pvhelp .k3{background:#E4E8EB;border:1px solid #C9D2D8}
 .pvmiss{background:#FFF7E6;border:1px solid #F3D9A4;border-radius:8px;padding:7px 12px;margin:0 0 10px;font-size:12.5px;color:#7A5A12}.pvlnk{border:0;background:none;color:#0B7F92;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;font-size:inherit}
 .pvt{table-layout:fixed;width:100%;min-width:820px;border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
@@ -1467,7 +1468,7 @@ button.oc-who:hover{background:#E5EAF4}
 .pvt thead th.cur{background:#EEF4FD;color:#174E8C}.pvt thead th.cur.pvhd{border-bottom:1px solid #C9DAF3;font-size:14px}.pvt thead th.cur.pvhd small{display:inline;margin-left:4px}.pvt thead th.fut{color:#0B6F80}
 .pvt td.cur{background:#F5F9FE}.pvt td.fut{background:#FAFCFD}.pvt .c1{border-left:2px solid #C9DAF3}.pvt .c3{border-right:2px solid #C9DAF3}
 .pvt td.pvg{background:#FAFBFC;font-weight:700;color:var(--ink);border-right:1px solid #EDF1F3;font-size:13.5px}
-.pvt td.pvl{text-align:left;padding-left:12px;font-weight:600;color:var(--ink)}.pvt td.pvl.wide{padding-left:14px}.pvt td.pvl small{font-weight:500;color:var(--mute);font-size:11.5px;margin-left:4px}.pvt td.pvl.man{color:#8A969D}
+.pvt td.pvl{text-align:left;padding-left:12px;font-weight:600;color:var(--ink)}.pvt td.pvl.wide{padding-left:12px}.pvt td.n,.pvt td.pvn{white-space:nowrap}.pvt td.pvn{overflow:hidden;text-overflow:ellipsis}.pvt .estv{color:#5B6B75}.pvt td.pvl small{font-weight:500;color:var(--mute);font-size:11.5px;margin-left:4px}.pvt td.pvl.man{color:#8A969D}
 .pvt td .pin{width:100%;height:28px;text-align:center;border:1px solid transparent;border-radius:6px;background:transparent;font:inherit;font-weight:700;color:var(--ink);padding:0 2px;box-shadow:none}
 .pvt td.auto .pin{font-weight:500}.pvt td.auto .pin::placeholder{font-style:normal;color:#A3AEB4}.pvt td .pin::placeholder{color:#A3AEB4;font-style:normal;font-weight:500;opacity:1}
 .pvt td .pin:hover{border-color:#C9DAE3;background:#fff}.pvt td .pin:focus{border-color:#1F6FD1;background:#fff;outline:0;box-shadow:0 0 0 3px rgba(31,111,209,.12)}
@@ -2322,6 +2323,8 @@ function localApi(){
         if(G.stat==='err')throw new Error(G.msg);
       },
       syncNow:()=>ghSync(),
+      // 토큰만 바꾸기 (새로 만든 토큰으로 비밀번호를 다시 정할 때)
+      setToken:t=>{if(!G.cfg||!t)return;G.cfg={...G.cfg,token:t};localStorage.setItem(GH_CFG,JSON.stringify(G.cfg));setStat('ok')},
       disconnect:()=>{clearTimeout(G.timer);G.cfg=null;G.sha=null;G.base=null;G.at=null;G.seen.clear();try{localStorage.removeItem(GH_CFG);localStorage.removeItem(GH_STATE)}catch(e){}setStat('off')}
     }
   };
@@ -3098,7 +3101,7 @@ function vSettings(){
   </section>
   ${PREVIEW?vPreviewCard():vGithub()}
   <section class="card"><div class="card-h"><h2>인사관리 비밀번호</h2></div>
-   <p class="note" style="margin:0 0 12px">인사관리에 들어올 때마다(처음 화면에서 들어올 때 · 새로고침 · 새 탭) 비밀번호를 물어봐요. 처음 화면으로 나가면 다시 잠겨요.<br>비밀번호는 이 PC 브라우저마다 따로 정해요. 잊으면 잠금 화면의 '비밀번호를 잊었어요'에서 GitHub 토큰으로 다시 정할 수 있어요.</p>
+   <p class="note" style="margin:0 0 12px">인사관리에 들어올 때마다(처음 화면에서 들어올 때 · 새로고침 · 새 탭) 비밀번호를 물어봐요. 처음 화면으로 나가면 다시 잠겨요.<br>비밀번호는 <b>모든 PC에서 같아요</b>. GitHub 자료와 함께 맞춰져서 한 PC에서 바꾸면 다른 PC도 바뀌어요. 아직 연결 안 된 PC는 담당자 GitHub 토큰을 먼저 넣어야 들어올 수 있어요.<br>잊으면 잠금 화면의 '비밀번호를 잊었어요'에서 GitHub 토큰으로 다시 정할 수 있어요.</p>
    <button class="btn" data-act="hlChange">비밀번호 바꾸기</button> <button class="btn" data-act="hlLockNow">지금 잠그기</button>
   </section>
   <section class="card"><div class="card-h"><h2>백업 · 옮기기</h2><span class="sp"></span><span class="note">사용 중 ${Math.round((st.api.usage?.()||0)/1024)}KB / 약 5,000KB</span></div>
@@ -4520,6 +4523,10 @@ function planLayoutParse(txt){
   return L;
 }
 const planKeyHit=(s,k)=>k[0]==='@'?(s.name||'')===k.slice(1).split('|')[0].trim():teamOf(s)===k;
+// '설계 1~5팀'처럼 번호 범위로 묶은 조직도 칸은 인원계획에서 팀마다 한 줄로 나눠요
+//  명부에 한 번도 없던 팀은 빼고, 예전에만 있던 팀은 지난 해 숫자가 맞도록 '(지금 없음)'으로 남겨요
+const planSplit=it=>{const T=it.teams||[];if(T.length<2||!/\d\s*[~∼～]\s*\d/.test(it.label||''))return null;const A=staffAll(),L=T.filter(t=>A.some(s=>teamOf(s)===t));
+  return L.length?L.map(t=>staffOn().some(s=>teamOf(s)===t)?t:`${t} (지금 없음) = ${t}`):null};
 // 구조를 아직 안 넣었을 때: 조직 구조(설정) 또는 사업부·부서로 기본 표를 만들어요
 function planLayoutDefault(){
   const o=S().orgTree,out=[];
@@ -4528,7 +4535,7 @@ function planLayoutDefault(){
     if(o.side&&o.side.label)out.push(`# ${o.side.label}`,`${o.side.label} = ${(o.side.teams||[]).join(', ')||'-'}`);
     (o.units||[]).forEach(u=>{out.push(`# ${u.name}`);if((u.head||[]).length)out.push(`${u.title||'본부장'} = ${u.head.join(', ')}`);
       (u.groups||[]).forEach(g=>{out.push(g.name?`## ${g.name}`:'##');if((g.head||[]).length)out.push(`${g.name} 담당 = ${g.head.join(', ')}`);
-        (g.items||[]).forEach(it=>{if(typeof it==='string')out.push(it);else if(it.people||it.subs)out.push(`${it.label} = ${[it.lead,...(it.people||[]),...(it.subs||[]).flatMap(x=>x.people||[])].filter(Boolean).map(n=>'@'+ocName(n)).join(', ')}`);else out.push(`${it.label} = ${(it.teams||[]).join(', ')||'-'}`)})})});
+        (g.items||[]).forEach(it=>{const sp=typeof it==='string'?null:planSplit(it);if(typeof it==='string')out.push(it);else if(it.people||it.subs)out.push(`${it.label} = ${[it.lead,...(it.people||[]),...(it.subs||[]).flatMap(x=>x.people||[])].filter(Boolean).map(n=>'@'+ocName(n)).join(', ')}`);else if(sp)sp.forEach(t=>out.push(t));else out.push(`${it.label} = ${(it.teams||[]).join(', ')||'-'}`)})})});
   }
   const L=planLayoutParse(out.join('\n')),keys=L.secs.flatMap(s=>s.groups.flatMap(g=>g.rows.flatMap(r=>r.keys)));
   const rest=staffOn().filter(s=>!keys.some(k=>planKeyHit(s,k)));
@@ -4556,6 +4563,9 @@ function planGrid(Yo){
 // 여러 줄 합: 지난 해·다음 해는 v, 올해는 목표(tg 비우면 실적)·실적·목표대비
 const planAgg=(list,i)=>{const c0=list[0]?.cells[i];if(!c0)return {v:0};const miss=list.filter(r=>r.cells[i].miss).map(r=>r.label);if(c0.k!=='cur')return {v:list.reduce((s,r)=>s+r.cells[i].v,0),miss};
   const tg=list.reduce((s,r)=>s+r.cells[i].v,0),act=list.reduce((s,r)=>s+r.cells[i].act,0);return {v:tg,tg,act,gap:act-tg,miss}};
+// 그 칸 숫자에 들어간 사람 (명부와 연결된 줄만) · 다음 해부터는 지금 인원
+const pvPeople=(r,c)=>!r.auto?null:r.who.filter(s=>activeAt(s,c.k==='past'?`${c.y}-12-31`:today()));
+const pvNames=L=>{const a=L.slice().sort((x,y)=>RANKS.indexOf(y.rank)-RANKS.indexOf(x.rank)||(x.joinDate||'').localeCompare(y.joinDate||'')).map(s=>s.name+(s.rank?' '+s.rank:''));return a.length>30?a.slice(0,30).join(', ')+` 외 ${a.length-30}명`:a.join(', ')||'없음'};
 const planTotals=(G,secIdx)=>G.rows.filter(r=>secIdx.includes(r.si));
 const planBases=lay=>[...lay.secs.map((s,i)=>({k:'s'+i,l:s.name||'(이름 없음)',ix:[i]})),...lay.sums.map((x,j)=>({k:'u'+j,l:x.label,ix:x.secs.map(n=>lay.secs.findIndex(s=>s.name===n)).filter(i=>i>=0)})),{k:'all',l:'총계',ix:lay.secs.map((_,i)=>i)}];
 const pvNice=m=>{if(m<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(m))),n=m/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p};
@@ -4611,12 +4621,25 @@ function vPlanAll(){
     [sc!=null?'인당매출 (추정)':'인당매출 (연결)',(sc??sp)&&ca?((sc??sp)/(sc!=null?ca.act:(planAgg(rows,ci-1)?.v||ca.act))).toFixed(2):'–','억','연결 매출 ÷ 총계'],[`${last}년 계획`,lastV,'명',ca?`지금보다 ${lastV-ca.act>=0?'+':''}${lastV-ca.act}명`:'']];
   // ── 표
   const yrOpt=(id,v,a,b)=>`<select class="fsel" id="${id}" aria-label="${id==='pvF'?'시작 연도':'끝 연도'}">${Array.from({length:b-a+1},(_,i)=>a+i).map(y=>`<option ${y===v?'selected':''}>${y}</option>`).join('')}</select>`;
-  const inp=(f,r,y,val,ph,tip)=>`<input class="pin" type="number" min="0" data-plan="${f}" data-team="${esc(r.label)}" data-y="${y}" value="${val??''}" placeholder="${ph??''}" title="${esc(tip)}">`;
+  const inp=(f,r,y,val,ph)=>`<input class="pin" type="number" min="0" data-plan="${f}" data-team="${esc(r.label)}" data-y="${y}" value="${val??''}" placeholder="${ph??''}" aria-label="${esc(r.label)} ${y}">`;
   const gapTd=g=>`<td class="n gap">${g==null?'':g===0?'<span class="gz">0</span>':`<span class="gp ${g<0?'neg':'pos'}">${g>0?'+':''}${g}</span>`}</td>`;
-  const dataCells=r=>r.cells.map(c=>c.k==='past'?`<td class="n ${c.man==null?'auto':''}">${inp('actual',r,c.y,c.man,c.calc,c.man!=null?`직접 넣은 ${c.y}년 말 실적${c.calc!=null?` · 명부 계산 ${c.calc}명`:''}`:c.calc!=null?'직원 명부로 계산한 연말 인원 · 숫자를 넣으면 바뀌어요':'직접 입력하는 줄이에요')}</td>`
-     :c.k==='cur'?`<td class="n cur c1 ${c.tg==null?'auto':''}">${inp('target',r,c.y,c.tg,c.act,'경영목표 · 비우면 실적과 같다고 봐요')}</td><td class="n cur ${c.man==null?'auto':''}">${inp('actual',r,c.y,c.man,c.cur,c.cur!=null?`지금 명부 인원 ${c.cur}명 · 숫자를 넣으면 그 값으로 바뀌어요`:'직접 입력하는 줄이에요')}</td>${gapTd(c.tg==null?null:c.act-c.tg).replace('class="n gap"','class="n gap cur c3"')}`
-     :`<td class="n fut ${c.tg==null?'auto':''}">${inp('target',r,c.y,c.tg,c.proj,c.tg!=null?'연말 계획':'전년 + 채용 계획 − 퇴사 예상')}</td>`).join('');
-  const sumCells=list=>Y.map((y,i)=>{const a=planAgg(list,i);return y===cy?`<td class="n cur c1">${a.tg}</td><td class="n cur">${a.act}</td>${gapTd(a.gap).replace('class="n gap"','class="n gap cur c3"')}`:`<td class="n ${y<cy?'':'fut'}">${a.v}</td>`}).join('')+'<td></td>';
+  // 숫자에 마우스를 올리면: 그 숫자에 들어간 사람 (명부 기준)
+  const tipA=t=>t?` data-tip="${esc(t)}"`:'';
+  const ed=(t)=>st.pvEdit&&t?'\n'+t:'';
+  const cellTip=(r,c,f)=>{const P=pvPeople(r,c),nm=P?`\n${pvNames(P)}`:'\n명부와 연결 안 된 줄이에요 · 숫자를 직접 넣어요';
+    if(c.k==='past')return `${r.label} · ${c.y}년 말 ${c.v}명${c.man!=null?` (직접 넣은 값${c.calc!=null?` · 명부로는 ${c.calc}명`:''})`:''}${P?nm:c.man==null?nm:''}${ed(c.man==null&&P?'숫자를 넣으면 그 값으로 바뀌어요':'')}`;
+    if(c.k==='cur'&&f==='target')return `${r.label} · ${c.y}년 경영목표 ${c.v}명${c.tg==null?' (비우면 실적과 같다고 봐요)':''}${P?`\n지금 ${P.length}명: ${pvNames(P)}`:''}`;
+    if(c.k==='cur')return `${r.label} · 지금 ${c.act}명${c.man!=null?` (직접 넣은 값${c.cur!=null?` · 명부로는 ${c.cur}명`:''})`:''}${P?nm:c.man==null?nm:''}${ed(c.man==null&&P?'숫자를 넣으면 그 값으로 바뀌어요':'')}`;
+    return `${r.label} · ${c.y}년 계획 ${c.v}명${c.tg==null?' (전년 + 채용 계획 − 퇴사 예상)':''}${P?`\n지금 ${P.length}명: ${pvNames(P)}`:''}`};
+  const sumTip=(name,list,i,f)=>{const c0=list[0]?.cells[i];if(!c0||!name)return '';
+    const per=list.map(r=>{const c=r.cells[i];return {r,n:f==='target'||c.k!=='cur'?c.v:c.act,P:pvPeople(r,c)}}),tot=per.reduce((s,x)=>s+x.n,0);
+    const head=`${name} · ${f==='target'?c0.y+'년 경영목표':c0.k==='past'?c0.y+'년 말':c0.k==='cur'?'지금':c0.y+'년 계획'} ${tot}명`;
+    const names=f!=='target'&&c0.k!=='fut'&&per.reduce((s,x)=>s+(x.P?x.P.length:0),0)<=45; // 너무 많으면 줄별 인원만
+    return head+'\n'+per.map(x=>`${x.r.label} ${x.n}명${names&&x.P&&x.P.length?': '+pvNames(x.P):''}`).join('\n')};
+  const dataCells=r=>r.cells.map(c=>c.k==='past'?`<td class="n ${c.man==null?'auto':''}"${tipA(cellTip(r,c))}>${inp('actual',r,c.y,c.man,c.calc)}</td>`
+     :c.k==='cur'?`<td class="n cur c1 ${c.tg==null?'auto':''}"${tipA(cellTip(r,c,'target'))}>${inp('target',r,c.y,c.tg,c.act)}</td><td class="n cur ${c.man==null?'auto':''}"${tipA(cellTip(r,c))}>${inp('actual',r,c.y,c.man,c.cur)}</td>${gapTd(c.tg==null?null:c.act-c.tg).replace('class="n gap"','class="n gap cur c3"')}`
+     :`<td class="n fut ${c.tg==null?'auto':''}"${tipA(cellTip(r,c))}>${inp('target',r,c.y,c.tg,c.proj)}</td>`).join('');
+  const sumCells=(list,name)=>Y.map((y,i)=>{const a=planAgg(list,i);return y===cy?`<td class="n cur c1"${tipA(sumTip(name,list,i,'target'))}>${a.tg}</td><td class="n cur"${tipA(sumTip(name,list,i))}>${a.act}</td>${gapTd(a.gap).replace('class="n gap"','class="n gap cur c3"')}`:`<td class="n ${y<cy?'':'fut'}"${tipA(sumTip(name,list,i))}>${a.v}</td>`}).join('')+'<td></td>';
   const noteTd=r=>`<td class="pvn"><input class="pin wide" data-plan="note" data-team="${esc(r.label)}" data-y="${cy}" value="${esc(r.note)}" placeholder="" title="${esc(r.note)}" aria-label="${esc(r.label)} 비고"></td>`;
   const NC=2+Y.length+(ci>=0?2:0)+1;
   let body='';
@@ -4626,11 +4649,11 @@ function vPlanAll(){
       if(sec.name)body+=`<tr class="pvsec" data-act="pvFold" data-v="${esc(key)}"><td colspan="${NC}"><span class="pvf">${f?'▸':'▾'}</span>${esc(sec.name)}<small>${SR.length}개 부서</small></td></tr>`;
       if(!f)sec.groups.forEach((g,gi)=>{const GR=SR.filter(r=>r.gi===gi),span=g.name&&!(GR.length===1&&GR[0].label===g.name);
         GR.forEach((r,k)=>{body+=`<tr class="pvr">${span?(k===0?`<td class="pvg" rowspan="${GR.length}">${esc(g.name)}</td>`:''):''}<td ${span?'':'colspan="2"'} class="pvl ${r.auto?'':'man'} ${span?'':'wide'}" title="${r.auto?esc('명부 연결: '+r.keys.join(', ')):'명부와 연결 안 된 줄 · 숫자를 직접 넣어요'}">${esc(r.label)}</td>${dataCells(r)}${noteTd(r)}</tr>`});
-        if(g.name)body+=`<tr class="pvsub"><td colspan="2">${esc(g.name)} 소계</td>${sumCells(GR)}</tr>`});
-      body+=`<tr class="pvtot"><td colspan="2">${esc(sec.name||'')} 합계</td>${sumCells(SR)}</tr>`}
-    lay.sums.filter(x=>{const ix=x.secs.map(n=>lay.secs.findIndex(s=>s.name===n)).filter(i=>i>=0);return ix.length&&Math.max(...ix)===si}).forEach(x=>{const ix=x.secs.map(n=>lay.secs.findIndex(s=>s.name===n));body+=`<tr class="pvgrand"><td colspan="2">${esc(x.label)}</td>${sumCells(rows.filter(r=>ix.includes(r.si)))}</tr>`});
+        if(g.name)body+=`<tr class="pvsub"><td colspan="2">${esc(g.name)} 소계</td>${sumCells(GR,g.name+' 소계')}</tr>`});
+      body+=`<tr class="pvtot"><td colspan="2">${esc(sec.name||'')} 합계</td>${sumCells(SR,(sec.name||'')+' 합계')}</tr>`}
+    lay.sums.filter(x=>{const ix=x.secs.map(n=>lay.secs.findIndex(s=>s.name===n)).filter(i=>i>=0);return ix.length&&Math.max(...ix)===si}).forEach(x=>{const ix=x.secs.map(n=>lay.secs.findIndex(s=>s.name===n));body+=`<tr class="pvgrand"><td colspan="2">${esc(x.label)}</td>${sumCells(rows.filter(r=>ix.includes(r.si)),x.label)}</tr>`});
   });
-  if(lay.secs.length>1)body+=`<tr class="pvgrand big"><td colspan="2">총 계</td>${sumCells(rows)}</tr>`;
+  if(lay.secs.length>1)body+=`<tr class="pvgrand big"><td colspan="2">총 계</td>${sumCells(rows,'총계')}</tr>`;
   // ── 매출 · 인력 편성
   const BR=rows.filter(inB),cnt=(list,i,y)=>{const a=planAgg(list,i);return y===cy?a.act:a.v};
   const sIn=(f,y)=>{const v=pNum(planDoc(y)[f]);return `<td class="n ${y<cy?'':y===cy?'cur':'fut'}" ${y===cy?'colspan="3"':''}><input class="pin" type="text" inputmode="numeric" data-plan="${f}" data-team="" data-y="${y}" value="${v==null?'':pvFmt(v)}" placeholder="" aria-label="${y}년 ${f==='salesC'?'연결':'별도'} 매출"></td>`};
@@ -4643,9 +4666,9 @@ function vPlanAll(){
   const salesBlock=`<tr class="pvsec money"><td colspan="${NC}">매출 · 인력 편성<small>매출은 백만원 · DART 공시는 연결 기준</small></td></tr>
     <tr class="pvr"><td colspan="2" class="pvl wide">매출액 · 연결 <small>DART · 올해부터 추정</small></td>${Y.map(y=>sIn('salesC',y)).join('')}<td></td></tr>
     <tr class="pvr"><td colspan="2" class="pvl wide">매출액 · 별도 <small>사내</small></td>${Y.map(y=>sIn('sales',y)).join('')}<td></td></tr>
-    <tr class="pvr"><td colspan="2" class="pvl wide">인당매출 · 연결 <small>÷ 총계</small></td>${Y.map((y,i)=>tdY(y,perC[i]?perC[i].toFixed(2)+'억'+(y>=cy?' <small class="est">추정</small>':''):'')).join('')}<td></td></tr>
-    <tr class="pvr fit"><td colspan="2" class="pvl wide">매출 기준 적정 인원 <small>${ref?`인당 ${ref.v.toFixed(2)}억 유지 (${ref.y}년)`:'연결 매출을 넣으면 계산돼요'}</small></td>${Y.map((y,i)=>{const s=pNum(planDoc(y).salesC);if(!ref||!s||y<cy)return tdY(y,'');const fit=Math.round(s/100/ref.v),pl=y===cy?planAgg(rows,i).tg:cnt(rows,i,y),d=pl-fit;
-      return tdY(y,`<b>${fit}</b>${d?`<span class="fitd ${d>0?'over':'under'}" title="계획 ${pl}명 − 적정 ${fit}명">${d>0?'+':''}${d}</span>`:''}`)}).join('')}<td class="pvn"><span class="note">계획이 적정보다 많으면 +, 적으면 −</span></td></tr>`;
+    <tr class="pvr"><td colspan="2" class="pvl wide">인당매출 · 연결 <small>÷ 총계</small></td>${Y.map((y,i)=>tdY(y,perC[i]?(y>cy?`<span class="estv" title="추정">${perC[i].toFixed(2)}억</span>`:perC[i].toFixed(2)+'억'+(y===cy?' <small class="est">추정</small>':'')):'')).join('')}<td></td></tr>
+    <tr class="pvr fit"><td colspan="2" class="pvl wide" title="${ref?esc(`${ref.y}년 인당매출 ${ref.v.toFixed(2)}억을 유지한다고 볼 때 필요한 인원 · 계획이 적정보다 많으면 +, 적으면 −`):''}">매출 기준 적정 인원</td>${Y.map((y,i)=>{const s=pNum(planDoc(y).salesC);if(!ref||!s||y<cy)return tdY(y,'');const fit=Math.round(s/100/ref.v),pl=y===cy?planAgg(rows,i).tg:cnt(rows,i,y),d=pl-fit;
+      return tdY(y,`<b>${fit}</b>${d?`<span class="fitd ${d>0?'over':'under'}" title="계획 ${pl}명 − 적정 ${fit}명">${d>0?'+':''}${d}</span>`:''}`)}).join('')}<td class="pvn"><span class="note" title="계획이 적정보다 많으면 +, 적으면 −">${ref?`인당 ${ref.v.toFixed(2)}억 (${ref.y}년) 기준`:'연결 매출을 넣으면 계산돼요'}</span></td></tr>`;
   const mixIn=(k,y)=>{const v=pNum(mixOf(y)[k]);return `<td class="n ${y<cy?'':y===cy?'cur':'fut'}" ${y===cy?'colspan="3"':''}><input class="pin" type="text" inputmode="numeric" data-plan="mix.${k}" data-team="" data-y="${y}" value="${v==null?'':pvFmt(v)}" aria-label="${y}년 ${k}"></td>`};
   const mSum=(m,ks)=>ks.some(k=>pNum(m[k])!=null)?ks.reduce((s,k)=>s+(pNum(m[k])||0),0):null;
   const KI=MIXK.filter(x=>x[1]==='간접').map(x=>x[0]),KD=MIXK.filter(x=>x[1]==='직접').map(x=>x[0]),KA=MIXK.map(x=>x[0]);
@@ -4680,8 +4703,8 @@ function pvBarPath(x,y,w,h){if(h<=0)return '';const r=Math.min(4,w/2,h);return `
 if(!window.__pvTip){window.__pvTip=1;document.addEventListener('mousemove',e=>{const cl=e.target.closest&&e.target.closest('.pvch .col'),t=cl?cl.querySelector('[data-tip]'):(e.target.closest&&e.target.closest('[data-tip]'));let b=document.getElementById('pvTip');
   if(!t){if(b)b.hidden=true;document.querySelectorAll('.pvch .col.hov').forEach(x=>x.classList.remove('hov'));return}
   if(!b){b=document.createElement('div');b.id='pvTip';document.body.appendChild(b)}b.hidden=false;b.textContent=t.dataset.tip;
-  document.querySelectorAll('.pvch .col.hov').forEach(x=>x!==t.parentNode&&x.classList.remove('hov'));t.parentNode.classList.add('hov');
-  const w=b.offsetWidth;b.style.left=Math.min(innerWidth-w-8,e.clientX+14)+'px';b.style.top=(e.clientY+16)+'px'})}
+  document.querySelectorAll('.pvch .col.hov').forEach(x=>x!==t.parentNode&&x.classList.remove('hov'));if(cl)t.parentNode.classList.add('hov');
+  const w=b.offsetWidth,h=b.offsetHeight;b.style.left=Math.min(innerWidth-w-8,e.clientX+14)+'px';b.style.top=(e.clientY+16+h>innerHeight-8?Math.max(8,e.clientY-h-12):e.clientY+16)+'px'})}
 
 function openPlanLayout(){
   const has=!!S().planLayout;
@@ -6054,7 +6077,7 @@ const ACT={
   pvReload:()=>openConfirm('시안 자료를 지금의 실제 보드 자료로 다시 채울까요? 시안에서 바꿔 본 내용은 사라져요.',async()=>{try{const s=await st.api.pv.load();toast(s?s+'에서 실제 자료를 불러왔어요':'불러올 실제 자료가 없어요 (실제 사이트에서 GitHub 연동을 먼저 해 주세요)')}catch(e){toast('불러오지 못했어요: '+e.message)}}),
   ghNow:()=>st.api.gh.syncNow(),
   ghBadgeClick:()=>{const i=st.api.gh.info();if(i.stat==='err'){goView('settings')}st.api.gh.syncNow()},
-  ghOff:()=>openConfirm('GitHub 연결을 끊을까요? 이 PC 자료와 GitHub 파일은 그대로 남고, 이 PC에 보관한 토큰만 지워져요.',()=>{st.api.gh.disconnect();toast('GitHub 연결을 끊었어요');render()}),
+  ghOff:()=>openConfirm('GitHub 연결을 끊을까요? 이 PC 자료와 GitHub 파일은 그대로 남고, 이 PC에 보관한 토큰만 지워져요.'+(PREVIEW?'':' 끊으면 이 PC에서는 토큰을 다시 넣어야 인사관리에 들어올 수 있어요.'),()=>{st.api.gh.disconnect();toast('GitHub 연결을 끊었어요');if(!PREVIEW){hlLock();gwShow('lock')}else render()}),
   fold:a=>{st.fold[a.dataset.id]=!st.fold[a.dataset.id];lsSet(NS+'fold',JSON.stringify(st.fold));render()},
   newTask:a=>{closePop();if(a.dataset.mode&&a.dataset.due&&st.cal&&st.view==='calendar'){st.cal.sel=a.dataset.due}return openTask(null,{...(a.dataset.due?{due:a.dataset.due}:{}),...(a.dataset.st?{status:a.dataset.st}:{}),...(a.dataset.star?{star:true}:{}),...(a.dataset.mode?{mode:a.dataset.mode}:{})})},
   saveTask:()=>saveTaskForm(),
@@ -6156,7 +6179,7 @@ const ACT={
   resPick:a=>{const c=st.cands.get(a.dataset.id);if(!c)return;const R=ivRounds(c),fin=ivRes(c);
     const it=(k,v,l,on,cls)=>`<button class="pi ${on?'on':''}" data-act="resSet" data-id="${c.id}" data-k="${k}" data-v="${v}"><span class="pill ${cls}">${l}</span>${on?'<span class="ck2">✓</span>':''}</button>`;
     const grp=(k,t,cur)=>R.two?`<div class="ph3">${t}</div><div class="pirow">${IV_RR.map(([v,l,cls])=>it(k,v,l,cur===v,cls).replace('<span class="ck2">✓</span>','')).join('')}</div>`:`<div class="ph3">${t}</div>${IV_RR.map(([v,l,cls])=>it(k,v,l,cur===v,cls)).join('')}`;
-    openPop(a,`${grp('r1',R.two?'1차 면접':'면접 결과',R.r1)}${R.two?(R.r1==='합격'?grp('r2','2차 면접',R.r2):'<div class="ph3">2차 면접</div><p class="pin">1차 합격 뒤에 고를 수 있어요</p>'):''}
+    openPop(a,`${grp('r1',R.two?'1차 면접':'면접 결과',R.r1)}${R.two?(R.r1==='합격'?grp('r2','2차 면접',R.r2):'<div class="ph3">2차 면접</div><p class="pih">1차 합격 뒤에 고를 수 있어요</p>'):''}
       ${ivPass(fin)?`<div class="ph3">합격 뒤</div>${it('dec',fin==='입사 포기'?'':'1','입사 포기',fin==='입사 포기','rs-dec')}`:''}
       <button class="pi pi2" data-act="iv2Tog" data-id="${c.id}">${R.two?'2차 면접 없애기':'+ 2차 면접 추가'}</button>`,{type:'res',anchor:a})},
   resSet:async a=>{const c=st.cands.get(a.dataset.id),k=a.dataset.k,v=a.dataset.v||'';closePop();if(!c)return;
@@ -6355,7 +6378,10 @@ function gwShow(mode){
     return;
   }
   const td=today(),h=+new Date().getHours(),hi=h<12?'좋은 아침이에요':h<18?'좋은 오후예요':'오늘도 수고 많으셨어요';
-  if(mode==='lock'||mode==='reset'){el.className='on start gwlock';el.innerHTML=hlScreen(mode,td);setTimeout(()=>el.querySelector('input')?.focus(),30);return}
+  if(mode==='lock'||mode==='reset'){el.className='on start gwlock';const m=hlMode(mode);
+    // GitHub과 맞추는 PC인데 비밀번호가 아직 없으면, 다른 PC에서 정했을 수 있으니 먼저 받아 봐요
+    if(m==='set'&&hlLive()&&!HL.pulled){HL.pulled=true;el.innerHTML=hlScreen('wait',td);hlPull().then(()=>{if(GW.el?.classList.contains('gwlock')&&!HL.open)gwShow(mode)});return}
+    el.innerHTML=hlScreen(m,td);setTimeout(()=>el.querySelector('input')?.focus(),30);return}
   el.className='on start';
   el.innerHTML=`<div class="gwin"><div class="gwhd"><span class="gwlogo"><i class="gwmark">HR</i><b>HR 업무 보드</b></span><span class="gwdate">${+td.slice(5,7)}월 ${+td.slice(8)}일 ${dow(td)}요일</span></div>
     <h1>${hi}.<br>어디로 갈까요?</h1>
@@ -6371,14 +6397,39 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-gw]');if
   gwShow(v)},true);
 /* ---------------- 인사관리 비밀번호 ----------------
    인사관리에 들어올 때마다 비밀번호를 물어봐요: 처음 화면에서 들어올 때 · 새로고침 · 새 탭 · 주소로 바로 열 때 모두.
-   비밀번호 자체는 어디에도 저장하지 않아요. 비밀번호로 만든 열쇠로 확인용 글자를 암호화한 값만 이 브라우저에 둬요 (면담 잠금과 같은 방식).
-   PC(브라우저)마다 처음 들어올 때 한 번 정해요. 이 PC에 GitHub 연동이 있으면 정할 때 · 잊었을 때 그 토큰을 같이 넣어야 해요.
-   ※ 화면 잠금이에요. 자료는 이 브라우저에 그대로 있어서 개발자 도구를 다룰 줄 아는 사람까지 막지는 못해요. */
+   비밀번호는 모든 PC에서 같아요. 비밀번호 자체는 어디에도 저장하지 않고, 비밀번호로 만든 열쇠로 확인용 글자를 암호화한 값(hrLock)만
+   보드 자료(settings.main.hrLock)에 넣어 GitHub 비공개 저장소와 함께 맞춰요. 한 PC에서 정하거나 바꾸면 다른 PC도 같이 바뀌어요.
+   실제 사이트에서 GitHub 연결이 없는 PC는 담당자 GitHub 토큰으로 먼저 연결해야 비밀번호 화면으로 넘어가요.
+   예전 판은 PC마다 따로 정했어요(NS+'hrlock'). 그 비밀번호로 들어오면 공통 비밀번호로 옮겨요.
+   ※ 화면 잠금이에요. 실제 자료 보호는 GitHub 비공개 저장소 권한(토큰)이 해요. */
 const HL_KEY=NS+'hrlock',HL_MIN=4;
 const hlGet=()=>{try{return JSON.parse(localStorage.getItem(HL_KEY)||'null')}catch(_){return null}};
 const hlTok=()=>ghCfgAny()?.token||'';
-async function hlMake(pw){const salt=u8b64(crypto.getRandomValues(new Uint8Array(16)));const k=await tlDerive(pw,salt);localStorage.setItem(HL_KEY,JSON.stringify({salt,check:await tlEncWith(k,'hrb-ok'),at:nowISO()}))}
-async function hlCheck(pw){const L=hlGet();if(!L||!pw)return false;try{return (await tlDecWith(await tlDerive(pw,L.salt),L.check))==='hrb-ok'}catch(_){return false}}
+const hlShared=()=>{try{const d=st.api?st.api.exportAll().data:JSON.parse(localStorage.getItem(STORE_KEY)||'{}');return d?.settings?.main?.hrLock||null}catch(_){return null}};
+const hlVer=()=>hlShared()||hlGet();
+const hlConn=()=>{const i=st.api?.gh?.info();if(i)return !!i.cfg;try{return !!JSON.parse(localStorage.getItem(GH_CFG)||'null')}catch(_){return false}};
+const hlLive=()=>!PREVIEW&&hlConn(); // GitHub과 실제로 맞추는 PC
+const hlSite=()=>{const h=location.hostname;return /\.github\.io$/i.test(h)?h.split('.')[0]+'/hr-board-data':''}; // 실제 사이트면 주소로 자료 저장소를 정해요
+const hlLocalHas=()=>{try{const d=st.api.exportAll().data;return ['staff','people','candidates','talks','edu','trainees','schools','plans','reqs'].some(k=>Object.keys(d[k]||{}).length)}catch(_){return false}};
+async function hlMakeV(pw){const salt=u8b64(crypto.getRandomValues(new Uint8Array(16)));const k=await tlDerive(pw,salt);return {salt,check:await tlEncWith(k,'hrb-ok'),at:nowISO()}}
+async function hlCheckV(V,pw){if(!V||!pw)return false;try{return (await tlDecWith(await tlDerive(pw,V.salt),V.check))==='hrb-ok'}catch(_){return false}}
+async function hlPutV(V){ // 보드 자료에 넣으면 GitHub을 거쳐 모든 PC에 맞춰져요
+  if(st.api&&st.api.exportAll().data?.settings?.main){await st.api.put('settings','main',{hrLock:V});try{localStorage.removeItem(HL_KEY)}catch(_){}}
+  else localStorage.setItem(HL_KEY,JSON.stringify(V))}
+async function hlMake(pw){await hlPutV(await hlMakeV(pw))}
+async function hlPull(){if(!hlLive())return;try{await st.api.gh.syncNow()}catch(_){}for(let i=0;i<60&&st.api.gh.info().stat==='busy';i++)await sleep(150)}
+async function hlCheck(pw){
+  if(!pw)return false;
+  const V=hlShared();
+  if(V){if(await hlCheckV(V,pw)){try{localStorage.removeItem(HL_KEY)}catch(_){}return true}
+    if(!hlLive())return false;
+    await hlPull();const V2=hlShared(); // 다른 PC에서 막 바꿨을 수 있어요
+    return !!V2&&canon(V2)!==canon(V)&&await hlCheckV(V2,pw)}
+  const L=hlGet();if(!L)return false;
+  if(hlLive()){await hlPull();const V2=hlShared();if(V2){const ok=await hlCheckV(V2,pw);if(ok)try{localStorage.removeItem(HL_KEY)}catch(_){}return ok}}
+  if(await hlCheckV(L,pw)){await hlPutV(L);return true} // 예전 PC별 비밀번호 → 모든 PC 공통으로
+  return false}
+function hlMode(mode){if(!PREVIEW&&!hlConn())return 'conn';if(mode==='reset')return 'reset';return hlVer()?'lock':'set'}
 function hlApply(){document.documentElement.classList.toggle('hr-lock',!HL.open)}
 function hlLock(){HL.open=false;hlApply();try{closeLayer()}catch(_){}try{closePop()}catch(_){}const v=$('#view');if(v)v.innerHTML=''}
 function hrEnter(){
@@ -6386,20 +6437,26 @@ function hrEnter(){
   try{sessionStorage.setItem(NS+'gw','1')}catch(_){}
   gwShow(null);hlApply();if(st.view!=='home'&&!location.hash)goView(st.view||'home',false);render();
 }
-function hlScreen(mode,td){
-  const L=hlGet(),tk=hlTok(),m=mode==='reset'?'reset':L?'lock':'set';
+function hlScreen(m,td){ // m: conn · wait · lock · set · reset (hlMode로 정해요)
+  const tk=hlTok(),needTok=!!tk&&!HL.proved,site=hlSite();
   const ico='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>';
   const pw=(id,ph,ac)=>`<input class="inp" type="password" id="${id}" placeholder="${ph}" aria-label="${ph}" autocomplete="${ac}" spellcheck="false">`;
   const tok=`<input class="inp" type="password" id="hlTok" placeholder="GitHub 토큰 (github_pat_로 시작)" aria-label="GitHub 토큰" autocomplete="off" spellcheck="false">`;
-  const body=m==='lock'
+  const body=m==='conn'
+    ?`<h2>인사관리 연결</h2><p>이 PC는 아직 인사관리 자료와 연결되지 않았어요. 담당자 <b>GitHub 토큰</b>을 넣어야 들어갈 수 있어요. 연결한 뒤 인사관리 비밀번호를 물어봐요.</p>
+      <form id="fHL" data-mode="conn" class="gwlf col">${site?'':`<input class="inp" id="hlRepo" placeholder="저장소 (사용자명/hr-board-data)" aria-label="저장소" autocomplete="off" spellcheck="false">`}${tok}<button class="btn pri">연결하기</button></form>
+      <p class="gwln">토큰은 이 PC 브라우저에만 보관돼요. 공용 PC에서는 다 쓰고 설정 › GitHub 연동에서 '연결 끊기'를 눌러 주세요.</p>`
+    :m==='wait'
+    ?`<h2>인사관리 비밀번호</h2><p>GitHub에서 비밀번호 설정을 확인하고 있어요…</p>`
+    :m==='lock'
     ?`<h2>인사관리 비밀번호</h2><p>인사관리에 들어올 때마다 비밀번호를 물어봐요.</p>
       <form id="fHL" data-mode="lock" class="gwlf">${pw('hlPw','비밀번호','current-password')}<button class="btn pri">들어가기</button></form>`
     :m==='set'
-    ?`<h2>인사관리 비밀번호 정하기</h2><p>이 PC에서 인사관리에 들어올 때마다 이 비밀번호를 물어봐요. ${HL_MIN}자 이상으로 정해 주세요.${tk?'<br>이 PC에 연결된 <b>GitHub 토큰</b>도 같이 넣어 주세요 (담당자 확인용).':''}</p>
-      <form id="fHL" data-mode="set" class="gwlf col">${tk?tok:''}${pw('hlNew','새 비밀번호','new-password')}${pw('hlNew2','새 비밀번호 한 번 더','new-password')}<button class="btn pri">정하고 들어가기</button></form>
+    ?`<h2>인사관리 비밀번호 정하기</h2><p>인사관리에 들어올 때마다 이 비밀번호를 물어봐요. <b>모든 PC에서 같은 비밀번호</b>를 써요. ${HL_MIN}자 이상으로 정해 주세요.${needTok?'<br>이 PC에 연결된 <b>GitHub 토큰</b>도 같이 넣어 주세요 (담당자 확인용).':''}</p>
+      <form id="fHL" data-mode="set" class="gwlf col">${needTok?tok:''}${pw('hlNew','새 비밀번호','new-password')}${pw('hlNew2','새 비밀번호 한 번 더','new-password')}<button class="btn pri">정하고 들어가기</button></form>
       <p class="gwln">비밀번호는 어디에도 저장되지 않아요. 따로 적어 두세요.</p>`
-    :tk?`<h2>비밀번호 다시 정하기</h2><p>이 PC에 연결된 <b>GitHub 토큰</b>을 넣으면 새 비밀번호를 정할 수 있어요.</p>
-      <form id="fHL" data-mode="reset" class="gwlf col">${tok}${pw('hlNew','새 비밀번호','new-password')}${pw('hlNew2','새 비밀번호 한 번 더','new-password')}<button class="btn pri">다시 정하고 들어가기</button></form>`
+    :tk?`<h2>비밀번호 다시 정하기</h2><p>${needTok?'담당자 <b>GitHub 토큰</b>을 넣으면 ':''}새 비밀번호를 정할 수 있어요. 새 비밀번호는 모든 PC에 적용돼요.${needTok?'<br>토큰이 없으면 GitHub에 로그인해서 새 토큰을 만들어 넣어도 돼요.':''}</p>
+      <form id="fHL" data-mode="reset" class="gwlf col">${needTok?tok:''}${pw('hlNew','새 비밀번호','new-password')}${pw('hlNew2','새 비밀번호 한 번 더','new-password')}<button class="btn pri">다시 정하고 들어가기</button></form>`
     :`<h2>비밀번호 다시 정하기</h2><p>이 PC엔 GitHub 연동이 없어서 담당자 확인을 할 수 없어요. 브라우저의 이 사이트 데이터를 지우면 처음부터 다시 정할 수 있지만, 이 PC에 있는 보드 자료도 함께 지워져요.</p>`;
   return `<div class="gwin"><div class="gwhd"><span class="gwlogo"><i class="gwmark">HR</i><b>HR 업무 보드</b></span><span class="gwdate">${+td.slice(5,7)}월 ${+td.slice(8)}일 ${dow(td)}요일</span></div>
     <div class="gwlk"><div class="gwlic">${ico}</div>${body}<p class="gwlerr" role="alert"></p>
@@ -6408,12 +6465,27 @@ function hlScreen(mode,td){
 async function hlSubmit(f){
   const m=f.dataset.mode,b=f.querySelector('button'),err=t=>{const e=$('#gw .gwlerr');if(e)e.textContent=t||''};
   const busy=on=>{if(!b.dataset.t)b.dataset.t=b.textContent;b.disabled=on;b.textContent=on?'확인 중…':b.dataset.t};
+  if(m==='conn'){ // 연결 안 된 PC: 담당자 토큰으로 비공개 저장소의 보드 자료를 받아 와요
+    const rp=(hlSite()||$('#hlRepo')?.value||'').trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,''),[owner,repo]=rp.split('/'),token=($('#hlTok')?.value||'').trim();
+    if(!owner||!repo){err('저장소를 사용자명/저장소이름으로 적어 주세요');$('#hlRepo')?.focus();return}
+    if(!token){err('GitHub 토큰을 넣어 주세요');$('#hlTok')?.focus();return}
+    const c={owner,repo,path:'board.json',token,branch:''};busy(true);
+    let rem;try{rem=await st.api.gh.check(c)}catch(e){busy(false);err('연결하지 못했어요: '+e.message);return}
+    if(!rem){busy(false);err('이 저장소에 인사보드 자료(board.json)가 없어요');return}
+    try{if(hlLocalHas())ACT.backup();await st.api.gh.connect(c,'remote',rem)}catch(e){busy(false);err('자료를 가져오지 못했어요: '+e.message);return}
+    busy(false);HL.proved=true;HL.pulled=true;try{addLog('인사관리 연결 (새 PC)')}catch(_){}gwShow('lock');return}
   if(m==='lock'){const p=$('#hlPw');if(!p.value)return;busy(true);const ok=await hlCheck(p.value);busy(false);
     if(ok){HL.open=true;hrEnter()}else{p.value='';p.focus();err('비밀번호가 맞지 않아요')}return}
-  const t=$('#hlTok'),nw=$('#hlNew').value,nw2=$('#hlNew2').value;
-  if(t&&t.value.trim()!==hlTok()){err('GitHub 토큰이 이 PC에 연결된 것과 달라요');t.focus();return}
+  if(!PREVIEW&&!hlConn()){gwShow('lock');return}
+  const t=$('#hlTok'),nw=$('#hlNew').value,nw2=$('#hlNew2').value,tv=t?t.value.trim():'';
+  if(t&&!tv){err('GitHub 토큰을 넣어 주세요');t.focus();return}
   if(nw.length<HL_MIN){err(`비밀번호는 ${HL_MIN}자 이상으로 정해 주세요`);return}
   if(nw!==nw2){err('두 비밀번호가 달라요');$('#hlNew2').value='';$('#hlNew2').focus();return}
+  if(t&&tv!==hlTok()){ // 새로 만든 토큰도 받아요: 이 저장소에 쓸 수 있는 토큰인지 GitHub에 물어보고, 맞으면 이 PC 토큰도 바꿔요
+    const cur=ghCfgAny();busy(true);
+    try{if(!cur)throw new Error('');await st.api.gh.check({...cur,token:tv})}
+    catch(e){busy(false);err(e.status?'GitHub 토큰이 맞지 않거나 이 저장소 권한이 없어요':'GitHub 토큰을 확인하지 못했어요 (인터넷 연결을 확인해 주세요)');t.focus();return}
+    busy(false);st.api.gh.setToken(tv)}
   busy(true);await hlMake(nw);busy(false);HL.open=true;
   try{addLog(m==='reset'?'인사관리 비밀번호 다시 정함':'인사관리 비밀번호 정함')}catch(_){}
   hrEnter();toast(m==='reset'?'새 비밀번호로 바꿨어요':'비밀번호를 정했어요');

@@ -1033,6 +1033,7 @@ body{color:var(--ink)}
 .scn span{font-size:13px;color:var(--mute);margin-right:6px}
 .scn small{font-size:12px;color:var(--mute)}
 .sc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.sc ul.sc2{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(168px,calc(50% - 6px)),1fr));gap:2px 8px;align-items:center}
 .sc li{display:flex;align-items:center;gap:6px;font-size:13px;padding:3px 4px;border-radius:8px;cursor:pointer;min-width:0}
 .sc li:hover{background:var(--field)}
 .sc li em{font-style:normal;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums;width:34px;flex:none}
@@ -1485,6 +1486,29 @@ button.oc-who:hover{background:#E5EAF4}
 .pvt tr.pvgrand td{background:#24394A;color:#fff;font-weight:800;border-bottom:1px solid #1B2B36}.pvt tr.pvgrand td.cur{background:#2C4558}.pvt tr.pvgrand .gp.neg{background:#5C2B31;color:#FFC2C2}.pvt tr.pvgrand .gp.pos{background:#1E5560;color:#BDF0F7}
 .pvt tr.pvgrand.big td{background:#14232E;font-size:15px}.pvt tr.pvgrand.big td.cur{background:#1B2F3E}
 .pvt tr.fit td b{font-weight:800}.pvt .fitd{font-size:11.5px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:999px}.pvt .fitd.over{background:#FDECEC;color:#C42626}.pvt .fitd.under{background:#E3F4F7;color:#0B7F92}
+/* 인원계획 가독성: 글자를 키우고, 자동 계산 숫자도 또렷하게 (직접 넣은 값은 굵게) */
+.pvtabrow .ptabs button{font-size:14.5px;height:36px;padding:0 16px}.pvtabrow .btn{font-size:14px}.pvedit-on{font-size:13.5px}
+.pvkc span{font-size:13.5px;color:#46555D}.pvkc small{font-size:13px;color:#56656D}.pvkc>b{font-size:28px}
+.pvsub2,.pvlg{font-size:13px;color:#56656D}.pvchc .card-h h2{font-size:17px}
+.pvch text{font-size:13px;fill:#56656D}.pvch text.ax{font-size:12.5px}.pvch text.yr{font-size:13.5px;fill:#2B3A42}.pvch text.v,.pvch text.tgl{font-size:13.5px}.pvch text.io{font-size:12.5px}.pvch text.estl{font-size:12px}
+.pvcard .recbar{gap:10px 12px}.pvcard .recbar>b{font-size:15px;color:var(--ink)}.pvcard .recbar>span{font-size:14.5px}.pvcard .recbar .fsel{height:40px;font-size:15px;padding:0 12px}.pvcard .recbar .btn.sm{height:38px;font-size:14px;padding:0 16px}
+.pvhelp{font-size:14px;color:#33424A;gap:6px 22px;margin:6px 0 14px}.pvt .gz{color:#7C8A91}.pvhelp i{width:12px;height:12px}.pvhelp .k2{background:#8C99A0}.pvmiss{font-size:13.5px}#pvTip{font-size:13.5px}
+.pvt{font-size:15px}.pvt th,.pvt td{height:40px}
+.pvt thead th{font-size:14.5px;padding:9px 4px}.pvt thead th small{font-size:12.5px;color:#56656D}.pvt thead th.cur.pvhd{font-size:15.5px}
+.pvt td.pvl{font-size:15px}.pvt td.pvl small{font-size:12.5px;color:#66747B}.pvt td.pvl.man{color:#66747B}.pvt td.pvg{font-size:14.5px}
+.pvt td .pin{height:32px;font-size:15px;font-weight:800;color:#0F1B21}
+.pvt td.auto .pin,.pvt td .pin::placeholder,.pvt td.auto .pin::placeholder{font-weight:500;color:#56656D}
+.pvt td.pvn .pin{font-size:13.5px;font-weight:500;color:#2B3A42}.pvt td.pvn .note{font-size:13px;color:#46555D}
+.pvt .gp{font-size:13.5px;padding:2px 9px}.pvt small.est{font-size:12px;color:#56656D}.pvt .estv{color:#46555D}
+.pvt tr.pvsec td{font-size:17px;padding:20px 8px 8px}.pvt tr.pvsec small{font-size:13px;color:#56656D}.pvt tr.pvsub td{color:#26353D}
+.rtab.plan,.rtab.mplan{font-size:14.5px}
+/* 월별 현황 (인원현황보고 양식) */
+.pvm{min-width:1080px}.pvm col.cg{width:92px}.pvm col.cl{width:126px}.pvm col.cx{width:54px}.pvm col.cn{width:150px}.pvm td[colspan="2"]{overflow:hidden;text-overflow:ellipsis}
+.pvm thead th.pmh{border-bottom:1px solid #D5DEE3;padding:6px 4px;font-size:13.5px;color:#46555D}.pvm thead th.fut{color:#A3AEB4;font-weight:600}
+.pvm td.fut{background:#FBFCFD}.pvm td.cur{background:#EEF4FD;font-weight:800}.pvm tr.pvsub td.cur{background:#E4EDFA}.pvm tr.pvtot td.cur{background:#DDEAF8}.pvm tr.pvgrand td.cur{background:#2C4558}.pvm tr.pvgrand td.fut{background:#24394A}.pvm tr.pvgrand.big td.fut{background:#14232E}
+.pvm td.pml{font-weight:700;color:#174E8C}.pvm tr.pvgrand td.pml{color:#BFDCFF}
+.pvm tr.pmio td{height:34px;font-size:14px;background:#FAFBFC}.pvm tr.pmio td.pvl{color:#46555D}.pmj{color:#0B7F92;font-weight:800}.pmq{color:#C42626;font-weight:800}
+.pmyr{font-size:17px!important;margin:0 2px}.pmasof{font-size:14px;color:#46555D;font-weight:600;margin-left:6px}.pvcard .recbar .icon-btn{font-size:20px}.pvcard .recbar .icon-btn:disabled{opacity:.3}
 .cblist{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}.cbi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font:inherit;cursor:pointer}.cbi:hover{border-color:#00A1B9;background:#F5FBFC}.cbi b{font-size:14px}.cbi span{font-size:12.5px;color:var(--mute)}
 @media(max-width:700px){.cdp dl{grid-template-columns:auto 1fr}.cdp dd.w{grid-column:auto}}
 /* 조직도(조직 구조) 색: 자동 조직도와 같은 민트 · 파랑 */
@@ -4152,7 +4176,7 @@ function vHrSum(){
   const D=R.map(r=>M.map(m=>r.get(m.ym)));
   const cell=(r,L,i)=>`<div class="sc ${i===1?'cur':''}">
      <div class="scn"><b>${L.length}</b><span>${r.u}</span><small>${r.sub(L)}</small></div>
-     ${L.length?`<ul>${L.slice(0,5).map(x=>{const t=r.tag(x);return `<li data-${r.attr}="${x.id}"><em>${md(x.date)}</em><b>${esc(x.name)}</b><small>${esc(x.team||'')}</small>${t?`<i class="${r.k==='iv'?RES_CLS[ivRes(x)]:''}">${esc(t)}</i>`:''}</li>`}).join('')}</ul>${L.length>5?`<div class="scm">외 ${L.length-5}${r.u}</div>`:''}`:'<div class="sce">없음</div>'}
+     ${L.length?`<ul class="sc2">${L.map(x=>{const t=r.tag(x);return `<li data-${r.attr}="${x.id}" title="${esc(`${md(x.date)} ${x.name||''} ${x.team||''}${t?' · '+t:''}`)}"><em>${md(x.date)}</em><b>${esc(x.name)}</b><small>${esc(x.team||'')}</small>${t?`<i class="${r.k==='iv'?RES_CLS[ivRes(x)]:''}">${esc(t)}</i>`:''}</li>`}).join('')}</ul>`:'<div class="sce">없음</div>'}
     </div>`;
   const net=M.map((m,i)=>D[1][i].length-D[2][i].length);
   return `<section class="card sum"><div class="sumg">
@@ -4771,7 +4795,8 @@ const planDoc=y=>st.plans.get('plan-'+y)||{depts:{}};
      + 합계 이름 = 사업본부, 사업본부   (그 사업본부들 다음에 합계 줄)
    지난 해: 연말 실적(actual · 비우면 명부 계산) / 올해: 경영목표(target) · 실적(actual · 비우면 현 인원) · 목표대비 / 다음 해부터: 계획(target) */
 const PLAN_TO=2030;
-const planYears=()=>{const cy=+today().slice(0,4);const F=+st.pvF||cy-3,T=+st.pvT||Math.max(PLAN_TO,cy+1);const a=[];for(let y=Math.min(F,T);y<=Math.max(F,T);y++)a.push(y);return a};
+// 기본 조회 기간은 올해 한 해 (기간을 바꾸면 이 창에서만 유지)
+const planYears=()=>{const cy=+today().slice(0,4);const F=+st.pvF||cy,T=+st.pvT||cy;const a=[];for(let y=Math.min(F,T);y<=Math.max(F,T);y++)a.push(y);return a};
 const pSum=a=>(a||[]).reduce((s,x)=>s+(+x||0),0);
 const pNum=v=>v===''||v==null||isNaN(+v)?null:+v;
 function planLayoutParse(txt){
@@ -4884,7 +4909,9 @@ function vPlanAll(){
   const sc=pvEok(pNum(planDoc(cy).salesC)),sp=pvEok(pNum(planDoc(cy-1).salesC));
   const KP=[['현재 인원',ca?ca.act:headAt('',today()),'명','현황표 총계'],[`${cy}년 경영목표`,ca?ca.tg:'–','명',ca?`목표대비 <b class="${ca.gap<0?'neg':ca.gap>0?'pos':''}">${ca.gap>0?'+':''}${ca.gap}명</b>`:''],
     [sc!=null?`${cy}년 매출 (추정)`:`${cy-1}년 매출 (연결)`,sc??sp??'–',sc??sp?'억':'',sc!=null&&sp?`전년(DART) 대비 ${sc>=sp?'+':''}${((sc/sp-1)*100).toFixed(1)}%`:sp!=null?'DART 공시 기준':'매출을 넣어 주세요'],
-    [sc!=null?'인당매출 (추정)':'인당매출 (연결)',(sc??sp)&&ca?((sc??sp)/(sc!=null?ca.act:(planAgg(rows,ci-1)?.v||ca.act))).toFixed(2):'–','억','연결 매출 ÷ 총계'],[`${last}년 계획`,lastV,'명',ca?`지금보다 ${lastV-ca.act>=0?'+':''}${lastV-ca.act}명`:'']];
+    [sc!=null?'인당매출 (추정)':'인당매출 (연결)',(sc??sp)&&ca?((sc??sp)/(sc!=null?ca.act:(planAgg(rows,ci-1)?.v||ca.act))).toFixed(2):'–','억','연결 매출 ÷ 총계'],
+    last>cy?[`${last}년 계획`,lastV,'명',ca?`지금보다 ${lastV-ca.act>=0?'+':''}${lastV-ca.act}명`:'']
+     :(()=>{const td=today(),A=staffAll(),j=A.filter(s=>(s.joinDate||'').startsWith(cy+'')&&s.joinDate<=td).length,l=A.filter(s=>(s._status||s.status)==='퇴사'&&(s.leaveDate||'').startsWith(cy+'')&&s.leaveDate<=td).length;return [`${cy}년 입사 · 퇴사`,`${j} · ${l}`,'명',`순증 <b class="${j-l<0?'neg':j-l>0?'pos':''}">${j-l>0?'+':''}${j-l}명</b> · 직원 명부`]})()];
   // ── 표
   const yrOpt=(id,v,a,b)=>`<select class="fsel" id="${id}" aria-label="${id==='pvF'?'시작 연도':'끝 연도'}">${Array.from({length:b-a+1},(_,i)=>a+i).map(y=>`<option ${y===v?'selected':''}>${y}</option>`).join('')}</select>`;
   const inp=(f,r,y,val,ph)=>`<input class="pin" type="number" min="0" data-plan="${f}" data-team="${esc(r.label)}" data-y="${y}" value="${val??''}" placeholder="${ph??''}" aria-label="${esc(r.label)} ${y}">`;
@@ -5029,22 +5056,127 @@ function planPrint(){
   c.querySelectorAll('input').forEach(i=>{const s=document.createElement('span');s.textContent=i.value!==''?i.value:i.placeholder;i.replaceWith(s)});
   c.querySelectorAll('[data-act]').forEach(x=>x.removeAttribute('data-act'));c.querySelectorAll('.pvf').forEach(x=>x.remove());
   const w=window.open('','_blank');if(!w){toast('팝업이 막혀 있어요. 팝업을 허용해 주세요');return}
-  const cy=+today().slice(0,4);
-  w.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${cy}년 인력 현황</title><style>
+  const cy=+today().slice(0,4),ttl=esc(t.dataset.title||`${cy}년 인력 현황`),pm=t.classList.contains('pvm'),unit=`(${t.dataset.sub?esc(t.dataset.sub)+' · ':''}단위 : 명${pm?'':', 매출 백만원'})`;
+  w.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${ttl}</title><style>
    @page{size:A4 landscape;margin:9mm}body{font-family:'Malgun Gothic',sans-serif;margin:0;color:#111;width:1040px}h1{text-align:center;font-size:19px;margin:0 0 2px}.u{text-align:right;font-size:10px;margin:0 0 4px}
    table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5px}th,td{border:1px solid #555;padding:2px 3px;text-align:center;height:17px;word-break:keep-all}
    thead th{background:#DCE9F2;font-weight:700}th small,td small{font-size:9px;font-weight:400}col.cg{width:9%}col.cl{width:11%}col.cn{width:15%}
    td.pvg{background:#fff}tr.pvsec td{background:#EEF3F6;font-weight:700;text-align:left}tr.pvsub td{background:#EAF2F8;font-weight:700}tr.pvtot td{background:#F7E8E8;color:#C00;font-weight:700}
    tr.pvgrand td{background:#DCE9F2;color:#C00;font-weight:700}tr.pvsales td{background:#FAFAFA}td.neg{color:#C00}td:last-child{font-size:9px;text-align:left}
-  </style></head><body><h1>${cy}년 인력 현황</h1><p class="u">(단위 : 명, 매출 백만원)</p>${c.outerHTML}<script>
+   table.pvm col.cg{width:8%}table.pvm col.cl{width:10%}table.pvm col.cm{width:4.2%}table.pvm col.cx{width:4.4%}table.pvm col.cn{width:auto}table.pvm td.fut{background:#F4F4F4}
+  </style></head><body><h1>${ttl}</h1><p class="u">${unit}</p>${c.outerHTML}<script>
    window.onload=()=>{const r=Math.min(1,700/(document.body.scrollHeight+10));if(r<1)document.body.style.zoom=r;setTimeout(()=>print(),200)};<\/script></body></html>`);
   w.document.close();
 }
 
+/* ---------------- 인원계획 · 월별 현황 (인원현황보고 양식) ----------------
+   달마다 월말 인원(이번 달은 오늘) · TO(= 인력 현황표의 경영목표) · 채용(검토 · 면접) · 입사예정 · 비고
+   지난 달: 조직도 기록이 있으면 그 달 부서로, 없으면 직원 명부(지금 부서)로 그 달 말일 재직자를 세요
+   면접 · 입사예정은 입퇴사 현황 기록으로 세고, 부서 이름이 옛 이름이면(기계팀 → 기계1~3팀) 그 묶음 소계에 넣어요 */
+const PM=[1,2,3,4,5,6,7,8,9,10,11,12];
+const pmNorm=t=>String(t||'').replace(/[\s\d·ㆍ.,()\-]/g,'');
+function planMonthData(y){
+  const td=today(),cy=+td.slice(0,4),cur=y===cy,cm=y<cy?12:cur?+td.slice(5,7):0;
+  const G=planGrid([y]),lay=G.lay,H=ogHist(),pd=planDoc(y).depts||{},ymOf=m=>`${y}-${pad(m)}`;
+  const src=PM.map(m=>m>cm?null:cur&&m===cm?'now':(H[ymOf(m)]?.m||[]).length?'rec':'est');
+  const recP=PM.map((m,i)=>src[i]==='rec'?H[ymOf(m)].m.map(a=>({id:a[0],name:a[1],team:a[2],rank:a[3]})):null);
+  const rows=G.rows.map(r=>{const p=pd[r.label]||{},c=r.cells[0]||{};
+    const lastV=c.man!=null?c.man:r.auto?(cur?c.cur:c.calc):null;
+    const P=PM.map((m,i)=>{const s=src[i];if(!s)return null;if(s==='rec')return recP[i].filter(x=>r.keys.some(k=>planKeyHit(x,k)));return r.auto?r.who.filter(x=>activeAt(x,s==='now'?td:ymEnd(ymOf(m)))):null});
+    const mon=PM.map((m,i)=>!src[i]?null:m===cm&&(src[i]==='now'||c.man!=null)?lastV:P[i]?P[i].length:null);
+    // 그 달 입사 · 퇴사 (이번 달은 오늘까지만)
+    const io=PM.map((m,i)=>{if(!src[i]||!r.auto)return null;const to=src[i]==='now'?td:ymEnd(ymOf(m)),inM=d=>!!d&&d.startsWith(ymOf(m))&&d<=to;
+      return {j:r.who.filter(x=>inM(x.joinDate)),l:r.who.filter(x=>(x._status||x.status)==='퇴사'&&inM(x.leaveDate))}});
+    return {si:r.si,gi:r.gi,label:r.label,keys:r.keys,auto:r.auto,man:c.man,P,mon,io,last:cm?mon[cm-1]??null:null,to:pNum(p.target),rev:pNum(p.rev),note:p.note||'',iv:[],ex:[]}});
+  const xtra=new Map(),none={iv:[],ex:[]};
+  if(cur){
+    const lim=ymd(new Date(pD(td).getTime()-60*864e5));
+    const ivL=cands().filter(c=>ivRes(c)==='진행 중'&&(!c.date||c.date>=lim)).map(c=>({name:c.name||'',team:c.team||'',date:c.date||''}));
+    const seen=new Set(),exL=[],addEx=(name,team,date)=>{const k=String(name||'').trim();if(!k||seen.has(k))return;seen.add(k);exL.push({name:k,team:team||'',date:date||''})};
+    staffAll().filter(s=>s.joinDate&&s.joinDate>td&&(s._status||s.status)!=='퇴사').forEach(s=>addEx(s.name,s.team,s.joinDate));
+    [...st.people.values()].filter(p=>p.type==='in'&&p.date&&p.date>td).forEach(p=>addEx(p.name,p.team,p.date));
+    cands().filter(c=>ivRes(c)==='합격'&&c.joinDate&&c.joinDate>td).forEach(c=>addEx(c.name,c.team,c.joinDate));
+    const place=(o,f)=>{let t=null;const hit=rows.filter(r=>r.keys.some(k=>planKeyHit(o,k)));
+      if(hit.length)t={r:hit[0]};
+      else{const n=pmNorm(o.team),fz=n?rows.filter(r=>pmNorm(r.label)===n||r.keys.some(k=>k[0]!=='@'&&pmNorm(k)===n)):[];
+        if(fz.length===1)t={r:fz[0]};
+        else if(fz.length){const S=new Set(fz.map(r=>r.si)),Gs=new Set(fz.map(r=>r.si+'|'+r.gi));t=Gs.size===1?{k:[...Gs][0]}:S.size===1?{k:[...S][0]+'|'}:null}
+        else if(n)lay.secs.forEach((s,si)=>{s.groups.forEach((g,gi)=>{if(!t&&g.name&&pmNorm(g.name)===n)t={k:si+'|'+gi}});if(!t&&s.name&&pmNorm(s.name)===n)t={k:si+'|'}})}
+      if(t&&t.r)t.r[f].push(o);else if(t){const x=xtra.get(t.k)||{iv:[],ex:[]};x[f].push(o);xtra.set(t.k,x)}else none[f].push(o)};
+    ivL.forEach(o=>place(o,'iv'));exL.forEach(o=>place(o,'ex'));
+  }
+  return {y,cy,cur,cm,td,lay,rows,src,xtra,none};
+}
+const pmExt=(D,si)=>[...D.xtra.keys()].filter(k=>k.split('|')[0]===String(si));
+// 여러 줄 합: TO는 인력 현황표 경영목표 합계와 같게(비운 줄은 지금 인원으로 셈) · ext는 그 묶음에 붙은 면접 · 입사예정
+function pmAgg(D,list,ext=[]){
+  const sum=a=>a.reduce((s,x)=>s+x,0);
+  const mon=PM.map((m,i)=>{const v=list.map(r=>r.mon[i]).filter(x=>x!=null);return v.length?sum(v):null});
+  const lv=list.map(r=>r.last).filter(x=>x!=null),last=lv.length?sum(lv):null;
+  const hasTo=list.some(r=>r.to!=null),to=hasTo?sum(list.map(r=>r.to??r.last??0)):null;
+  const rv=list.map(r=>r.rev).filter(x=>x!=null),X=ext.map(k=>D.xtra.get(k)).filter(Boolean);
+  return {mon,last,to,gap:hasTo&&last!=null?last-to:null,rev:rv.length?sum(rv):null,iv:[...list.flatMap(r=>r.iv),...X.flatMap(x=>x.iv)],ex:[...list.flatMap(r=>r.ex),...X.flatMap(x=>x.ex)]};
+}
+function vPlanMonth(){
+  const cy=+today().slice(0,4),y=Math.min(cy,+st.pmY||cy),D=planMonthData(y),{cur,td,lay,rows,src,none}=D,fold=st.pvFold||(st.pvFold=new Set());
+  const tipA=t=>t?` data-tip="${esc(t)}"`:'';
+  const mc=i=>!src[i]?'fut':src[i]==='now'?'cur':'';
+  const NC=2+12+2+(cur?3:0)+1;
+  const whenT=i=>`${y}년 ${i+1}월${src[i]==='now'?' · 오늘':' 말'}`,srcT=i=>src[i]==='est'?' (지금 부서 기준 추정)':src[i]==='rec'?' (조직도 기록)':'';
+  const nmL=L=>L.map(o=>`${o.name}${o.team?' '+o.team:''}${o.date?' '+md(o.date):''}`).join('\n');
+  const rowTip=(r,i)=>{if(r.mon[i]==null)return '';const P=r.P[i],io=r.io[i];
+    return `${r.label} · ${whenT(i)} ${r.mon[i]}명${srcT(i)}${P&&P.length!==r.mon[i]?` · 직접 넣은 값 (명부로는 ${P.length}명)`:''}${P&&P.length?'\n'+pvNames(P):''}${io&&io.j.length?'\n입사: '+io.j.map(s=>s.name).join(', '):''}${io&&io.l.length?'\n퇴사: '+io.l.map(s=>s.name).join(', '):''}`};
+  const sumTip=(name,list,A,i)=>A.mon[i]==null?'':`${name} · ${whenT(i)} ${A.mon[i]}명${srcT(i)}\n`+list.filter(r=>r.mon[i]!=null).map(r=>`${r.label} ${r.mon[i]}명`).join('\n');
+  const inp=(f,r,val,ph)=>`<input class="pin${f==='note'?' wide':''}" ${f==='note'?'':'type="number" min="0"'} data-plan="${f}" data-team="${esc(r.label)}" data-y="${y}" value="${esc(val??'')}" placeholder="${ph??''}" aria-label="${esc(r.label)} ${f==='target'?'TO':f==='rev'?'채용 검토':'비고'}">`;
+  const gapTd=g=>`<td class="n gap c3">${g==null?'':g===0?'<span class="gz">0</span>':`<span class="gp ${g<0?'neg':'pos'}">${g>0?'+':''}${g}</span>`}</td>`;
+  const listTd=(L,lab,u)=>`<td class="n pml"${tipA(L.length?`${lab} ${L.length}${u}\n${nmL(L)}`:'')}>${L.length||''}</td>`;
+  const cells=(A,r,tips)=>PM.map((m,i)=>`<td class="n ${mc(i)}"${tipA(tips(i))}>${A.mon[i]??''}</td>`).join('')
+    +(r?`<td class="n c1 ${r.to==null?'auto':''}">${inp('target',r,r.to,r.to==null?(r.last??''):'')}</td>`:`<td class="n c1">${A.to??''}</td>`)+gapTd(A.gap)
+    +(cur?(r?`<td class="n ${r.rev==null?'auto':''}">${inp('rev',r,r.rev,'')}</td>`:`<td class="n">${A.rev??''}</td>`)+listTd(A.iv,'면접 진행','건')+listTd(A.ex,'입사예정','명'):'')
+    +(r?`<td class="pvn">${inp('note',r,r.note,'')}</td>`:'<td></td>');
+  let body='';
+  lay.secs.forEach((sec,si)=>{const SR=rows.filter(r=>r.si===si),key='s'+si+sec.name,f=fold.has(key);
+    if(SR.length===1){const r=SR[0];body+=`<tr class="pvtot solo"><td colspan="2" title="${esc(sec.name||r.label)}">${esc(sec.name||r.label)}</td>${cells(pmAgg(D,[r],pmExt(D,si)),r,i=>rowTip(r,i))}</tr>`}
+    else{
+      if(sec.name)body+=`<tr class="pvsec" data-act="pvFold" data-v="${esc(key)}"><td colspan="${NC}"><span class="pvf">${f?'▸':'▾'}</span>${esc(sec.name)}<small>${SR.length}개 부서</small></td></tr>`;
+      if(!f)sec.groups.forEach((g,gi)=>{const GR=SR.filter(r=>r.gi===gi),span=g.name&&!(GR.length===1&&GR[0].label===g.name);
+        GR.forEach((r,k)=>{body+=`<tr class="pvr">${span?(k===0?`<td class="pvg" rowspan="${GR.length}">${esc(g.name)}</td>`:''):''}<td ${span?'':'colspan="2"'} class="pvl ${r.auto?'':'man'} ${span?'':'wide'}">${esc(r.label).replace(/\s*\(지금 없음\)$/,' <small>지금 없음</small>')}</td>${cells(pmAgg(D,[r]),r,i=>rowTip(r,i))}</tr>`});
+        if(g.name){const A=pmAgg(D,GR,[si+'|'+gi]);body+=`<tr class="pvsub"><td colspan="2" title="${esc(g.name)} 소계">${esc(g.name)} 소계</td>${cells(A,null,i=>sumTip(g.name+' 소계',GR,A,i))}</tr>`}});
+      const A=pmAgg(D,SR,pmExt(D,si));body+=`<tr class="pvtot"><td colspan="2" title="${esc(sec.name||'')} 합계">${esc(sec.name||'')} 합계</td>${cells(A,null,i=>sumTip((sec.name||'')+' 합계',SR,A,i))}</tr>`}
+    lay.sums.filter(x=>{const ix=x.secs.map(n=>lay.secs.findIndex(s=>s.name===n)).filter(i=>i>=0);return ix.length&&Math.max(...ix)===si}).forEach(x=>{const ix=x.secs.map(n=>lay.secs.findIndex(s=>s.name===n)),L=rows.filter(r=>ix.includes(r.si)),A=pmAgg(D,L,ix.flatMap(i=>pmExt(D,i)));body+=`<tr class="pvgrand"><td colspan="2" title="${esc(x.label)}">${esc(x.label)}</td>${cells(A,null,i=>sumTip(x.label,L,A,i))}</tr>`});
+  });
+  if(lay.secs.length>1){const A=pmAgg(D,rows,[...D.xtra.keys()]);A.iv.push(...none.iv);A.ex.push(...none.ex);body+=`<tr class="pvgrand big"><td colspan="2">총 계</td>${cells(A,null,i=>sumTip('총계',rows,A,i))}</tr>`}
+  // 맨 아래: 달마다 입사 · 퇴사 (표에 있는 줄의 사람)
+  const allIo=PM.map((m,i)=>{if(!src[i])return null;const j=new Set(),l=new Set();rows.forEach(r=>{const o=r.io[i];if(o){o.j.forEach(s=>j.add(s));o.l.forEach(s=>l.add(s))}});return {j:[...j],l:[...l]}});
+  const ioRow=(lab,k)=>`<tr class="pvr pmio"><td colspan="2" class="pvl wide">${lab}</td>${PM.map((m,i)=>{const o=allIo[i],L=o?o[k]:[];return `<td class="n ${mc(i)}"${tipA(L.length?`${y}년 ${m}월 ${lab} ${L.length}명\n${L.map(s=>s.name+' '+teamOf(s)).join('\n')}`:'')}>${o?(L.length?`<span class="${k==='j'?'pmj':'pmq'}">${k==='j'?'+':'−'}${L.length}</span>`:'<span class="gz">0</span>'):''}</td>`}).join('')}<td colspan="${NC-14}"></td></tr>`;
+  const nn=[none.iv.length?`면접 ${none.iv.length}건`:'',none.ex.length?`입사예정 ${none.ex.length}명`:''].filter(Boolean).join(' · ');
+  const noneNote=nn?`<p class="pvmiss">⚠ 표에서 부서를 찾지 못한 ${nn} (${esc([...new Set([...none.iv,...none.ex].map(o=>o.team||'부서 없음'))].join(', '))}) — 총계에만 들어가요. 그 기록의 부서를 지금 부서 이름으로 고치면 그 줄에 들어가요.</p>`:'';
+  const asof=cur?`${td.slice(2,4)}.${td.slice(5,7)}.${td.slice(8,10)} 기준`:`${String(y).slice(2)}.12.31 기준`;
+  return `<section class="card rec pvcard"><div class="recbar"><button class="icon-btn" data-act="pmY" data-v="-1" aria-label="이전 해">‹</button><b class="yr pmyr">${y}년 월별 인력 현황</b><button class="icon-btn" data-act="pmY" data-v="1" aria-label="다음 해" ${y>=cy?'disabled':''}>›</button><span class="pmasof">${asof} · 단위 명</span>
+     <span class="sp" style="flex:1"></span><button class="btn sm" data-act="pvCsv">CSV</button><button class="btn sm pri" data-act="pvPrint">인쇄 · PDF</button></div>
+    <p class="pvhelp"><span>월말 인원: 그 달 말일 재직자 · 이번 달은 오늘 기준</span><span>조직도 기록이 있는 달은 그 달 부서로, 없는 달은 지금 부서로 셌어요</span><span>TO = 인력 현황표의 경영목표</span>${cur?'<span>면접 · 입사예정: 입퇴사 현황 기록</span>':''}<span>${st.pvEdit?'TO · 검토 · 비고 칸을 고치면 바로 저장돼요':'TO · 검토 · 비고를 고치려면 위 <b>✎ 수정</b>'}</span></p>
+    ${noneNote}
+    <div class="rtw"><table class="pvt pvm" data-title="${y}년 인력 현황" data-sub="${esc(asof)}"><colgroup><col class="cg"><col class="cl">${PM.map(()=>'<col class="cm">').join('')}<col class="cx"><col class="cx">${cur?'<col class="cx"><col class="cx"><col class="cx">':''}<col class="cn"></colgroup>
+     <thead><tr><th colspan="2" rowspan="2" class="lh">구분</th><th colspan="12" class="pmh">월말 인원</th><th rowspan="2" class="c1">TO</th><th rowspan="2" class="c3">TO<br>대비</th>${cur?'<th colspan="2" class="pmh">채용</th><th rowspan="2">입사<br>예정</th>':''}<th rowspan="2" class="lh">비고</th></tr>
+     <tr>${PM.map((m,i)=>`<th class="${mc(i)}">${m}월${src[i]==='now'?'<small>현재</small>':src[i]==='rec'?'<small>기록</small>':''}</th>`).join('')}${cur?'<th>검토</th><th>면접</th>':''}</tr></thead>
+     <tbody>${body?body+ioRow('입사','j')+ioRow('퇴사','l'):`<tr><td colspan="${NC}"><div class="empty">표 구조가 비어 있어요.</div></td></tr>`}</tbody></table></div></section>`;
+}
+function planMonthCsv(){
+  const cy=+today().slice(0,4),y=Math.min(cy,+st.pmY||cy),D=planMonthData(y),{cur,lay,rows}=D,q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const head=['사업본부','그룹','구분',...PM.map(m=>m+'월'),'TO','TO 대비',...(cur?['채용 검토','면접','입사예정']:[]),'비고'];
+  const vals=(A,note)=>[...A.mon,A.to,A.gap,...(cur?[A.rev,A.iv.length||'',A.ex.length||'']:[]),note||''];
+  const out=[head.map(q).join(',')],line=(a,b,c,A,n)=>out.push([a,b,c,...vals(A,n)].map(q).join(','));
+  lay.secs.forEach((s,si)=>{const SR=rows.filter(r=>r.si===si);s.groups.forEach((g,gi)=>{const GR=SR.filter(r=>r.gi===gi);GR.forEach(r=>line(s.name,g.name,r.label,pmAgg(D,[r]),r.note));if(g.name)line(s.name,g.name,g.name+' 소계',pmAgg(D,GR,[si+'|'+gi]))});
+    if(SR.length>1)line(s.name,'',s.name+' 합계',pmAgg(D,SR,pmExt(D,si)))});
+  lay.sums.forEach(x=>{const ix=x.secs.map(n=>lay.secs.findIndex(s=>s.name===n));line('','',x.label,pmAgg(D,rows.filter(r=>ix.includes(r.si)),ix.flatMap(i=>pmExt(D,i))))});
+  const T=pmAgg(D,rows,[...D.xtra.keys()]);T.iv.push(...D.none.iv);T.ex.push(...D.none.ex);line('','','총계',T);
+  cardDl(`월별인력현황_${y}.csv`,new Blob(['﻿'+out.join('\r\n')],{type:'text/csv'}));
+}
+
 function vPlan(){
   const tab=st.pvTab||'all',y=st.py||+today().slice(0,4);
-  const body=tab==='year'?vPlanYear():vPlanAll(),ro=h=>st.pvEdit?h:h.replace(/<input class="pin/g,'<input readonly tabindex="-1" class="pin');
-  return `<div class="pvtabrow"><div class="segs ptabs">${[['all','인력 현황표'],['year',`연간 상세 (${y}년 · 월별)`]].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="pvTab" data-v="${k}">${l}</button>`).join('')}</div><span class="sp" style="flex:1"></span>${st.pvEdit?'<span class="pvedit-on">수정 중 · 칸을 고치면 바로 저장돼요</span>':''}<button class="btn ${st.pvEdit?'pri':''}" data-act="pvEdit">${st.pvEdit?'✓ 수정 완료':'✎ 수정'}</button></div><div class="${st.pvEdit?'pved':'pvro'}">${ro(body)}</div>`;
+  const body=tab==='year'?vPlanYear():tab==='month'?vPlanMonth():vPlanAll(),ro=h=>st.pvEdit?h:h.replace(/<input class="pin/g,'<input readonly tabindex="-1" class="pin');
+  return `<div class="pvtabrow"><div class="segs ptabs">${[['all','인력 현황표'],['month','월별 현황'],['year',`연간 계획 (${y}년)`]].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="pvTab" data-v="${k}">${l}</button>`).join('')}</div><span class="sp" style="flex:1"></span>${st.pvEdit?'<span class="pvedit-on">수정 중 · 칸을 고치면 바로 저장돼요</span>':''}<button class="btn ${st.pvEdit?'pri':''}" data-act="pvEdit">${st.pvEdit?'✓ 수정 완료':'✎ 수정'}</button></div><div class="${st.pvEdit?'pved':'pvro'}">${ro(body)}</div>`;
 }
 function vPlanYear(){
   const y=st.py||+today().slice(0,4),pd=planDoc(y),td=today(),jan=`${y}-01-01`,dec=`${y}-12-31`,now=td<dec?td:dec;
@@ -5086,7 +5218,7 @@ async function savePlanCell(el){
   if(/^mix\./.test(el.dataset.plan)){const k=el.dataset.plan.slice(4),v=el.value.replace(/[,\s]/g,'');if(v!==''&&isNaN(+v)){toast('숫자만 넣어 주세요');return}const m={...(planDoc(+el.dataset.y).mix||{}),[k]:v===''?null:+v};await st.api.put('plans','plan-'+el.dataset.y,{mix:m,updatedAt:nowISO()});return}
   if(/^sales/.test(el.dataset.plan)){const v=el.value.replace(/[,\s]/g,'');if(v!==''&&isNaN(+v)){toast('숫자만 넣어 주세요');return}await st.api.put('plans','plan-'+el.dataset.y,{[el.dataset.plan]:v===''?null:+v,updatedAt:nowISO()});return}
   const y=+el.dataset.y,t=el.dataset.team,f=el.dataset.plan,doc=structuredClone(planDoc(y));doc.depts=doc.depts||{};const p=doc.depts[t]=doc.depts[t]||{};
-  if(f==='hire'||f==='leave'){const a=p[f]||Array(12).fill(0);a[+el.dataset.m-1]=+el.value||0;p[f]=a}else if(f==='target'||f==='actual')p[f]=el.value===''?null:+el.value;else p[f]=el.value;
+  if(f==='hire'||f==='leave'){const a=p[f]||Array(12).fill(0);a[+el.dataset.m-1]=+el.value||0;p[f]=a}else if(f==='target'||f==='actual'||f==='rev')p[f]=el.value===''?null:+el.value;else p[f]=el.value;
   await st.api.put('plans','plan-'+y,{depts:doc.depts,updatedAt:nowISO()});
 }
 function vStaffStat(){
@@ -6483,7 +6615,8 @@ const ACT={
   pvTab:a=>{st.pvTab=a.dataset.v;render()},pvYear:a=>{st.py=+a.dataset.v;st.pvTab='year';render()},pvFold:a=>{const f=st.pvFold||(st.pvFold=new Set());const k=a.dataset.v;f.has(k)?f.delete(k):f.add(k);render()},
   pvPaste:()=>openPlanPaste(),pvPrint:()=>planPrint(),pvEdit:()=>{st.pvEdit=!st.pvEdit;render()},pvLayout:()=>openPlanLayout(),
   pvLaySave:async()=>{const v=$('#pvLay').value.trim();const L=planLayoutParse(v);if(!L.secs.length){toast('행이 하나도 없어요');return}await st.api.put('settings','main',{planLayout:v});addLog('인력 현황표 구조 저장');closeLayer();toast('표 구조를 저장했어요')},
-  pvLayReset:()=>openConfirm('저장한 표 구조를 지우고 조직 구조로 만든 기본 표로 돌릴까요? 입력한 숫자는 그대로 남아요.',async()=>{await st.api.put('settings','main',{planLayout:null});toast('기본 구조로 돌렸어요')}),pvPasteGo:()=>planPasteGo(),pvCsv:()=>planCsv(),
+  pvLayReset:()=>openConfirm('저장한 표 구조를 지우고 조직 구조로 만든 기본 표로 돌릴까요? 입력한 숫자는 그대로 남아요.',async()=>{await st.api.put('settings','main',{planLayout:null});toast('기본 구조로 돌렸어요')}),pvPasteGo:()=>planPasteGo(),pvCsv:()=>st.pvTab==='month'?planMonthCsv():planCsv(),
+  pmY:a=>{const cy=+today().slice(0,4);st.pmY=Math.min(cy,(+st.pmY||cy)+(+a.dataset.v||0));render()},
   pteam:a=>{st.pteam=a.dataset.v;render()},
   newReq:()=>openReq(null),
   saveReq:()=>saveReqForm(),

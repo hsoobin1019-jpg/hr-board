@@ -1468,7 +1468,7 @@ button.oc-who:hover{background:#E5EAF4}
 .pvt thead th.cur{background:#EEF4FD;color:#174E8C}.pvt thead th.cur.pvhd{border-bottom:1px solid #C9DAF3;font-size:14px}.pvt thead th.cur.pvhd small{display:inline;margin-left:4px}.pvt thead th.fut{color:#0B6F80}
 .pvt td.cur{background:#F5F9FE}.pvt td.fut{background:#FAFCFD}.pvt .c1{border-left:2px solid #C9DAF3}.pvt .c3{border-right:2px solid #C9DAF3}
 .pvt td.pvg{background:#FAFBFC;font-weight:700;color:var(--ink);border-right:1px solid #EDF1F3;font-size:13.5px}
-.pvt td.pvl{text-align:left;padding-left:12px;font-weight:600;color:var(--ink)}.pvt td.pvl.wide{padding-left:12px}.pvt td.n,.pvt td.pvn{white-space:nowrap}.pvt td.pvn{overflow:hidden;text-overflow:ellipsis}.pvt .estv{color:#5B6B75}.pvt td.pvl small{font-weight:500;color:var(--mute);font-size:11.5px;margin-left:4px}.pvt td.pvl.man{color:#8A969D}
+.pvt td.pvl{text-align:left;padding-left:12px;font-weight:600;color:var(--ink)}.pvt td.pvl,.pvt td.pvg,.pvt tr.pvsub td:first-child,.pvt tr.pvtot td:first-child,.pvt tr.pvgrand td:first-child{white-space:nowrap}.pvt td.pvl.wide{padding-left:12px}.pvt td.n,.pvt td.pvn{white-space:nowrap}.pvt td.pvn{overflow:hidden;text-overflow:ellipsis}.pvt .estv{color:#5B6B75}.pvt td.pvl small{font-weight:500;color:var(--mute);font-size:11.5px;margin-left:4px}.pvt td.pvl.man{color:#8A969D}
 .pvt td .pin{width:100%;height:28px;text-align:center;border:1px solid transparent;border-radius:6px;background:transparent;font:inherit;font-weight:700;color:var(--ink);padding:0 2px;box-shadow:none}
 .pvt td.auto .pin{font-weight:500}.pvt td.auto .pin::placeholder{font-style:normal;color:#A3AEB4}.pvt td .pin::placeholder{color:#A3AEB4;font-style:normal;font-weight:500;opacity:1}
 .pvt td .pin:hover{border-color:#C9DAE3;background:#fff}.pvt td .pin:focus{border-color:#1F6FD1;background:#fff;outline:0;box-shadow:0 0 0 3px rgba(31,111,209,.12)}
@@ -1571,6 +1571,36 @@ button.oc-who:hover{background:#E5EAF4}
 .orgc .og-mc b{font-size:14.5px}.orgc .og-mc small{font-size:12px}
 .orgc .ot-ms{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.kcd.ed{cursor:pointer;border-radius:6px;padding:1px 4px}.kcd.ed:hover{background:#EEF4F7;color:var(--ink)}.kcd.ed.empty{visibility:hidden;color:#A3AEB4;font-style:normal}.ckl:hover .kcd.ed.empty,.kci:hover .kcd.ed.empty{visibility:visible}.ckdin{height:26px;font:inherit;font-size:12px;border:1px solid #BFE6EC;border-radius:6px;padding:0 4px}
 .oc-left{margin-top:14px;align-self:flex-start}textarea.mono{font-family:Consolas,'D2Coding',monospace;font-size:12.5px;line-height:1.5}
+/* 조직도 기록 (달마다) */
+.ogbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:10px 12px;margin:0 0 14px;background:#F6F9FA;border:1px solid #E4ECEF;border-radius:14px}
+.ogbl{font-size:13px;color:var(--ink2)}.ogy{display:flex;align-items:center;gap:2px}.ogy b{font-size:14px;min-width:58px;text-align:center}.ogy .icon-btn{width:28px;height:28px;font-size:18px}.ogy .icon-btn:disabled{opacity:.3}
+.ogms{display:flex;flex-wrap:wrap;gap:4px}
+.ogm{position:relative;height:30px;min-width:46px;padding:0 8px;border:1px solid #DCE5E9;border-radius:9px;background:#fff;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+.ogm:hover:not(:disabled){border-color:#7FCBD8}.ogm:disabled{opacity:.35;cursor:default}.ogm.now{border-color:#7FCBD8;color:#0A4E5C}
+.ogm.rec::after{content:'';position:absolute;top:4px;right:5px;width:5px;height:5px;border-radius:50%;background:#00A1B9}
+.ogm.on{background:#0A4E5C;border-color:#0A4E5C;color:#fff}.ogm.on.rec::after{background:#8FE6F2}
+.oglg{font-size:12px;color:var(--mute);display:inline-flex;align-items:center;gap:5px}.oglg i{width:6px;height:6px;border-radius:50%;background:#00A1B9}
+.og-mc.pst{cursor:default}
+.ogimf{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 6px;font-size:14px}.ogimf .fsel{height:38px}.ogadd{display:inline-flex;align-items:center;gap:6px;margin-left:12px;font-size:13.5px;cursor:pointer}.ogadd .note{font-size:12px}
+.ogprev{margin:6px 0 8px;line-height:1.6}.ogprev .neg{color:#C42626}
+/* 부서 편집 */
+.modal.oed{width:min(1040px,calc(100vw - 32px))}
+.oedren{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px;background:#F6F9FA;border:1px solid #E4ECEF;border-radius:12px;margin:12px 0 8px}.oedren .inp{height:36px;width:170px;border-radius:9px}.oedren .fsel{height:36px}
+.oedrl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;margin:0 0 8px;color:#0A4E5C}
+.oedu{border:1px solid #E1E8EB;border-radius:14px;padding:10px 12px;margin:10px 0;background:#fff}.oedu.oedtp{background:#FBFCFD}
+.oedg{border-left:3px solid #CDEAF0;margin:8px 0 8px 4px;padding:2px 0 4px 12px}
+.oedit{border:1px solid #EDF1F3;border-radius:10px;padding:6px 8px;margin:6px 0;background:#FCFDFD}
+.oedr{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:3px 0}.oedr.head .inp{font-weight:700}
+.oedr label{font-size:12px;color:var(--mute);white-space:nowrap}
+.oedr .inp{height:34px;border-radius:9px;padding:0 10px;font-size:13px;flex:1 1 140px;min-width:80px;width:auto}
+.oedr.sub{padding-left:62px}.oedr .note{font-size:12px}
+.oedk{font-size:11.5px;font-weight:700;color:#0B7F92;background:#E8F6F8;border-radius:6px;padding:3px 6px;min-width:54px;text-align:center;flex:none}.oedk.un{color:#fff;background:#0A4E5C}.oedk.gp{color:#1F6FD1;background:#EEF4FD}.oedk.pp{color:#6B4FA8;background:#F2EEFA}
+.oedops{display:flex;align-items:center;gap:2px;margin-left:auto;flex:none}.oedops .icon-btn{width:28px;height:28px}.oedops .icon-btn:disabled{opacity:.25}
+.oeddel.arm{background:#C42626;color:#fff;border-color:#C42626}
+.oedh{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12px;color:var(--ink2);padding-left:62px;margin:2px 0}.oedh .z{color:var(--mute)}.oedh .x{color:#C42626}
+.oedmv{height:32px;max-width:190px;flex:none}.oedr .tc{flex:none}
+.oedadd{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.oedwarn{color:#C42626;font-size:13.5px;margin:10px 0;padding:10px 12px;background:#FFF4F4;border-radius:10px}
 .og-div{margin-top:18px}.og-div:first-of-type{margin-top:6px}
 .og-dh{display:flex;align-items:baseline;gap:8px;margin:0 2px 10px;padding-left:10px;border-left:4px solid #00A1B9}.og-dh b{font-size:17px}.og-dh .tc{font-weight:700;color:#008197}
 .og-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
@@ -2620,6 +2650,7 @@ function renderNow(){
   $$('[data-fs]').forEach(s=>s.value=st.filt[s.dataset.fs]??'');
   renderBulk();
   if(keepFocus&&keepFocus!=='q'){const el=document.getElementById(keepFocus);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
+  ogAutoSoon(); // 이번 달 조직도 기록
 }
 
 /* ---------------- 홈 ---------------- */
@@ -3481,6 +3512,7 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('change',e=>{
   const T=e.target;
+  if(T.matches('[data-oed][data-k="_move"]')){oedMove(T);return}
   if(T.matches('[data-fs]')){st.filt[T.dataset.fs]=T.value;st.sel.clear();render();return}
   if(T.id==='fFrom'||T.id==='fTo'){st.filt[T.id==='fFrom'?'from':'to']=T.value;render();return}
   if(T.matches('[data-team-name],[data-team-color]')){const e2=T.dataset.teamName||T.dataset.teamColor;const cur=(S().team||{})[e2]||{name:nm(e2),color:col(e2)};const nv={...cur,[T.dataset.teamName?'name':'color']:T.value.trim()||cur.name};st.api.put('settings','main',{team:{...(S().team||{}),[e2]:nv}}).then(()=>toast('저장했어요'));return}
@@ -3509,6 +3541,8 @@ document.addEventListener('input',e=>{
   if(e.target.id==='qa')qaPreview();
   if(e.target.id==='sQ'){st.sq=e.target.value;clearTimeout(st.qt);st.qt=setTimeout(render,200)}
   if(e.target.id==='ssTxt'){clearTimeout(st.sst);st.sst=setTimeout(ssPreview,150)}
+  if(e.target.id==='ogTxt'){clearTimeout(st.sst);st.sst=setTimeout(ogPreview,150)}
+  if(e.target.dataset?.oed&&e.target.dataset.k!=='_move')oedInput(e.target);
   if(e.target.id==='eduQ'){st.eduQ=e.target.value;clearTimeout(st.qt);st.qt=setTimeout(render,200)}
   if(e.target.id==='schQ'){st.schQ=e.target.value;clearTimeout(st.qt);st.qt=setTimeout(render,200)}
   if(e.target.id==='trnQ'){st.trnQ=e.target.value;clearTimeout(st.qt);st.qt=setTimeout(render,200)}
@@ -4398,9 +4432,16 @@ function vOrg(){
   const on=staffOn();
   if(!on.length)return '<section class="card"><div class="empty">직원 명부에 재직자가 없어요.</div></section>';
   const rk=s=>{const i=RANKS.indexOf(s.rank);return i<0?-1:i};
+  const cfg=S().orgTree,ym=st.ogYm&&st.ogYm<ymNow()?st.ogYm:null;
+  // 지난 달: 그 달 기록(없으면 명부로 추정)
+  if(ym){const V=ogView(ym),H=V.snap,teams=[...new Set(V.on.map(teamOf))];
+    const src=!H?'기록이 없어 직원 명부로 추정했어요 (그 달 말일 재직자 · 부서는 지금 부서)':H.src==='import'?`사원신상${H.base?' '+ymdS(H.base)+' 기준':''}에서 넣은 기록`:H.src==='git'?'GitHub 저장 기록에서 채운 기록':`그 달에 자동으로 남긴 기록 (${ymdS((H.at||'').slice(0,10))})`;
+    const shape=V.borrowed&&V.tree?` · 칸 모양은 ${V.treeFrom?ymTxt(V.treeFrom)+' 기록':'지금 조직도'}을 빌려 썼어요`:'';
+    return `<section class="card ogc">${ogBar(ym)}<div class="og-top"><b>${ymTxt(ym)} 조직도 · ${V.on.length}명</b><span class="note">${teams.length}개 부서 · ${esc(src)}${shape}</span><span style="flex:1"></span>${H?`<button class="btn sm" data-act="oedOpen" data-v="${ym}">이 달 부서 고치기</button><button class="btn sm" data-act="ogDel" data-v="${ym}">기록 지우기</button>`:`<button class="btn sm pri" data-act="ogImport" data-v="${ym}">사원신상으로 이 달 기록 넣기</button>`}</div>
+     ${V.tree?orgChart(V.tree,V.on,rk,{past:true,hideEmpty:V.borrowed}):'<div class="empty">조직 구조가 없어요.</div>'}</section>`}
   const teams=[...new Set(on.map(teamOf))];
-  const cfg=S().orgTree,edBtn=`${!cfg&&(S().orgTreePrev||ghCfgAny())?'<button class="btn sm pri" data-act="orgRestore">이전 조직 구조 되살리기</button>':''}<button class="btn sm" data-act="orgEdit">조직 구조 ${cfg?'편집':'설정'}</button>`;
-  return `<section class="card ogc"><div class="og-top"><b>전체 ${on.length}명</b><span class="note">${teams.length}개 부서 · 부서를 누르면 팀원이 펼쳐져요</span><span style="flex:1"></span>${edBtn}</div>
+  const edBtn=`${!cfg&&(S().orgTreePrev||ghCfgAny())?'<button class="btn sm pri" data-act="orgRestore">이전 조직 구조 되살리기</button>':''}${cfg?'<button class="btn sm pri" data-act="oedOpen">부서 편집</button>':''}<button class="btn sm" data-act="orgEdit">${cfg?'고급 편집':'조직 구조 설정'}</button>`;
+  return `<section class="card ogc">${cfg?ogBar(null):''}<div class="og-top"><b>전체 ${on.length}명</b><span class="note">${teams.length}개 부서 · 부서를 누르면 팀원이 펼쳐져요${cfg?' · 이번 달 조직도는 자동으로 기록돼요':''}</span><span style="flex:1"></span>${edBtn}</div>
    ${cfg?orgChart(cfg,on,rk):'<div class="empty">조직 구조가 아직 없어요. 위 \'이전 조직 구조 되살리기\'를 누르거나, \'조직 구조 설정\'에 조직 구조 파일 내용을 붙여넣어 주세요.</div>'}</section>`;
 }
 /* 조직도(설정형): 조직 구조는 비공개 자료(settings.main.orgTree)에만 저장 — 사이트 파일에는 회사 구조를 넣지 않아요
@@ -4409,13 +4450,15 @@ function vOrg(){
    부서 묶음(items): '부서명' 또는 {label, teams:[명부 부서]} 또는 사람으로 묶기 {label, lead:'이름', people:['이름','이름|직급'], subs:[{label, people}]}
    명부에 없는 사람은 '이름|직급'으로 적으면 이름만 보여요 */
 const ocName=x=>String(x||'').split('|')[0].trim();
-function orgChart(cfg,on,rk){
+function orgChart(cfg,on,rk,opt={}){
+  // opt.past: 지난 달 기록(명부에 있는 사람만 눌러서 열 수 있어요) · opt.hideEmpty: 사람 없는 칸 숨김(빌려 쓴 칸 모양)
   const byTeam=ts=>on.filter(s=>(ts||[]).includes(teamOf(s)));
   const top1=ts=>byTeam(ts).sort((a,b)=>rk(b)-rk(a)||(b.leader?1:0)-(a.leader?1:0))[0];
-  const placed=new Set(),used=new Set();const mark=ts=>(ts||[]).forEach(t=>used.add(t));const put=L=>L.forEach(s=>placed.add(s.id));
+  const placed=new Set(),used=new Set();const mark=ts=>(ts||[]).forEach(t=>used.add(t));const put=L=>L.forEach(s=>placed.add(s._k||s.id));
   const findP=n=>on.find(s=>s.name===ocName(n));
-  const who=(ts,title,person,rank)=>{const p=(person&&findP(person))||(!person&&top1(ts));if(p)placed.add(p.id);return p?`<button class="oc-who" data-staff="${p.id}">${esc(p.name)} ${title?esc(rank!=null?rank:(p.rank||'')):`<em>${esc(rank!=null?rank:(p.rank||''))}</em>`}${title?` <em>${esc(title)}</em>`:''}</button>`:person?`<span class="oc-who">${esc(ocName(person))} ${esc(rank||'')}${title?` <em>${esc(title)}</em>`:''}</span>`:(title?`<span class="oc-who"><em>${esc(title)}</em></span>`:'')};
-  const chip=s=>`<button class="og-mc ${s.leader?'ld':''}" data-staff="${s.id}"><b>${esc(s.name)}</b><small>${esc(s.leader?'팀장':s.rank||s.job||'')}</small>${s.etype==='계약'?'<i>계약</i>':''}${s.prob&&!s.probRes?'<i class="p">수습</i>':''}${s.status==='휴직'?'<i>휴직</i>':''}</button>`;
+  const real=s=>!opt.past||(!!s.id&&st.staff.has(s.id));
+  const who=(ts,title,person,rank)=>{const p=(person&&findP(person))||(!person&&top1(ts));if(p)placed.add(p._k||p.id);const tg=p&&real(p)?`button class="oc-who" data-staff="${p.id}"`:'span class="oc-who"',te=p&&real(p)?'button':'span';return p?`<${tg}>${esc(p.name)} ${title?esc(rank!=null?rank:(p.rank||'')):`<em>${esc(rank!=null?rank:(p.rank||''))}</em>`}${title?` <em>${esc(title)}</em>`:''}</${te}>`:person?`<span class="oc-who">${esc(ocName(person))} ${esc(rank||'')}${title?` <em>${esc(title)}</em>`:''}</span>`:(title?`<span class="oc-who"><em>${esc(title)}</em></span>`:'')};
+  const chip=s=>{const r=real(s),b=`<b>${esc(s.name)}</b><small>${esc(s.leader?'팀장':s.rank||s.job||'')}</small>${s.etype==='계약'?'<i>계약</i>':''}${s.prob&&!s.probRes?'<i class="p">수습</i>':''}${s.status==='휴직'?'<i>휴직</i>':''}`;return r?`<button class="og-mc ${s.leader?'ld':''}" data-staff="${s.id}">${b}</button>`:`<span class="og-mc ${s.leader?'ld':''} pst">${b}</span>`};
   const ghost=n=>`<span class="og-mc gh"><b>${esc(ocName(n))}</b><small>${esc(String(n).split('|')[1]||'')}</small></span>`;
   const isGhost=n=>!findP(n)&&(String(n).includes('|')||!staffAll().some(s=>s.name===ocName(n)));
   const pplHtml=arr=>(arr||[]).map(n=>{const s=findP(n);return s?chip(s):isGhost(n)?ghost(n):''}).join('');
@@ -4426,34 +4469,35 @@ function orgChart(cfg,on,rk){
     if(typeof it!=='string'&&(it.people||it.subs||it.lead)){const L=membersOf(it);put(L);
       const n=L.length+(it.people||[]).filter(isGhost).length+(it.subs||[]).reduce((t,x)=>t+(x.people||[]).filter(isGhost).length,0);
       const ld=it.lead?findP(it.lead):null;const ldTxt=it.lead?`${esc(ocName(it.lead))} ${esc(it.leadRank||ld?.rank||'')}${it.leadTitle?' · '+esc(it.leadTitle):''}`:'';
-      if(!n)return `<div class="oc-i empty"><b>${esc(it.label)}</b></div>`;
+      if(!n)return opt.hideEmpty?'':`<div class="oc-i empty"><b>${esc(it.label)}</b></div>`;
       return `<details class="oc-i"><summary><b>${esc(it.label)}</b>${ldTxt?`<small class="oc-ld">${ldTxt}</small>`:''}<span class="tc">${n}</span></summary><div class="oc-ms">
         ${ld?`<div class="oc-sub"><small>${it.leadTitle?esc(it.leadTitle):'팀장'}</small><div class="ot-ms">${chip(ld)}</div></div>`:''}
         ${(it.people||[]).length?`<div class="ot-ms">${pplHtml(it.people)}</div>`:''}
         ${(it.subs||[]).map(x=>`<div class="oc-sub"><small>${esc(x.label)} · ${(x.people||[]).filter(y=>findP(y)||isGhost(y)).length}명</small><div class="ot-ms">${pplHtml(x.people)}</div></div>`).join('')}</div></details>`}
     const o=typeof it==='string'?{label:it,teams:[it]}:{label:it.label,teams:it.teams||[it.label]};mark(o.teams);
     const L=sortL(byTeam(o.teams));put(L);
-    if(!L.length)return `<div class="oc-i empty"><b>${esc(o.label)}</b></div>`;
+    if(!L.length)return opt.hideEmpty?'':`<div class="oc-i empty"><b>${esc(o.label)}</b></div>`;
     const multi=o.teams.filter(t=>L.some(s=>teamOf(s)===t));
     return `<details class="oc-i"><summary>${o.label?`<b>${esc(o.label)}</b><span class="tc">${L.length}</span>`:`<span class="tc">${L.length}</span>`}</summary><div class="oc-ms">${multi.length>1?multi.map(t=>`<div class="oc-sub"><small>${esc(t)} · ${L.filter(s=>teamOf(s)===t).length}명</small><div class="ot-ms">${L.filter(s=>teamOf(s)===t).map(chip).join('')}</div></div>`).join(''):`<div class="ot-ms">${L.map(chip).join('')}</div>`}</div></details>`};
-  const cnt=u=>{const ids=new Set();byTeam(u.head).forEach(s=>ids.add(s.id));[u.person].filter(Boolean).map(findP).filter(Boolean).forEach(s=>ids.add(s.id));
-    (u.groups||[]).forEach(g=>{byTeam(g.head).forEach(s=>ids.add(s.id));[g.person,...(g.people||[])].filter(Boolean).map(findP).filter(Boolean).forEach(s=>ids.add(s.id));(g.items||[]).forEach(it=>membersOf(it).forEach(s=>ids.add(s.id)))});return ids.size};
+  const kk=s=>s._k||s.id,cnt=u=>{const ids=new Set();byTeam(u.head).forEach(s=>ids.add(kk(s)));[u.person].filter(Boolean).map(findP).filter(Boolean).forEach(s=>ids.add(kk(s)));
+    (u.groups||[]).forEach(g=>{byTeam(g.head).forEach(s=>ids.add(kk(s)));[g.person,...(g.people||[])].filter(Boolean).map(findP).filter(Boolean).forEach(s=>ids.add(kk(s)));(g.items||[]).forEach(it=>membersOf(it).forEach(s=>ids.add(kk(s))))});return ids.size};
   const NU=(cfg.units||[]).length,mix=(a,b,t)=>'#'+[0,2,4].map(k=>Math.round(parseInt(a.substr(k+1,2),16)*(1-t)+parseInt(b.substr(k+1,2),16)*t).toString(16).padStart(2,'0')).join('');
   const HC=(cfg.units||[]).map((_,i)=>mix('#00A1B9','#1F6FD1',NU>1?i/(NU-1):0));
-  const units=(cfg.units||[]).map((u,i)=>{mark(u.head);put(byTeam(u.head));const n=cnt(u);
+  const units=(cfg.units||[]).map((u,i)=>{mark(u.head);put(byTeam(u.head));const n=cnt(u);if(opt.hideEmpty&&!n)return '';
     return `<li><div class="oc-u" style="--uc:${HC[i%HC.length]}"><div class="oc-uh"><div class="oc-ut"><b>${esc(u.name)}</b>${n?`<span class="oc-n">${n}명</span>`:''}</div>${u.sub?`<small>${esc(u.sub)}</small>`:''}${u.head||u.title||u.person?`<div class="oc-uhd">${who(u.head,u.title,u.person,u.rank)}</div>`:''}</div>
       <div class="oc-b">${(u.groups||[]).map((g,gi)=>{mark(g.head);put(byTeam(g.head));const hd=g.head||g.person;
-        if(g.name&&hd)return `<div class="oc-g"><span>${esc(g.name)}</span>${who(g.head,g.title||'',g.person,g.rank)}</div><div class="oc-is">${(g.items||[]).map(item).join('')}</div>`;
-        return `${g.name?`<div class="oc-g"><span>${esc(g.name)}</span></div>`:gi?'<hr class="oc-hr">':'<span class="oc-hr0"></span>'}<div class="oc-is">${(g.items||[]).map(item).join('')}</div>`}).join('')||'<div class="note oc-none">하위 부서 없음</div>'}</div></div></li>`}).join('');
-  const tops=(cfg.top||[]).map((t,i)=>{mark(t.teams);put(byTeam(t.teams));const p=top1(t.teams);return `<div class="oc-box ${i===0?'chair':'ceo'}"><b>${esc(t.label)}</b>${p?`<button class="oc-pn" data-staff="${p.id}">${esc(p.name)}</button>`:''}</div>`});
+        const ih=(g.items||[]).map(item).join('');if(opt.hideEmpty&&!ih&&!byTeam(g.head).length)return '';
+        if(g.name&&hd)return `<div class="oc-g"><span>${esc(g.name)}</span>${who(g.head,g.title||'',g.person,g.rank)}</div><div class="oc-is">${ih}</div>`;
+        return `${g.name?`<div class="oc-g"><span>${esc(g.name)}</span></div>`:gi?'<hr class="oc-hr">':'<span class="oc-hr0"></span>'}<div class="oc-is">${ih}</div>`}).join('')||'<div class="note oc-none">하위 부서 없음</div>'}</div></div></li>`}).join('');
+  const tops=(cfg.top||[]).map((t,i)=>{mark(t.teams);put(byTeam(t.teams));const p=top1(t.teams);return `<div class="oc-box ${i===0?'chair':'ceo'}"><b>${esc(t.label)}</b>${p?(real(p)?`<button class="oc-pn" data-staff="${p.id}">${esc(p.name)}</button>`:`<span class="oc-pn">${esc(p.name)}</span>`):''}</div>`});
   const sd=cfg.side;if(sd){mark(sd.teams);put(byTeam(sd.teams))}
   const sideHtml=sd?`<div class="oc-side"><div class="oc-sbox"><b>${esc(sd.label)}</b>${who(sd.teams,sd.title,sd.person,sd.rank)}${byTeam(sd.teams).length?item({label:'',teams:sd.teams}):''}</div></div>`:'';
   // 조직도에 안 들어간 사람 (부서별)
-  const rest=on.filter(s=>!placed.has(s.id)),rt=[...new Set(rest.map(teamOf))];
+  const rest=on.filter(s=>!placed.has(kk(s))),rt=[...new Set(rest.map(teamOf))];
   return `<div class="otree orgc">${tops.map((b,i)=>`<div class="oc-top">${b}</div>${i<tops.length-1?'<div class="oc-vl"></div>':''}`).join('')}
     <div class="oc-stem">${sideHtml}</div>
     <ul class="oc-units">${units}</ul>
-    ${rest.length?`<div class="oc-left"><b>조직도에 배치 안 된 사람 ${rest.length}명</b> <span class="note">'조직 구조 편집'에서 넣을 수 있어요</span><div class="oc-lefts">${rt.map(t=>`<div><small>${esc(t)}</small><div class="ot-ms">${rest.filter(s=>teamOf(s)===t).map(chip).join('')}</div></div>`).join('')}</div></div>`:''}</div>`;
+    ${rest.length?`<div class="oc-left"><b>${opt.past?'이 달 조직도 칸에 없는 부서':'조직도에 배치 안 된 사람'} ${rest.length}명</b> <span class="note">${opt.past?'"이 달 부서 고치기"에서 칸을 만들면 들어가요':'"부서 편집"에서 칸을 만들거나 명부 부서에 넣으면 들어가요'}</span><div class="oc-lefts">${rt.map(t=>`<div><small>${esc(t)}</small><div class="ot-ms">${rest.filter(s=>teamOf(s)===t).map(chip).join('')}</div></div>`).join('')}</div></div>`:''}</div>`;
 }
 function openOrgEdit(){
   const cur=S().orgTree;
@@ -4472,6 +4516,228 @@ async function orgFindInHistory(){
     let o;try{o=JSON.parse(await r.text())}catch(e){continue}
     const t=o?.data?.settings?.main?.orgTree;if(t&&(t.units||[]).length)return {tree:t,at:cm.commit?.author?.date||o.savedAt||''}}
   return null;
+}
+/* ---------------- 조직도 기록 (달마다) ----------------
+   비공개 자료 settings.main.orgHist = {'YYYY-MM': {src, at, base?, tree?, m:[[직원id, 이름, 부서, 직급, 표시]]}}
+   표시 글자: L 팀장 · H 휴직 · C 계약
+   src auto: 이번 달은 보드를 열 때마다 자동으로 고쳐 두고, 달이 지나면 그대로 남아요
+   src import: 사원신상 시트를 붙여넣어 만든 지난 달 (이름 · 소속 · 직급만 · 칸 모양은 빌려 써요)
+   src git: GitHub 저장 기록(커밋)에서 그 달 마지막 저장본으로 채운 달
+   기록이 없는 달은 직원 명부로 추정해요(그 달 말일 재직자 · 부서는 지금 부서) */
+const ymNow=()=>today().slice(0,7);
+const ymEnd=ym=>{const [y,m]=ym.split('-').map(Number);return ym+'-'+pad(new Date(y,m,0).getDate())};
+const ymTxt=ym=>`${+ym.slice(0,4)}년 ${+ym.slice(5,7)}월`;
+const ogHist=()=>S().orgHist||{};
+const ogFlags=s=>(s.leader?'L':'')+((s._status||s.status)==='휴직'||s.status==='휴직'?'H':'')+(s.etype==='계약'?'C':'');
+const ogMembers=L=>L.map(s=>[s.id||'',s.name||'',s.team||'',s.rank||'',ogFlags(s)]).sort((a,b)=>(a[0]+'|'+a[1]).localeCompare(b[0]+'|'+b[1]));
+const ocJ=o=>o==null?o:JSON.parse(JSON.stringify(o));
+let ogT=null;
+function ogAutoSoon(){if(!ogT)ogT=setTimeout(()=>{ogT=null;ogAuto()},3000)}
+async function ogAuto(){
+  try{
+    if(!st.api||!st.ready.settings||!HL.open||!S().orgTree||!st.staff||!st.staff.size)return;
+    const ym=ymNow(),H=ogHist(),cur=H[ym];
+    if(cur&&cur.src!=='auto')return; // 사원신상으로 넣었거나 고친 달은 그대로
+    const tree=S().orgTree,m=ogMembers(staffOn());
+    if(cur&&JSON.stringify(cur.tree)===JSON.stringify(tree)&&JSON.stringify(cur.m)===JSON.stringify(m))return;
+    await st.api.put('settings','main',{orgHist:{...H,[ym]:{src:'auto',at:nowISO(),tree:ocJ(tree),m}}});
+  }catch(e){console.error(e)}
+}
+// 그 달 조직도 재료: 기록이 있으면 기록, 없으면 명부로 추정. 칸 모양이 없는 기록은 그 뒤 가장 가까운 기록(없으면 지금)의 모양을 빌려요
+function ogView(ym){
+  const H=ogHist(),snap=H[ym]||null;
+  const later=snap?.tree?null:Object.keys(H).filter(k=>k>ym&&H[k].tree).sort()[0]||null;
+  const tree=snap?.tree||(later&&H[later].tree)||S().orgTree||null;
+  const byId=new Map(staffAll().map(s=>[s.id,s]));
+  let on;
+  if(snap)on=(snap.m||[]).map(([id,name,team,rank,f],i)=>{const r=id?byId.get(id):null;f=f||'';return {id:r?id:'',_k:'h'+i,name,team,rank,leader:f.includes('L'),status:f.includes('H')?'휴직':'재직',etype:f.includes('C')?'계약':'',tord:r?.tord,joinDate:r?.joinDate||''}});
+  else{const d=ymEnd(ym);on=staffAll().filter(s=>!s.deleted&&activeAt(s,d)).map(s=>({id:s.id,name:s.name,team:s.team,rank:s.rank,leader:s.leader,status:'재직',etype:s.etype,tord:s.tord,joinDate:s.joinDate}))}
+  return {ym,snap,tree,on,borrowed:!snap?.tree,treeFrom:snap?.tree?ym:later};
+}
+function ogBar(ym){
+  const H=ogHist(),now=ymNow(),ny=+now.slice(0,4),y=Math.min(ny,+(st.ogY||(ym||now).slice(0,4)));
+  const ms=Array.from({length:12},(_,i)=>{const k=y+'-'+pad(i+1),fut=k>now,cur=k===now,on=ym?k===ym:cur;
+    return `<button class="ogm ${on?'on':''} ${H[k]?'rec':''} ${cur?'now':''}" ${fut?'disabled':''} data-act="ogPick" data-v="${k}" title="${ymTxt(k)}${cur?' · 지금':H[k]?' · 기록 있음':fut?'':' · 기록 없음 (명부로 추정)'}">${i+1}월</button>`}).join('');
+  return `<div class="ogbar"><b class="ogbl">조직도 기록</b><div class="ogy"><button class="icon-btn" data-act="ogYear" data-v="-1" aria-label="이전 해">‹</button><b>${y}년</b><button class="icon-btn" data-act="ogYear" data-v="1" ${y>=ny?'disabled':''} aria-label="다음 해">›</button></div><div class="ogms">${ms}</div>${ym?'<button class="btn sm" data-act="ogPick" data-v="">지금 조직도</button>':''}<span class="sp" style="flex:1"></span><span class="oglg"><i></i>기록 있는 달</span><button class="btn sm" data-act="ogImport">사원신상으로 지난 달 넣기</button>${ghCfgAny()?'<button class="btn sm" data-act="ogGit">저장 기록에서 채우기</button>':''}</div>`;
+}
+// 사원신상 시트 → 지난 달 조직도 기록 (이름 · 소속 · 직급만 · 직원 명부는 그대로)
+function openOgImport(ym){
+  const now=ymNow(),ny=+now.slice(0,4),y0=ym?+ym.slice(0,4):ny,m0=ym?+ym.slice(5,7):Math.max(1,+now.slice(5,7)-1);
+  openLayer(`<div class="modal wide" role="dialog" aria-label="지난 달 조직도 넣기"><h2>사원신상으로 지난 달 조직도 넣기</h2>
+   <ol class="ssstep"><li>엑셀 사원신상 파일에서 그 달 시트(예: 2025.03)를 열고 <b>Ctrl+A → Ctrl+C</b></li><li>아래 칸을 누르고 <b>Ctrl+V</b></li><li>어느 달인지 확인하고 <b>저장</b></li></ol>
+   <textarea class="inp mono" id="ogTxt" rows="7" placeholder="여기에 붙여넣기" spellcheck="false"></textarea>
+   <div class="ogimf"><b>어느 달 조직도인가요?</b><select class="fsel" id="ogIY" aria-label="연도">${Array.from({length:ny-2009},(_,i)=>ny-i).map(v=>`<option ${v===y0?'selected':''}>${v}</option>`).join('')}</select><span>년</span><select class="fsel" id="ogIM" aria-label="월">${Array.from({length:12},(_,i)=>i+1).map(v=>`<option value="${v}" ${v===m0?'selected':''}>${v}</option>`).join('')}</select><span>월</span>
+    <label class="ogadd"><input type="checkbox" id="ogAdd"> 그 달 기록에 <b>더하기</b> <span class="note">(창원 · 산막처럼 따로 된 명단)</span></label></div>
+   <div id="ogPrev" class="ogprev note">붙여넣으면 사람 수와 부서를 보여 줘요.</div>
+   <p class="note">이름 · 소속 · 직급만 저장해요. 생년월일 · 학교 같은 다른 칸은 읽지 않고, 직원 명부도 바뀌지 않아요.</p>
+   <div class="acts"><button class="btn" data-act="closeLayer">취소</button><button class="btn pri" data-act="ogImportGo">저장</button></div></div>`);
+  setTimeout(()=>$('#ogTxt')?.focus(),0);
+}
+function ogPreview(){
+  const P=ssParse($('#ogTxt')?.value||''),el=$('#ogPrev');if(!el)return;
+  if(!P||!P.rows.length){el.textContent='머리글(성명 · 소속 · 직급)을 찾지 못했어요. 시트를 통째로 복사해 주세요.';return}
+  if(P.left){el.innerHTML='<b class="neg">퇴사자 시트예요.</b> 그 달 재직자 시트를 붙여넣어 주세요.';return}
+  if(P.at){const y=P.at.slice(0,4),m=+P.at.slice(5,7);if($('#ogIY')&&[...$('#ogIY').options].some(o=>o.value===y))$('#ogIY').value=y;if($('#ogIM'))$('#ogIM').value=String(m)}
+  const T=new Map();P.rows.forEach(r=>T.set(r.team||'부서 미정',(T.get(r.team||'부서 미정')||0)+1));
+  el.innerHTML=`<b>${P.rows.length}명 · 부서 ${T.size}개</b>${P.at?` · 기준일 ${ymdS(P.at)}`:''}<br>${[...T].map(([t,n])=>`${esc(t)} ${n}`).join(' · ')}`;
+}
+async function ogImportGo(){
+  const P=ssParse($('#ogTxt')?.value||'');if(!P||!P.rows.length){toast('사원신상 시트를 붙여넣어 주세요');return}
+  if(P.left){toast('퇴사자 시트예요. 재직자 시트를 붙여넣어 주세요');return}
+  const ym=$('#ogIY').value+'-'+pad(+$('#ogIM').value),now=ymNow();if(ym>now){toast('앞으로의 달은 넣을 수 없어요');return}
+  const all=staffAll().filter(s=>!s.deleted);
+  const m=P.rows.map(r=>{const c=all.filter(s=>s.name===r.name),s=(r.joinDate&&c.find(x=>x.joinDate===r.joinDate))||(c.length===1?c[0]:null);
+    const lv=ssLeaveInfo(r.note,P.at||ymEnd(ym));return [s?.id||'',r.name,r.team||'',r.rank||'',(s&&s.leader&&s.team===r.team?'L':'')+(lv?'H':'')]})
+    .sort((a,b)=>(a[0]+'|'+a[1]).localeCompare(b[0]+'|'+b[1]));
+  const H=ogHist(),old=H[ym],add=!!$('#ogAdd')?.checked&&!!old;
+  // 더하기: 이미 있는 사람(이름 + 부서가 같으면)은 빼고 붙여요
+  const has=new Set((old?.m||[]).map(x=>x[1]+'|'+x[2])),plus=add?m.filter(x=>!has.has(x[1]+'|'+x[2])):m;
+  const mm=add?[...old.m,...plus].sort((a,b)=>(a[0]+'|'+a[1]).localeCompare(b[0]+'|'+b[1])):m;
+  const go=async()=>{await st.api.put('settings','main',{orgHist:{...ogHist(),[ym]:{src:'import',at:nowISO(),base:(add&&old.base)||P.at||'',...(old?.tree?{tree:old.tree}:{}),m:mm}}});
+    addLog(`조직도 기록 ${add?'더하기':'넣기'} · ${ymTxt(ym)} (사원신상${P.at?' '+ymdS(P.at)+' 기준':''})`,plus.length);closeLayer();st.ogYm=ym<now?ym:null;st.ogY=+ym.slice(0,4);toast(add?`${ymTxt(ym)} 조직도에 ${plus.length}명을 더했어요 · 모두 ${mm.length}명`:`${ymTxt(ym)} 조직도를 저장했어요 · ${m.length}명`)};
+  if(add)openConfirm(`${ymTxt(ym)} 기록(${old.m.length}명)에 붙여넣은 ${plus.length}명을 더할까요?${m.length>plus.length?` 이미 있는 ${m.length-plus.length}명은 빼요.`:''}`,go);
+  else if(old)openConfirm(`${ymTxt(ym)}에는 이미 기록이 있어요. 붙여넣은 사원신상(${m.length}명)으로 바꿀까요? 따로 된 명단을 붙이려면 '더하기'를 체크해요.${ym===now?' 이번 달은 자동 기록 대신 이 내용으로 고정돼요.':''}`,go);else await go();
+}
+// GitHub 저장 기록(커밋)에서 기록 없는 지난 달을 채워요: 그 달 마지막 저장본의 조직 구조 + 그 달 말일 재직자
+async function ogFromGit(){
+  const c=ghCfgAny();if(!c){toast('GitHub 연결이 필요해요');return}
+  toast('GitHub 저장 기록을 살펴보는 중이에요…');
+  try{
+    const cms=[];for(let pg=1;pg<=10;pg++){const r=await ghFetch(c,ghRepoUrl(c)+'/commits?path='+encodeURIComponent(c.path)+'&sha='+encodeURIComponent(c.branch)+'&per_page=100&page='+pg);if(!r.ok)throw await ghErr(r);const a=await r.json();cms.push(...a);if(a.length<100)break}
+    const now=ymNow(),H=ogHist(),last={};
+    cms.forEach(cm=>{const d=cm.commit?.committer?.date||cm.commit?.author?.date;if(!d)return;const dt=new Date(d),k=dt.getFullYear()+'-'+pad(dt.getMonth()+1);if(k>=now||H[k])return;if(!last[k]||d>last[k].d)last[k]={sha:cm.sha,d}});
+    const ks=Object.keys(last).sort().reverse().slice(0,24);
+    if(!ks.length){toast('채울 지난 달이 없어요 (기록이 이미 있거나 저장 기록이 이번 달뿐이에요)');return}
+    const add={};
+    for(const k of ks){const r=await ghFetch(c,ghFileUrl(c)+'?ref='+last[k].sha,{headers:{Accept:'application/vnd.github.raw+json'}});if(!r.ok)continue;
+      let o;try{o=JSON.parse(await r.text())}catch(e){continue}
+      const dd=o?.data||{},tree=dd.settings?.main?.orgTree,d=ymEnd(k);
+      const on=Object.entries(dd.staff||{}).map(([id,s])=>({...s,id:s.id||id})).filter(s=>!s.deleted&&activeAt(s,d));if(!on.length)continue;
+      add[k]={src:'git',at:last[k].d,...(tree&&(tree.units||[]).length?{tree}:{}),m:ogMembers(on)}}
+    const n=Object.keys(add).length;if(!n){toast('저장 기록에서 찾은 조직도가 없어요');return}
+    await st.api.put('settings','main',{orgHist:{...ogHist(),...add}});addLog(`조직도 기록 채우기 · GitHub 저장 기록 ${Object.keys(add).sort().map(ymTxt).join(', ')}`);
+    toast(`${n}개 달의 조직도를 채웠어요`);
+  }catch(e){toast('저장 기록을 읽지 못했어요: '+(e.message||e))}
+}
+/* ---------------- 부서 편집 ----------------
+   조직 구조를 칸으로 고쳐요: 이름 · 명부 부서 바꾸기, ↑↓ 순서, 다른 그룹으로 옮기기, 지우기(두 번 눌러 확인), 새 칸.
+   '부서 이름 바꾸기'는 조직도와 직원 명부(재직자)의 부서 이름을 같이 바꾸고, 인원계획 숫자 · 비고도 새 이름으로 옮겨요.
+   그 부서 퇴사자가 있으면 옛 이름을 명부 부서에 남겨 둬요(지난 해 인원 계산용).
+   지난 달 기록을 고칠 때는 그 달 기록 안에서만 바뀌어요. */
+const OED_K={top:'top',u:'units',g:'groups',i:'items',s:'subs'};
+const ocList=v=>[...new Set(String(v||'').split(/[,，]/).map(x=>x.trim()).filter(Boolean))];
+function oedRef(p){const a=String(p).split('.');let o=st.oed.T,arr=null,idx=-1;
+  for(let j=0;j<a.length;j++){const k=a[j];if(k==='side'){arr=null;idx=-1;o=o.side;continue}
+    const key=OED_K[k];if(!key||!o)return null;arr=o[key]=o[key]||[];if(a[j+1]==null)return {o:null,arr,idx:-1,parent:o};idx=+a[++j];o=arr[idx]}
+  return {o,arr,idx}}
+const ocTeams=T=>{const s=new Set(),add=a=>(a||[]).forEach(t=>s.add(t));(T.top||[]).forEach(t=>add(t.teams));if(T.side)add(T.side.teams);
+  (T.units||[]).forEach(u=>{add(u.head);(u.groups||[]).forEach(g=>{add(g.head);(g.items||[]).forEach(it=>typeof it==='string'?s.add(it):it.people||it.subs||it.lead?0:add(it.teams||[it.label]))})});return s};
+const ocNames=T=>{const s=new Set();(T.units||[]).forEach(u=>(u.groups||[]).forEach(g=>(g.items||[]).forEach(it=>{if(typeof it==='string')return;[it.lead,...(it.people||[]),...(it.subs||[]).flatMap(x=>x.people||[])].filter(Boolean).forEach(n=>s.add(ocName(n)))})));
+  [T.side?.person,...(T.units||[]).flatMap(u=>[u.person,...(u.groups||[]).map(g=>g.person)])].filter(Boolean).forEach(n=>s.add(ocName(n)));return s};
+const oedPeople=()=>st.oed.ym?ogView(st.oed.ym).on:staffOn();
+function oedOpen(ym){
+  const H=ogHist(),snap=ym?H[ym]:null;if(ym&&!snap){toast('그 달 기록이 없어요');return}
+  const base=ym?(snap.tree||ogView(ym).tree):S().orgTree;if(!base){openOrgEdit();return}
+  const T=ocJ(base);T.top=T.top||[];T.units=T.units||[];
+  T.units.forEach(u=>{u.groups=u.groups||[];u.groups.forEach(g=>{g.items=(g.items||[]).map(it=>typeof it==='string'?{label:it,teams:[it]}:it)})});
+  st.oed={ym:ym||'',T,base:ocJ(base),ren:[],arm:'',warn:''};oedDraw();
+}
+function oedHint(teams){const P=oedPeople(),A=staffAll();
+  return (teams||[]).map(t=>{const n=P.filter(s=>teamOf(s)===t).length,ever=A.some(s=>s.team===t);return `<span class="${n?'':ever?'z':'x'}">${esc(t)} ${n}명${n?'':ever?' · 지난 기록만':' · 명부에 없음'}</span>`}).join('')||'<span class="x">명부 부서를 넣어야 사람이 들어가요</span>'}
+function oedDraw(){
+  const E=st.oed,T=E.T,P=oedPeople(),keep=$('#layer .modal')?.scrollTop||0;
+  const f=(p,k,v,ph,w)=>`<input class="inp" data-oed="${p}" data-k="${k}" value="${esc(v==null?'':Array.isArray(v)?v.join(', '):v)}" placeholder="${esc(ph||'')}" ${w?`style="flex:0 0 ${w}"`:''} aria-label="${esc(ph||k)}">`;
+  const del=p=>`<button class="btn sm oeddel ${E.arm===p?'arm':''}" data-act="oed" data-op="del" data-p="${p}">${E.arm===p?'정말 지우기':'지우기'}</button>`;
+  const ops=(p,first,last)=>`<span class="oedops"><button class="icon-btn" data-act="oed" data-op="up" data-p="${p}" ${first?'disabled':''} title="위로" aria-label="위로">↑</button><button class="icon-btn" data-act="oed" data-op="dn" data-p="${p}" ${last?'disabled':''} title="아래로" aria-label="아래로">↓</button>${del(p)}</span>`;
+  const nOf=it=>{if(it.people||it.subs||it.lead){const N=new Set([it.lead,...(it.people||[]),...(it.subs||[]).flatMap(x=>x.people||[])].filter(Boolean).map(ocName));return P.filter(s=>N.has(s.name)).length}const ts=it.teams||[];return P.filter(s=>ts.includes(teamOf(s))).length};
+  const grpOpts=(ui,gi)=>T.units.flatMap((u,a)=>(u.groups||[]).map((g,b)=>`<option value="${a}.${b}" ${a===ui&&b===gi?'disabled':''}>${esc(u.name||'(본부)')} › ${esc(g.name||'(이름 없는 그룹)')}</option>`)).join('');
+  const item=(it,ui,gi,ii,n)=>{const p=`u.${ui}.g.${gi}.i.${ii}`,ppl=!!(it.people||it.subs||it.lead);
+    return `<div class="oedit"><div class="oedr"><span class="oedk ${ppl?'pp':''}">${ppl?'사람 칸':'부서 칸'}</span>${f(p,'label',it.label,'칸 이름')}<span class="tc" data-c="${p}">${nOf(it)}명</span><select class="fsel oedmv" data-oed="${p}" data-k="_move" aria-label="다른 그룹으로 옮기기"><option value="">옮기기…</option>${grpOpts(ui,gi)}</select>${ops(p,ii===0,ii===n-1)}</div>
+      ${ppl?`<div class="oedr sub"><label>팀장</label>${f(p,'lead',it.lead,'이름','130px')}<label>사람</label>${f(p,'people',it.people,'이름, 이름|직급 …')}</div>${(it.subs||[]).map((x,si)=>`<div class="oedr sub"><label>하위</label>${f(p+'.s.'+si,'label',x.label,'하위 이름','130px')}${f(p+'.s.'+si,'people',x.people,'이름, 이름 …')}${del(p+'.s.'+si)}</div>`).join('')}<div class="oedr sub"><button class="btn sm" data-act="oed" data-op="addSub" data-p="${p}">+ 하위 묶음</button><span class="note">명부에 없는 사람은 '이름|직급'으로 적으면 이름만 보여요</span></div>`
+       :`<div class="oedr sub"><label>명부 부서</label>${f(p,'teams',it.teams,'직원 명부의 부서 이름 · 쉼표로 여러 개')}</div><div class="oedh" data-h="${p}">${oedHint(it.teams)}</div>`}</div>`};
+  const units=T.units.map((u,ui)=>{const p='u.'+ui;
+    return `<div class="oedu"><div class="oedr head"><span class="oedk un">본부</span>${f(p,'name',u.name,'본부 이름')}${ops(p,ui===0,ui===T.units.length-1)}</div>
+     <div class="oedr sub"><label>총괄 직함</label>${f(p,'title',u.title,'예: COO','90px')}<label>총괄 이름</label>${f(p,'person',u.person,'이름','100px')}<label>직급</label>${f(p,'rank',u.rank,'직급','80px')}<label>총괄 부서</label>${f(p,'head',u.head,'명부 부서')}<label>설명</label>${f(p,'sub',u.sub,'작은 글씨','150px')}</div>
+     ${(u.groups||[]).map((g,gi)=>{const q=`${p}.g.${gi}`;return `<div class="oedg"><div class="oedr"><span class="oedk gp">그룹</span>${f(q,'name',g.name,'그룹 이름 (비우면 이름 없이 묶어요)')}<label>담당 부서</label>${f(q,'head',g.head,'명부 부서','150px')}${ops(q,gi===0,gi===u.groups.length-1)}</div>
+       ${(g.items||[]).map((it,ii)=>item(it,ui,gi,ii,g.items.length)).join('')}
+       <div class="oedadd"><button class="btn sm" data-act="oed" data-op="addItem" data-p="${q}">+ 부서 칸</button><button class="btn sm" data-act="oed" data-op="addPpl" data-p="${q}">+ 사람으로 묶은 칸</button></div></div>`}).join('')}
+     <div class="oedadd"><button class="btn sm" data-act="oed" data-op="addGrp" data-p="${p}">+ 그룹</button></div></div>`}).join('');
+  const sd=T.side;
+  const tops=`<div class="oedu oedtp"><div class="oedr head"><span class="oedk">맨 위</span><span class="note">회장 · 대표처럼 맨 위에 따로 놓는 칸</span></div>${T.top.map((t,ti)=>`<div class="oedr sub">${f('top.'+ti,'label',t.label,'칸 이름','140px')}<label>명부 부서</label>${f('top.'+ti,'teams',t.teams,'명부 부서')}${ops('top.'+ti,ti===0,ti===T.top.length-1)}</div>`).join('')}<div class="oedadd"><button class="btn sm" data-act="oed" data-op="addTop" data-p="top">+ 맨 위 칸</button></div>
+   <div class="oedr head"><span class="oedk">옆 칸</span><span class="note">줄기 옆에 붙는 칸 (예: 전략실)</span></div>${sd?`<div class="oedr sub">${f('side','label',sd.label,'칸 이름','120px')}<label>직함</label>${f('side','title',sd.title,'예: CGO','80px')}<label>이름</label>${f('side','person',sd.person,'이름','100px')}<label>명부 부서</label>${f('side','teams',sd.teams,'명부 부서')}${del('side')}</div>`:'<div class="oedadd"><button class="btn sm" data-act="oed" data-op="addSide" data-p="side">+ 옆 칸</button></div>'}</div>`;
+  const allT=[...new Set([...P.map(teamOf),...ocTeams(T)])].filter(t=>t&&t!=='부서 미정').sort((a,b)=>a.localeCompare(b,'ko'));
+  const ren=`<div class="oedren"><b>부서 이름 바꾸기</b><select class="fsel" id="oedRf" aria-label="바꿀 부서"><option value="">바꿀 부서</option>${allT.map(t=>`<option>${esc(t)}</option>`).join('')}</select><span>→</span><input class="inp" id="oedRt" placeholder="새 이름" aria-label="새 부서 이름"><button class="btn sm" data-act="oed" data-op="ren">바꾸기</button><span class="note">${E.ym?'이 달 기록 안의 부서 이름만 바뀌어요':'조직도 · 직원 명부(재직자) · 인원계획의 부서 이름이 같이 바뀌어요'}</span></div>${E.ren.length?`<div class="oedrl">${E.ren.map(r=>`<span>${esc(r.from)} → <b>${esc(r.to)}</b></span>`).join('')}<span class="note">저장하면 반영돼요</span></div>`:''}`;
+  openLayer(`<div class="modal oed" role="dialog" aria-label="부서 편집"><h2>${E.ym?esc(ymTxt(E.ym))+' 조직도 · 부서 고치기':'부서 편집'}</h2>
+   <p class="note">칸 이름과 <b>명부 부서</b>(직원 명부의 부서 이름 — 그 부서 사람이 그 칸에 들어가요)를 바로 고쳐요. ↑↓로 순서를 바꾸고, '옮기기'로 다른 그룹에 넣어요. 지우기는 두 번 눌러요.${E.ym?' 이 달 기록에만 저장돼요.':' 저장하면 이번 달 조직도 기록도 같이 바뀌어요.'}</p>
+   ${ren}${tops}${units}
+   <div class="oedadd"><button class="btn sm" data-act="oed" data-op="addUnit" data-p="u">+ 본부</button></div>
+   ${E.warn?`<p class="oedwarn">${E.warn}</p>`:''}
+   <div class="acts"><button class="btn" data-act="closeLayer">취소</button>${E.ym?'':'<button class="btn" data-act="orgEdit">고급(JSON)</button>'}<button class="btn pri" data-act="oedSave">${E.warn?'그래도 저장':'저장'}</button></div></div>`);
+  const md=$('#layer .modal');if(md)md.scrollTop=keep;
+  if(E.focus){const el=document.querySelector(`[data-oed="${E.focus}"][data-k="${E.focusK||'label'}"]`);E.focus=null;if(el){el.focus();el.scrollIntoView({block:'nearest'})}}
+}
+function oedInput(el){const E=st.oed;if(!E)return;const p=el.dataset.oed,k=el.dataset.k,R=oedRef(p),o=R?.o;if(!o)return;
+  if(['teams','head','people'].includes(k)){const a=ocList(el.value);if(a.length||k!=='head')o[k]=a;else delete o[k]}
+  else{const t=el.value.trim();if(t||k==='label'||k==='name')o[k]=t;else delete o[k]}
+  if(E.warn){E.warn='';const b=$('[data-act="oedSave"]');if(b)b.textContent='저장';$('.oedwarn')?.remove()}
+  if(k==='teams'||k==='people'||k==='lead'){const h=document.querySelector(`[data-h="${p}"]`);if(h)h.innerHTML=oedHint(o.teams);
+    const c=document.querySelector(`[data-c="${p}"]`);if(c){const P=oedPeople();let n;if(o.people||o.subs||o.lead){const N=new Set([o.lead,...(o.people||[]),...(o.subs||[]).flatMap(x=>x.people||[])].filter(Boolean).map(ocName));n=P.filter(s=>N.has(s.name)).length}else n=P.filter(s=>(o.teams||[]).includes(teamOf(s))).length;c.textContent=n+'명'}}}
+function oedMove(sel){const E=st.oed;if(!E||!sel.value)return;const R=oedRef(sel.dataset.oed);const [a,b]=sel.value.split('.').map(Number),g=E.T.units[a]?.groups?.[b];if(!R||!R.arr||!g)return;
+  const [it]=R.arr.splice(R.idx,1);(g.items=g.items||[]).push(it);E.arm='';E.warn='';E.focus=`u.${a}.g.${b}.i.${g.items.length-1}`;oedDraw()}
+function oedAct(a){const E=st.oed;if(!E)return;const op=a.dataset.op,p=a.dataset.p||'',T=E.T;
+  if(op!=='del')E.arm='';E.warn='';
+  if(op==='ren'){const from=$('#oedRf')?.value||'',to=($('#oedRt')?.value||'').trim();if(!from||!to){toast('바꿀 부서와 새 이름을 넣어 주세요');return}if(from===to)return;
+    const keepOld=!E.ym&&staffAll().some(s=>s.team===from&&(s._status||s.status)==='퇴사');
+    const fix=arr=>Array.isArray(arr)&&arr.includes(from)?[...new Set(arr.map(t=>t===from?to:t))]:arr;
+    T.top.forEach(t=>t.teams=fix(t.teams));if(T.side)T.side.teams=fix(T.side.teams);
+    T.units.forEach(u=>{if(u.head)u.head=fix(u.head);(u.groups||[]).forEach(g=>{if(g.head)g.head=fix(g.head);(g.items||[]).forEach(it=>{if(Array.isArray(it.teams)&&it.teams.includes(from)){it.teams=fix(it.teams);if(keepOld&&!it.teams.includes(from))it.teams.push(from)}if(it.label===from)it.label=to})})});
+    E.ren=E.ren.filter(r=>r.from!==from).map(r=>r.to===from?{...r,to}:r);if(!E.ren.some(r=>r.from===from))E.ren.push({from,to});
+    oedDraw();toast(`${from} → ${to} · 저장하면 반영돼요`);return}
+  if(op==='addUnit'){T.units.push({name:'',groups:[{name:'',items:[]}]});E.focus='u.'+(T.units.length-1);E.focusK='name';oedDraw();return}
+  if(op==='addTop'){T.top.push({label:'',teams:[]});E.focus='top.'+(T.top.length-1);oedDraw();return}
+  if(op==='addSide'){T.side={label:'',teams:[]};E.focus='side';oedDraw();return}
+  if(op==='del'&&p==='side'){if(E.arm!==p){E.arm=p;oedDraw();return}E.arm='';delete T.side;oedDraw();return}
+  const R=oedRef(p);if(!R)return;
+  if(op==='up'||op==='dn'){const j=R.idx+(op==='up'?-1:1);if(j<0||j>=R.arr.length)return;[R.arr[R.idx],R.arr[j]]=[R.arr[j],R.arr[R.idx]]}
+  else if(op==='del'){if(E.arm!==p){E.arm=p;oedDraw();return}E.arm='';R.arr.splice(R.idx,1)}
+  else if(op==='addItem'||op==='addPpl'){const g=R.o;g.items=g.items||[];g.items.push(op==='addItem'?{label:'',teams:[]}:{label:'',people:[]});E.focus=`${p}.i.${g.items.length-1}`}
+  else if(op==='addGrp'){const u=R.o;u.groups=u.groups||[];u.groups.push({name:'',items:[]});E.focus=`${p}.g.${u.groups.length-1}`;E.focusK='name'}
+  else if(op==='addSub'){const it=R.o;it.subs=it.subs||[];it.subs.push({label:'',people:[]});E.focus=`${p}.s.${it.subs.length-1}`}
+  oedDraw()}
+async function oedSave(){
+  const E=st.oed;if(!E)return;const T=ocJ(E.T);
+  // 정리: 빈 칸은 빼고, 이름만 있는 부서 칸은 '부서명' 한 줄로
+  T.top=(T.top||[]).filter(t=>(t.label||'').trim()||(t.teams||[]).length);if(!T.top.length)delete T.top;
+  if(T.side&&!(T.side.label||'').trim()&&!(T.side.teams||[]).length)delete T.side;
+  const bad=[];
+  T.units=(T.units||[]).filter(u=>(u.name||'').trim()||(u.groups||[]).some(g=>(g.items||[]).length));
+  T.units.forEach(u=>{if(!(u.name||'').trim())bad.push('이름 없는 본부');
+    u.groups=(u.groups||[]).map(g=>{const items=(g.items||[]).filter(it=>(it.label||'').trim()||(it.teams||[]).length||(it.people||[]).length||it.lead||(it.subs||[]).length).map(it=>{
+        if(it.people||it.subs||it.lead){if(!(it.label||'').trim())bad.push('이름 없는 사람 칸');if(it.subs){it.subs=it.subs.filter(x=>(x.label||'').trim()||(x.people||[]).length);if(!it.subs.length)delete it.subs}return it}
+        const teams=[...new Set((it.teams||[]).filter(Boolean))],label=(it.label||'').trim()||teams[0]||'';
+        return teams.length===1&&teams[0]===label&&Object.keys(it).every(k=>k==='label'||k==='teams')?label:{...it,label,teams}});
+      const o={...g,items};if(!o.name)o.name='';return o}).filter(g=>g.name||g.items.length||(g.head||[]).length)});
+  if(bad.length){E.warn=`이름을 넣어 주세요: ${[...new Set(bad)].join(', ')}`;oedDraw();return}
+  if(!T.units.length){toast('본부가 하나도 없어요');return}
+  // 사람이 있던 칸이 없어지면 한 번 더 확인
+  const rn=Object.fromEntries(E.ren.map(r=>[r.from,r.to])),P=oedPeople(),oT=ocTeams(E.base),nT=ocTeams(T),oN=ocNames(E.base),nN=ocNames(T);
+  const out=P.filter(s=>{const t0=teamOf(s),t1=rn[t0]||t0;return (oT.has(t0)||oN.has(s.name))&&!nT.has(t1)&&!nN.has(s.name)});
+  const sig=out.map(s=>s._k||s.id).join(',');
+  if(out.length&&E.warnSig!==sig){const by=new Map();out.forEach(s=>{const t=rn[teamOf(s)]||teamOf(s);by.set(t,(by.get(t)||0)+1)});
+    E.warnSig=sig;E.warn=`⚠ 칸이 없어져서 <b>${out.length}명</b>이 조직도 밖으로 나가요 (${[...by].map(([t,n])=>`${esc(t)} ${n}명`).join(', ')}). 괜찮으면 한 번 더 눌러 주세요.`;oedDraw();return}
+  if(!E.ym){
+    const ups=[];E.ren.forEach(r=>staffOn().filter(s=>s.team===r.from).forEach(s=>ups.push([s.id,{team:r.to,updatedAt:nowISO()}])));
+    for(const p of (st.plans?.values?.()||[])){const D={...(p.depts||{})};let ch=false;E.ren.forEach(r=>{if(D[r.from]&&!D[r.to]){D[r.to]=D[r.from];delete D[r.from];ch=true}});if(ch)await st.api.put('plans',p.id,{depts:D})}
+    await st.api.put('settings','main',{orgTree:T});
+    for(const [id,d] of ups)await st.api.put('staff',id,d);
+    addLog(`부서 편집${E.ren.length?' · 이름 바꿈 '+E.ren.map(r=>r.from+' → '+r.to).join(', '):''}${ups.length?` · 직원 ${ups.length}명 부서 이름 바뀜`:''}`,ups.length);
+  }else{
+    const H=ogHist(),snap=H[E.ym];if(!snap){toast('그 달 기록이 없어요');return}
+    const m=(snap.m||[]).map(x=>rn[x[2]]?[x[0],x[1],rn[x[2]],x[3],x[4]]:x);
+    await st.api.put('settings','main',{orgHist:{...H,[E.ym]:{...snap,tree:T,m,edited:nowISO()}}});
+    addLog(`조직도 기록 고침 · ${ymTxt(E.ym)}`);
+  }
+  st.oed=null;closeLayer();toast('부서를 저장했어요');
 }
 function vTrack(){
   const td=today(),P=trkPlans(),f=['prob','con'].includes(st.tkf)?st.tkf:'all',L=P.filter(p=>f==='all'||(f==='prob'?p.kind==='수습':p.kind==='계약')),todo=trkTodo(14);
@@ -4648,7 +4914,7 @@ function vPlanAll(){
     else{
       if(sec.name)body+=`<tr class="pvsec" data-act="pvFold" data-v="${esc(key)}"><td colspan="${NC}"><span class="pvf">${f?'▸':'▾'}</span>${esc(sec.name)}<small>${SR.length}개 부서</small></td></tr>`;
       if(!f)sec.groups.forEach((g,gi)=>{const GR=SR.filter(r=>r.gi===gi),span=g.name&&!(GR.length===1&&GR[0].label===g.name);
-        GR.forEach((r,k)=>{body+=`<tr class="pvr">${span?(k===0?`<td class="pvg" rowspan="${GR.length}">${esc(g.name)}</td>`:''):''}<td ${span?'':'colspan="2"'} class="pvl ${r.auto?'':'man'} ${span?'':'wide'}" title="${r.auto?esc('명부 연결: '+r.keys.join(', ')):'명부와 연결 안 된 줄 · 숫자를 직접 넣어요'}">${esc(r.label)}</td>${dataCells(r)}${noteTd(r)}</tr>`});
+        GR.forEach((r,k)=>{body+=`<tr class="pvr">${span?(k===0?`<td class="pvg" rowspan="${GR.length}">${esc(g.name)}</td>`:''):''}<td ${span?'':'colspan="2"'} class="pvl ${r.auto?'':'man'} ${span?'':'wide'}" title="${r.auto?esc('명부 연결: '+r.keys.join(', ')):'명부와 연결 안 된 줄 · 숫자를 직접 넣어요'}">${esc(r.label).replace(/\s*\(지금 없음\)$/,' <small>지금 없음</small>')}</td>${dataCells(r)}${noteTd(r)}</tr>`});
         if(g.name)body+=`<tr class="pvsub"><td colspan="2">${esc(g.name)} 소계</td>${sumCells(GR,g.name+' 소계')}</tr>`});
       body+=`<tr class="pvtot"><td colspan="2">${esc(sec.name||'')} 합계</td>${sumCells(SR,(sec.name||'')+' 합계')}</tr>`}
     lay.sums.filter(x=>{const ix=x.secs.map(n=>lay.secs.findIndex(s=>s.name===n)).filter(i=>i>=0);return ix.length&&Math.max(...ix)===si}).forEach(x=>{const ix=x.secs.map(n=>lay.secs.findIndex(s=>s.name===n));body+=`<tr class="pvgrand"><td colspan="2">${esc(x.label)}</td>${sumCells(rows.filter(r=>ix.includes(r.si)),x.label)}</tr>`});
@@ -6257,6 +6523,13 @@ const ACT={
     if(!o){const b=a;if(b){b.disabled=true;b.textContent='GitHub 기록에서 찾는 중…'}try{const f=await orgFindInHistory();if(f){o=f.tree;at=f.at}}catch(e){toast('찾지 못했어요: '+e.message)}finally{if(b){b.disabled=false;b.textContent='이전 조직 구조 되살리기'}}}
     if(!o){toast('되살릴 조직 구조를 찾지 못했어요. 조직 구조 설정에서 붙여넣어 주세요');return}
     openConfirm(`${at?new Date(at).toLocaleString('ko-KR')+' 저장본의 ':'보관해 둔 '}조직 구조(${(o.units||[]).map(u=>u.name).join(', ')})로 되돌릴까요?`,async()=>{await st.api.put('settings','main',{orgTree:o});addLog('조직 구조 되살리기');toast('이전 조직 구조로 되돌렸어요')})},
+  // 조직도 기록 · 부서 편집
+  ogPick:a=>{const v=a.dataset.v||'';st.ogYm=v&&v<ymNow()?v:null;if(!v)st.ogY=null;render()},
+  ogYear:a=>{const ny=+ymNow().slice(0,4),y=+(st.ogY||(st.ogYm||ymNow()).slice(0,4));st.ogY=Math.min(ny,y+(+a.dataset.v||0));render()},
+  ogDel:a=>{const ym=a.dataset.v;if(!ym)return;openConfirm(`${ymTxt(ym)} 조직도 기록을 지울까요? 지우면 그 달은 직원 명부로 추정해서 보여 줘요.`,async()=>{const H={...ogHist()};delete H[ym];await st.api.put('settings','main',{orgHist:H});addLog(`조직도 기록 지움 · ${ymTxt(ym)}`);toast('기록을 지웠어요')})},
+  ogImport:a=>openOgImport(a.dataset.v||''),ogImportGo:()=>ogImportGo(),
+  ogGit:async a=>{a.disabled=true;try{await ogFromGit()}finally{a.disabled=false}},
+  oedOpen:a=>oedOpen(a.dataset.v||''),oed:a=>oedAct(a),oedSave:()=>oedSave(),
   // 머리글을 누를 때마다: 기본 방향 → 반대 방향 → 정렬 해제 (직급 · 근속 · 퇴사일 · 인사이동일은 큰 값부터)
   ssort:a=>{const k=a.dataset.k,so=rosterSort(),df=['rank','ten','leave','move'].includes(k)?'desc':'asc';st.ssort=!so||so.k!==k?{k,d:df}:so.d===df?{k,d:df==='desc'?'asc':'desc'}:null;render()},
   ssortReset:()=>{st.ssort=null;render()},

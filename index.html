@@ -1915,6 +1915,17 @@ input[type=checkbox]{accent-color:var(--pri);width:16px;height:16px;vertical-ali
 .kcsub.warn{color:#B86E00;font-weight:600}.kcsub small{font-size:11.5px;font-weight:500;color:var(--mute)}
 .pprb{font-size:11.5px;font-weight:700;color:#B86E00;background:#FFF4E0;border-radius:6px;padding:1px 7px;font-style:normal;white-space:nowrap;flex:none}
 .pkb .tag.p90{background:#FFF4E0;color:#B86E00;border-color:#F8E2B8}
+/* 급여 작업: 귀속월 기준 (칸 제목 아래 기준 표시 · 업무 없는 입퇴사자 · 4대보험 취득·상실 명단) */
+.pycap{font-size:12px;color:var(--mute);margin:8px 2px 0;font-weight:500}.pycap b{color:var(--ink2);font-weight:700}
+.pkb .kh{flex-wrap:wrap}.pkb .kh .pcs{font-size:11.5px;font-weight:600;color:var(--mute);background:#F1F4F6;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.pkb .tag.pnot{background:#FFF1F0;color:#B42318;border-color:#F6D3CF}
+.kcsub.pins{margin:6px 0 4px;padding:8px 10px;background:#F7F9FA;border-radius:8px;gap:5px;cursor:default}
+.kcsub.pins>b{font-size:12px;color:var(--ink2)}
+.pinr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pinn{font-size:12.5px;color:var(--ink);font-weight:600;min-width:96px}.pinn small{margin-left:3px}
+.pinc{font:inherit;font-size:11.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:1px 9px;cursor:pointer;white-space:nowrap}
+.pinc:hover{border-color:var(--cyan)}.pinc.on{background:#E9F8EF;border-color:#BFE6CE;color:#1E7B45}.pinc.na{background:#F1F3F5;color:#9AA1AA;border-color:var(--line)}
+.pinx{font-style:normal;font-size:11.5px;color:#9AA1AA}
 /* 온보딩 · 오프보딩 달별 묶음 */
 .rtab.oo tr.oog td{padding:0;background:#F7F9FA;border-bottom:1px solid var(--line)}
 .oogb{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:9px 10px;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
@@ -2632,8 +2643,8 @@ function renderNav(){
   const late=live().filter(t=>isLate(t)&&mine(t)).length;
   const VL=Object.fromEntries(VIEWS),tkn=trkTodo(14).length,badge={tasks:[late,'기한 지난 업무'],track:[tkn,'다가오는 수습 · 계약 일정'],intern:[trnAll().filter(trnNeedDec).length,'채용 여부를 정할 대학생인턴']};
   const td0=today(),wsd0=weekStart(td0),opn0=live().filter(x=>x.status!=='done'),dT0=opn0.filter(x=>x.due===td0).length;
-  const ps0=payMonthSum(td0.slice(0,4)+td0.slice(5,7));
-  const sub={tasks:opn0.length?opn0.length+'건':'',calendar:dT0?'오늘 '+dT0:'',payroll:ps0.n?`이번 달 ${ps0.d}/${ps0.n}`:''};
+  const pk0=payDefault(),ps0=payMonthSum(pk0); // 지금 처리 중인 급여 귀속월 (지난달 급여가 안 끝났으면 지난달)
+  const sub={tasks:opn0.length?opn0.length+'건':'',calendar:dT0?'오늘 '+dT0:'',payroll:ps0.n?`${+pk0.slice(4)}월 급여 ${ps0.d}/${ps0.n}`:''};
   const item=k=>`<a href="#${k}" class="${st.view===k?'on':''}"><span class="ni">${ic(k,17)}</span><span class="nl">${VL[k]}</span>${badge[k]?.[0]?`<span class="cnt ${k==='track'||k==='intern'?'amb':''}" title="${badge[k][1]}">${badge[k][0]}</span>`:sub[k]?`<span class="nsub">${sub[k]}</span>`:''}</a>`;
   $('#nav').innerHTML=NAV_GROUPS.map(([g,ks])=>{const here=ks.includes(st.view),shut=navC[g]&&!here,sum=ks.reduce((s,k)=>s+(badge[k]?.[0]||0),0);
     if(!g)return `<div class="nav-grp nav-top"><div class="nav-items">${ks.map(item).join('')}</div></div>`;
@@ -3903,7 +3914,7 @@ async function migrate14(){
 /* ---------------- 보드 끌어놓기 · 단축키 ---------------- */
 // 카드 안 펼치기·체크리스트는 카드 상세를 열지 않고 그 자리에서 처리
 async function kchkEdit(id,fn){const t=st.tasks.get(id);if(!t)return;const c=structuredClone(t.chk||[]);if(fn(c)===false)return;await saveChk(t,c)}
-document.addEventListener('click',e=>{const k=e.target.closest?.('.kchl,.kexp,.ksnz,.snzb,.rtck');if(!k)return;e.stopPropagation();const b=e.target.closest('[data-act]');if(b){e.preventDefault();ACT[b.dataset.act]?.(b)}},true);
+document.addEventListener('click',e=>{const k=e.target.closest?.('.kchl,.kexp,.ksnz,.snzb,.rtck,.pins');if(!k)return;e.stopPropagation();const b=e.target.closest('[data-act]');if(b){e.preventDefault();ACT[b.dataset.act]?.(b)}},true);
 // 완료 체크는 카드를 열지 않고 바로 처리 (카드 전체가 '열기'라서 먼저 가로채요)
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-act="toggleDone"]');if(!b)return;e.preventDefault();e.stopPropagation();ACT.toggleDone(b)},true);
 document.addEventListener('dragstart',e=>{const c=e.target.closest?.('[data-drag]');if(!c)return;e.dataTransfer.setData('text/plain',c.dataset.drag);e.dataTransfer.effectAllowed='move';setTimeout(()=>c.classList.add('dragging'),0)});
@@ -6372,36 +6383,65 @@ const payDone=t=>!!t&&(t.status==='done'||((t.chk||[]).length>0&&t.chk.every(c=>
 const payNA=t=>!!t&&(t.chk||[]).length>0&&t.chk.every(c=>c.na); // 그달엔 없는 일 (모두 '−')
 const payDoneAt=t=>t.doneAt||(t.chk||[]).map(c=>c.at||'').filter(Boolean).sort().pop()||'';
 const ymPrev=ym=>{const d=new Date(+ym.slice(0,4),+ym.slice(4)-2,1);return {y:d.getFullYear(),m:d.getMonth()+1}};
-// 그달 급여에 반영할 입·퇴사 단계: 지급월의 전월(귀속월)에 입사·퇴사한 사람의 급여 관련 단계
-function payLinks(ym){
-  const pv=ymPrev(ym),pym=pv.y+'-'+pad(pv.m),out=[];
-  [...st.people.values()].filter(p=>(p.date||'').startsWith(pym)).forEach(p=>{const t=live().find(x=>x.pid===p.id&&x.ptask);if(!t)return;
-    (t.chk||[]).forEach((c,i)=>{if(c.c==='급여'||PAY_LINK.includes(c.t))out.push({p,t,c,i})});
-    (t.skip||[]).filter(s=>PAY_LINK.includes(s.t)).forEach(s=>out.push({p,t,s}))});
-  return out;
+const ymNext=ym=>{const d=new Date(+ym.slice(0,4),+ym.slice(4),1);return d.getFullYear()+pad(d.getMonth()+1)};
+/* 급여 작업의 달 기준 (사용자 결정 2026-12-16)
+   · 급여 = 귀속월: 'N월' 칸 = N월 근무분 급여 (다음 달 10일 지급) → 급여 업무는 다음 달에 생기는 업무를 보여 줘요
+   · 신고 = 그 달에 하는 전월분 신고·납부 (11월분은 12월에 신고) → 그 달 업무 그대로
+   · 입퇴사 반영 = N월 입·퇴사자 (N월분 급여에 반영) · 연간 업무 = 그 달 */
+function payTab(ym,R){R=R||payRts();const tax=x=>PAY_TAX.test(x.r.title||''),yr=x=>x.r.freq==='yearly';
+  const cur=payItems(ym,R),nx=payItems(ymNext(ym),R);
+  return {pay:nx.filter(x=>!yr(x)&&!tax(x)),tax:cur.filter(x=>!yr(x)&&tax(x)),yr:cur.filter(yr)}}
+// 그달(귀속월) 급여에 반영할 입·퇴사자: 입퇴사 기록 전부
+//  단계 = 입·퇴사 업무 체크리스트의 급여 단계 + 체크리스트에 없는 급여 단계(새 단계가 생기기 전에 등록한 사람 · 업무를 지운 사람)
+//  체크리스트에 없는 단계는 사람 기록(people.pay)에 따로 체크해요
+function payPeople(ym){
+  const pym=ym.slice(0,4)+'-'+ym.slice(4),tpl=S().tpl||TPL;
+  return [...(st.people?.values()||[])].filter(p=>!p.deleted&&(p.type==='in'||p.type==='out')&&(p.date||'').startsWith(pym)).map(p=>{
+    const t=live().find(x=>x.pid===p.id&&x.ptask)||null,L=[];
+    if(t){(t.chk||[]).forEach((c,i)=>{if(c.c==='급여'||PAY_LINK.includes(c.t))L.push({p,t,c,i})});(t.skip||[]).filter(s=>PAY_LINK.includes(s.t)).forEach(s=>L.push({p,t,s}))}
+    const y1=p.type==='out'?svcInfo(p.joinDate,p.date).ok:true;
+    (tpl[p.type]||TPL[p.type]||[]).filter(x=>x.c==='급여'&&!L.some(l=>(l.c||l.s).t===x.t)).forEach(x=>{
+      if(x.y1&&y1===false){L.push({p,s:{t:x.t},v:1});return}
+      const v=(p.pay||{})[x.t]||{};L.push({p,v:1,c:{t:x.t,done:!!v.done,na:!!v.na,at:v.at||''}})});
+    return {p,t,L}}).sort((a,b)=>(a.p.date||'').localeCompare(b.p.date||'')||(a.p.name||'').localeCompare(b.p.name||''));
 }
-function payMonthSum(ym,R){const I=payItems(ym,R),L=payLinks(ym).filter(x=>!x.s);return {n:I.length+L.length,d:I.filter(x=>payDone(x.t)).length+L.filter(x=>x.c.done).length,any:I.some(x=>x.t),late:I.some(({t})=>t&&!payDone(t)&&(t.due<today()||(t.chk||[]).some(c=>!c.done&&c.due&&c.due<today())))}}function vPayroll(){
-  const td=today(),cym=td.slice(0,4)+td.slice(5,7),Y=st.payY||+td.slice(0,4),R=payRts();
-  // 맨 위 1월 ~ 12월: 누른 달의 급여 · 신고 업무를 보여 줘요 (처음엔 이번 달)
+// 4대보험 취득·상실 신고: 그 달에 신고하는 전월 입·퇴사자와 그 사람 업무의 4대보험 단계
+const PAY_INS='4대보험 취득·상실·변동 신고 확인';
+function payInsList(ym){const pv=ymPrev(ym),pym=pv.y+'-'+pad(pv.m);
+  return [...(st.people?.values()||[])].filter(p=>!p.deleted&&(p.type==='in'||p.type==='out')&&(p.date||'').startsWith(pym)).sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(p=>{
+    const t=live().find(x=>x.pid===p.id&&x.ptask)||null;return {p,t,S:t?(t.chk||[]).map((c,i)=>({c,i})).filter(o=>o.c.c==='4대보험'&&/취득|상실/.test(o.c.t)):[]}})}
+function payMonthSum(ym,R){const T=payTab(ym,R),I=[...T.pay,...T.tax,...T.yr],L=payPeople(ym).flatMap(x=>x.L.filter(l=>!l.s)),td=today();
+  return {n:I.length+L.length,d:I.filter(x=>payDone(x.t)).length+L.filter(x=>x.c.done).length,any:I.some(x=>x.t),late:I.some(({t})=>t&&!payDone(t)&&(t.due<td||(t.chk||[]).some(c=>!c.done&&c.due&&c.due<td)))}}
+// 처음 여는 달: 지난달 급여(이번 달 10일 지급)가 아직 안 끝났으면 지난달, 아니면 이번 달
+function payDefault(){const td=today(),cym=td.slice(0,4)+td.slice(5,7),pv=ymPrev(cym),pym=pv.y+pad(pv.m);
+  return payTab(pym).pay.some(x=>!payDone(x.t)&&x.due>=addD(td,-3))?pym:cym}
+function vPayroll(){
+  const td=today(),cym=td.slice(0,4)+td.slice(5,7),def=payDefault(),Y=st.payY||+def.slice(0,4),R=payRts();
+  // 맨 위 1월 ~ 12월 = 급여 귀속월. 누른 달의 급여(다음 달 지급) · 신고(그 달에 하는 전월분) 업무를 보여 줘요
   const allYm=Array.from({length:12},(_,i)=>Y+pad(i+1));
-  const sel=allYm.includes(st.payM)?st.payM:allYm.includes(cym)?cym:allYm[0];
-  const yy=+sel.slice(0,4),mm=+sel.slice(4),pv=ymPrev(sel);
+  const sel=allYm.includes(st.payM)?st.payM:allYm.includes(def)?def:allYm.includes(cym)?cym:allYm[0];
+  const yy=+sel.slice(0,4),mm=+sel.slice(4),pv=ymPrev(sel),nx=ymNext(sel),nm=+nx.slice(4);
   const mBtn=ym=>{const m=+ym.slice(4),s=payMonthSum(ym,R),any=s.any,late=s.late;
     const st0=!any?(ym>cym?'예정':'—'):s.d===s.n?'✓ 완료':`${s.d}/${s.n}`;
     return `<button class="pymb ${ym===sel?'on':''} ${any&&s.d===s.n?'ok':''} ${late?'late':''} ${ym===cym?'now':''}" data-act="payM" data-v="${ym}"><b>${m}월</b><small>${st0}</small></button>`};
-  const monthBar=`<section class="card pystk"><div class="pymbar"><div class="pyyr"><button class="pyyb" data-act="payY" data-v="${Y-1}" aria-label="${Y-1}년">‹</button><b>${Y}년</b><button class="pyyb" data-act="payY" data-v="${Y+1}" aria-label="${Y+1}년">›</button></div><div class="pyms">${allYm.map(mBtn).join('')}</div></div></section>`;
+  const monthBar=`<section class="card pystk"><div class="pymbar"><div class="pyyr"><button class="pyyb" data-act="payY" data-v="${Y-1}" aria-label="${Y-1}년">‹</button><b>${Y}년</b><button class="pyyb" data-act="payY" data-v="${Y+1}" aria-label="${Y+1}년">›</button></div><div class="pyms">${allYm.map(mBtn).join('')}</div></div><div class="pycap"><b>급여 귀속월 기준</b> · ${mm}월 = ${mm}월 근무분 급여(${nm}월 지급) · ${mm}월 입·퇴사자 · 신고는 ${mm}월에 하는 ${pv.m}월분</div></section>`;
   // 업무 종합 보드와 같은 카드 · 칸 디자인. 체크 항목은 누를 때마다 ✓ 완료 → − 필요 없음 → 빈칸
   // '수습 종료 금액 확인' 아래에 이번 급여(귀속월)에서 90% → 100%로 바뀌는 사람을 보여 줘요
-  const PL=probPayList(sel);
+  const PL=probPayList(nx); // 귀속월(sel)에 90%가 끝나는 수습 직원
   const probSub=done=>PL.length?`<div class="kcsub ${done?'':'warn'}">${PL.map(x=>x.part
     ?`<span title="급여 90% ${md(x.s.joinDate)} ~ ${md(x.end)} (${+x.s.p90M}개월) · 수습 ~${md(probEnd(x.s))}">${esc(x.s.name)} · ${md(x.full)}부터 100% <small>(90% ${+x.s.p90M}개월 ~${md(x.end)} · 수습 ${probM(x.s)}개월)</small></span>`
-    :`<span title="수습 ${md(x.s.joinDate)} ~ ${md(x.end)} · 급여 90%">${esc(x.s.name)} · ${md(x.full)}부터 100% <small>(수습 ~${md(x.end)}${x.s.probRes==='연장'?' · 연장':''})</small></span>`).join('')}</div>`:`<div class="kcsub">${pv.m}월에 90% 끝나는 수습 직원 없음</div>`;
+    :`<span title="수습 ${md(x.s.joinDate)} ~ ${md(x.end)} · 급여 90%">${esc(x.s.name)} · ${md(x.full)}부터 100% <small>(수습 ~${md(x.end)}${x.s.probRes==='연장'?' · 연장':''})</small></span>`).join('')}</div>`:`<div class="kcsub">${mm}월에 90% 끝나는 수습 직원 없음</div>`;
   const probFlag=has=>has&&PL.length?`<span class="pprb">수습 종료 ${PL.length}명</span>`:'';
   const kci=(t,c,i)=>{const late=!c.done&&c.due&&c.due<td;
     return `<div class="kci ${c.done?'done':''} ${c.na?'na':''}"><button class="ckc ${c.done?'on':''} ${c.na?'na':''}" data-act="ooStep" data-id="${t.id}" data-i="${i}" title="누를 때마다 ✓ 완료 → − 필요 없음 → 빈칸">${c.na?'−':c.done?'✓':''}</button><span>${esc(c.t)}</span>${c.na?'<em class="kcd">필요 없음</em>':c.done?(c.at?`<em class="kcd">${md(c.at)}</em>`:''):c.due?`<em class="kcd ${late?'late':''}">${md(c.due)}</em>`:''}</div>${c.t===PROB_CHK&&!c.na?probSub(c.done):''}`};
-  const items=payItems(sel,R);
-  const links=payLinks(sel),LC=links.filter(x=>!x.s);
+  const TB=payTab(sel,R),items=[...TB.pay,...TB.tax,...TB.yr];
+  const PP=payPeople(sel),LC=PP.flatMap(x=>x.L.filter(l=>!l.s));
   const tot=items.length+LC.length,dn=items.filter(x=>payDone(x.t)).length+LC.filter(x=>x.c.done).length;
+  // 체크리스트에 없던 급여 단계 (사람 기록에 체크)
+  const vci=x=>`<div class="kci ${x.c.done?'done':''} ${x.c.na?'na':''}"><button class="ckc ${x.c.done?'on':''} ${x.c.na?'na':''}" data-act="payPStep" data-pid="${x.p.id}" data-t="${esc(x.c.t)}" title="입·퇴사 업무 체크리스트에 없던 급여 단계예요 · 누를 때마다 ✓ 완료 → − 필요 없음 → 빈칸">${x.c.na?'−':x.c.done?'✓':''}</button><span>${esc(x.c.t)}</span>${x.c.na?'<em class="kcd">필요 없음</em>':x.c.done&&x.c.at?`<em class="kcd">${md(x.c.at)}</em>`:''}</div>`;
+  // 4대보험 취득·상실 신고 카드 아래: 전월 입·퇴사자의 취득 · 상실 신고 단계
+  const INS=payInsList(sel);
+  const insSub=()=>INS.length?`<div class="kcsub pins"><b>${pv.m}월 입·퇴사 ${INS.length}명</b>${INS.map(({p,t,S})=>`<div class="pinr"><span class="pinn">${esc(p.name)} <small>${p.type==='in'?'입사':'퇴사'} ${md(p.date)}</small></span>${S.length?S.map(({c,i})=>`<button class="pinc ${c.done?'on':''} ${c.na?'na':''}" data-act="ooStep" data-id="${t.id}" data-i="${i}" title="${esc(c.t)} · 누를 때마다 ✓ 완료 → − 필요 없음 → 빈칸">${c.na?'−':c.done?'✓':'○'} ${/취득/.test(c.t)?'취득':'상실'}${c.done&&!c.na&&c.at?` ${md(c.at)}`:''}</button>`).join(''):`<em class="pinx">${t?'4대보험 단계 없음':'업무 없음'}</em>`}</div>`).join('')}</div>`:`<div class="kcsub">${pv.m}월 입·퇴사자 없음</div>`;
   // 마감 12/10(목) / D-3 — 끝냈으면 '완료', 지났으면 D+n (빨강)
   const dday=(due,ok)=>{if(ok)return '<span class="pdd ok">완료</span>';const n=diffD(due,td);return n>0?`<span class="pdd ${n<=3?'soon':''}">D-${n}</span>`:n===0?'<span class="pdd soon">D-day</span>':`<span class="pdd late">D+${-n}</span>`};
   const pdue=(due,tail)=>`<span class="pdue">마감 ${md(due)}(${dow(due)})<i>/</i>${tail}</span>`;
@@ -6418,12 +6458,14 @@ function payMonthSum(ym,R){const I=payItems(ym,R),L=payLinks(ym).filter(x=>!x.s)
     if(!t){const C0=(r.chk||[]).map(s=>rtChk(s,due,key));
       return `<div class="kc pkc plan ${op?'open':''}">${C0.length?xbtn(r.id,op):''}<div class="ktt"><span class="ckc ghost"></span><b>${esc(nm)}</b></div>
       <div class="kfoot">${pdue(due,due>=td?dday(due,false):'<span class="pdd">기록 없음</span>')}${C0.length?`<span class="kchk">☑ 0/${C0.length}</span>`:''}${probFlag(C0.some(c=>c.t===PROB_CHK))}<button class="btn sm pkmk" data-act="payMake" data-rid="${r.id}" data-key="${key}" data-due="${due}" title="${due>td?'마감이 가까워지면 업무로 자동으로 생겨요. 미리 만들 수도 있어요.':'이 달 기록이 없어요.'}">${due>td?'지금 만들기':'기록 추가'}</button></div>
+      ${r.title===PAY_INS?insSub():''}
       ${op&&C0.length?`<div class="kchl">${C0.map(c=>`<div class="kci plan"><span class="ckc ghost"></span><span>${esc(c.t)}</span>${c.due?`<em class="kcd">${md(c.due)}</em>`:''}</div>${c.t===PROB_CHK?probSub(false):''}`).join('')}
         <div class="pkx">${due>td?'마감이 가까워지면 업무로 자동으로 생겨요.':'이 달 기록이 없어요.'}</div></div>`:''}</div>`}
     const C=t.chk||[],ok=payDone(t),na=payNA(t),nd=C.filter(c=>c.done).length;
     return `<div class="kc pkc ${op?'open':''} ${ok?'done':''}" data-open="${t.id}">${C.length?xbtn(r.id,op):''}
       <div class="ktt"><button class="ckc ${ok?'on':''}" data-act="toggleDone" data-id="${t.id}" title="${t.status==='done'?'완료 취소':'업무 완료'}">${ok?'✓':''}</button><b>${esc(nm)}</b>${na?'<span class="kimp">이번 달 없음</span>':''}</div>
       <div class="kfoot">${pdue(t.due,dday(t.due,ok))}${C.length?`<span class="kchk ${ok?'all':''}">☑ ${nd}/${C.length}</span>`:''}${probFlag(C.some(c=>c.t===PROB_CHK&&!c.done&&!c.na))}</div>
+      ${r.title===PAY_INS?insSub():''}
       ${op&&C.length?`<div class="kchl"><div class="prog"><i style="width:${Math.round(nd/C.length*100)}%"></i></div>${C.map((c,i)=>kci(t,c,i)).join('')}</div>`:kbar(nd,C.length,ok)}</div>`};
   // 한 줄 보기 (칸을 접었을 때)
   const krow=({r,t,due})=>{const nm=PAY_SHORT[r.title]||r.title;
@@ -6433,41 +6475,43 @@ function payMonthSum(ym,R){const I=payItems(ym,R),L=payLinks(ym).filter(x=>!x.s)
   // 끝낸 카드는 칸 아래로 내려가요 (할 일이 위에 남게)
   const sink=L=>[...L.filter(x=>!payDone(x.t)),...L.filter(x=>payDone(x.t))];
   // 칸: 급여 · 신고 (매월) / 입퇴사 반영 / 연간 업무 (연 1회 · 맨 오른쪽)
-  const yrly=x=>x.r.freq==='yearly';
-  const pay=sink(items.filter(x=>!yrly(x)&&!PAY_TAX.test(x.r.title))),tax=sink(items.filter(x=>!yrly(x)&&PAY_TAX.test(x.r.title))),yr=sink(items.filter(yrly));
-  const pSt=p=>{const L=links.filter(x=>x.p.id===p.id),C=L.filter(x=>!x.s),nd=C.filter(x=>x.c.done).length;return {L,C,nd,ok:nd===C.length}};
-  const persons=[...new Map(links.map(x=>[x.p.id,x.p])).values()].sort((a,b)=>(pSt(a).ok?1:0)-(pSt(b).ok?1:0)||(a.date||'').localeCompare(b.date||''));
-  const pcard=p=>{const {L,C,nd,ok}=pSt(p),k='p:'+p.id,op=isOpen(k);
+  const pay=sink(TB.pay),tax=sink(TB.tax),yr=sink(TB.yr);
+  // 입퇴사 반영: 그달 입·퇴사자 (끝낸 사람은 아래로)
+  const pSt=x=>{const C=x.L.filter(l=>!l.s),nd=C.filter(l=>l.c.done).length;return {C,nd,ok:nd===C.length}};
+  const persons=PP.slice().sort((a,b)=>(pSt(a).ok?1:0)-(pSt(b).ok?1:0)||(a.p.date||'').localeCompare(b.p.date||''));
+  const pcard=x=>{const {p,t,L}=x,{C,nd,ok}=pSt(x),k='p:'+p.id,op=isOpen(k);
     const sp=p.type==='in'?staffAll().find(s=>s.pid===p.id):null,p90=p.type==='in'&&(sp?sp.prob&&sp.prob90:p.prob!==false&&p.prob90);
     const p9m=p90?(+(sp?sp.p90M:p.p90M)||0):0,p9part=p9m>0&&p9m<probM(sp||p);
-    return `<div class="kc pkc np ${op?'open':''} ${ok?'done':''}" data-person="${p.id}">${xbtn(k,op)}<div class="ktt"><b>${esc(p.name)}</b>${p90?`<span class="tag p90" title="${p9part?`입사 후 ${p9m}개월 급여 90% (수습 ${probM(sp||p)}개월)`:'수습 기간 급여 90%'} · 급여 대장에 90%로 넣어요">수습 90%${p9part?' '+p9m+'개월':''}</span>`:''}<span class="tag">${p.type==='in'?'입사':'퇴사'} ${md(p.date)}</span></div>
+    return `<div class="kc pkc np ${op?'open':''} ${ok?'done':''}" data-person="${p.id}">${xbtn(k,op)}<div class="ktt"><b>${esc(p.name)}</b>${p90?`<span class="tag p90" title="${p9part?`입사 후 ${p9m}개월 급여 90% (수습 ${probM(sp||p)}개월)`:'수습 기간 급여 90%'} · 급여 대장에 90%로 넣어요">수습 90%${p9part?' '+p9m+'개월':''}</span>`:''}<span class="tag">${p.type==='in'?'입사':'퇴사'} ${md(p.date)}</span>${t?'':`<span class="tag pnot" title="${p.type==='in'?'입사':'퇴사'} 업무(체크리스트)가 없어요 · 급여 단계는 여기서 체크하면 사람 기록에 남아요">업무 없음</span>`}</div>
       <div class="kfoot">${p.type==='out'?`<span>${p.joinDate?'근속 '+svcInfo(p.joinDate,p.date).txt:'입사일 없음'}</span>`:''}${C.length?`<span class="kchk ${ok?'all':''}">☑ ${nd}/${C.length}</span>`:''}</div>
-      ${op?`<div class="kchl">${L.map(x=>x.s?`<div class="kci done na"><span class="ckc na">−</span><span>${esc(x.s.t)}</span><em class="kcd">필요 없음</em></div>`:kci(x.t,x.c,x.i)).join('')}</div>`:kbar(nd,C.length,ok)}</div>`};
-  const prow=p=>{const {C,nd,ok}=pSt(p);
+      ${op?`<div class="kchl">${L.map(l=>l.s?`<div class="kci done na"><span class="ckc na">−</span><span>${esc(l.s.t)}</span><em class="kcd">필요 없음</em></div>`:l.v?vci(l):kci(l.t,l.c,l.i)).join('')}</div>`:kbar(nd,C.length,ok)}</div>`};
+  const prow=x=>{const {p}=x,{C,nd,ok}=pSt(x);
     return `<div class="kmini pkm ${ok?'done':''}" data-person="${p.id}"><span class="ckc ${ok?'on':''}">${ok?'✓':''}</span><span class="kmt">${esc(p.name)} <small>${p.type==='in'?'입사':'퇴사'}</small></span>${C.length?`<em class="pkn ${ok?'all':''}">${nd}/${C.length}</em>`:''}<em>${md(p.date)}</em></div>`};
   // 칸: 펼침 → 한 줄 보기 → 제목만 (업무 종합 보드와 같은 단추)
   const SHUT='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg>';
-  const col=(c,dot,h,L,card,row,cnt,empty)=>{
+  const col=(c,dot,h,L,card,row,cnt,empty,sub)=>{
+    const sb=sub?`<span class="pcs">${sub}</span>`:'';
     if(isShut(c))return `<div class="kcol pcol kshut"><div class="kh" data-act="pfold" data-c="${c}" title="펼치기" role="button" aria-expanded="false"><span class="kdot s-${dot}"></span><b>${h}</b><span class="note">${cnt}</span><span class="sp" style="flex:1"></span><span class="kfb">${SHUT}</span></div></div>`;
     const mini=isMini(c);
-    return `<div class="kcol pcol ${mini?'kfold':''}"><div class="kh"><span class="kdot s-${dot}"></span><b>${h}</b><span class="note">${cnt}</span><span class="sp" style="flex:1"></span><button class="kfb" data-act="pfold" data-c="${c}" aria-expanded="${!mini}" title="${mini?'제목만 보기':'한 줄씩 간략히 보기'}" aria-label="${h} 칸 ${mini?'제목만 보기':'간략히 보기'}">${CHEV}</button></div>
+    return `<div class="kcol pcol ${mini?'kfold':''}"><div class="kh"><span class="kdot s-${dot}"></span><b>${h}</b>${sb}<span class="note">${cnt}</span><span class="sp" style="flex:1"></span><button class="kfb" data-act="pfold" data-c="${c}" aria-expanded="${!mini}" title="${mini?'제목만 보기':'한 줄씩 간략히 보기'}" aria-label="${h} 칸 ${mini?'제목만 보기':'간략히 보기'}">${CHEV}</button></div>
       <div class="kl ${mini?'kml':''}">${L.length?L.map(mini?row:card).join(''):`<div class="note" style="padding:10px 6px">${empty}</div>`}</div></div>`};
   const cntOf=L=>L.length?`${L.filter(x=>payDone(x.t)).length}/${L.length}`:'';
   const pDone=persons.filter(p=>pSt(p).ok).length;
   // 네 칸 모두 같은 너비로 화면 폭에 맞춤. 제목만 보이게 접은 칸만 좁게
   const gtc=['pay','tax','hr','yr'].map(c=>isShut(c)?'minmax(0,200px)':'minmax(0,1fr)').join(' ');
-  const keys=[...items.filter(x=>x.t?(x.t.chk||[]).length:(x.r.chk||[]).length).map(x=>x.r.id),...persons.map(p=>'p:'+p.id)];
+  const keys=[...items.filter(x=>x.t?(x.t.chk||[]).length:(x.r.chk||[]).length).map(x=>x.r.id),...persons.map(x=>'p:'+x.p.id)];
   const allOpen=keys.length>0&&keys.every(k=>!PC.has(k));
-  const board=`<section class="card"><div class="pyhd"><h2>${yy}년 ${mm}월</h2><span class="note">${pv.y}년 ${pad(pv.m)}월분 급여 · 신고${sel===cym?' · 이번 달':''}</span><span class="sp" style="flex:1"></span>${keys.length?`<button class="btn sm" data-act="pexpAll" data-v="${allOpen?0:1}" data-k="${keys.join(',')}">${allOpen?'모두 접기':'모두 펼치기'}</button>`:''}<b class="${dn===tot&&tot?'okc':''}">${dn} / ${tot} 완료</b></div>
+  const payDay=(TB.pay.find(x=>x.r.title==='임직원 급여 지급')||TB.pay[0]||{}).due;
+  const board=`<section class="card"><div class="pyhd"><h2>${yy}년 ${mm}월 급여</h2><span class="note">${mm}월 근무분${payDay?` · 지급 ${md(payDay)}(${dow(payDay)})`:` · ${nm}월 지급`} · 신고는 ${pv.m}월분 (${mm}월에 신고·납부)${sel===cym?' · 이번 달':''}</span><span class="sp" style="flex:1"></span>${keys.length?`<button class="btn sm" data-act="pexpAll" data-v="${allOpen?0:1}" data-k="${keys.join(',')}">${allOpen?'모두 접기':'모두 펼치기'}</button>`:''}<b class="${dn===tot&&tot?'okc':''}">${dn} / ${tot} 완료</b></div>
     <div class="pyprog"><i style="width:${tot?Math.round(dn/tot*100):0}%"></i></div>
     <div class="kb pkb" style="--pc:${gtc}">
-      ${col('pay','rt','급여',pay,kcard,krow,cntOf(pay),'급여 업무가 없어요.')}
-      ${col('tax','doing','신고',tax,kcard,krow,cntOf(tax),'신고 업무가 없어요.')}
-      ${col('hr','done','입퇴사 반영',persons,pcard,prow,persons.length?`${pDone}/${persons.length}`:'',`${pv.m}월 입·퇴사자가 없어요.`)}
-      ${col('yr','ev','연간 업무',yr,kcard,krow,cntOf(yr),`${mm}월엔 연간 업무가 없어요.`)}
+      ${col('pay','rt','급여',pay,kcard,krow,cntOf(pay),'급여 업무가 없어요.',`${mm}월분 · ${nm}월 지급`)}
+      ${col('tax','doing','신고',tax,kcard,krow,cntOf(tax),'신고 업무가 없어요.',`${pv.m}월분 · ${mm}월 신고`)}
+      ${col('hr','done','입퇴사 반영',persons,pcard,prow,persons.length?`${pDone}/${persons.length}`:'',`${mm}월 입·퇴사자가 없어요.`,`${mm}월 입·퇴사`)}
+      ${col('yr','ev','연간 업무',yr,kcard,krow,cntOf(yr),`${mm}월엔 연간 업무가 없어요.`,`${mm}월에 할 일`)}
     </div>
-    <p class="note" style="margin:12px 2px 0">카드 오른쪽 위 <b>화살표</b>를 누르면 체크리스트가 접히고 펼쳐져요. 칸 제목 옆 단추로 <b>한 줄 보기 → 제목만</b>으로 칸을 접을 수 있어요. 접은 상태는 다음 달에도 그대로예요.<br>연간 업무 칸엔 1년에 한 번 하는 일(연말정산 · 지급명세서 · 보수총액 등)이 그 달에만 보여요. 급여 지급일이 주말·공휴일이면 앞 평일로 마감이 잡혀요.<br>입사 등록 · 직원 정보에서 수습 옆 <b>급여 90%</b>를 체크한 사람은 90%가 끝나는 달 급여 카드의 '수습 종료 금액 확인' 아래에 이름이 떠요. 수습 6개월 중 3개월만 90%라면 급여 90% 옆에서 <b>3개월</b>을 고르세요.<br>항목을 누를 때마다 <b>✓ 완료 → − 필요 없음 → 빈칸</b> 순서로 바뀌어요. 이번 달에 없는 일(예: 교통여비)은 '−'로 표시하세요. 끝낸 카드는 칸 아래로 내려가요.</p></section>`;
-  return vph('급여 작업','매달 하는 급여 · 신고 업무를 달별로 모아 봐요. 위에서 달을 누르면 그 달 업무가 보이고, 끝낸 달도 그대로 기록으로 남아요. 업무 화면과 같은 체크리스트라 어느 쪽에서 체크해도 같이 바뀌어요.',`<button class="btn" data-act="printRep">인쇄</button><a class="btn" href="#routines">정기업무</a>`)+monthBar+board;
+    <p class="note" style="margin:12px 2px 0"><b>달 기준</b> · 위의 1월 ~ 12월은 <b>급여 귀속월</b>이에요. ${mm}월을 누르면 ${mm}월 근무분 급여(${nm}월 지급)와 ${mm}월 입·퇴사자가 보여요. 신고 칸은 그 달에 하는 <b>전월분</b> 신고·납부예요. 예: 12월 칸 = 11월에 지급한 급여의 원천세 · 11월분 4대보험료를 12월 10일까지 처리 (원천세는 지급 기준이라 납부 기안엔 '10월 귀속'으로 적혀요. 11월 10일에 준 돈이 10월 근무분이라서예요). 연간 업무는 그 달에 할 일이에요.<br>입퇴사 반영 칸엔 그 달 입·퇴사자가 모두 떠요. 입·퇴사 업무 체크리스트에 급여 단계가 없던 사람(새 단계가 생기기 전에 등록했거나 업무를 지운 사람)도 여기서 바로 체크할 수 있어요. 4대보험 취득·상실 신고 카드 아래엔 전월 입·퇴사자의 취득·상실 단계가 같이 보여요.<br>카드 오른쪽 위 <b>화살표</b>를 누르면 체크리스트가 접히고 펼쳐져요. 칸 제목 옆 단추로 <b>한 줄 보기 → 제목만</b>으로 칸을 접을 수 있어요. 접은 상태는 다음 달에도 그대로예요.<br>연간 업무 칸엔 1년에 한 번 하는 일(연말정산 · 지급명세서 · 보수총액 등)이 그 달에만 보여요. 급여 지급일이 주말·공휴일이면 앞 평일로 마감이 잡혀요.<br>입사 등록 · 직원 정보에서 수습 옆 <b>급여 90%</b>를 체크한 사람은 90%가 끝나는 달 급여 카드의 '수습 종료 금액 확인' 아래에 이름이 떠요. 수습 6개월 중 3개월만 90%라면 급여 90% 옆에서 <b>3개월</b>을 고르세요.<br>항목을 누를 때마다 <b>✓ 완료 → − 필요 없음 → 빈칸</b> 순서로 바뀌어요. 이번 달에 없는 일(예: 교통여비)은 '−'로 표시하세요. 끝낸 카드는 칸 아래로 내려가요.</p></section>`;
+  return vph('급여 작업','매달 하는 급여 · 신고 업무를 급여 귀속월별로 모아 봐요. 위에서 달을 누르면 그 달 근무분 급여(다음 달 지급)와 그 달에 하는 신고가 보이고, 끝낸 달도 그대로 기록으로 남아요. 업무 화면과 같은 체크리스트라 어느 쪽에서 체크해도 같이 바뀌어요.',`<button class="btn" data-act="printRep">인쇄</button><a class="btn" href="#routines">정기업무</a>`)+monthBar+board;
 }
 const ACT={
   backup:()=>{const o=st.api.exportAll();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download=`HR업무보드_백업_${today()}.json`;a.click();lsSet(NS+'local.lastBackup',nowISO());toast('백업 파일을 내려받았어요');render()},
@@ -6693,6 +6737,10 @@ const ACT={
   // 누를 때마다 빈칸 → ✓ 완료 → − 필요 없음 → 빈칸 ('필요 없음'도 끝난 단계로 쳐요)
   ooStep:a=>kchkEdit(a.dataset.id,c=>{const x=c[+a.dataset.i];if(!x)return false;
     if(!x.done){x.done=true;x.at=today();delete x.na}else if(!x.na){x.na=true;x.at=today()}else{x.done=false;delete x.na;x.at=''}}),
+  // 급여 작업 · 입퇴사 반영: 체크리스트에 없던 급여 단계는 사람 기록(people.pay)에 체크 (✓ → − → 빈칸)
+  payPStep:async a=>{const p=st.people.get(a.dataset.pid),k=a.dataset.t;if(!p||!k)return;const pay={...(p.pay||{})},v=pay[k];
+    if(!v||!v.done)pay[k]={done:true,at:today()};else if(!v.na)pay[k]={done:true,na:true,at:today()};else delete pay[k];
+    await st.api.put('people',p.id,{pay,updatedAt:nowISO()})},
   rtab:a=>{st.rtab=a.dataset.v;st.rsel.clear();render()},
   rside:a=>{st.rside=a.dataset.v;render()},
   newRt:a=>openRoutine(null,{freq:a.dataset.freq||'monthly',...(a.dataset.m?{month:+a.dataset.m,gm:+a.dataset.m}:{}),...(a.dataset.side?{side:a.dataset.side}:{}),...(a.dataset.day?{day:a.dataset.day==='last'?'last':+a.dataset.day}:{})}),

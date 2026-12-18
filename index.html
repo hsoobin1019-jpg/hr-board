@@ -1013,6 +1013,66 @@ body{color:var(--ink)}
 .ivtwo{height:auto!important;margin:2px 0 12px}.ivtwo .note{font-weight:500;margin-left:6px}
 .pop .pih{margin:2px 10px 6px;font-size:12px;color:var(--mute)}.pi.pi2{margin-top:6px;border-top:1px solid var(--line);border-radius:0;color:#008197;font-weight:700}
 .rtab .pill{height:28px;padding:0 12px;font-size:12.5px;cursor:pointer}
+/* 채용 흐름: 지원자 보드 (서류 검토 → 면접 → 채용 결정 → 채용 확정 · 종료) */
+.apbar .segs button{height:30px}#apPostSel{max-width:280px}
+.apflow{display:grid;grid-template-columns:repeat(5,minmax(214px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px;align-items:start}
+.apcol{background:#F5F7F8;border:1px solid var(--line2);border-top:3px solid #B7C0C4;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:140px}
+.apcol.k-review{border-top-color:#8DB8F2}.apcol.k-iv{border-top-color:#4FBFCF}.apcol.k-dec{border-top-color:#F4BE72}.apcol.k-hire{border-top-color:#7CCB9E}.apcol.k-end{background:#FAFBFB}
+.aph{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:2px 2px 8px;border-bottom:1px solid var(--line)}
+.aph b{font-size:14.5px;color:var(--ink)}
+.aph .apno{width:21px;height:21px;border-radius:50%;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.apcol.k-end .apno{background:#B7C0C4}
+.aph .tc{margin-left:auto;min-width:26px;height:22px;padding:0 8px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:800;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.aph small{flex-basis:100%;font-size:12px;color:var(--mute)}
+.apc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px;display:flex;flex-direction:column;gap:5px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.apc.warn{background:#FFFCF5;border-color:#F3D9A4}
+.apc.end{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:7px 10px;box-shadow:none}
+.apc.end .apn{font-size:13.5px;font-weight:700}.apc.end small{margin-left:auto;font-size:12px;color:var(--mute)}
+.apn{font-size:15px;font-weight:800;color:var(--ink);cursor:pointer;line-height:1.35}
+.apn:hover{color:var(--mint-700);text-decoration:underline}
+.apn small{display:block;font-size:12px;font-weight:500;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.api{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--ink2)}
+.apd{font-size:13px;color:#46555D;line-height:1.5}.apd b{color:var(--ink)}
+.apw{color:#B54708;font-weight:700}
+.apdd{font-style:normal;margin-left:3px;font-size:11px;font-weight:700;color:var(--mint-700);background:var(--pri-soft);border-radius:6px;padding:1px 6px}.apdd:empty{display:none}
+.apa{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.apa button{height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.apa button:hover{border-color:var(--pri);color:var(--pri)}
+.apa button.go{background:var(--pri);border-color:var(--pri);color:#fff}.apa button.go:hover{background:#006B7E;border-color:#006B7E;color:#fff}
+.apa button.ng{color:#B42318}.apa button.ng:hover{border-color:#B42318;background:#FFF0F0;color:#B42318}
+.apa .cc{height:30px;padding:0 10px}
+.apr{font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;background:#F0F3F5;color:#5F6E75}
+.apr.rs-fail{background:#FFF0F0;color:#C42626}.apr.rs-dec{background:#FFF4DF;color:#9A5B00}.apr.s-done{background:#E6F6EC;color:#127A43}
+.ape{padding:14px 0;text-align:center;font-size:13px;color:var(--mute)}
+.apadd{height:36px;border:1px dashed #C5CED3;background:transparent;border-radius:10px;font-size:13px;font-weight:700;color:var(--mint-700);cursor:pointer}
+.apadd:hover{background:#fff;border-color:var(--pri)}
+.apmore{border:0;background:none;padding:4px;font-size:12.5px;font-weight:700;color:var(--mint-700);cursor:pointer}
+.aphelp{margin:12px 2px 0!important}
+.apps{display:block;font-size:12px;color:var(--mute);max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.mkb.ng{border:1px solid transparent;background:#FFF0F0;color:#C42626}
+/* 지원자 기록 (단계별 칸) */
+.modal.apm{width:min(640px,calc(100% - 24px))}
+.apfs{border:1px solid var(--line);border-radius:14px;padding:12px 14px 4px;margin-bottom:12px}
+.apfs h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;color:var(--ink)}
+.apfs h4 i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.apfs .ivrd{border:0;padding:0;margin:0;background:none}
+.apfs #cDoc{flex-wrap:wrap}
+.apfn{margin:8px 0 10px!important;font-size:12.5px}
+.apst{display:inline-flex;align-items:center;vertical-align:3px;margin-left:8px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700;background:#F0F3F5;color:#5F6E75}
+.apst.k-review{background:#E6F3FF;color:#1D5FA8}.apst.k-iv{background:var(--pri-soft);color:var(--mint-700)}.apst.k-dec{background:#FFF8E6;color:#9A5B00}.apst.k-hire{background:#E6F6EC;color:#127A43}
+/* 채용 공고 표 */
+.rtab.pst td{vertical-align:middle}
+.pfl{display:flex;align-items:center;gap:4px;font-size:12.5px;white-space:nowrap}
+.pfl .pft{font-weight:600;color:var(--ink2)}.pfl b{font-variant-numeric:tabular-nums}
+.pfl i{font-style:normal;color:#B7C0C4}
+.pfl button{height:26px;padding:0 9px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:12px;font-weight:600;color:var(--ink2);cursor:pointer}
+.pfl button b{margin-left:2px;color:var(--pri)}.pfl button:hover{border-color:var(--pri)}
+.pfl button.z{border-style:dashed;color:#A6B1B6}.pfl button.z b{color:#A6B1B6}
+.pfl .pfh{margin-left:6px;padding:2px 7px;border-radius:6px;background:#F0F3F5;font-weight:800;color:var(--ink2)}.pfl .pfh.ok{background:#E6F6EC;color:#127A43}
+.pfl small{margin-left:4px;color:var(--mute)}
+.pwarn{font-style:normal;margin-left:6px;font-size:11px;font-weight:700;color:#B42318;background:#FFF0F0;border-radius:6px;padding:1px 6px}
+.rtab tr.pdone td{color:var(--mute)}.rtab tr.pdone td b{color:var(--ink2)}
+.pill.ps-0{background:var(--pri-soft);color:var(--mint-700)}.pill.ps-1{background:#FFF8E6;color:#9A5B00}.pill.ps-2{background:#E6F6EC;color:#127A43}.pill.ps-3{background:#F0F3F5;color:#5F6E75}
 .chkrow{display:flex;gap:18px;flex-wrap:wrap;margin:2px 0 14px}
 .chkl{display:inline-flex!important;align-items:center;gap:7px;font-size:14px!important;font-weight:600;color:var(--ink2);cursor:pointer;height:46px}
 /* 채용·입퇴사 종합 */
@@ -3034,7 +3094,7 @@ function calItems(d){
   if(K.has('person'))[...st.people.values()].filter(p=>p.date===d).forEach(p=>{const lt=live().find(x=>x.pid===p.id&&x.due===d),ok=lt&&lt.status==='done',ck=lt?.chk?.length?`${lt.chk.filter(s=>s.done).length}/${lt.chk.length}`:'',lb=p.type==='in'?'입사':'퇴사';
     const prog=lt?(ok?`${lb} 처리 완료`:`${lb} 처리${ck?' '+ck:' 진행 중'}`):'';
     out.push({k:'person',html:`<span class="ce ${p.type}${ok?' pok':''}" data-person="${p.id}" title="${esc(prog)}">${ok?'✓ ':''}${lb} ${esc(p.name)}${lt&&!ok&&ck?`<i class="pck">${ck}</i>`:''}</span>`,row:`<div class="cdr" data-person="${p.id}"><span class="cdk k-${p.type}">${lb}</span><div class="tt"><b>${esc(p.name)}</b><small>${esc([p.team,p.rank,prog].filter(Boolean).join(' · '))}</small></div></div>`})});
-  if(K.has('iv'))cands().forEach(c=>{const R=ivRounds(c);[[c.date,R.two?'1차 면접':'면접',R.r1==='불참'],[R.two?c.date2:'','2차 면접',R.r2==='불참']].forEach(([dd,lb,no])=>{if(!dd||dd!==d||no)return;
+  if(K.has('iv'))ivCands().forEach(c=>{const R=ivRounds(c);[[c.date,R.two?'1차 면접':'면접',R.r1==='불참'],[R.two?c.date2:'','2차 면접',R.r2==='불참']].forEach(([dd,lb,no])=>{if(!dd||dd!==d||no)return;
     out.push({k:'iv',html:`<span class="ce iv" data-cand="${c.id}">${lb} ${esc(c.time||'')} ${esc(c.name)}</span>`,row:`<div class="cdr" data-cand="${c.id}"><span class="cdk k-iv">${lb}</span><div class="tt"><b>${esc(c.name)}</b><small>${esc([c.time,c.team,c.position].filter(Boolean).join(' · '))}</small></div></div>`})})});
   if(K.has('track'))staffOn().forEach(s=>{const it=(lb)=>out.push({k:'track',html:`<span class="ce tk" data-staff="${s.id}">${lb} ${esc(s.name)}</span>`,row:`<div class="cdr" data-staff="${s.id}"><span class="cdk k-tk">${lb}</span><div class="tt"><b>${esc(s.name)}</b><small>${esc([s.team,s.rank].filter(Boolean).join(' · '))}</small></div></div>`});
     if(s.prob&&!s.probRes&&s.joinDate&&probEnd(s)===d)it('수습 종료');if(s.etype==='계약'&&!cDecOf(s)&&s.cEnd===d)it('계약 만료')});
@@ -3421,7 +3481,7 @@ async function savePersonForm(){
   const pid=id||'p-'+uid();
   await st.api.put('people',pid,id?d:{...d,createdAt:nowISO(),createdBy:me()});
   try{await syncStaff(pid,d)}catch(e){console.error(e)}
-  if(!id&&st.pendingCand){await st.api.put('candidates',st.pendingCand,{pid,updatedAt:nowISO()});st.pendingCand=null} // 면접 합격자 → 입사 연결
+  if(!id&&st.pendingCand){const pc=st.cands.get(st.pendingCand);await st.api.put('candidates',st.pendingCand,{pid,...(ty==='in'&&pc&&!pc.joinDate?{joinDate:d.date}:{}),updatedAt:nowISO()});st.pendingCand=null} // 면접 합격자 → 입사 연결 (입사일이 비어 있으면 입사 기록 날짜로)
   if(!id){
     const tpl=(S().tpl||TPL)[d.type]||[];
     // 단계는 모두 넣어요. 필요 없는 단계(근속 1년 미만의 퇴직금, 이직확인서 등)는 체크표에서 '−'로 표시해요
@@ -3492,7 +3552,7 @@ document.addEventListener('click',async e=>{
   if($('#pop')&&!T.closest('#pop')&&!T.closest('[data-cell],[data-bulk],[data-rcell],[data-rbulk]'))closePop();
   if(!T.closest('.search'))$('#sres').hidden=true;
 
-  const go=T.closest('[data-go]');if(go){goView(go.dataset.go);return}
+  const go=T.closest('[data-go]');if(go){if(go.dataset.rct)st.rct=go.dataset.rct;goView(go.dataset.go);return}
   const quick=T.closest('[data-quick]');
   if(quick){e.preventDefault();const v=quick.dataset.quick;const f=st.filt;Object.assign(f,{who:'all',status:'open',period:'all',from:'',to:'',cat:'',side:'',q:'',star:false});
     if(v==='late')f.period='late';else if(v==='today')f.period='today';else if(v==='doing')f.status='doing';else if(v==='week')f.period='week';else if(v==='nextweek'){const ns=addD(weekStart(today()),7);f.period='range';f.from=ns;f.to=addD(ns,6)}
@@ -3609,6 +3669,9 @@ document.addEventListener('change',e=>{
   if(T.id==='sCardCo'){st.api.put('settings','main',{cardCo:T.value.trim()});toast('저장했어요');return}
   if(T.matches('[data-plan]')){savePlanCell(T);return}
   if(T.id==='recY'){st.recY=T.value;render();return}
+  if(T.id==='apPostSel'){st.apPost=T.value;render();return}
+  // 지원 공고를 고르면 비어 있는 부서 · 직무 · 신입/경력을 채워요
+  if(T.id==='cReq'){const r=st.reqs.get(T.value);if(r){if(!$('#cTeam').value)$('#cTeam').value=r.team||'';if(!$('#cPos').value)$('#cPos').value=r.pos||'';if(r.career==='신입'||r.career==='경력')$$('#cCareer button').forEach(b=>b.classList.toggle('on',b.dataset.v===r.career))}return}
   if(T.id==='sLead'){st.api.put('settings','main',{lead:+T.value||14});toast('저장했어요');return}
 });
 document.addEventListener('input',e=>{
@@ -4116,6 +4179,30 @@ const IV_RES=['진행 중','합격','입사 포기','불합격','불참'];
 const ivRes=c=>c.result||({pass:'합격',hired:'합격',declined:'입사 포기',fail:'불합격',noshow:'불참'}[c.status]||'진행 중');
 const ivPass=r=>r==='합격'||r==='입사 포기';
 const RES_CLS={'진행 중':'s-todo','합격':'s-done','입사 포기':'rs-dec','불합격':'rs-fail','불참':'rs-no'};
+/* 채용 흐름: 채용 공고(reqs) → 이력서 접수 · 서류 검토(doc) → 면접(date · res1 · res2) → 채용 결정(result · joinDate)
+   doc: '' 검토 중 · '면접' 서류 통과(면접 진행) · '보류' · '탈락' 서류 탈락. 예전 면접 기록은 doc이 없어서 '면접'으로 봐요.
+   applied = 이력서 접수일 · req = 지원한 공고 */
+const AP_DOC=[['','검토 중'],['면접','면접 진행'],['보류','보류'],['탈락','서류 탈락']];
+const apDoc=c=>c.doc==null?'면접':c.doc;
+const apIsIv=c=>apDoc(c)==='면접';
+const ivCands=()=>cands().filter(apIsIv);
+// 단계: review 서류 검토 · iv 면접 · dec 채용 결정(면접 끝 · 결과 대기) · hire 채용 확정 · end 종료
+const AP_STG=[['review','서류 검토','이력서 접수 · 검토 중'],['iv','면접','일정 · 진행'],['dec','채용 결정','면접 끝 · 결과 대기'],['hire','채용 확정','입사 준비'],['end','종료','탈락 · 불참 · 입사 포기']];
+function apStage(c,td=today()){
+  const d=apDoc(c);if(d==='탈락')return 'end';if(d!=='면접')return 'review';
+  const r=ivRes(c);if(r==='합격')return 'hire';if(r!=='진행 중')return 'end';
+  const pd=ivPendDate(c);return pd&&pd<td?'dec':'iv'}
+const apEndLabel=c=>apDoc(c)==='탈락'?'서류 탈락':ivLabel(c);
+const apApplied=c=>c.applied||(c.createdAt||'').slice(0,10);
+/* 채용 공고: 부서 · 신입/경력 · 직무 · 인원 · 공고 기간 · 채널 · 상태 (예전 '채용 요청' 자료도 그대로 읽어요) */
+const POST_ST=['공고 중','접수 마감','채용 완료','보류'];
+const POST_CAR=['신입','경력','무관'];
+const POST_CH=['사람인','잡코리아','원티드','자사 홈페이지','추천','학교·기관','기타'];
+const postSt=r=>({'요청':'공고 중','진행 중':'공고 중','완료':'채용 완료'}[r.status]||r.status||'공고 중');
+const postLive=r=>['공고 중','접수 마감'].includes(postSt(r));
+const postName=r=>r?[r.team,r.pos].filter(Boolean).join(' · ')+(r.career&&r.career!=='무관'?` · ${r.career}`:''):'';
+const posts=()=>[...st.reqs.values()];
+const apPostOf=c=>c.req?st.reqs.get(c.req)||null:null;
 /* 면접 단계: 1차 → (2차를 보는 사람만) 2차. 단계마다 대기 · 합격 · 탈락 · 불참을 적고, 최종 결과(result)는 단계 결과로 정해요
    result 값은 예전과 같아요(진행 중 · 합격 · 입사 포기 · 불합격 · 불참). 화면에는 불합격을 '탈락'으로 보여 줘요 */
 const IV_RR=[['','대기','s-todo'],['합격','합격','s-done'],['탈락','탈락','rs-fail'],['불참','불참','rs-no']];
@@ -4137,21 +4224,78 @@ function recFilter(L,dateOf){const q=(st.recQ||'').trim().toLowerCase(),y=st.rec
   return L.filter(x=>(!y||(dateOf(x)||'').startsWith(y))&&(!q||[x.name,x.team,x.position,x.dept,x.memo].join(' ').toLowerCase().includes(q))).sort((a,b)=>(dateOf(b)||'').localeCompare(dateOf(a)||''))}
 function recBar(n,years){return `<div class="recbar"><input class="fsearch" id="recQ" placeholder="이름 · 부서 · 직무 검색" value="${esc(st.recQ||'')}"><select class="fsel" id="recY" aria-label="연도"><option value="">전체 연도</option>${years.map(y=>`<option value="${y}" ${st.recY===y?'selected':''}>${y}년</option>`).join('')}</select><span class="sp" style="flex:1"></span><span class="note">${n}건</span></div>`}
 const yearsOf=arr=>[...new Set(arr.filter(Boolean).map(d=>d.slice(0,4)))].sort().reverse();
+/* ---------- 지원자: 흐름 보드 · 표 (채용 관리 > 지원자) ----------
+   보드: 서류 검토 → 면접 → 채용 결정 → 채용 확정 (+ 종료). 카드 단추로 다음 단계로 넘겨요. 이름을 누르면 지원자 기록이 열려요 */
+const apDateOf=c=>c.date||apApplied(c)||'';
+function apList(){
+  const q=(st.recQ||'').trim().toLowerCase(),pf=st.apPost||'';
+  return cands().filter(c=>(!pf||(pf==='_none'?!apPostOf(c):c.req===pf))&&(!q||[c.name,c.team,c.position,c.memo,postName(apPostOf(c))].join(' ').toLowerCase().includes(q)));
+}
+function apBar(n,extra=''){
+  const v=st.apV==='table'?'table':'board',P=posts().sort((a,b)=>Number(postLive(b))-Number(postLive(a))||(b.open||'').localeCompare(a.open||''));
+  return `<div class="recbar apbar"><div class="segs"><button class="${v==='board'?'on':''}" data-act="apView" data-v="board">흐름 보드</button><button class="${v==='table'?'on':''}" data-act="apView" data-v="table">표</button></div>
+   <select class="fsel" id="apPostSel" aria-label="지원 공고"><option value="">전체 공고</option>${P.map(r=>`<option value="${r.id}" ${st.apPost===r.id?'selected':''}>${esc(postName(r)||'이름 없는 공고')}${postLive(r)?'':' (끝남)'}</option>`).join('')}<option value="_none" ${st.apPost==='_none'?'selected':''}>공고 없이 접수</option></select>
+   <input class="fsearch" id="recQ" placeholder="이름 · 부서 · 직무 검색" value="${esc(st.recQ||'')}">${extra}<span class="sp" style="flex:1"></span><span class="note">${n}명</span></div>`;
+}
+function vApplicants(){if(st.apV==null)st.apV=lsGet(NS+'apV')==='table'?'table':'board';if(st.apPost&&st.apPost!=='_none'&&!st.reqs.get(st.apPost))st.apPost='';return st.apV==='table'?vIvTable():vApBoard()}
+function apCard(c,s,td){
+  const P=apPostOf(c),R=ivRounds(c),at2=ivAt2(R),btn=(act,v,l,cls='',t='')=>`<button class="${cls}" data-act="${act}" data-id="${c.id}"${v!=null?` data-v="${v}"`:''}${t?` title="${esc(t)}"`:''}>${l}</button>`;
+  const info=`<div class="api">${esc([c.team||P?.team,c.position||P?.pos].filter(Boolean).join(' · ')||'부서 · 직무 미정')}${c.career?` <span class="cc ${c.career==='경력'?'t-a':'t-b'}">${esc(c.career)}</span>`:''}</div>`;
+  const nm=`<div class="apn" data-cand="${c.id}" title="눌러서 지원자 기록 열기">${esc(c.name)}${c.memo?`<small title="${esc(c.memo)}">${esc(c.memo.slice(0,18))}</small>`:''}</div>`;
+  const dd=d=>{const n=diffD(d,td);return n>0?`D-${n}`:n===0?'오늘':''};
+  let line='',acts='',warn=false;
+  if(s==='review'){const a=apApplied(c),n=a?diffD(td,a):0;warn=apDoc(c)!=='보류'&&n>=7;
+    line=`${a?`접수 ${md(a)}`:'접수일 없음'}${c.src?` · ${esc(c.src)}`:''}${apDoc(c)==='보류'?' <span class="cc t-s">보류</span>':n>=1?` · <span class="${warn?'apw':''}">${n}일째 검토</span>`:''}`;
+    acts=btn('apDoc','면접','면접 진행','go','서류 통과 → 면접 단계로')+(apDoc(c)==='보류'?btn('apDoc','','검토 중으로'):btn('apDoc','보류','보류'))+btn('apDoc','탈락','서류 탈락','ng')}
+  else if(s==='iv'){const d=at2?c.date2:c.date;
+    line=`${R.two?(at2?'<span class="cc t-g">1차 합격</span> 2차 ':'1차 '):''}면접 ${d?`<b>${md(d)} (${dow(d)})</b>${c.time?' '+esc(c.time):''} <em class="apdd">${dd(d)}</em>`:'<span class="apw">일정 미정</span>'}`;
+    acts=`<button data-cand="${c.id}">${d?'일정 바꾸기':'일정 잡기'}</button>`+btn('resPick',null,'결과 ▾')}
+  else if(s==='dec'){const d=at2?c.date2:c.date,fin=!R.two||at2;warn=true;
+    line=`${R.two?(at2?'2차 ':'1차 '):''}면접 ${md(d)} 끝 · <b>${fin?'채용 여부':'1차 결과'}</b>를 정해요`;
+    acts=btn('apRes','합격',fin?'합격 · 채용':'1차 합격','go')+btn('apRes','탈락','탈락','ng')+btn('apRes','불참','불참')}
+  else if(s==='hire'){const j=c.joinDate;
+    line=`${j?`입사 <b>${md(j)} (${dow(j)})</b> <em class="apdd">${dd(j)}</em>`:'<span class="apw">입사일 미정</span>'}${c.offer?` · 처우 ${esc(c.offer)}`:''}`;
+    acts=(c.pid&&st.people.get(c.pid)?'<span class="cc t-g">입사 기록 있음</span>':btn('candToHire',null,'입사 등록','go','온보딩 입사 기록을 만들어요'))+(j?'':`<button data-cand="${c.id}">입사일 정하기</button>`)+btn('resPick',null,'결과 ▾','','입사 포기 · 결과 고치기')}
+  else{const r=apEndLabel(c),cls=apDoc(c)==='탈락'?'rs-fail':RES_CLS[ivRes(c)]||'';
+    return `<div class="apc end"><div class="apn" data-cand="${c.id}">${esc(c.name)}</div><span class="apr ${cls}">${esc(r)}</span><small>${esc(c.team||P?.team||'')}</small></div>`}
+  return `<div class="apc ${warn?'warn':''}">${nm}${info}<div class="apd">${line}</div><div class="apa">${acts}</div></div>`;
+}
+function vApBoard(){
+  const td=today(),L=apList(),G=Object.fromEntries(AP_STG.map(([k])=>[k,[]]));L.forEach(c=>G[apStage(c,td)].push(c));
+  const by=f=>(a,b)=>(f(a)||'9').localeCompare(f(b)||'9');
+  G.review.sort((a,b)=>Number(apDoc(a)==='보류')-Number(apDoc(b)==='보류')||by(apApplied)(a,b));
+  G.iv.sort(by(c=>ivPendDate(c)));G.dec.sort(by(c=>ivPendDate(c)));G.hire.sort(by(c=>c.joinDate));
+  G.end.sort((a,b)=>(apDateOf(b)).localeCompare(apDateOf(a)));
+  const EN=15,endAll=!!st.apEndAll;
+  const col=([k,l,sub],i)=>{const A=G[k],show=k==='end'&&!endAll?A.slice(0,EN):A;
+    return `<div class="apcol k-${k}"><div class="aph"><span class="apno">${k==='end'?'–':i+1}</span><b>${l}</b><span class="tc">${A.length}</span><small>${sub}</small></div>
+     ${show.map(c=>apCard(c,k,td)).join('')||`<div class="ape">${k==='review'?'검토할 이력서가 없어요':'없음'}</div>`}
+     ${k==='end'&&A.length>EN?`<button class="apmore" data-act="apEndAll">${endAll?'접기':`${A.length-EN}명 더 보기`}</button>`:''}
+     ${k==='review'?'<button class="apadd" data-act="newCand">+ 이력서 접수</button>':''}</div>`};
+  return `<section class="card rec">${apBar(L.length)}
+   ${cands().length?`<div class="apflow">${AP_STG.map(col).join('')}</div>
+   <p class="note aphelp">카드 단추로 다음 단계로 넘겨요: 서류 검토에서 <b>면접 진행</b> → 면접 일정 → 면접이 지나면 <b>채용 결정</b>에 올라와요 → 합격이면 <b>채용 확정</b>에서 입사 등록. 이름을 누르면 지원자 기록을 고칠 수 있어요.</p>`
+   :`<div class="empty">지원자가 없어요. 이력서가 들어오면 <b>+ 이력서 접수</b>로 등록하세요. 서류 검토 → 면접 → 채용 결정 순서로 넘어가요.</div>`}</section>`;
+}
 function vIvTable(){
-  const C=cands(),L=recFilter(C,c=>c.date),td=today();
-  return `<section class="card rec">${recBar(L.length,yearsOf(C.map(c=>c.date)))}
-   ${L.length?`<div class="rtw"><table class="rtab"><thead><tr><th>1차 면접일</th><th>이름</th><th>부서</th><th>직무</th><th>신입/경력</th><th>2차 면접</th><th class="c">역량평가</th><th class="c">처우협의</th><th>입사일</th><th class="c">결과</th></tr></thead><tbody>
-   ${L.map(c=>{const r=ivRes(c),R=ivRounds(c),pd=ivPendDate(c),up=!!pd&&pd>=td,rr=v=>v?`<small class="ivr ${(IV_RR.find(x=>x[0]===v)||[])[2]||''}">${v}</small>`:'';return `<tr class="${up?'up':''}">
-     <td class="dt" data-cand="${c.id}">${c.date?`${md(c.date)} <span>${dow(c.date)}</span>`:'—'}${R.two?rr(R.r1):''}${up&&!ivAt2(R)?'<em class="upb">예정</em>':''}</td>
+  const td=today(),S=st.apS||'',A=apList(),L=recFilter(A,apDateOf).filter(c=>!S||apStage(c,td)===S);
+  const chips=`<div class="tkfil">${[['','전체',A.length],...AP_STG.map(([k,l])=>[k,l,A.filter(c=>apStage(c,td)===k).length])].map(([k,l,n])=>`<button class="${S===k?'on':''}" data-act="apS" data-v="${k}">${l}<b>${n}</b></button>`).join('')}</div>`;
+  const yrs=yearsOf(A.map(apDateOf));
+  return `<section class="card rec">${apBar(L.length,`<select class="fsel" id="recY" aria-label="연도"><option value="">전체 연도</option>${yrs.map(y=>`<option value="${y}" ${st.recY===y?'selected':''}>${y}년</option>`).join('')}</select>`)}${chips}
+   ${L.length?`<div class="rtw"><table class="rtab"><thead><tr><th>접수일</th><th>이름</th><th>부서 · 공고</th><th>직무</th><th>신입/경력</th><th class="c">서류 검토</th><th>1차 면접일</th><th>2차 면접</th><th class="c">역량평가</th><th class="c">처우협의</th><th>입사일</th><th class="c">결과</th></tr></thead><tbody>
+   ${L.map(c=>{const r=ivRes(c),R=ivRounds(c),pd=ivPendDate(c),iv=apIsIv(c),up=iv&&!!pd&&pd>=td,rr=v=>v?`<small class="ivr ${(IV_RR.find(x=>x[0]===v)||[])[2]||''}">${v}</small>`:'',a=apApplied(c),P=apPostOf(c),dc=apDoc(c);return `<tr class="${up?'up':''}">
+     <td class="dt" data-cand="${c.id}">${a?`${md(a)} <span>${dow(a)}</span>`:'—'}</td>
      <td class="nm" data-cand="${c.id}"><b>${esc(c.name)}</b>${c.memo?`<small title="${esc(c.memo)}">${esc(c.memo.slice(0,24))}</small>`:''}</td>
-     <td>${esc(c.team||'—')}</td><td>${esc(c.position||'—')}</td>
+     <td>${esc(c.team||P?.team||'—')}${P?`<small class="apps" title="${esc(postName(P))}">공고 ${esc(P.pos||P.team||'')}</small>`:''}</td><td>${esc(c.position||'—')}</td>
      <td>${c.career?`<span class="cc ${c.career==='경력'?'t-a':'t-b'}">${esc(c.career)}</span>`:'—'}</td>
-     ${R.two?`<td class="dt" data-cand="${c.id}" title="눌러서 2차 면접일 · 결과 고치기">${c.date2?`${md(c.date2)} <span>${dow(c.date2)}</span>`:'<span class="note">날짜 미정</span>'}${rr(R.r2)}${up&&ivAt2(R)?'<em class="upb">예정</em>':''}</td>`:`<td><button class="mkb" data-act="iv2Tog" data-id="${c.id}" title="이 지원자는 2차 면접을 안 봐요 · 누르면 2차 면접을 추가해요">없음</button></td>`}
-     <td class="c">${mkb('candidates',c.id,'assess',c.assess,c.assessAt,'실시')}</td>
-     <td class="c">${cyb('candidates',c.id,'offer',c.offer,['협의 중','완료'])}</td>
+     <td class="c"><button class="mkb ${dc==='면접'?'on':dc==='탈락'?'ng':dc==='보류'?'cy mid':''}" data-act="docPick" data-id="${c.id}" title="서류 검토 결과 고르기">${(AP_DOC.find(x=>x[0]===dc)||['',dc])[1]}</button></td>
+     <td class="dt" data-cand="${c.id}">${c.date?`${md(c.date)} <span>${dow(c.date)}</span>`:'—'}${R.two?rr(R.r1):''}${up&&!ivAt2(R)?'<em class="upb">예정</em>':''}</td>
+     ${!iv?'<td><span class="note">—</span></td>':R.two?`<td class="dt" data-cand="${c.id}" title="눌러서 2차 면접일 · 결과 고치기">${c.date2?`${md(c.date2)} <span>${dow(c.date2)}</span>`:'<span class="note">날짜 미정</span>'}${rr(R.r2)}${up&&ivAt2(R)?'<em class="upb">예정</em>':''}</td>`:`<td><button class="mkb" data-act="iv2Tog" data-id="${c.id}" title="이 지원자는 2차 면접을 안 봐요 · 누르면 2차 면접을 추가해요">없음</button></td>`}
+     <td class="c">${iv?mkb('candidates',c.id,'assess',c.assess,c.assessAt,'실시'):'—'}</td>
+     <td class="c">${iv?cyb('candidates',c.id,'offer',c.offer,['협의 중','완료']):'—'}</td>
      <td>${c.joinDate?md(c.joinDate)+(c.pid?' <span class="note">· 입사 기록</span>':''):'—'}</td>
-     <td class="c"><button class="pill ${RES_CLS[r]}" data-act="resPick" data-id="${c.id}">${ivLabel(c)} ▾</button></td></tr>`}).join('')}
-   </tbody></table></div>`:`<div class="empty">${C.length?'조건에 맞는 면접 기록이 없어요.':'면접 기록이 없어요. 위의 + 면접 등록으로 추가하세요.'}</div>`}</section>`;
+     <td class="c">${iv?`<button class="pill ${RES_CLS[r]}" data-act="resPick" data-id="${c.id}">${ivLabel(c)} ▾</button>`:`<button class="pill ${dc==='탈락'?'rs-fail':'s-todo'}" data-act="docPick" data-id="${c.id}">${dc==='탈락'?'서류 탈락':dc==='보류'?'서류 보류':'서류 검토 중'} ▾</button>`}</td></tr>`}).join('')}
+   </tbody></table></div>`:`<div class="empty">${A.length?'조건에 맞는 지원자가 없어요.':'지원자가 없어요. 위의 + 이력서 접수로 추가하세요.'}</div>`}</section>`;
 }
 function vInTable(){
   const P=[...st.people.values()].filter(p=>p.type==='in'),L=recFilter(P,p=>p.date),td=today();
@@ -4177,7 +4321,7 @@ function vOutTable(){
 function hrRange(){const keep=st.rp;st.rp=st.hrp||'year';const r=rpRange();st.rp=keep;return r}
 function hrMonthChart(){
   const td=pD(today()),months=[];for(let i=11;i>=0;i--){const d=new Date(td.getFullYear(),td.getMonth()-i,1);months.push(ymd(d).slice(0,7))}
-  const P=[...st.people.values()],a=months.map(m=>P.filter(p=>p.type==='in'&&(p.date||'').startsWith(m)).length),b=months.map(m=>P.filter(p=>p.type==='out'&&(p.date||'').startsWith(m)).length),iv=months.map(m=>cands().filter(c=>(c.date||'').startsWith(m)&&ivRes(c)!=='불참').length);
+  const P=[...st.people.values()],a=months.map(m=>P.filter(p=>p.type==='in'&&(p.date||'').startsWith(m)).length),b=months.map(m=>P.filter(p=>p.type==='out'&&(p.date||'').startsWith(m)).length),iv=months.map(m=>ivCands().filter(c=>(c.date||'').startsWith(m)&&ivRes(c)!=='불참').length);
   const mx=Math.max(1,...a,...b),H=110,h=v=>v?Math.max(3,Math.round(v/mx*H)):0;
   return `<div class="mlegend"><span><i style="background:#00A1B9"></i>입사</span><span><i style="background:#3D5BD9"></i>퇴사</span><span class="note">최근 12개월 · 막대에 마우스를 올리면 면접 수도 보여요</span></div>
    <div class="mbars" style="height:${H+26}px">${months.map((m,i)=>`<div class="mb" title="${+m.slice(0,4)}년 ${+m.slice(5)}월 · 입사 ${a[i]}명 · 퇴사 ${b[i]}명 · 면접 ${iv[i]}건"><div class="pair" style="height:${H}px"><i style="height:${h(a[i])}px;background:#00A1B9"></i><i style="height:${h(b[i])}px;background:#3D5BD9"></i></div><span>${+m.slice(5)}월</span></div>`).join('')}</div>
@@ -4185,7 +4329,7 @@ function hrMonthChart(){
 }
 function vHrStats(){
   const [a,b,lbl]=hrRange();
-  const C=cands().filter(c=>c.date>=a&&c.date<=b),P=[...st.people.values()].filter(p=>p.date>=a&&p.date<=b);
+  const C=ivCands().filter(c=>c.date>=a&&c.date<=b),P=[...st.people.values()].filter(p=>p.date>=a&&p.date<=b);
   // ok = 면접 합격(입사 포기 포함), dec = 그중 입사 포기
   const r=k=>C.filter(c=>ivRes(c)===k).length,dec=r('입사 포기'),ok=r('합격')+dec,ng=r('불합격'),ng2=C.filter(c=>ivLabel(c)==='2차 탈락').length,held=C.length-r('불참');
   const ins=P.filter(p=>p.type==='in'),outs=P.filter(p=>p.type==='out');
@@ -4200,7 +4344,7 @@ function vHrStats(){
   const RS_C={'자발적 퇴사':'#00A1B9','계약 만료':'#eb6834','권고사직':'#3D5BD9','정년':'#eda100','기타':'#e87ba4'};
   const rsParts=OUT_REASON.map(k=>({label:k,n:outs.filter(p=>(p.reason||'기타')===k).length,color:RS_C[k]}));
   return `<div class="rpbar"><div class="segs">${[['month','이번 달'],['last','지난 달'],['quarter','이번 분기'],['year','올해'],['all','전체']].map(([k,l])=>`<button class="${(st.hrp||'year')===k?'on':''}" data-act="hrp" data-v="${k}">${l}</button>`).join('')}</div>
-     <span class="sp" style="flex:1"></span><button class="btn sm" data-act="csvIv">면접 기록 CSV</button><button class="btn sm" data-act="csvHr">입·퇴사 기록 CSV</button></div>
+     <span class="sp" style="flex:1"></span><button class="btn sm" data-act="csvIv">채용 기록 CSV</button><button class="btn sm" data-act="csvHr">입·퇴사 기록 CSV</button></div>
    <div class="kpis">${KP.map(([l,v,s])=>`<div class="kp"><span>${l}</span><b>${v}</b><small>${s}</small></div>`).join('')}</div>
    <section class="card"><div class="card-h"><h2>부서별</h2><span class="sp"></span><span class="note">${lbl}</span></div>
     ${tRows.length?`<table class="btab"><thead><tr><th>부서</th><th class="bcol">면접 수</th><th class="num" title="입사 포기 포함">합격</th><th class="num">입사 포기</th><th class="num">탈락</th><th class="num">합격률</th><th class="num">입사</th><th class="num">퇴사</th></tr></thead><tbody>${tRows.map(x=>`<tr><td class="bl">${esc(x.t)}</td><td class="bcol"><div class="bw" title="${esc(x.t)} · 면접 ${x.iv}건"><div class="bt"><i style="width:${Math.max(2,Math.round(x.iv/mx*100))}%"></i></div><b>${x.iv}</b></div></td><td class="num">${x.o}</td><td class="num">${x.d||'–'}</td><td class="num">${x.n}</td><td class="num">${x.rate}</td><td class="num">${x.hin}</td><td class="num">${x.hout}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">이 기간에 기록이 없어요.</div>'}</section>
@@ -4215,7 +4359,7 @@ function vHrStats(){
 function vHrSum(){
   const td=pD(today()),mo=k=>{const d=new Date(td.getFullYear(),td.getMonth()+k,1);return {ym:ymd(d).slice(0,7),m:d.getMonth()+1,y:d.getFullYear()}};
   const M=[mo(-1),mo(0),mo(1)],TAG=['전월','이번 달','다음 달'];
-  const C=cands(),P=[...st.people.values()];
+  const C=ivCands(),P=[...st.people.values()];
   const by=(a,b)=>(a.date||'').localeCompare(b.date||'');
   const R=[
     {k:'iv',l:'면접',u:'건',get:ym=>C.filter(c=>(c.date||'').startsWith(ym)&&ivRes(c)!=='불참').sort(by),attr:'cand',
@@ -4239,34 +4383,47 @@ function vHrSum(){
 }
 function vPeople(){
   const tab=['sum','in','out'].includes(st.ptab)?st.ptab:'sum';
-  const btn={sum:'<button class="btn" data-act="newPerson" data-type="in">+ 입사</button><button class="btn" data-act="newPerson" data-type="out">+ 퇴사</button><button class="btn pri" data-act="newCand">+ 면접 등록</button>',req:'<button class="btn pri" data-act="newReq">+ 채용 요청</button>',iv:'<button class="btn pri" data-act="newCand">+ 면접 등록</button>',in:'<button class="btn pri" data-act="newPerson" data-type="in">+ 입사 등록</button>',out:'<button class="btn pri" data-act="newPerson" data-type="out">+ 퇴사 등록</button>',stat:''}[tab];
+  const btn={sum:'<button class="btn" data-act="newPerson" data-type="in">+ 입사</button><button class="btn" data-act="newPerson" data-type="out">+ 퇴사</button><button class="btn pri" data-act="newCand" data-doc="면접">+ 면접 등록</button>',iv:'<button class="btn pri" data-act="newCand" data-doc="면접">+ 면접 등록</button>',in:'<button class="btn pri" data-act="newPerson" data-type="in">+ 입사 등록</button>',out:'<button class="btn pri" data-act="newPerson" data-type="out">+ 퇴사 등록</button>',stat:''}[tab];
   const C=cands(),P=[...st.people.values()];
   const cnt={iv:C.length,in:P.filter(p=>p.type==='in').length,out:P.filter(p=>p.type==='out').length};
   return `<div class="ph"><h1>입퇴사 현황</h1><span class="sp"></span>${btn}<div class="desc">면접·입사·퇴사 기록을 보고 관리해요. 표의 — 칸을 누르면 바로 표시돼요. 처리할 일은 업무 화면에서 해요.</div></div>
    <div class="segs ptabs">${[['sum','종합'],['in','입사'],['out','퇴사']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="ptab" data-v="${k}">${l}${cnt[k]!=null?`<span class="tc">${cnt[k]}</span>`:''}</button>`).join('')}</div>
-   ${tab==='sum'?vHrSum():tab==='req'?vReqs():tab==='in'?vInTable():tab==='out'?vOutTable():tab==='stat'?vHrStats():vIvTable()}`;
+   ${tab==='sum'?vHrSum():tab==='in'?vInTable():tab==='out'?vOutTable():tab==='stat'?vHrStats():vIvTable()}`;
 }
 function openCand(id,pre={}){
-  const c=id?st.cands.get(id):{name:'',team:'',position:'',career:'신입',date:today(),assess:false,offer:'',joinDate:'',result:'진행 중',memo:'',...pre};
+  // 새 지원자: 이력서 접수일 = 오늘 · 서류 검토 중. 면접일을 미리 주면(캘린더에서 등록) 면접 단계로 시작해요
+  const P0=pre.req?st.reqs.get(pre.req):null;
+  const c=id?st.cands.get(id):{name:'',team:P0?.team||'',position:P0?.pos||'',career:P0&&P0.career!=='무관'?P0.career||'신입':'신입',applied:today(),src:'',doc:pre.date?'면접':'',date:'',assess:false,offer:'',joinDate:'',result:'진행 중',memo:'',...pre};
   if(!c)return;
-  const r=ivRes(c),R=ivRounds(c),seg=(idn,arr,v)=>`<div class="segs pick" id="${idn}">${arr.map(x=>`<button type="button" class="${x===v?'on':''}" data-v="${x}">${x}</button>`).join('')}</div>`;
+  const r=ivRes(c),R=ivRounds(c),dc=apDoc(c),seg=(idn,arr,v)=>`<div class="segs pick" id="${idn}">${arr.map(x=>`<button type="button" class="${x===v?'on':''}" data-v="${x}">${x}</button>`).join('')}</div>`;
   const segV=(idn,v)=>`<div class="segs pick" id="${idn}">${IV_RR.map(([x,l])=>`<button type="button" class="${x===v?'on':''}" data-v="${x}">${l}</button>`).join('')}</div>`;
-  openLayer(`<div class="modal" role="dialog" aria-label="면접"><h2>${id?'면접 기록':'면접 등록'}</h2>
+  const PL=posts().filter(p=>postLive(p)||p.id===c.req);
+  const dt=(idn,v)=>`<input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="${idn}" value="${v||''}">`;
+  const stg=id?apStage(c):'review';
+  openLayer(`<div class="modal apm" role="dialog" aria-label="지원자"><h2>${id?'지원자 기록':'이력서 접수'}${id?` <span class="apst k-${stg}">${(AP_STG.find(x=>x[0]===stg)||[])[1]||''}</span>`:''}</h2>
    <form id="fCand" data-id="${id||''}">
-    <div class="g2"><div class="fld"><label for="cName">이름</label><input class="inp" id="cName" value="${esc(c.name)}" required></div>
-     <div class="fld"><label>신입 / 경력</label>${seg('cCareer',['신입','경력'],c.career||'신입')}</div></div>
-    <div class="g2"><div class="fld"><label for="cTeam">부서</label><input class="inp" id="cTeam" list="teamList" value="${esc(c.team||'')}"><datalist id="teamList">${ivTeams().map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div>
-     <div class="fld"><label for="cPos">직무</label><input class="inp" id="cPos" value="${esc(c.position||'')}" placeholder="예) 기계설계"></div></div>
-    <div class="ivrd"><div class="g2"><div class="fld"><label for="cDate">1차 면접일</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="cDate" value="${c.date||''}"></div>
+    <div class="apfs"><h4><i>1</i>지원</h4>
+     <div class="fld"><label for="cReq">지원 공고</label><select class="inp" id="cReq"><option value="">공고 없이 접수</option>${PL.map(p=>`<option value="${p.id}" ${c.req===p.id?'selected':''}>${esc(postName(p)||'이름 없는 공고')}${postLive(p)?'':' (끝남)'}</option>`).join('')}</select></div>
+     <div class="g2"><div class="fld"><label for="cName">이름</label><input class="inp" id="cName" value="${esc(c.name)}" required></div>
+      <div class="fld"><label>신입 / 경력</label>${seg('cCareer',['신입','경력'],c.career||'신입')}</div></div>
+     <div class="g2"><div class="fld"><label for="cTeam">부서</label><input class="inp" id="cTeam" list="teamList" value="${esc(c.team||'')}"><datalist id="teamList">${ivTeams().concat(staffAll().map(x=>x.team)).filter((v,i,a)=>v&&a.indexOf(v)===i).map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div>
+      <div class="fld"><label for="cPos">직무</label><input class="inp" id="cPos" value="${esc(c.position||'')}" placeholder="예) 기계설계"></div></div>
+     <div class="g2"><div class="fld"><label for="cApplied">이력서 접수일</label>${dt('cApplied',c.applied||(id?apApplied(c):''))}</div>
+      <div class="fld"><label for="cSrc">지원 경로</label><select class="inp" id="cSrc"><option value="">—</option>${POST_CH.map(x=>`<option ${c.src===x?'selected':''}>${x}</option>`).join('')}</select></div></div></div>
+    <div class="apfs"><h4><i>2</i>서류 검토</h4>
+     <div class="segs pick" id="cDoc">${AP_DOC.map(([v,l])=>`<button type="button" class="${dc===v?'on':''}" data-v="${v}">${l}</button>`).join('')}</div>
+     <p class="note apfn">면접 진행으로 정하면 면접 단계로 넘어가요. 아래에 면접일이나 결과를 적으면 저절로 면접 진행이 돼요.</p></div>
+    <div class="apfs"><h4><i>3</i>면접</h4>
+     <div class="ivrd"><div class="g2"><div class="fld"><label for="cDate">1차 면접일</label>${dt('cDate',c.date)}</div>
       <div class="fld"><label>1차 결과</label>${segV('cR1',R.r1)}</div></div>
      <label class="chkl ivtwo"><input type="checkbox" id="cTwo" ${R.two?'checked':''}> 2차 면접 보기 <span class="note">2차를 안 보는 사람은 1차 합격이 최종 합격이에요</span></label>
-     <div class="g2" id="cR2box" style="${R.two?'':'display:none'}"><div class="fld"><label for="cDate2">2차 면접일</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="cDate2" value="${c.date2||''}"></div>
-      <div class="fld"><label>2차 결과 <span class="note">1차 합격 뒤에 적어요</span></label>${segV('cR2',R.r2)}</div></div></div>
-    <div class="g2"><div class="fld"><label for="cJoin">입사 날짜</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="cJoin" value="${c.joinDate||''}"></div>
-     <div class="fld"><label>&nbsp;</label><label class="chkl"><input type="checkbox" id="cDec" ${r==='입사 포기'?'checked':''}> 합격 후 입사 포기</label></div></div>
-    <div class="g2"><div class="fld"><label for="cOffer">처우협의</label><select class="inp" id="cOffer">${[['','미진행'],['협의 중','협의 중'],['완료','완료']].map(([v,l])=>`<option value="${v}" ${(c.offer||'')===v?'selected':''}>${l}</option>`).join('')}</select></div>
-     <div class="fld"><label>&nbsp;</label><label class="chkl"><input type="checkbox" id="cAssess" ${c.assess?'checked':''}> 역량평가 실시</label></div></div>
-    <div class="fld"><label for="cReq">채용 요청 연결</label><select class="inp" id="cReq"><option value="">없음</option>${[...st.reqs.values()].map(r=>`<option value="${r.id}" ${c.req===r.id?'selected':''}>${esc(r.team||'')} · ${esc(r.pos||'')}${r.status==='완료'?' (완료)':''}</option>`).join('')}</select></div>
+     <div class="g2" id="cR2box" style="${R.two?'':'display:none'}"><div class="fld"><label for="cDate2">2차 면접일</label>${dt('cDate2',c.date2)}</div>
+      <div class="fld"><label>2차 결과 <span class="note">1차 합격 뒤에 적어요</span></label>${segV('cR2',R.r2)}</div></div></div></div>
+    <div class="apfs"><h4><i>4</i>채용 결정</h4>
+     <div class="g2"><div class="fld"><label for="cJoin">입사 날짜</label>${dt('cJoin',c.joinDate)}</div>
+      <div class="fld"><label>&nbsp;</label><label class="chkl"><input type="checkbox" id="cDec" ${r==='입사 포기'?'checked':''}> 합격 후 입사 포기</label></div></div>
+     <div class="g2"><div class="fld"><label for="cOffer">처우협의</label><select class="inp" id="cOffer">${[['','미진행'],['협의 중','협의 중'],['완료','완료']].map(([v,l])=>`<option value="${v}" ${(c.offer||'')===v?'selected':''}>${l}</option>`).join('')}</select></div>
+      <div class="fld"><label>&nbsp;</label><label class="chkl"><input type="checkbox" id="cAssess" ${c.assess?'checked':''}> 역량평가 실시</label></div></div></div>
     <div class="fld"><label for="cMemo">메모</label><input class="inp" id="cMemo" value="${esc(c.memo||'')}"></div>
    </form>
    <div class="acts">${id?`<button class="btn dan" data-act="delCand" data-id="${id}" style="margin-right:auto">삭제</button>`:''}${id&&r==='합격'&&!c.pid?`<button class="btn" data-act="candToHire" data-id="${id}">입사 기록 만들기</button>`:''}<button class="btn" data-act="closeLayer">취소</button><button class="btn pri" data-act="saveCand">저장</button></div></div>`);
@@ -4277,12 +4434,17 @@ async function saveCandForm(){
   const assess=$('#cAssess').checked;
   // 1 · 2차 결과로 최종 결과를 정해요 (2차 결과는 1차 합격일 때만 써요)
   const two=!!$('#cTwo')?.checked,R={two,r1:$('#cR1 .on')?.dataset.v||'',r2:''};if(two&&R.r1==='합격')R.r2=$('#cR2 .on')?.dataset.v||'';
-  const d={name:$('#cName').value.trim(),career:$('#cCareer .on')?.dataset.v||'',team:$('#cTeam').value.trim(),position:$('#cPos').value.trim(),date:$('#cDate').value,two,date2:two?($('#cDate2')?.value||''):'',res1:R.r1,res2:R.r2,joinDate:$('#cJoin').value,offer:$('#cOffer').value,assess,assessAt:assess?(old.assess?old.assessAt||'':today()):'',result:ivFinal(R,!!$('#cDec')?.checked),memo:$('#cMemo').value,req:$('#cReq')?.value||'',updatedAt:nowISO()};
+  // 서류 검토: 면접일이나 결과를 적었으면 서류 통과(면접 진행)로 봐요
+  const date=$('#cDate').value;let doc=$('#cDoc .on')?.dataset.v??'';
+  if((doc===''||doc==='보류')&&(date||R.r1))doc='면접';
+  const d={name:$('#cName').value.trim(),career:$('#cCareer .on')?.dataset.v||'',team:$('#cTeam').value.trim(),position:$('#cPos').value.trim(),req:$('#cReq')?.value||'',applied:$('#cApplied').value,src:$('#cSrc').value,doc,docAt:id&&doc===apDoc(old)?(old.docAt||''):doc?today():'',
+    date,two,date2:two?($('#cDate2')?.value||''):'',res1:R.r1,res2:R.r2,joinDate:$('#cJoin').value,offer:$('#cOffer').value,assess,assessAt:assess?(old.assess?old.assessAt||'':today()):'',result:ivFinal(R,!!$('#cDec')?.checked),memo:$('#cMemo').value,updatedAt:nowISO()};
   if(!d.name){toast('이름을 적어 주세요');return}
-  if(!d.date){toast('면접 날짜를 정해 주세요');return}
+  if(R.r1&&!d.date){toast('1차 면접일을 적어 주세요');return}
   await st.api.put('candidates',id||'c-'+uid(),id?d:{...d,createdAt:nowISO()});
-  addLog(`면접 기록 ${id?'수정':'등록'} · ${d.name}`);
-  closeLayer();toast(d.result==='입사 포기'&&old.pid&&st.people.get(old.pid)?'저장했어요 — 온보딩에 만든 입사 기록은 따로 지워 주세요':'저장했어요');
+  addLog(`지원자 ${id?'수정':'등록'} · ${d.name}`);
+  const s=apStage(d),sl=(AP_STG.find(x=>x[0]===s)||[])[1]||'';
+  closeLayer();toast(d.result==='입사 포기'&&old.pid&&st.people.get(old.pid)?'저장했어요 — 온보딩에 만든 입사 기록은 따로 지워 주세요':`저장했어요 · ${s==='end'?apEndLabel(d):sl}`);
 }
 /* =====================================================================
    인력: 직원 명부 · 조직도 · 수습·계약 · 인원계획 · 인사 통계
@@ -5162,7 +5324,7 @@ function planMonthData(y){
   const xtra=new Map(),none={iv:[],ex:[]};
   if(cur){
     const lim=ymd(new Date(pD(td).getTime()-60*864e5));
-    const ivL=cands().filter(c=>ivRes(c)==='진행 중'&&(!c.date||c.date>=lim)).map(c=>({name:c.name||'',team:c.team||'',date:c.date||''}));
+    const ivL=ivCands().filter(c=>ivRes(c)==='진행 중'&&(!c.date||c.date>=lim)).map(c=>({name:c.name||'',team:c.team||'',date:c.date||''}));
     const seen=new Set(),exL=[],addEx=(name,team,date)=>{const k=String(name||'').trim();if(!k||seen.has(k))return;seen.add(k);exL.push({name:k,team:team||'',date:date||''})};
     staffAll().filter(s=>s.joinDate&&s.joinDate>td&&(s._status||s.status)!=='퇴사').forEach(s=>addEx(s.name,s.team,s.joinDate));
     [...st.people.values()].filter(p=>p.type==='in'&&p.date&&p.date>td).forEach(p=>addEx(p.name,p.team,p.date));
@@ -5561,40 +5723,50 @@ async function syncStaff(pid,d){
     await st.api.put('staff',same?.id||'s-'+uid(),same?v:{...v,createdAt:nowISO()});
   }else if(same){await st.api.put('staff',same.id,{status:'퇴사',leaveDate:d.date,updatedAt:nowISO()})}
 }
-/* ---------------- 채용 요청 (포지션) ---------------- */
-const REQ_ST=['요청','진행 중','완료'];
-function vReqs(){
-  const L=[...st.reqs.values()].sort((a,b)=>REQ_ST.indexOf(a.status||'요청')-REQ_ST.indexOf(b.status||'요청')||(a.month||'').localeCompare(b.month||''));
-  const C=cands();
-  return `<section class="card rec"><p class="note" style="margin:0 0 10px">포지션 단위로 채용 요청 → 진행 중 → 완료를 관리해요. 면접 기록에서 요청을 연결하면 면접·합격 수가 자동으로 세져요.</p>
-   ${L.length?`<div class="rtw"><table class="rtab"><thead><tr><th>부서</th><th>포지션 · 직무</th><th class="c">인원</th><th>목표 입사</th><th class="c">진행 상태</th><th class="c">면접 · 합격</th><th>비고</th><th class="c">인원계획</th></tr></thead><tbody>
-   ${L.map(r=>{const M=C.filter(c=>c.req===r.id),ok=M.filter(c=>ivRes(c)==='합격').length,dk=M.filter(c=>ivRes(c)==='입사 포기').length,s=r.status||'요청';return `<tr>
-     <td class="nm" data-req="${r.id}"><b>${esc(r.team||'—')}</b></td><td class="nm" data-req="${r.id}">${esc(r.pos||'—')}</td><td class="c">${r.n||1}명</td><td>${r.month?r.month.replace('-','년 ')+'월':'—'}</td>
-     <td class="c"><button class="mkb ${s==='완료'?'on':s==='진행 중'?'cy mid':''}" data-act="reqSt" data-id="${r.id}">${s}</button></td>
-     <td class="c">${M.length?`${M.length} · <b class="${ok>=(r.n||1)?'okc':''}">${ok}</b>${dk?` <small class="note" title="합격했지만 입사 포기">포기 ${dk}</small>`:''}`:'—'}</td><td class="mm2">${esc(r.note||'')}</td>
-     <td class="c">${r.planned?'<span class="cc t-g">반영됨</span>':r.month?`<button class="mkb" data-act="reqPlan" data-id="${r.id}">반영</button>`:'—'}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">채용 요청이 없어요. + 채용 요청으로 포지션을 등록하세요.</div>'}</section>`;
+/* ---------------- 채용 공고 (예전 '채용 요청' 자리 · reqs 문서) ----------------
+   부서 · 신입/경력 · 직무 · 인원 · 공고 기간(open ~ close, 비우면 채용 시까지) · 채널(ch) · 상태 · 메모
+   지원자(candidates.req)가 이 공고에 붙고, 지원 흐름(서류 검토 → 면접 → 채용 결정 → 채용 확정) 수를 세요 */
+function vPosts(){
+  const f=['live','done','all'].includes(st.psf)?st.psf:'live',A=posts(),C=cands(),td=today();
+  const L=A.filter(r=>f==='all'||(f==='live'?postLive(r):!postLive(r))).sort((a,b)=>POST_ST.indexOf(postSt(a))-POST_ST.indexOf(postSt(b))||(b.open||'').localeCompare(a.open||''));
+  const F=[['live','진행 중',A.filter(postLive).length],['done','끝난 공고',A.filter(r=>!postLive(r)).length],['all','전체',A.length]];
+  const flow=r=>{const M=C.filter(c=>c.req===r.id),n=k=>M.filter(c=>apStage(c,td)===k).length,h=n('hire');
+    return `<div class="pfl"><span class="pft" title="이 공고로 받은 이력서">지원 <b>${M.length}</b></span>${AP_STG.slice(0,4).map(([k,l])=>`<i>›</i><button class="${n(k)?'':'z'}" data-act="apGo" data-id="${r.id}" data-s="${k}" title="${l} ${n(k)}명 · 눌러서 지원자 보기">${l} <b>${n(k)}</b></button>`).join('')}<span class="pfh ${h>=(r.n||1)?'ok':''}" title="채용 확정 / 뽑을 인원">${h}/${r.n||1}명</span>${n('end')?`<small title="서류 탈락 · 면접 탈락 · 불참 · 입사 포기">종료 ${n('end')}</small>`:''}</div>`};
+  const per=r=>{if(!r.open&&!r.close)return '<span class="note">—</span>';const s=postSt(r),over=r.close&&r.close<td&&s==='공고 중',n=r.close&&r.close>=td&&postLive(r)?diffD(r.close,td):null;
+    return `${r.open?md(r.open):'—'} ~ ${r.close?md(r.close):'채용 시'}${n!=null?` <em class="upb">${n?'D-'+n:'오늘 마감'}</em>`:''}${over?' <em class="pwarn" title="마감일이 지났어요 · 상태를 접수 마감으로 바꿔 주세요">마감일 지남</em>':''}`};
+  return `<section class="card rec"><div class="recbar"><div class="tkfil">${F.map(([k,l,n])=>`<button class="${f===k?'on':''}" data-act="psf" data-v="${k}">${l}<b>${n}</b></button>`).join('')}</div><span class="sp" style="flex:1"></span><span class="note">공고를 누르면 고칠 수 있어요 · 흐름 숫자를 누르면 그 지원자로 가요</span></div>
+   ${L.length?`<div class="rtw"><table class="rtab pst"><thead><tr><th class="c">상태</th><th>부서</th><th>직무</th><th class="c">신입/경력</th><th class="c">인원</th><th>공고 기간</th><th>채널</th><th>지원 흐름</th><th>메모</th></tr></thead><tbody>
+   ${L.map(r=>{const s=postSt(r);return `<tr class="${postLive(r)?'':'pdone'}">
+     <td class="c"><button class="pill ps-${POST_ST.indexOf(s)}" data-act="postPick" data-id="${r.id}">${esc(s)} ▾</button></td>
+     <td class="nm" data-req="${r.id}"><b>${esc(r.team||'—')}</b></td><td class="nm" data-req="${r.id}">${esc(r.pos||'—')}</td>
+     <td class="c">${r.career?`<span class="cc ${r.career==='경력'?'t-a':r.career==='신입'?'t-b':'t-s'}">${esc(r.career)}</span>`:'—'}</td><td class="c">${r.n||1}명</td>
+     <td class="dt" data-req="${r.id}">${per(r)}</td><td>${esc(r.ch||'—')}</td><td>${flow(r)}</td><td class="mm2" title="${esc(r.note||'')}">${esc(r.note||'')}</td></tr>`}).join('')}</tbody></table></div>`
+   :`<div class="empty">${A.length?'이 조건의 공고가 없어요.':'채용 공고가 없어요. <b>+ 채용 공고</b>로 부서 · 신입/경력 · 직무를 등록하세요. 들어온 이력서는 공고에 붙여 서류 검토 → 면접 → 채용 결정까지 관리해요.'}</div>`}</section>`;
 }
 function openReq(id){
-  const r=id?st.reqs.get(id):{team:'',pos:'',n:1,month:'',status:'요청',note:''};if(!r)return;
-  openLayer(`<div class="modal" role="dialog" aria-label="채용 요청"><h2>${id?'채용 요청':'채용 요청 등록'}</h2><form id="fReq" data-id="${id||''}">
+  const r=id?st.reqs.get(id):{team:'',career:'경력',pos:'',n:1,open:today(),close:'',ch:'',status:'공고 중',note:''};if(!r)return;
+  const seg=(idn,arr,v)=>`<div class="segs pick" id="${idn}">${arr.map(x=>`<button type="button" class="${x===v?'on':''}" data-v="${x}">${x}</button>`).join('')}</div>`;
+  const dt=(idn,v)=>`<input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="${idn}" value="${v||''}">`;
+  const M=id?cands().filter(c=>c.req===id):[];
+  openLayer(`<div class="modal" role="dialog" aria-label="채용 공고"><h2>${id?'채용 공고':'채용 공고 등록'}</h2><form id="fReq" data-id="${id||''}">
    <div class="g2"><div class="fld"><label for="qTeam">부서</label><input class="inp" id="qTeam" list="teamList4" value="${esc(r.team||'')}"><datalist id="teamList4">${ivTeams().concat(staffAll().map(x=>x.team)).filter((v,i,a)=>v&&a.indexOf(v)===i).map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div>
-    <div class="fld"><label for="qPos">포지션 · 직무</label><input class="inp" id="qPos" value="${esc(r.pos||'')}" placeholder="예) 기계설계 경력"></div></div>
-   <div class="g3"><div class="fld"><label for="qN">인원</label><input class="inp" type="number" min="1" id="qN" value="${r.n||1}"></div>
-    <div class="fld"><label for="qMonth">목표 입사월</label><input class="inp" type="text" data-dt="month" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="202612" id="qMonth" value="${r.month||''}"></div>
-    <div class="fld"><label for="qSt">진행 상태</label><select class="inp" id="qSt">${REQ_ST.map(x=>`<option ${x===(r.status||'요청')?'selected':''}>${x}</option>`).join('')}</select></div></div>
-   <div class="fld"><label for="qNote">비고</label><input class="inp" id="qNote" value="${esc(r.note||'')}"></div></form>
+    <div class="fld"><label>신입 / 경력</label>${seg('qCar',POST_CAR,r.career||'무관')}</div></div>
+   <div class="g2"><div class="fld"><label for="qPos">직무</label><input class="inp" id="qPos" value="${esc(r.pos||'')}" placeholder="예) 기계설계"></div>
+    <div class="fld"><label for="qN">뽑을 인원</label><input class="inp" type="number" min="1" id="qN" value="${r.n||1}"></div></div>
+   <div class="g2"><div class="fld"><label for="qOpen">공고 시작일</label>${dt('qOpen',r.open)}</div>
+    <div class="fld"><label for="qClose">마감일 <span class="note">비우면 채용 시까지</span></label>${dt('qClose',r.close)}</div></div>
+   <div class="g2"><div class="fld"><label for="qCh">채널</label><input class="inp" id="qCh" list="chList" value="${esc(r.ch||'')}" placeholder="예) 사람인, 잡코리아"><datalist id="chList">${POST_CH.map(x=>`<option value="${x}">`).join('')}</datalist></div>
+    <div class="fld"><label for="qSt">상태</label><select class="inp" id="qSt">${POST_ST.map(x=>`<option ${x===postSt(r)?'selected':''}>${x}</option>`).join('')}</select></div></div>
+   <div class="fld"><label for="qNote">메모</label><input class="inp" id="qNote" value="${esc(r.note||'')}" placeholder="예) 자격 요건 · 처우 · 담당 팀장"></div></form>
+   ${M.length?`<p class="note">이 공고 지원자 ${M.length}명 · ${AP_STG.map(([k,l])=>`${l} ${M.filter(c=>apStage(c)===k).length}`).join(' · ')}</p>`:''}
    <div class="acts">${id?`<button class="btn dan" data-act="delReq" data-id="${id}" style="margin-right:auto">삭제</button>`:''}<button class="btn" data-act="closeLayer">취소</button><button class="btn pri" data-act="saveReq">저장</button></div></div>`);
+  setTimeout(()=>{if(!id)$('#qTeam')?.focus()},30);
 }
 async function saveReqForm(){
-  const id=$('#fReq').dataset.id,d={team:$('#qTeam').value.trim(),pos:$('#qPos').value.trim(),n:Math.max(1,+$('#qN').value||1),month:$('#qMonth').value,status:$('#qSt').value,note:$('#qNote').value,updatedAt:nowISO()};
-  if(!d.team&&!d.pos){toast('부서나 포지션을 적어 주세요');return}
-  await st.api.put('reqs',id||'q-'+uid(),id?d:{...d,createdAt:nowISO()});addLog(`채용 요청 ${id?'수정':'등록'} · ${d.team} ${d.pos}`);closeLayer();toast('저장했어요');
-}
-async function reqToPlan(r){
-  const y=+r.month.slice(0,4),m=+r.month.slice(5,7),t=r.team||'부서 미정',doc=structuredClone(planDoc(y));doc.depts=doc.depts||{};const p=doc.depts[t]=doc.depts[t]||{};
-  const a=p.hire||Array(12).fill(0);a[m-1]=(+a[m-1]||0)+(r.n||1);p.hire=a;
-  await st.api.batch([{c:'plans',id:'plan-'+y,d:{depts:doc.depts,updatedAt:nowISO()}},{c:'reqs',id:r.id,d:{planned:true}}]);
-  toast(`${y}년 ${m}월 ${t} 채용 계획에 ${r.n||1}명을 더했어요`);
+  const id=$('#fReq').dataset.id,d={team:$('#qTeam').value.trim(),career:$('#qCar .on')?.dataset.v||'무관',pos:$('#qPos').value.trim(),n:Math.max(1,+$('#qN').value||1),open:$('#qOpen').value,close:$('#qClose').value,ch:$('#qCh').value.trim(),status:$('#qSt').value,note:$('#qNote').value,updatedAt:nowISO()};
+  if(!d.team&&!d.pos){toast('부서나 직무를 적어 주세요');return}
+  if(d.open&&d.close&&d.close<d.open){toast('마감일이 시작일보다 빨라요');return}
+  await st.api.put('reqs',id||'q-'+uid(),id?d:{...d,createdAt:nowISO()});addLog(`채용 공고 ${id?'수정':'등록'} · ${d.team} ${d.pos}`);closeLayer();toast('저장했어요');
 }
 
 /* ---------------- 면담 (기록 + 유형별 가이드) ---------------- */
@@ -6351,8 +6523,8 @@ function vMonthly(){
   const td=pD(today()),off=st.mro||0,b=new Date(td.getFullYear(),td.getMonth()+off,1),y=b.getFullYear(),m=b.getMonth()+1,ym=`${y}-${pad(m)}`,first=`${ym}-01`,last=ymd(new Date(y,m,0));
   const prevEnd=addD(first,-1),startN=headAt('',prevEnd),endN=headAt('',last);
   const P=[...st.people.values()],ins=P.filter(p=>p.type==='in'&&(p.date||'').startsWith(ym)),outs=P.filter(p=>p.type==='out'&&(p.date||'').startsWith(ym));
-  const C=cands().filter(c=>(c.date||'').startsWith(ym)),cr=k=>C.filter(c=>ivRes(c)===k).length;
-  const R=[...st.reqs.values()].filter(r=>r.status!=='완료');
+  const C=ivCands().filter(c=>(c.date||'').startsWith(ym)),cr=k=>C.filter(c=>ivRes(c)===k).length;
+  const R=posts().filter(postLive),AP=cands().filter(c=>apApplied(c).startsWith(ym));
   const nx=ymd(new Date(y,m+1,0)),T=trackItems().filter(x=>x.d<=nx);
   const L=live().filter(t=>t.due&&t.due.startsWith(ym)),D=L.filter(t=>t.status==='done'),ontime=D.filter(t=>t.doneAt&&t.doneAt<=t.due).length,late=L.filter(t=>t.status!=='done'&&t.due<today());
   const rt=L.filter(t=>t.rid),K=(tlLocked()&&!TL.key?[...st.talks.values()].map(t=>({...t,name:'🔒 잠김',type:'',follow:''})):talkList()).filter(t=>(t.date||'').startsWith(ym));
@@ -6364,8 +6536,8 @@ function vMonthly(){
     <div class="mrg">
      <section class="card"><div class="card-h"><h2>입사자</h2><span class="tc">${ins.length}</span></div>${list(ins,p=>`<li><em>${md(p.date)}</em><b>${esc(p.name)}</b><span>${esc([p.team,p.dept,p.etype].filter(Boolean).join(' · '))}</span>${p.docs?'':'<i>서류 안내 전</i>'}</li>`)}</section>
      <section class="card"><div class="card-h"><h2>퇴사자</h2><span class="tc">${outs.length}</span></div>${list(outs,p=>`<li><em>${md(p.date)}</em><b>${esc(p.name)}</b><span>${esc([p.team,tenure(p.joinDate,p.date),p.reason].filter(Boolean).join(' · '))}</span>${p.resign==='결재 완료'?'':'<i>사직서 '+(p.resign||'미상신')+'</i>'}</li>`)}</section>
-     <section class="card"><div class="card-h"><h2>채용</h2></div><p class="mrp">면접 <b>${C.length}</b>건 · 합격 <b>${cr('합격')}</b>${cr('입사 포기')?` · 입사 포기 <b>${cr('입사 포기')}</b>`:''} · 탈락 <b>${cr('불합격')}</b> · 불참 <b>${cr('불참')}</b> · 진행 중 <b>${cr('진행 중')}</b> · 합격률 <b>${pct(cr('합격')+cr('입사 포기'),cr('합격')+cr('입사 포기')+cr('불합격'))}</b></p>
-      ${R.length?`<h4 class="tgh">진행 중인 채용 요청</h4>${list(R,r=>`<li><b>${esc(r.team)}</b><span>${esc(r.pos||'')} ${r.n||1}명${r.month?' · '+r.month.replace('-','.')+' 목표':''}</span><i>${esc(r.status||'요청')}</i></li>`)}`:''}</section>
+     <section class="card"><div class="card-h"><h2>채용</h2></div><p class="mrp">이력서 접수 <b>${AP.length}</b>건 · 면접 <b>${C.length}</b>건 · 합격 <b>${cr('합격')}</b>${cr('입사 포기')?` · 입사 포기 <b>${cr('입사 포기')}</b>`:''} · 탈락 <b>${cr('불합격')}</b> · 불참 <b>${cr('불참')}</b> · 진행 중 <b>${cr('진행 중')}</b> · 합격률 <b>${pct(cr('합격')+cr('입사 포기'),cr('합격')+cr('입사 포기')+cr('불합격'))}</b></p>
+      ${R.length?`<h4 class="tgh">진행 중인 채용 공고</h4>${list(R,r=>{const M=cands().filter(c=>c.req===r.id),n=k=>M.filter(c=>apStage(c)===k).length;return `<li><b>${esc(r.team||'')}</b><span>${esc([r.pos,r.career&&r.career!=='무관'?r.career:''].filter(Boolean).join(' · '))} ${r.n||1}명 · 지원 ${M.length} · 면접 ${n('iv')+n('dec')} · 채용 ${n('hire')}</span><i>${esc(postSt(r))}</i></li>`})}`:''}</section>
      <section class="card"><div class="card-h"><h2>수습 · 계약 (다음 달까지)</h2><span class="tc">${T.length}</span></div>${list(T,x=>`<li><em>${md(x.d)}</em><b>${esc(x.s.name)}</b><span>${esc(x.s.team||'')} · ${x.kind}</span><i>${dfmt(diffD(x.d,today()))}</i></li>`)}</section>
      <section class="card"><div class="card-h"><h2>업무 처리</h2></div><p class="mrp">이 달 마감 <b>${L.length}</b>건 · 완료 <b>${D.length}</b> · 기한 내 <b>${ontime}</b> · 지연 중 <b>${late.length}</b> · 정기업무 <b>${rt.filter(t=>t.status==='done').length}/${rt.length}</b></p>${late.length?`<h4 class="tgh">지연 중인 업무</h4>${list(late.slice(0,8),t=>`<li><em>${md(t.due)}</em><b>${esc(t.title)}</b><i>${-diffD(t.due,today())}일 지남</i></li>`)}`:''}</section>
      <section class="card"><div class="card-h"><h2>면담</h2><span class="tc">${K.length}</span></div>${list(K,t=>`<li><em>${md(t.date)}</em><b>${esc(t.name)}</b><span>${esc(t.type||'')}</span>${t.follow&&!t.fdone?'<i>후속 조치 남음</i>':''}</li>`)}</section>
@@ -6378,7 +6550,9 @@ function opsChecks(){
   const inNoStaff=P.filter(p=>p.type==='in'&&!S2.some(s=>s.pid===p.id||s.name===p.name));
   const outActive=P.filter(p=>p.type==='out'&&p.date<=td&&S2.some(s=>s.name===p.name&&s.status!=='퇴사'));
   return [
-   ['면접일이 지났는데 결과가 없는 면접',C.filter(c=>(p=>!!p&&p<td)(ivPendDate(c))),'recruit',x=>x.name],
+   ['면접일이 지났는데 결과가 없는 면접',C.filter(c=>apIsIv(c)&&(p=>!!p&&p<td)(ivPendDate(c))),'recruit',x=>x.name,'iv'],
+   ['접수 후 7일 넘게 서류 검토 중인 지원자',C.filter(c=>apStage(c,td)==='review'&&apDoc(c)!=='보류'&&apApplied(c)&&diffD(td,apApplied(c))>=7),'recruit',x=>x.name,'iv'],
+   ['마감일이 지났는데 공고 중인 채용 공고',posts().filter(r=>postSt(r)==='공고 중'&&r.close&&r.close<td),'recruit',x=>postName(x),'post'],
    ['입사 기록은 있는데 명부에 없는 사람',inNoStaff,'staff',x=>x.name],
    ['퇴사했는데 명부에 재직으로 남은 사람',outActive,'staff',x=>x.name],
    ['재직기간을 못 구하는 퇴사자 (입사일 없음)',P.filter(p=>p.type==='out'&&!p.joinDate),'people',x=>x.name],
@@ -6391,7 +6565,7 @@ function opsChecks(){
 function vOps(){
   const L=opsChecks(),bad=L.filter(x=>x[1].length).length,lb=lsGet(NS+'local.lastBackup'),gi=st.api.gh?.info();
   return `<section class="card"><div class="card-h"><h2>운영 점검</h2><span class="sp"></span><span class="note">${bad?`확인할 항목 ${bad}개`:'모두 정상이에요'}</span></div>
-   <div class="ops">${L.map(([l,arr,go,nm])=>`<div class="op ${arr.length?'bad':''}"><span class="opi">${arr.length?'!':'✓'}</span><div class="tt"><b>${l}</b><small>${arr.length?arr.slice(0,4).map(x=>esc(nm(x))).join(', ')+(arr.length>4?` 외 ${arr.length-4}`:''):'없음'}</small></div>${arr.length?`<b class="opn">${arr.length}</b><button class="btn sm" data-go="${go}">보기</button>`:''}</div>`).join('')}
+   <div class="ops">${L.map(([l,arr,go,nm,tab])=>`<div class="op ${arr.length?'bad':''}"><span class="opi">${arr.length?'!':'✓'}</span><div class="tt"><b>${l}</b><small>${arr.length?arr.slice(0,4).map(x=>esc(nm(x))).join(', ')+(arr.length>4?` 외 ${arr.length-4}`:''):'없음'}</small></div>${arr.length?`<b class="opn">${arr.length}</b><button class="btn sm" data-go="${go}"${tab?` data-rct="${tab}"`:''}>보기</button>`:''}</div>`).join('')}
     <div class="op ${gi?.cfg||PREVIEW?'':'bad'}"><span class="opi">${gi?.cfg||PREVIEW?'✓':'!'}</span><div class="tt"><b>자료 보관</b><small>${PREVIEW?'시안: 실제 보드 자료를 읽기만 해요':gi?.cfg?'GitHub 자동 저장 중':lb?`마지막 백업 ${fmtAt(lb)} · GitHub 연동을 권해요`:'백업한 적이 없어요'}</small></div></div></div></section>`;
 }
 function homeBrief(){
@@ -6410,9 +6584,9 @@ function vOrgView(){return vph('조직도','직원 명부를 부서별로 묶어
 function vTrackView(){return vph('수습 · 계약','수습 · 계약 직원마다 면담 · 평가 → 결과 결정 → 통지 → 마무리 일정을 잡아 줘요. 단계를 체크하면 다음 할 일이 올라와요.')+vTrack()}
 function vPlanView(){return vph('인원계획','인력 현황표 양식(지난 해 末 · 올해 경영목표 · 실적 · 목표대비 · 앞으로의 계획)으로 보고 바로 고쳐요. 실적은 직원 명부로 자동 계산되고, 엑셀 현황표를 그대로 붙여넣을 수 있어요.')+vPlan()}
 function vRecruit(){
-  const tab=st.rct==='iv'?'iv':'req';
-  return vph('채용 관리','포지션별 채용 요청과 면접 기록을 관리해요. 면접에서 요청을 연결하면 요청별 면접·합격 수가 자동으로 세져요.',tab==='iv'?'<button class="btn pri" data-act="newCand">+ 면접 등록</button>':'<button class="btn pri" data-act="newReq">+ 채용 요청</button>')
-    +vtabs('rct',tab,[['req','채용 요청',st.reqs.size],['iv','면접',cands().length]])+(tab==='iv'?vIvTable():vReqs());
+  const tab=st.rct==='iv'?'iv':'post',td=today();
+  return vph('채용 관리','채용 공고 → 이력서 접수 · 서류 검토 → 면접 → 채용 결정 흐름을 관리해요. 지원자 카드의 단추로 다음 단계로 넘겨요.',tab==='iv'?'<button class="btn" data-act="newReq">+ 채용 공고</button><button class="btn pri" data-act="newCand">+ 이력서 접수</button>':'<button class="btn" data-act="newCand">+ 이력서 접수</button><button class="btn pri" data-act="newReq">+ 채용 공고</button>')
+    +vtabs('rct',tab,[['post','채용 공고',posts().filter(postLive).length],['iv','지원자',cands().filter(c=>apStage(c,td)!=='end').length]])+(tab==='iv'?vApplicants():vPosts());
 }
 function vHrStat(){
   const tab=st.hst==='hr'?'hr':'staff';
@@ -6708,7 +6882,25 @@ const ACT={
   ptab:a=>{st.ptab=a.dataset.v;render()},
   hrp:a=>{st.hrp=a.dataset.v;render()},
   goIv:()=>{st.rct='iv';goView('recruit');render()},
-  newCand:a=>openCand(null,a?.dataset?.date?{date:a.dataset.date}:{}),
+  newCand:a=>{const d=a?.dataset||{},pre={};if(d.date){pre.date=d.date;pre.doc='면접'}if(d.doc!=null)pre.doc=d.doc;if(st.view==='recruit'&&st.rct==='iv'&&st.apPost&&st.apPost!=='_none'&&st.reqs.get(st.apPost))pre.req=st.apPost;openCand(null,pre)},
+  // 채용 관리: 지원자 보드 · 표 · 공고
+  apView:a=>{st.apV=a.dataset.v==='table'?'table':'board';lsSet(NS+'apV',st.apV);render()},
+  apS:a=>{st.apS=a.dataset.v||'';render()},
+  apEndAll:()=>{st.apEndAll=!st.apEndAll;render()},
+  apGo:a=>{st.rct='iv';st.apPost=a.dataset.id;st.apS=st.apV==='table'?a.dataset.s||'':'';render();window.scrollTo(0,0)},
+  psf:a=>{st.psf=a.dataset.v;render()},
+  apDoc:async a=>{const c=st.cands.get(a.dataset.id),v=a.dataset.v||'';closePop();if(!c||apDoc(c)===v)return;
+    await st.api.put('candidates',c.id,{doc:v,docAt:today(),updatedAt:nowISO()});const l=(AP_DOC.find(x=>x[0]===v)||['',v])[1];addLog(`서류 검토 · ${c.name}: ${l}`);
+    toast(v==='면접'?`${c.name} · 면접 단계로 옮겼어요 — 일정 잡기를 눌러 날짜를 정하세요`:`${c.name} · ${l}`)},
+  docPick:a=>{const c=st.cands.get(a.dataset.id);if(!c)return;const cur=apDoc(c);
+    openPop(a,`<div class="ph3">서류 검토</div>${AP_DOC.map(([v,l])=>`<button class="pi ${cur===v?'on':''}" data-act="apDoc" data-id="${c.id}" data-v="${v}"><span class="pill ${v==='면접'?'s-done':v==='탈락'?'rs-fail':'s-todo'}">${l}</span>${cur===v?'<span class="ck2">✓</span>':''}</button>`).join('')}`,{type:'doc',anchor:a})},
+  apRes:async a=>{const c=st.cands.get(a.dataset.id),v=a.dataset.v;if(!c)return;const R=ivRounds(c);if(ivAt2(R))R.r2=v;else{R.r1=v;if(v!=='합격')R.r2=''}
+    const result=ivFinal(R,false),nc={...c,doc:'면접',two:R.two,res1:R.r1,res2:R.r2,result};
+    await st.api.put('candidates',c.id,{doc:'면접',two:R.two,res1:R.r1,res2:R.r2,result,decidedAt:today(),updatedAt:nowISO()});const lb=ivLabel(nc);addLog(`면접 결과 · ${c.name}: ${lb}`);
+    toast(`${c.name} · ${lb}`+(result==='합격'?' — 채용 확정으로 옮겼어요':ivAt2(R)&&!R.r2?' — 2차 면접 일정을 정하세요':''))},
+  postPick:a=>{const r=st.reqs.get(a.dataset.id);if(!r)return;const cur=postSt(r);
+    openPop(a,`<div class="ph3">공고 상태</div>${POST_ST.map((v,i)=>`<button class="pi ${cur===v?'on':''}" data-act="postSet" data-id="${r.id}" data-v="${v}"><span class="pill ps-${i}">${v}</span>${cur===v?'<span class="ck2">✓</span>':''}</button>`).join('')}`,{type:'post',anchor:a})},
+  postSet:async a=>{const r=st.reqs.get(a.dataset.id),v=a.dataset.v;closePop();if(!r||postSt(r)===v)return;await st.api.put('reqs',r.id,{status:v,updatedAt:nowISO()});addLog(`채용 공고 · ${postName(r)}: ${v}`);toast(`공고 · ${v}`)},
   ivw:a=>{st.ivw=+a.dataset.v===0?0:(st.ivw||0)+(+a.dataset.v);render()},
   pstep:a=>kchkEdit(a.dataset.id,c=>{const x=c[+a.dataset.i];if(!x)return false;x.done=!x.done}),
   saveCand:()=>saveCandForm(),
@@ -6720,7 +6912,7 @@ const ACT={
   ivNext:async a=>{const c=st.cands.get(a.dataset.id);if(!c)return;const s=structuredClone(c.steps||[]),x=s.find(y=>!y.done);if(!x)return;x.done=true;x.at=today();
     await st.api.put('candidates',c.id,{steps:s,updatedAt:nowISO()});toast(`${c.name} · '${x.t}' 완료`)},
   candToHire:a=>{const c=st.cands.get(a.dataset.id);if(!c)return;closeLayer();st.pendingCand=c.id;openPerson(null,{type:'in',name:c.name,team:c.team||'',dept:c.position||'',date:c.joinDate||today(),career:c.career||'',memo:''})},
-  csvIv:()=>{dl(`면접기록_${today()}.csv`,[['1차 면접일','1차 결과','2차 면접','2차 면접일','2차 결과','이름','부서','직무','신입/경력','역량평가','처우협의','입사일','최종 결과','메모'],...cands().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(c=>{const R=ivRounds(c);return [c.date,R.r1||'대기',R.two?'Y':'',R.two?c.date2||'':'',R.two?(R.r1==='합격'?R.r2||'대기':''):'',c.name,c.team,c.position,c.career||'',c.assess?'실시':'',c.offer||'',c.joinDate||'',ivLabel(c),c.memo||'']})]);toast('면접 기록을 내려받았어요')},
+  csvIv:()=>{const td=today();dl(`채용기록_${td}.csv`,[['접수일','지원 공고','이름','부서','직무','신입/경력','서류 검토','단계','1차 면접일','1차 결과','2차 면접','2차 면접일','2차 결과','역량평가','처우협의','입사일','최종 결과','메모'],...cands().sort((a,b)=>apDateOf(a).localeCompare(apDateOf(b))).map(c=>{const R=ivRounds(c),iv=apIsIv(c),s=apStage(c,td);return [apApplied(c),postName(apPostOf(c)),c.name,c.team,c.position,c.career||'',(AP_DOC.find(x=>x[0]===apDoc(c))||['',apDoc(c)])[1],s==='end'?apEndLabel(c):(AP_STG.find(x=>x[0]===s)||[])[1]||'',iv?c.date||'':'',iv?R.r1||'대기':'',R.two?'Y':'',R.two?c.date2||'':'',R.two?(R.r1==='합격'?R.r2||'대기':''):'',c.assess?'실시':'',c.offer||'',c.joinDate||'',iv?ivLabel(c):'',c.memo||'']})]);toast('채용 기록을 내려받았어요')},
   csvHr:()=>{dl(`입퇴사기록_${today()}.csv`,[['구분','이름','부서','직급','직무','입사일/퇴사일','입사서류 안내','기숙사','통근','입사일(퇴사자)','재직기간','팀장면담','인사면담','퇴사일 협의','사직서','퇴사 사유','메모'],...[...st.people.values()].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(p=>[p.type==='in'?'입사':'퇴사',p.name,p.team||'',p.rank||'',p.dept||'',p.date,p.docs?'Y':'',p.dorm?'Y':'',p.bus?'Y':'',p.joinDate||'',p.type==='out'?tenure(p.joinDate,p.date):'',p.mtgLead?'Y':'',p.mtgHr?'Y':'',p.agreed?'Y':'',p.resign||'',p.reason||'',p.memo||''])]);toast('입·퇴사 기록을 내려받았어요')},
   rtog:async a=>{const col=a.dataset.c,x=colMap(col).get(a.dataset.id),k=a.dataset.fld;if(!x)return;const v=!x[k];await st.api.put(col,x.id,{[k]:v,[k+'At']:v?today():'',updatedAt:nowISO()})},
   rcyc:async a=>{const col=a.dataset.c,x=colMap(col).get(a.dataset.id),k=a.dataset.fld,o=['',...a.dataset.opts.split('|')];if(!x)return;await st.api.put(col,x.id,{[k]:o[(o.indexOf(x[k]||'')+1)%o.length],updatedAt:nowISO()})},
@@ -6773,9 +6965,7 @@ const ACT={
   pteam:a=>{st.pteam=a.dataset.v;render()},
   newReq:()=>openReq(null),
   saveReq:()=>saveReqForm(),
-  delReq:a=>{const id=a.dataset.id;openConfirm('이 채용 요청을 삭제할까요?',async()=>{await st.api.remove('reqs',id);toast('삭제했어요')})},
-  reqSt:async a=>{const r=st.reqs.get(a.dataset.id);if(!r)return;const v=REQ_ST[(REQ_ST.indexOf(r.status||'요청')+1)%REQ_ST.length];await st.api.put('reqs',r.id,{status:v,updatedAt:nowISO()})},
-  reqPlan:a=>{const r=st.reqs.get(a.dataset.id);if(r&&r.month)reqToPlan(r)},
+  delReq:a=>{const id=a.dataset.id,n=cands().filter(c=>c.req===id).length;openConfirm(`이 채용 공고를 삭제할까요?${n?` 지원자 ${n}명의 기록은 남고 '공고 없이 접수'로 보여요.`:''}`,async()=>{await st.api.remove('reqs',id);closeLayer();toast('삭제했어요')})},
   tkt:a=>{st.tkt=a.dataset.v;render()},
   newTrn:()=>openTrn(null),saveTrn:()=>saveTrnForm(),trnPaste:()=>openTrnPaste(),trnPasteGo:()=>trnPasteGo(),
   trnTab:a=>{st.trnTab=a.dataset.v;render()},

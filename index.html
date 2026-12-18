@@ -1508,6 +1508,47 @@ button.oc-who:hover{background:#E5EAF4}
 .pvm td.fut{background:#FBFCFD}.pvm td.cur{background:#EEF4FD;font-weight:800}.pvm tr.pvsub td.cur{background:#E4EDFA}.pvm tr.pvtot td.cur{background:#DDEAF8}.pvm tr.pvgrand td.cur{background:#2C4558}.pvm tr.pvgrand td.fut{background:#24394A}.pvm tr.pvgrand.big td.fut{background:#14232E}
 .pvm td.pml{font-weight:700;color:#174E8C}.pvm tr.pvgrand td.pml{color:#BFDCFF}
 .pvm tr.pmio td{height:34px;font-size:14px;background:#FAFBFC}.pvm tr.pmio td.pvl{color:#46555D}.pmj{color:#0B7F92;font-weight:800}.pmq{color:#C42626;font-weight:800}
+/* 인원계획 표 가독성 (2026-12-18): 칸 바탕은 흰색 · 올해 칸은 회색 머리줄과 세로선으로만 구분 · 글자는 진하게
+   소계 = 옅은 회색 · 합계 = 회색 · 총계 = 진한 남색 (파랑 · 보라 바탕 없음) */
+.pvt th,.pvt td{border-bottom-color:#E3E7EA}
+.pvt thead th{color:#111827;border-bottom:2px solid #111827}.pvt thead th small{color:#4B5563}
+.pvt thead th.cur{background:#F1F3F5;color:#111827}.pvt thead th.cur.pvhd{border-bottom:1px solid #C7CDD3}.pvt thead th.fut{color:#0B5E6B}
+.pvt td.cur,.pvt td.fut,.pvm td.cur,.pvm td.fut{background:#fff}
+.pvt .c1{border-left:2px solid #9AA6B0}.pvt .c3{border-right:2px solid #9AA6B0}
+.pvt td.pvg{background:#fff;color:#111827;white-space:normal;word-break:keep-all;line-height:1.3}.pvt td.pvl{color:#111827}.pvt td.pvl.man{color:#4B5563}
+.pvt td .pin{color:#0B1218}
+.pvt td.auto .pin,.pvt td .pin::placeholder,.pvt td.auto .pin::placeholder{color:#374151;opacity:1}
+.pvt tr.pvr:hover td:not(.pvg){background:#F5F7F9}
+.pvt tr.pvsub td,.pvt tr.pvsub td.cur,.pvm tr.pvsub td.cur{background:#F3F4F6;color:#111827;font-weight:800}
+.pvt tr.pvtot td,.pvt tr.pvtot td.cur,.pvm tr.pvtot td.cur{background:#E5E8EB;color:#0B1218;font-weight:800;border-bottom:1px solid #CDD3D8}
+.pvt tr.pvtot.solo td .pin{color:#0B1218}
+.pvt tr.pvgrand td,.pvt tr.pvgrand td.cur,.pvm tr.pvgrand td.cur,.pvm tr.pvgrand td.fut{background:#263340;color:#fff}
+.pvt tr.pvgrand.big td,.pvt tr.pvgrand.big td.cur,.pvm tr.pvgrand.big td.fut{background:#17212B}
+.pvt tr.pvgrand td .pin,.pvt tr.pvgrand td.auto .pin::placeholder{color:#fff}
+.pvt tr.pvsec td{color:#111827}
+.pvt .gp.neg{background:#FDE8E8;color:#B42318}.pvt .gp.pos{background:#E4F4EA;color:#146C2E}.pvt .gz{color:#6B7280}
+.pvm thead th.pmh{color:#374151}.pvm thead th.fut{color:#9CA3AF}.pvm thead th small{color:#4B5563;font-weight:600}
+.pvm td.cur{font-weight:800;color:#0B1218}.pvm td.fut{color:#9CA3AF}.pvm td.est{color:#6B7280}
+.pvm td.pml{color:#1E4E8C}.pvm tr.pvgrand td.pml{color:#D6E6FF}
+.pmpt{font-style:normal;font-size:11px;font-weight:800;color:#B45309;margin-left:1px;vertical-align:super}.pvhelp .pmpt{vertical-align:baseline;width:auto;height:auto;background:none;margin:0}
+.pvlnk{border:0;background:none;padding:0;font:inherit;color:#1F6FD1;font-weight:700;cursor:pointer;text-decoration:underline}
+/* 지난 보고: 엑셀 시트를 그때 양식 그대로 */
+.phbar{flex-wrap:wrap;gap:8px 12px}
+.phlist{display:flex;flex-direction:column;gap:6px;margin:4px 0 12px;max-height:190px;overflow:auto;padding:8px 10px;border:1px solid #E3E7EA;border-radius:10px;background:#FAFBFC}
+.phm{display:flex;align-items:flex-start;gap:10px}.phm>b{flex:none;width:52px;font-size:13.5px;color:#374151;padding-top:5px}.phm>div{display:flex;flex-wrap:wrap;gap:5px}
+.phc{font:inherit;font-size:13px;font-weight:700;border:1px solid #D5DBE0;background:#fff;color:#1F2937;border-radius:999px;padding:3px 11px;cursor:pointer}
+.phc.kp{border-color:#E8D5B5;background:#FFFBF3}.phc:hover{border-color:#6B7280}.phc.on{background:#17212B;border-color:#17212B;color:#fff}
+.phhd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 2px 10px}.phhd h3{margin:0;font-size:19px;color:#111827}.phhd span{font-size:14px;color:#374151;font-weight:600}.phhd .phsrc{color:#6B7280;font-weight:500;font-size:13px}
+.phw{overflow:auto}
+table.phs{table-layout:auto;width:auto;min-width:min(100%,760px);border-collapse:collapse;font-size:14.5px}
+table.phs th,table.phs td{border:1px solid #D9DEE3;padding:5px 9px;height:auto;white-space:normal;word-break:keep-all;color:#111827;line-height:1.35}
+table.phs thead th{position:static}
+table.phs thead th,table.phs tr.phhead th{background:#F1F3F5;font-weight:800;font-size:13.5px;border-bottom:1px solid #C7CDD3}
+table.phs td.t{text-align:left;font-weight:600}table.phs td.n{text-align:center;font-variant-numeric:tabular-nums}table.phs td.neg{color:#B42318;font-weight:700}
+table.phs tr.phsub td{background:#F3F4F6;font-weight:800}
+table.phs tr.phtot td{background:#E5E8EB;font-weight:800}
+table.phs tr.phgrand td{background:#263340;color:#fff;font-weight:800}table.phs tr.phgrand td.neg{color:#FFC9C9}
+table.phs td:last-child.t{font-weight:500;font-size:13px;color:#374151;min-width:120px}
 .pmyr{font-size:17px!important;margin:0 2px}.pmasof{font-size:14px;color:#46555D;font-weight:600;margin-left:6px}.pvcard .recbar .icon-btn{font-size:20px}.pvcard .recbar .icon-btn:disabled{opacity:.3}
 .cblist{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}.cbi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font:inherit;cursor:pointer}.cbi:hover{border-color:#00A1B9;background:#F5FBFC}.cbi b{font-size:14px}.cbi span{font-size:12.5px;color:var(--mute)}
 @media(max-width:700px){.cdp dl{grid-template-columns:auto 1fr}.cdp dd.w{grid-column:auto}}
@@ -4810,10 +4851,13 @@ const PLAN_TO=2030;
 const planYears=()=>{const cy=+today().slice(0,4);const F=+st.pvF||cy,T=+st.pvT||cy;const a=[];for(let y=Math.min(F,T);y<=Math.max(F,T);y++)a.push(y);return a};
 const pSum=a=>(a||[]).reduce((s,x)=>s+(+x||0),0);
 const pNum=v=>v===''||v==null||isNaN(+v)?null:+v;
+/*   행 이름 = 팀, @사람, %직급, -빼는 팀 · -@빼는 사람 · -%빼는 직급, +숫자(명부에 없는 인원, 예: 기술고문)
+     ! 팀, 팀   (표에 넣지 않는 팀 · 숫자를 직접 넣는 줄로 대신 셀 때. '표 구조에 없는 재직자' 안내에서 빠져요) */
 function planLayoutParse(txt){
-  const L={secs:[],sums:[]};let sec=null,grp=null;
+  const L={secs:[],sums:[],skip:[]};let sec=null,grp=null;
   const newSec=n=>{sec={name:n,groups:[]};L.secs.push(sec);grp=null};
   String(txt||'').split(/\r?\n/).forEach(raw=>{const l=raw.trim();if(!l||l.startsWith('//'))return;let m;
+    if((m=l.match(/^!\s*(.+)$/))){L.skip.push(...m[1].split(/[,，]/).map(x=>x.trim()).filter(Boolean));return}
     if((m=l.match(/^\+\s*(.+?)\s*[=:]\s*(.+)$/))){L.sums.push({label:m[1],secs:m[2].split(/[,，]/).map(x=>x.trim()).filter(Boolean)});return}
     if((m=l.match(/^##\s*(.*)$/))){if(!sec)newSec('');grp={name:m[1].trim(),rows:[]};sec.groups.push(grp);return}
     if((m=l.match(/^#\s*(.+)$/))){newSec(m[1].trim());return}
@@ -4824,7 +4868,10 @@ function planLayoutParse(txt){
   L.secs.forEach(s=>s.groups=s.groups.filter(g=>g.rows.length));L.secs=L.secs.filter(s=>s.groups.length);
   return L;
 }
-const planKeyHit=(s,k)=>k[0]==='@'?(s.name||'')===k.slice(1).split('|')[0].trim():teamOf(s)===k;
+const planKeyHit=(s,k)=>k[0]==='@'?(s.name||'')===k.slice(1).split('|')[0].trim():k[0]==='%'?(s.rank||'')===k.slice(1).trim():teamOf(s)===k;
+// 줄에 들어가는 사람: 넣는 키 중 하나에 맞고, 빼는 키(-)에는 안 맞는 사람 · +숫자는 명부에 없는 인원
+const planKeySplit=keys=>{const inc=[],exc=[];let add=0;(keys||[]).forEach(k=>{if(/^\+\s*\d+$/.test(k))add+=+k.replace(/\D/g,'');else if(k[0]==='-'&&k.length>1)exc.push(k.slice(1).trim());else inc.push(k)});return {inc,exc,add}};
+const planRowHit=(s,keys)=>{const K=planKeySplit(keys);return K.inc.some(k=>planKeyHit(s,k))&&!K.exc.some(k=>planKeyHit(s,k))};
 // '설계 1~5팀'처럼 번호 범위로 묶은 조직도 칸은 인원계획에서 팀마다 한 줄로 나눠요
 //  명부에 한 번도 없던 팀은 빼고, 예전에만 있던 팀은 지난 해 숫자가 맞도록 '(지금 없음)'으로 남겨요
 const planSplit=it=>{const T=it.teams||[];if(T.length<2||!/\d\s*[~∼～]\s*\d/.test(it.label||''))return null;const A=staffAll(),L=T.filter(t=>A.some(s=>teamOf(s)===t));
@@ -4850,16 +4897,18 @@ function planGrid(Yo){
   const cy=+today().slice(0,4),td=today(),Y=Yo||planYears(),A=staffAll(),lay=planLayoutParse(planLayoutText());
   const rows=[];
   lay.secs.forEach((sec,si)=>sec.groups.forEach((g,gi)=>g.rows.forEach(r=>{
-    const who=A.filter(s=>r.keys.some(k=>planKeyHit(s,k))),auto=who.length>0,cnt=d=>who.filter(s=>activeAt(s,d)).length;
+    const K=planKeySplit(r.keys),who=A.filter(s=>planRowHit(s,r.keys)),add=K.add,auto=who.length>0||add>0,cnt=d=>who.filter(s=>activeAt(s,d)).length+add;
+    const excl=K.exc.length?A.filter(s=>K.inc.some(k=>planKeyHit(s,k))&&K.exc.some(k=>planKeyHit(s,k))):[];
     let prev=null;
     const cells=Y.map(y=>{const p=(planDoc(y).depts||{})[r.label]||{};let c;
       if(y<cy){const man=pNum(p.actual),calc=auto?cnt(`${y}-12-31`):null;c={y,k:'past',man,calc,v:man??calc??0,miss:!auto&&man==null}}
       else if(y===cy){const man=pNum(p.actual),cur=auto?cnt(td):null,act=man??cur??0,tg=pNum(p.target);c={y,k:'cur',man,cur,act,tg,v:tg??act,miss:!auto&&man==null}}
       else{const tg=pNum(p.target),proj=(prev??0)+pSum(p.hire)-pSum(p.leave);c={y,k:'fut',tg,proj,v:tg??proj}}
       prev=c.v;return c});
-    rows.push({si,gi,label:r.label,keys:r.keys,auto,who,cells,note:((planDoc(cy).depts||{})[r.label]||{}).note||''})})));
-  const used=new Set(rows.flatMap(r=>r.who));
-  const miss=[...staffOn().filter(s=>!used.has(s)).reduce((m,s)=>m.set(teamOf(s),(m.get(teamOf(s))||0)+1),new Map())];
+    rows.push({si,gi,label:r.label,keys:r.keys,auto,who,add,excl,cells,note:((planDoc(cy).depts||{})[r.label]||{}).note||''})})));
+  // 표에 안 들어간 재직자 (일부러 뺀 사람 · '!'로 표 밖에 둔 팀은 빼고)
+  const used=new Set(rows.flatMap(r=>[...r.who,...r.excl])),skip=new Set(lay.skip||[]);
+  const miss=[...staffOn().filter(s=>!used.has(s)&&!skip.has(teamOf(s))).reduce((m,s)=>m.set(teamOf(s),(m.get(teamOf(s))||0)+1),new Map())];
   return {cy,Y,lay,rows,miss};
 }
 // 여러 줄 합: 지난 해·다음 해는 v, 올해는 목표(tg 비우면 실적)·실적·목표대비
@@ -4930,7 +4979,8 @@ function vPlanAll(){
   // 숫자에 마우스를 올리면: 그 숫자에 들어간 사람 (명부 기준)
   const tipA=t=>t?` data-tip="${esc(t)}"`:'';
   const ed=(t)=>st.pvEdit&&t?'\n'+t:'';
-  const cellTip=(r,c,f)=>{const P=pvPeople(r,c),nm=P?`\n${pvNames(P)}`:'\n명부와 연결 안 된 줄이에요 · 숫자를 직접 넣어요';
+  const cellTip=(r,c,f)=>{const P=pvPeople(r,c),ex=c.k==='fut'?[]:(r.excl||[]).filter(s=>activeAt(s,c.k==='past'?`${c.y}-12-31`:today()));
+    const nm=(P?`\n${pvNames(P)}`:'\n명부와 연결 안 된 줄이에요 · 숫자를 직접 넣어요')+(r.add?`\n+ 명부에 없는 인원 ${r.add}명`:'')+(ex.length?`\n빼고 셈: ${pvNames(ex)}`:'');
     if(c.k==='past')return `${r.label} · ${c.y}년 말 ${c.v}명${c.man!=null?` (직접 넣은 값${c.calc!=null?` · 명부로는 ${c.calc}명`:''})`:''}${P?nm:c.man==null?nm:''}${ed(c.man==null&&P?'숫자를 넣으면 그 값으로 바뀌어요':'')}`;
     if(c.k==='cur'&&f==='target')return `${r.label} · ${c.y}년 경영목표 ${c.v}명${c.tg==null?' (비우면 실적과 같다고 봐요)':''}${P?`\n지금 ${P.length}명: ${pvNames(P)}`:''}`;
     if(c.k==='cur')return `${r.label} · 지금 ${c.act}명${c.man!=null?` (직접 넣은 값${c.cur!=null?` · 명부로는 ${c.cur}명`:''})`:''}${P?nm:c.man==null?nm:''}${ed(c.man==null&&P?'숫자를 넣으면 그 값으로 바뀌어요':'')}`;
@@ -5021,7 +5071,7 @@ function openPlanLayout(){
 function openPlanPaste(){
   openLayer(`<div class="modal wide" role="dialog" aria-label="인원계획 붙여넣기"><h2>인력 현황 붙여넣기</h2>
    <p class="note">엑셀 현황표를 <b>머리줄째</b> 복사해 붙여넣으세요. 머리줄의 <b>'2024년 末'</b> 같은 지난 해는 연말 실적, 올해의 <b>경영목표 · 실적(현 인원)</b>, 다음 해는 계획으로 들어가요. <b>비고</b> 칸과 <b>매출액</b> 줄도 들어가요. 소계 · 합계 · 목표대비 · 인당매출 줄은 건너뛰어요. 줄 이름은 '표 구조'의 행 이름과 같아야 해요.</p>
-   <textarea class="inp mono" id="pvTxt" rows="12" placeholder="구분	2024년 末	2025년 末	2026년 경영목표	2026년 실적	비고&#10;전략실	7	4	6		&#10;영업1팀	3	3	5		"></textarea>
+   <textarea class="inp mono" id="pvTxt" rows="12" placeholder="구분	2024년 末	2025년 末	2026년 경영목표	2026년 실적	비고&#10;가팀	5	6	7		&#10;나팀	2	3	3		"></textarea>
    <div class="acts"><button class="btn" data-act="closeLayer">취소</button><button class="btn pri" data-act="pvPasteGo">넣기</button></div></div>`);
 }
 async function planPasteGo(){
@@ -5067,13 +5117,14 @@ function planPrint(){
   c.querySelectorAll('input').forEach(i=>{const s=document.createElement('span');s.textContent=i.value!==''?i.value:i.placeholder;i.replaceWith(s)});
   c.querySelectorAll('[data-act]').forEach(x=>x.removeAttribute('data-act'));c.querySelectorAll('.pvf').forEach(x=>x.remove());
   const w=window.open('','_blank');if(!w){toast('팝업이 막혀 있어요. 팝업을 허용해 주세요');return}
-  const cy=+today().slice(0,4),ttl=esc(t.dataset.title||`${cy}년 인력 현황`),pm=t.classList.contains('pvm'),unit=`(${t.dataset.sub?esc(t.dataset.sub)+' · ':''}단위 : 명${pm?'':', 매출 백만원'})`;
+  const cy=+today().slice(0,4),ttl=esc(t.dataset.title||`${cy}년 인력 현황`),pm=t.classList.contains('pvm')||t.classList.contains('phs'),unit=`(${t.dataset.sub?esc(t.dataset.sub)+' · ':''}단위 : 명${pm?'':', 매출 백만원'})`;
   w.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${ttl}</title><style>
    @page{size:A4 landscape;margin:9mm}body{font-family:'Malgun Gothic',sans-serif;margin:0;color:#111;width:1040px}h1{text-align:center;font-size:19px;margin:0 0 2px}.u{text-align:right;font-size:10px;margin:0 0 4px}
    table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5px}th,td{border:1px solid #555;padding:2px 3px;text-align:center;height:17px;word-break:keep-all}
    thead th{background:#DCE9F2;font-weight:700}th small,td small{font-size:9px;font-weight:400}col.cg{width:9%}col.cl{width:11%}col.cn{width:15%}
    td.pvg{background:#fff}tr.pvsec td{background:#EEF3F6;font-weight:700;text-align:left}tr.pvsub td{background:#EAF2F8;font-weight:700}tr.pvtot td{background:#F7E8E8;color:#C00;font-weight:700}
    tr.pvgrand td{background:#DCE9F2;color:#C00;font-weight:700}tr.pvsales td{background:#FAFAFA}td.neg{color:#C00}td:last-child{font-size:9px;text-align:left}
+   table.phs{table-layout:auto}table.phs th{background:#DCE9F2}tr.phsub td{background:#EAF2F8;font-weight:700}tr.phtot td{background:#F7E8E8;font-weight:700}tr.phgrand td{background:#DCE9F2;font-weight:700}table.phs td.t{text-align:left}table.phs td.neg{color:#C00}
    table.pvm col.cg{width:8%}table.pvm col.cl{width:10%}table.pvm col.cm{width:4.2%}table.pvm col.cx{width:4.4%}table.pvm col.cn{width:auto}table.pvm td.fut{background:#F4F4F4}
   </style></head><body><h1>${ttl}</h1><p class="u">${unit}</p>${c.outerHTML}<script>
    window.onload=()=>{const r=Math.min(1,700/(document.body.scrollHeight+10));if(r<1)document.body.style.zoom=r;setTimeout(()=>print(),200)};<\/script></body></html>`);
@@ -5088,17 +5139,26 @@ const PM=[1,2,3,4,5,6,7,8,9,10,11,12];
 const pmNorm=t=>String(t||'').replace(/[\s\d·ㆍ.,()\-]/g,'');
 function planMonthData(y){
   const td=today(),cy=+td.slice(0,4),cur=y===cy,cm=y<cy?12:cur?+td.slice(5,7):0;
-  const G=planGrid([y]),lay=G.lay,H=ogHist(),pd=planDoc(y).depts||{},ymOf=m=>`${y}-${pad(m)}`;
+  const G=planGrid([y]),lay=G.lay,H=ogHist(),pd=planDoc(y).depts||{},MR=planDoc(y).months||{},ymOf=m=>`${y}-${pad(m)}`;
   const src=PM.map(m=>m>cm?null:cur&&m===cm?'now':(H[ymOf(m)]?.m||[]).length?'rec':'est');
+  // 엑셀 보고 숫자 (plan-YYYY.months[월] = {r:[[자료 이름, 기준일]], v:{줄:인원}, k:{줄:자료 번호}}) · 지난 달에만 써요
+  const rep=PM.map((m,i)=>src[i]&&src[i]!=='now'&&MR[m]&&MR[m].v?MR[m]:null);
   const recP=PM.map((m,i)=>src[i]==='rec'?H[ymOf(m)].m.map(a=>({id:a[0],name:a[1],team:a[2],rank:a[3]})):null);
   const rows=G.rows.map(r=>{const p=pd[r.label]||{},c=r.cells[0]||{};
     const lastV=c.man!=null?c.man:r.auto?(cur?c.cur:c.calc):null;
-    const P=PM.map((m,i)=>{const s=src[i];if(!s)return null;if(s==='rec')return recP[i].filter(x=>r.keys.some(k=>planKeyHit(x,k)));return r.auto?r.who.filter(x=>activeAt(x,s==='now'?td:ymEnd(ymOf(m)))):null});
-    const mon=PM.map((m,i)=>!src[i]?null:m===cm&&(src[i]==='now'||c.man!=null)?lastV:P[i]?P[i].length:null);
+    const P=PM.map((m,i)=>{const s=src[i];if(!s)return null;if(s==='rec')return recP[i].filter(x=>planRowHit(x,r.keys));return r.auto?r.who.filter(x=>activeAt(x,s==='now'?td:ymEnd(ymOf(m)))):null});
+    // 칸마다 숫자 출처: rep 엑셀 보고 · none 그때 보고에 없던 줄(x) · carry 보고 없는 달(앞 달 그대로) · rec · est · now
+    const ms=PM.map((m,i)=>!src[i]?null:rep[i]&&pNum(rep[i].v[r.label])!=null?'rep':rep[i]&&(rep[i].x||[]).includes(r.label)?'none':src[i]);
+    const mon=PM.map((m,i)=>!src[i]||ms[i]==='none'?null:ms[i]==='rep'?pNum(rep[i].v[r.label]):m===cm&&(src[i]==='now'||c.man!=null)?lastV:P[i]?P[i].length+(r.add||0):null);
+    const rs=PM.map((m,i)=>ms[i]==='rep'?(rep[i].r||[])[(rep[i].k||{})[r.label]||0]||null:null),cf=PM.map(()=>null);
+    // 직접 넣는 줄(명부로 못 세는 줄): 보고가 없는 지난 달은 앞 달 숫자를 그대로 (추정)
+    if(!r.auto)mon.forEach((v,i)=>{if(v==null&&i>0&&src[i]&&src[i]!=='now'&&ms[i]!=='none'&&mon[i-1]!=null){mon[i]=mon[i-1];ms[i]='carry';rs[i]=rs[i-1];cf[i]=cf[i-1]??i-1}});
     // 그 달 입사 · 퇴사 (이번 달은 오늘까지만)
     const io=PM.map((m,i)=>{if(!src[i]||!r.auto)return null;const to=src[i]==='now'?td:ymEnd(ymOf(m)),inM=d=>!!d&&d.startsWith(ymOf(m))&&d<=to;
       return {j:r.who.filter(x=>inM(x.joinDate)),l:r.who.filter(x=>(x._status||x.status)==='퇴사'&&inM(x.leaveDate))}});
-    return {si:r.si,gi:r.gi,label:r.label,keys:r.keys,auto:r.auto,man:c.man,P,mon,io,last:cm?mon[cm-1]??null:null,to:pNum(p.target),rev:pNum(p.rev),note:p.note||'',iv:[],ex:[]}});
+    // TO: 인원현황보고의 TO(to) · 비우면 인력 현황표의 경영목표(target)
+    const rn=PM.map((m,i)=>ms[i]==='rep'&&rep[i].n?rep[i].n[r.label]||'':'');
+    return {si:r.si,gi:r.gi,label:r.label,keys:r.keys,auto:r.auto,add:r.add||0,man:c.man,P,mon,ms,rs,cf,rn,io,last:cm?mon[cm-1]??null:null,to:pNum(p.to)??pNum(p.target),toOwn:pNum(p.to),tg:pNum(p.target),rev:pNum(p.rev),note:p.note||'',iv:[],ex:[]}});
   const xtra=new Map(),none={iv:[],ex:[]};
   if(cur){
     const lim=ymd(new Date(pD(td).getTime()-60*864e5));
@@ -5116,33 +5176,40 @@ function planMonthData(y){
       if(t&&t.r)t.r[f].push(o);else if(t){const x=xtra.get(t.k)||{iv:[],ex:[]};x[f].push(o);xtra.set(t.k,x)}else none[f].push(o)};
     ivL.forEach(o=>place(o,'iv'));exL.forEach(o=>place(o,'ex'));
   }
-  return {y,cy,cur,cm,td,lay,rows,src,xtra,none};
+  return {y,cy,cur,cm,td,lay,rows,src,rep,xtra,none};
 }
 const pmExt=(D,si)=>[...D.xtra.keys()].filter(k=>k.split('|')[0]===String(si));
 // 여러 줄 합: TO는 인력 현황표 경영목표 합계와 같게(비운 줄은 지금 인원으로 셈) · ext는 그 묶음에 붙은 면접 · 입사예정
 function pmAgg(D,list,ext=[]){
   const sum=a=>a.reduce((s,x)=>s+x,0);
-  const mon=PM.map((m,i)=>{const v=list.map(r=>r.mon[i]).filter(x=>x!=null);return v.length?sum(v):null});
+  // 여러 사업부를 더하는 줄에서 한 사업부 숫자가 통째로 없는 달은 계를 비워요 (miss) · 그때 보고에 없던 줄(none)은 빠진 것으로 안 봐요
+  const SI=[...new Set(list.map(r=>r.si))];
+  const miss=PM.map((m,i)=>{if(SI.length<2)return null;const g=SI.filter(si=>{const L=list.filter(r=>r.si===si);return L.every(r=>r.mon[i]==null)&&L.some(r=>r.ms[i]&&r.ms[i]!=='none')});return g.length?g.map(si=>(D.lay.secs[si]||{}).name||''):null});
+  const mon=PM.map((m,i)=>{if(miss[i])return null;const v=list.map(r=>r.mon[i]).filter(x=>x!=null);return v.length?sum(v):null});
+  // 일부 줄만 숫자가 있는 달 → 합계 옆에 * 표시
+  const part=PM.map((m,i)=>{const L=list.filter(r=>r.mon[i]==null&&r.ms[i]!=='none');return mon[i]!=null&&L.length?L.map(r=>r.label):null});
   const lv=list.map(r=>r.last).filter(x=>x!=null),last=lv.length?sum(lv):null;
   const hasTo=list.some(r=>r.to!=null),to=hasTo?sum(list.map(r=>r.to??r.last??0)):null;
   const rv=list.map(r=>r.rev).filter(x=>x!=null),X=ext.map(k=>D.xtra.get(k)).filter(Boolean);
-  return {mon,last,to,gap:hasTo&&last!=null?last-to:null,rev:rv.length?sum(rv):null,iv:[...list.flatMap(r=>r.iv),...X.flatMap(x=>x.iv)],ex:[...list.flatMap(r=>r.ex),...X.flatMap(x=>x.ex)]};
+  return {mon,part,miss,last,to,gap:hasTo&&last!=null?last-to:null,rev:rv.length?sum(rv):null,iv:[...list.flatMap(r=>r.iv),...X.flatMap(x=>x.iv)],ex:[...list.flatMap(r=>r.ex),...X.flatMap(x=>x.ex)]};
 }
 function vPlanMonth(){
   const cy=+today().slice(0,4),y=Math.min(cy,+st.pmY||cy),D=planMonthData(y),{cur,td,lay,rows,src,none}=D,fold=st.pvFold||(st.pvFold=new Set());
   const tipA=t=>t?` data-tip="${esc(t)}"`:'';
   const mc=i=>!src[i]?'fut':src[i]==='now'?'cur':'';
   const NC=2+12+2+(cur?3:0)+1;
-  const whenT=i=>`${y}년 ${i+1}월${src[i]==='now'?' · 오늘':' 말'}`,srcT=i=>src[i]==='est'?' (지금 부서 기준 추정)':src[i]==='rec'?' (조직도 기록)':'';
+  const whenT=i=>`${y}년 ${i+1}월${src[i]==='now'?' · 오늘':' 말'}`;
+  const srcL=(s,rs,cf)=>s==='rep'?` (엑셀 보고: ${rs?rs[0]:'보고 자료'})`:s==='carry'?` (그 달 보고가 없어 ${cf!=null?cf+1+'월':'앞 달'} 숫자를 그대로 · 추정)`:s==='est'?' (명부 · 지금 부서 기준 추정)':s==='rec'?' (조직도 기록)':'';
   const nmL=L=>L.map(o=>`${o.name}${o.team?' '+o.team:''}${o.date?' '+md(o.date):''}`).join('\n');
-  const rowTip=(r,i)=>{if(r.mon[i]==null)return '';const P=r.P[i],io=r.io[i];
-    return `${r.label} · ${whenT(i)} ${r.mon[i]}명${srcT(i)}${P&&P.length!==r.mon[i]?` · 직접 넣은 값 (명부로는 ${P.length}명)`:''}${P&&P.length?'\n'+pvNames(P):''}${io&&io.j.length?'\n입사: '+io.j.map(s=>s.name).join(', '):''}${io&&io.l.length?'\n퇴사: '+io.l.map(s=>s.name).join(', '):''}`};
-  const sumTip=(name,list,A,i)=>A.mon[i]==null?'':`${name} · ${whenT(i)} ${A.mon[i]}명${srcT(i)}\n`+list.filter(r=>r.mon[i]!=null).map(r=>`${r.label} ${r.mon[i]}명`).join('\n');
-  const inp=(f,r,val,ph)=>`<input class="pin${f==='note'?' wide':''}" ${f==='note'?'':'type="number" min="0"'} data-plan="${f}" data-team="${esc(r.label)}" data-y="${y}" value="${esc(val??'')}" placeholder="${ph??''}" aria-label="${esc(r.label)} ${f==='target'?'TO':f==='rev'?'채용 검토':'비고'}">`;
+  const rowTip=(r,i)=>{if(r.mon[i]==null)return r.ms[i]==='none'?`${r.label} · ${whenT(i)} · 그때 보고에는 이 줄이 없었어요 (그때 양식은 '지난 보고'에서 보세요)`:r.ms[i]&&!r.auto?`${r.label} · ${whenT(i)} · 이 달 숫자가 없어요 (그 달 엑셀 보고에 이 줄 숫자가 없음)`:'';const P=r.P[i],io=r.io[i],rp=r.ms[i]==='rep';
+    return `${r.label} · ${whenT(i)} ${r.mon[i]}명${srcL(r.ms[i],r.rs[i],r.cf[i])}${r.rn[i]?'\n'+r.rn[i]:''}${!rp&&P&&P.length+r.add!==r.mon[i]?` · 직접 넣은 값 (명부로는 ${P.length}명)`:''}${rp&&P?` · 명부로 세면 ${P.length+r.add}명`:''}${!rp&&P&&P.length?'\n'+pvNames(P):''}${!rp&&r.add?`\n+ 명부에 없는 인원 ${r.add}명`:''}${io&&io.j.length?'\n입사: '+io.j.map(s=>s.name).join(', '):''}${io&&io.l.length?'\n퇴사: '+io.l.map(s=>s.name).join(', '):''}`};
+  const sumTip=(name,list,A,i)=>A.mon[i]==null?(A.miss[i]?`${name} · ${whenT(i)} · ${A.miss[i].join(', ')} 숫자가 없는 달이라 계를 내지 않았어요`:''):`${name} · ${whenT(i)} ${A.mon[i]}명${A.part[i]?` · 숫자 없는 줄 ${A.part[i].length}개(${A.part[i].slice(0,4).join(', ')}${A.part[i].length>4?' 등':''})는 빼고 더했어요`:''}\n`+list.filter(r=>r.mon[i]!=null).map(r=>`${r.label} ${r.mon[i]}명${r.ms[i]==='est'||r.ms[i]==='carry'?' (추정)':''}`).join('\n');
+  const inp=(f,r,val,ph)=>`<input class="pin${f==='note'?' wide':''}" ${f==='note'?'':'type="number" min="0"'} data-plan="${f}" data-team="${esc(r.label)}" data-y="${y}" value="${esc(val??'')}" placeholder="${ph??''}" aria-label="${esc(r.label)} ${f==='to'?'TO':f==='rev'?'채용 검토':'비고'}">`;
   const gapTd=g=>`<td class="n gap c3">${g==null?'':g===0?'<span class="gz">0</span>':`<span class="gp ${g<0?'neg':'pos'}">${g>0?'+':''}${g}</span>`}</td>`;
   const listTd=(L,lab,u)=>`<td class="n pml"${tipA(L.length?`${lab} ${L.length}${u}\n${nmL(L)}`:'')}>${L.length||''}</td>`;
-  const cells=(A,r,tips)=>PM.map((m,i)=>`<td class="n ${mc(i)}"${tipA(tips(i))}>${A.mon[i]??''}</td>`).join('')
-    +(r?`<td class="n c1 ${r.to==null?'auto':''}">${inp('target',r,r.to,r.to==null?(r.last??''):'')}</td>`:`<td class="n c1">${A.to??''}</td>`)+gapTd(A.gap)
+  const mcl=(A,r,i)=>`${mc(i)}${r&&(r.ms[i]==='est'||r.ms[i]==='carry')?' est':''}${!r&&A.part[i]?' part':''}`;
+  const cells=(A,r,tips)=>PM.map((m,i)=>`<td class="n ${mcl(A,r,i)}"${tipA(tips(i))}>${A.mon[i]??(r&&r.ms[i]==='none'||!r&&A.miss[i]?'<span class="gz">–</span>':'')}${!r&&A.part[i]?'<i class="pmpt" aria-label="일부 줄만">*</i>':''}</td>`).join('')
+    +(r?`<td class="n c1 ${r.toOwn==null?'auto':''}"${tipA(`${r.label} TO${r.toOwn==null?(r.tg!=null?` · 비워 두면 인력 현황표 경영목표(${r.tg}명)를 써요`:' · 비어 있어요'):` ${r.toOwn}명${r.tg!=null&&r.tg!==r.toOwn?` · 경영목표는 ${r.tg}명`:''}`}`)}>${inp('to',r,r.toOwn,r.toOwn==null?(r.tg??r.last??''):'')}</td>`:`<td class="n c1">${A.to??''}</td>`)+gapTd(A.gap)
     +(cur?(r?`<td class="n ${r.rev==null?'auto':''}">${inp('rev',r,r.rev,'')}</td>`:`<td class="n">${A.rev??''}</td>`)+listTd(A.iv,'면접 진행','건')+listTd(A.ex,'입사예정','명'):'')
     +(r?`<td class="pvn">${inp('note',r,r.note,'')}</td>`:'<td></td>');
   let body='';
@@ -5165,11 +5232,11 @@ function vPlanMonth(){
   const asof=cur?`${td.slice(2,4)}.${td.slice(5,7)}.${td.slice(8,10)} 기준`:`${String(y).slice(2)}.12.31 기준`;
   return `<section class="card rec pvcard"><div class="recbar"><button class="icon-btn" data-act="pmY" data-v="-1" aria-label="이전 해">‹</button><b class="yr pmyr">${y}년 월별 인력 현황</b><button class="icon-btn" data-act="pmY" data-v="1" aria-label="다음 해" ${y>=cy?'disabled':''}>›</button><span class="pmasof">${asof} · 단위 명</span>
      <span class="sp" style="flex:1"></span><button class="btn sm" data-act="pvCsv">CSV</button><button class="btn sm pri" data-act="pvPrint">인쇄 · PDF</button></div>
-    <p class="pvhelp"><span>월말 인원: 그 달 말일 재직자 · 이번 달은 오늘 기준</span><span>조직도 기록이 있는 달은 그 달 부서로, 없는 달은 지금 부서로 셌어요</span><span>TO = 인력 현황표의 경영목표</span>${cur?'<span>면접 · 입사예정: 입퇴사 현황 기록</span>':''}<span>${st.pvEdit?'TO · 검토 · 비고 칸을 고치면 바로 저장돼요':'TO · 검토 · 비고를 고치려면 위 <b>✎ 수정</b>'}</span></p>
+    <p class="pvhelp"><span>지난 달: 엑셀 인원현황보고 · 인력운영계획 숫자 (달 이름 아래 보고 기준일) · 보고가 없으면 명부로 셈</span><span>이번 달은 오늘 기준 명부</span><span><i class="pmpt">*</i> 일부 줄만 숫자가 있는 합계</span><span>TO = 인원현황보고 TO (비우면 경영목표)</span><span>그때 양식 그대로는 <button class="pvlnk" data-act="pvTab" data-v="hist">지난 보고</button></span>${cur?'<span>면접 · 입사예정: 입퇴사 현황 기록</span>':''}<span>${st.pvEdit?'TO · 검토 · 비고 칸을 고치면 바로 저장돼요':'TO · 검토 · 비고를 고치려면 위 <b>✎ 수정</b>'}</span></p>
     ${noneNote}
     <div class="rtw"><table class="pvt pvm" data-title="${y}년 인력 현황" data-sub="${esc(asof)}"><colgroup><col class="cg"><col class="cl">${PM.map(()=>'<col class="cm">').join('')}<col class="cx"><col class="cx">${cur?'<col class="cx"><col class="cx"><col class="cx">':''}<col class="cn"></colgroup>
      <thead><tr><th colspan="2" rowspan="2" class="lh">구분</th><th colspan="12" class="pmh">월말 인원</th><th rowspan="2" class="c1">TO</th><th rowspan="2" class="c3">TO<br>대비</th>${cur?'<th colspan="2" class="pmh">채용</th><th rowspan="2">입사<br>예정</th>':''}<th rowspan="2" class="lh">비고</th></tr>
-     <tr>${PM.map((m,i)=>`<th class="${mc(i)}">${m}월${src[i]==='now'?'<small>현재</small>':src[i]==='rec'?'<small>기록</small>':''}</th>`).join('')}${cur?'<th>검토</th><th>면접</th>':''}</tr></thead>
+     <tr>${PM.map((m,i)=>`<th class="${mc(i)}"${tipA(D.rep[i]?`${m}월: 엑셀 보고 숫자\n${(D.rep[i].r||[]).map(x=>x[0]).join('\n')}`:src[i]==='est'?`${m}월: 그 달 보고가 없어 명부로 셌어요 (지금 부서 기준)`:'')}>${m}월${src[i]==='now'?'<small>현재</small>':D.rep[i]?`<small>보고 ${(D.rep[i].r||[])[0]?.[1]?.slice(5).replace('-','.')||''}</small>`:src[i]==='rec'?'<small>기록</small>':src[i]==='est'?'<small>추정</small>':''}</th>`).join('')}${cur?'<th>검토</th><th>면접</th>':''}</tr></thead>
      <tbody>${body?body+ioRow('입사','j')+ioRow('퇴사','l'):`<tr><td colspan="${NC}"><div class="empty">표 구조가 비어 있어요.</div></td></tr>`}</tbody></table></div></section>`;
 }
 function planMonthCsv(){
@@ -5184,10 +5251,50 @@ function planMonthCsv(){
   cardDl(`월별인력현황_${y}.csv`,new Blob(['﻿'+out.join('\r\n')],{type:'text/csv'}));
 }
 
+/* ---------------- 인원계획 · 지난 보고 ----------------
+   엑셀(인원현황보고 · 인력운영계획) 시트를 그때 양식 그대로 보관한 기록 (plans 'snap-…' 문서 · 읽기만)
+     kind w = 인원현황보고(주간) · p = 인력운영계획(월간 · 경영이사회)
+     g = 줄은 \n · 칸은 \t · 칸 안 줄바꿈은 \r / m = 병합 'r,c,rs,cs;…' */
+const PH_KIND={w:'인원현황보고',p:'인력운영계획'};
+const phAll=()=>[...(st.plans?.values?.()||[])].filter(x=>String(x.id||'').startsWith('snap-')&&x.g).sort((a,b)=>(b.d||'').localeCompare(a.d||'')||String(b.id).localeCompare(String(a.id)));
+const phGrid=s=>String(s.g||'').split('\n').map(l=>l.split('\t').map(x=>x.replace(/\r/g,'\n')));
+const phMerges=s=>String(s.m||'').split(';').filter(Boolean).map(x=>x.split(',').map(Number));
+const phDate=s=>s.d?`${s.d.slice(2,4)}.${s.d.slice(5,7)}.${s.d.slice(8,10)}`:'날짜 없음';
+const phNum=t=>/^[△▲-]?\s*[\d,]+(\.\d+)?%?$/.test(String(t).trim())||/^-$/.test(String(t).trim());
+function phTable(s){
+  const G=phGrid(s),M=phMerges(s),nc=Math.max(1,...G.map(r=>r.length)),cov=G.map(()=>Array(nc).fill(0));
+  const top={};M.forEach(([r,c,rs,cs])=>{if(!G[r])return;top[r+','+c]=[rs,cs];for(let i=r;i<r+rs&&i<G.length;i++)for(let j=c;j<c+cs&&j<nc;j++)if(i!==r||j!==c)cov[i][j]=1});
+  // 줄 모양: 머리줄(숫자 없음 + 머리 낱말) · 소계 · 합계 · 총계
+  const HD=/末|경영목표|실적|인원현황|검토|면접|TO|T\/O|비\s*고|목표대비|전년대비|평균|채용|입사예정|증감|^구분$|^\d{4}년$/;
+  const kindOf=row=>{const f=row.filter(Boolean);if(!f.length)return '';const lab=f[0];
+    if(!f.some(phNum)&&f.some(x=>HD.test(x)))return 'hd';
+    if(/총\s*계/.test(lab))return 'grand';if(/합\s*계|시스템스\s*계/.test(lab))return 'tot';if(/소\s*계/.test(lab))return 'sub';return ''};
+  const K=G.map(kindOf);let firstData=K.findIndex((k,i)=>k!=='hd'&&G[i].some(Boolean));if(firstData<0)firstData=G.length;
+  const tr=(row,i)=>{const k=i<firstData?'hd':K[i];let h='';for(let j=0;j<nc;j++){if(cov[i][j])continue;const sp=top[i+','+j],t=row[j]??'',num=phNum(t)&&j>0,neg=/^[△-]\s*\d/.test(t.trim());
+      h+=`<${k==='hd'?'th':'td'}${sp?`${sp[0]>1?` rowspan="${sp[0]}"`:''}${sp[1]>1?` colspan="${sp[1]}"`:''}`:''} class="${num?'n':'t'}${neg?' neg':''}${j===nc-1&&/비\s*고/.test((G.slice(0,firstData).map(r=>r[j]).join('')))?' nt':''}">${esc(t).replace(/\n/g,'<br>')}</${k==='hd'?'th':'td'}>`}
+    return `<tr class="${k==='hd'?'phhead':k?'ph'+k:''}">${h}</tr>`};
+  return `<table class="pvt phs" data-title="${esc(s.title||'인력 현황')}" data-sub="${esc([s.asof||phDate(s)+' 기준',PH_KIND[s.kind]||''].filter(Boolean).join(' · '))}">${G.slice(0,firstData).length?`<thead>${G.slice(0,firstData).map(tr).join('')}</thead>`:''}<tbody>${G.slice(firstData).map((r,i)=>tr(r,i+firstData)).join('')}</tbody></table>`;
+}
+function vPlanHist(){
+  const A=phAll();
+  if(!A.length)return `<section class="card rec"><div class="empty">지난 보고가 아직 없어요. 엑셀 인원현황보고 · 인력운영계획 시트를 넣으면 그때 양식 그대로 볼 수 있어요.</div></section>`;
+  const kf=st.phK||'all',L0=A.filter(s=>kf==='all'||s.kind===kf),yrs=[...new Set(L0.map(s=>(s.d||'').slice(0,4)).filter(Boolean))].sort().reverse();
+  const yf=yrs.includes(st.phY)?st.phY:yrs[0]||'',L=L0.filter(s=>(s.d||'').startsWith(yf));
+  const cur=L.find(s=>s.id===st.phSel)||A.find(s=>s.id===st.phSel&&(kf==='all'||s.kind===kf)&&(s.d||'').startsWith(yf))||L[0];
+  st.phCur=cur?cur.id:'';const byM=new Map();L.forEach(s=>{const m=+(s.d||'').slice(5,7)||0;if(!byM.has(m))byM.set(m,[]);byM.get(m).push(s)});
+  const chip=s=>`<button class="phc ${s===cur?'on':''} k${s.kind}" data-act="phSel" data-v="${esc(s.id)}" title="${esc(`${PH_KIND[s.kind]} · 시트 '${s.sheet||''}'${s.asof?' · '+s.asof:''}`)}">${s.kind==='p'?esc(String(s.sheet||'').replace(/^\d{4}년\s*/,'')||'인력운영계획'):s.nod?esc(s.sheet||'날짜 없음'):phDate(s).slice(3)}</button>`;
+  return `<section class="card rec pvcard"><div class="recbar phbar"><div class="segs">${[['all','전체'],['w','인원현황보고 (주간)'],['p','인력운영계획 (월간 · 경영이사회)']].map(([k,l])=>`<button class="${kf===k?'on':''}" data-act="phK" data-v="${k}">${l}</button>`).join('')}</div>
+      <div class="segs">${yrs.map(y=>`<button class="${y===yf?'on':''}" data-act="phY" data-v="${y}">${y}</button>`).join('')}</div><span class="sp" style="flex:1"></span>${cur?'<button class="btn sm" data-act="phCsv">CSV</button><button class="btn sm pri" data-act="pvPrint">인쇄 · PDF</button>':''}</div>
+    <div class="phlist">${[...byM.keys()].sort((a,b)=>b-a).map(m=>`<div class="phm"><b>${m?m+'월':'날짜 없음'}</b><div>${byM.get(m).map(chip).join('')}</div></div>`).join('')}</div>
+    <p class="pvhelp"><span>엑셀 시트를 <b>그때 양식 그대로</b> 보관한 기록이에요 (읽기만 · 고칠 수 없어요)</span><span>조직이 바뀌기 전 자료는 그때 부서 이름 · 칸 그대로 보여요</span><span>지금 양식으로 본 달별 숫자는 <button class="pvlnk" data-act="pvTab" data-v="month">월별 현황</button></span></p>
+    ${cur?`<div class="phhd"><h3>${esc(cur.title||'인력 현황')}</h3><span>${esc(cur.asof||(cur.nod?'기준일 적힌 곳 없음':phDate(cur)+' 기준'))}</span><span class="phsrc">${PH_KIND[cur.kind]||''} · 시트 '${esc(cur.sheet||'')}'${cur.unit?' · '+esc(cur.unit):''}</span></div><div class="rtw phw">${phTable(cur)}</div>`:''}</section>`;
+}
+function phCsv(){const A=phAll(),s=A.find(x=>x.id===st.phCur)||A[0];if(!s)return;const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  cardDl(`${PH_KIND[s.kind]||'보고'}_${s.sheet||s.d}.csv`.replace(/[\\/:*?"<>|]/g,'_'),new Blob(['﻿'+phGrid(s).map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}))}
 function vPlan(){
   const tab=st.pvTab||'all',y=st.py||+today().slice(0,4);
-  const body=tab==='year'?vPlanYear():tab==='month'?vPlanMonth():vPlanAll(),ro=h=>st.pvEdit?h:h.replace(/<input class="pin/g,'<input readonly tabindex="-1" class="pin');
-  return `<div class="pvtabrow"><div class="segs ptabs">${[['all','인력 현황표'],['month','월별 현황'],['year',`연간 계획 (${y}년)`]].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="pvTab" data-v="${k}">${l}</button>`).join('')}</div><span class="sp" style="flex:1"></span>${st.pvEdit?'<span class="pvedit-on">수정 중 · 칸을 고치면 바로 저장돼요</span>':''}<button class="btn ${st.pvEdit?'pri':''}" data-act="pvEdit">${st.pvEdit?'✓ 수정 완료':'✎ 수정'}</button></div><div class="${st.pvEdit?'pved':'pvro'}">${ro(body)}</div>`;
+  const body=tab==='year'?vPlanYear():tab==='month'?vPlanMonth():tab==='hist'?vPlanHist():vPlanAll(),ro=h=>st.pvEdit?h:h.replace(/<input class="pin/g,'<input readonly tabindex="-1" class="pin');
+  return `<div class="pvtabrow"><div class="segs ptabs">${[['all','인력 현황표'],['month','월별 현황'],['hist','지난 보고'],['year',`연간 계획 (${y}년)`]].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="pvTab" data-v="${k}">${l}</button>`).join('')}</div><span class="sp" style="flex:1"></span>${st.pvEdit?'<span class="pvedit-on">수정 중 · 칸을 고치면 바로 저장돼요</span>':''}<button class="btn ${st.pvEdit?'pri':''}" data-act="pvEdit">${st.pvEdit?'✓ 수정 완료':'✎ 수정'}</button></div><div class="${st.pvEdit?'pved':'pvro'}">${ro(body)}</div>`;
 }
 function vPlanYear(){
   const y=st.py||+today().slice(0,4),pd=planDoc(y),td=today(),jan=`${y}-01-01`,dec=`${y}-12-31`,now=td<dec?td:dec;
@@ -5229,7 +5336,7 @@ async function savePlanCell(el){
   if(/^mix\./.test(el.dataset.plan)){const k=el.dataset.plan.slice(4),v=el.value.replace(/[,\s]/g,'');if(v!==''&&isNaN(+v)){toast('숫자만 넣어 주세요');return}const m={...(planDoc(+el.dataset.y).mix||{}),[k]:v===''?null:+v};await st.api.put('plans','plan-'+el.dataset.y,{mix:m,updatedAt:nowISO()});return}
   if(/^sales/.test(el.dataset.plan)){const v=el.value.replace(/[,\s]/g,'');if(v!==''&&isNaN(+v)){toast('숫자만 넣어 주세요');return}await st.api.put('plans','plan-'+el.dataset.y,{[el.dataset.plan]:v===''?null:+v,updatedAt:nowISO()});return}
   const y=+el.dataset.y,t=el.dataset.team,f=el.dataset.plan,doc=structuredClone(planDoc(y));doc.depts=doc.depts||{};const p=doc.depts[t]=doc.depts[t]||{};
-  if(f==='hire'||f==='leave'){const a=p[f]||Array(12).fill(0);a[+el.dataset.m-1]=+el.value||0;p[f]=a}else if(f==='target'||f==='actual'||f==='rev')p[f]=el.value===''?null:+el.value;else p[f]=el.value;
+  if(f==='hire'||f==='leave'){const a=p[f]||Array(12).fill(0);a[+el.dataset.m-1]=+el.value||0;p[f]=a}else if(f==='target'||f==='actual'||f==='rev'||f==='to')p[f]=el.value===''?null:+el.value;else p[f]=el.value;
   await st.api.put('plans','plan-'+y,{depts:doc.depts,updatedAt:nowISO()});
 }
 function vStaffStat(){
@@ -6661,6 +6768,8 @@ const ACT={
   pvLaySave:async()=>{const v=$('#pvLay').value.trim();const L=planLayoutParse(v);if(!L.secs.length){toast('행이 하나도 없어요');return}await st.api.put('settings','main',{planLayout:v});addLog('인력 현황표 구조 저장');closeLayer();toast('표 구조를 저장했어요')},
   pvLayReset:()=>openConfirm('저장한 표 구조를 지우고 조직 구조로 만든 기본 표로 돌릴까요? 입력한 숫자는 그대로 남아요.',async()=>{await st.api.put('settings','main',{planLayout:null});toast('기본 구조로 돌렸어요')}),pvPasteGo:()=>planPasteGo(),pvCsv:()=>st.pvTab==='month'?planMonthCsv():planCsv(),
   pmY:a=>{const cy=+today().slice(0,4);st.pmY=Math.min(cy,(+st.pmY||cy)+(+a.dataset.v||0));render()},
+  // 지난 보고: 자료 종류 · 연도 · 시트 고르기
+  phK:a=>{st.phK=a.dataset.v;st.phSel='';render()},phY:a=>{st.phY=a.dataset.v;st.phSel='';render()},phSel:a=>{st.phSel=a.dataset.v;render()},phCsv:()=>phCsv(),
   pteam:a=>{st.pteam=a.dataset.v;render()},
   newReq:()=>openReq(null),
   saveReq:()=>saveReqForm(),

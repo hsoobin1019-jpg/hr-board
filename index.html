@@ -1068,11 +1068,14 @@ body{color:var(--ink)}
 .apcol.emp .aph small{display:none}.apcol.emp .aph b{white-space:nowrap}
 /* 채용 분석 */
 .rcsbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.rcsbar .segs button{height:30px}
-.rcst td,.rcst th{white-space:nowrap}.rcst tr.cur td{background:#F0FAFB}.rcst tr.fut td{color:#A9B4B9}
-.rcst tr.tot td{font-weight:800;border-top:2px solid var(--line);background:#F7F9FA}
+.rcst td,.rcst th{white-space:nowrap}.rcst .num{text-align:center;min-width:64px}.rcst .rcsl{width:120px}
+.rcst .cur{background:#F0FAFB}.rcst td.fut,.rcst th.fut{color:#A9B4B9}
+.rcst .tot{font-weight:800;background:#F7F9FA;border-left:2px solid var(--line)}
 .rcst td.ok{color:#127A43;font-weight:700}.rcsz{color:#C5CED3}
+.rcst th small.rcsf{display:block;margin-top:1px}
 .rcsf{font-size:11px;font-weight:700;color:var(--mint-700)}
-.rcsd{font-size:12.5px;color:var(--ink2);white-space:normal!important;min-width:120px}
+.rcst tr.rcsdv td{border-top:2px solid var(--line)}
+.rcsd{font-size:12.5px;color:var(--ink2);text-align:center;vertical-align:top!important}.rcsd span{display:block;line-height:1.55;white-space:nowrap}
 .appost{display:block;font-size:12px;color:var(--mute);max-width:180px;overflow:hidden;text-overflow:ellipsis}
 .mkb.ng{border:1px solid transparent;background:#FFF0F0;color:#C42626}
 /* 지원자 기록 (단계별 칸) */
@@ -4475,7 +4478,7 @@ function vIvTable(){
    </tbody></table></div>`:`<div class="empty">${A.length?'조건에 맞는 지원자가 없어요.':'지원자가 없어요. 위의 + 이력서 접수로 추가하세요.'}</div>`}</section>`;
 }
 /* ---------- 채용 분석 (채용 관리 > 채용 분석 · 사용자 2026-12-22) ----------
-   달별: 이력서 접수 · 면접(건, 1차 · 2차 따로 · 불참 빼고) · 합격 / 불합격 / 불참 / 입사 포기(마지막 면접 달) · 입사(합격자의 입사일 달) · 부서
+   달별 (가로 = 달 · 세로 = 항목): 서류 검토(이력서 들어온 달) · 면접(건, 1차 · 2차 따로 · 불참 빼고) · 합격 / 불합격 / 불참 / 입사 포기(마지막 면접 달) · 입사(합격자의 입사일 달) · 부서
    부서별: 같은 기간 · 같은 기준. 숫자 칸에 마우스를 올리면 이름이 보여요 */
 function rcsRows(){
   return cands().map(c=>{const R=ivRounds(c),r=ivRes(c),iv=apIsIv(c),P=apPostOf(c),ivs=[];
@@ -4498,9 +4501,11 @@ function rcsData(){
 function vRcStat(){
   const {td,Y,yrs,T,C,A,M,tot,D}=rcsData(),cm=td.slice(0,7),nm=L=>L.map(x=>`${x.c.name} (${x.team})`).join(', ');
   const n=(L,cls='')=>`<td class="num ${cls}" title="${esc(nm(L))}">${L.length||'<span class="rcsz">–</span>'}</td>`;
-  const ivC=(H,F)=>`<td class="num" title="${esc(nm(H)+(F.length?` · 예정: ${nm(F)}`:''))}">${H.length||(F.length?'':'<span class="rcsz">–</span>')}${F.length?` <small class="rcsf">+${F.length} 예정</small>`:''}</td>`;
+  const ivC=(H,F,cls='')=>`<td class="num ${cls}" title="${esc(nm(H)+(F.length?` · 예정: ${nm(F)}`:''))}">${H.length||(F.length?'':'<span class="rcsz">–</span>')}${F.length?` <small class="rcsf">+${F.length} 예정</small>`:''}</td>`;
+  // 부서 칸: 부서마다 한 줄 (세로로 쌓아요)
+  const dep=(L,cls='')=>`<td class="rcsd ${cls}" title="${esc(nm(L))}">${rcsDep(L).split(' · ').filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join(' ')}</td>`;
   const okN=tot.ok.length,ngN=tot.ng.length,car=k=>tot.jn.filter(x=>x.car===k).length;
-  const KP=[['이력서 접수',tot.app.length+'건',Y?`${Y}년`:'전체 기간'],['면접',tot.ivH.length+'건',tot.ivF.length?`예정 ${tot.ivF.length}건 · 불참 빼고`:'불참 빼고'],['합격',okN+'명',`합격률 ${pct(okN,okN+ngN)} · 불합격 ${ngN}`],
+  const KP=[['서류 검토',tot.app.length+'건',Y?`${Y}년 · 이력서 들어온 달`:'전체 기간'],['면접',tot.ivH.length+'건',tot.ivF.length?`예정 ${tot.ivF.length}건 · 불참 빼고`:'불참 빼고'],['합격',okN+'명',`합격률 ${pct(okN,okN+ngN)} · 불합격 ${ngN}`],
     ['입사',tot.jn.length+'명',`신입 ${car('신입')} · 경력 ${car('경력')}`],['입사 포기',tot.dc.length+'명',`합격 ${okN}명 중`],['진행 중',A.filter(x=>apStage(x.c,td)!=='end').length+'명','지금 보드에 있는 지원자']];
   const teamsAll=[...new Set(A.map(x=>x.team))].sort((a,b)=>a.localeCompare(b));
   const bar=`<div class="rpbar rcsbar"><select class="fsel" id="rcsY" aria-label="연도">${yrs.map(y=>`<option value="${y}" ${Y===y?'selected':''}>${y}년</option>`).join('')}<option value="" ${Y===''?'selected':''}>전체 기간</option></select>
@@ -4513,13 +4518,14 @@ function vRcStat(){
   const all=!!st.rcsAll,MV=Y&&!all?M.filter(m=>!empty(m)||m.ym===cm):M,hid=M.length-MV.length;
   return `${bar}<div class="kpis">${KP.map(([l,v,s])=>`<div class="kp"><span>${l}</span><b>${v}</b><small>${s}</small></div>`).join('')}</div>
    <section class="card"><div class="card-h"><h2>달별 채용 결과</h2><span class="sp"></span><span class="note">숫자에 마우스를 올리면 이름이 보여요</span>${Y&&(hid||all)?`<button class="btn sm" data-act="rcsAll">${all?'기록 있는 달만':`12달 다 보기 (빈 달 ${hid})`}</button>`:''}</div>
-    <div class="rtw"><table class="btab rcst"><thead><tr><th>월</th><th class="num">이력서 접수</th><th class="num">면접 (건)</th><th class="num">합격</th><th class="num">불합격</th><th class="num">불참</th><th class="num">입사 포기</th><th class="num">입사 (명)</th><th>입사 부서</th><th>면접 본 부서</th></tr></thead><tbody>
-    ${MV.map(m=>{const fut=m.ym>cm,emp=empty(m);
-      return `<tr class="${m.ym===cm?'cur':''} ${fut&&emp?'fut':''}"><td class="bl">${Y?+m.ym.slice(5)+'월':m.ym.replace('-','.')}${m.ym===cm?' <small class="rcsf">이번 달</small>':''}</td>${n(m.app)}${ivC(m.ivH,m.ivF)}${n(m.ok,'ok')}${n(m.ng)}${n(m.ns)}${n(m.dc)}${n(m.jn,'ok')}
-       <td class="rcsd" title="${esc(nm(m.jn))}">${esc(rcsDep(m.jn))}</td><td class="rcsd" title="${esc(nm([...m.ivH,...m.ivF]))}">${esc(rcsDep([...m.ivH,...m.ivF]))}</td></tr>`}).join('')}
-    <tr class="tot"><td class="bl">합계</td>${n(tot.app)}${ivC(tot.ivH,tot.ivF)}${n(tot.ok,'ok')}${n(tot.ng)}${n(tot.ns)}${n(tot.dc)}${n(tot.jn,'ok')}<td class="rcsd">${esc(rcsDep(tot.jn))}</td><td class="rcsd">${esc(rcsDep([...tot.ivH,...tot.ivF]))}</td></tr>
-    </tbody></table></div>
-    <p class="note" style="margin:10px 2px 0">면접은 면접일 달(1차 · 2차 따로, 불참 빼고) · 합격 / 불합격은 마지막 면접 달 · 입사는 합격자의 입사일 달로 세요.</p></section>
+    ${(()=>{// 가로 = 달 (+ 합계) · 세로 = 항목 (사용자 2026-12-22)
+      const cs=m=>[m.ym===cm?'cur':'',m.ym>cm&&empty(m)?'fut':''].join(' ').trim(),C2=[...MV.map(m=>({m,c:cs(m)})),{m:tot,c:'tot'}];
+      const RW=[['서류 검토',(m,c)=>n(m.app,c)],['면접 (건)',(m,c)=>ivC(m.ivH,m.ivF,c)],['합격',(m,c)=>n(m.ok,'ok '+c)],['불합격',(m,c)=>n(m.ng,c)],['불참',(m,c)=>n(m.ns,c)],['입사 포기',(m,c)=>n(m.dc,c)],['입사 (명)',(m,c)=>n(m.jn,'ok '+c)],
+        ['입사 부서',(m,c)=>dep(m.jn,c),'dv'],['면접 본 부서',(m,c)=>dep([...m.ivH,...m.ivF],c)]];
+      return `<div class="rtw"><table class="btab rcst"><thead><tr><th class="rcsl">구분</th>${MV.map(m=>`<th class="num ${cs(m)}">${Y?+m.ym.slice(5)+'월':m.ym.replace('-','.')}${m.ym===cm?'<small class="rcsf">이번 달</small>':''}</th>`).join('')}<th class="num tot">합계</th></tr></thead><tbody>
+       ${RW.map(([l,f,dv])=>`<tr class="${dv?'rcsdv':''}"><td class="bl rcsl">${l}</td>${C2.map(({m,c})=>f(m,c)).join('')}</tr>`).join('')}
+      </tbody></table></div>`})()}
+    <p class="note" style="margin:10px 2px 0">서류 검토는 이력서가 들어온 달 · 면접은 면접일 달(1차 · 2차 따로, 불참 빼고) · 합격 / 불합격은 마지막 면접 달 · 입사는 합격자의 입사일 달로 세요.</p></section>
    <section class="card"><div class="card-h"><h2>부서별</h2><span class="sp"></span><span class="note">${Y?Y+'년':'전체 기간'}${C?' · '+C:''}</span></div>
     ${D.length?`<table class="btab"><thead><tr><th>부서</th><th class="bcol">면접 (건)</th><th class="num">합격</th><th class="num">불합격</th><th class="num">입사 포기</th><th class="num">합격률</th><th class="num">입사 (명)</th><th class="num">지금 진행 중</th></tr></thead><tbody>
     ${D.map(x=>`<tr><td class="bl">${esc(x.t)}</td><td class="bcol"><div class="bw" title="${esc(nm(x.ivH))}"><div class="bt"><i style="width:${x.ivH.length?Math.max(2,Math.round(x.ivH.length/mx*100)):0}%"></i></div><b>${x.ivH.length}</b></div></td>${n(x.ok)}${n(x.ng)}${n(x.dc)}<td class="num">${pct(x.ok.length,x.ok.length+x.ng.length)}</td>${n(x.jn)}<td class="num">${A.filter(y=>y.team===x.t&&apStage(y.c,td)!=='end').length||'<span class="rcsz">–</span>'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">이 기간에 기록이 없어요.</div>'}</section>`;
@@ -7302,8 +7308,10 @@ const ACT={
   rct:a=>{st.rct=a.dataset.v;render()},
   rcsC:a=>{st.rcsC=a.dataset.v||'';render()},rcsAll:()=>{st.rcsAll=!st.rcsAll;render()},
   // 채용 분석 CSV: 달별 표 + 부서별 표 (화면 조건 그대로)
-  csvRcs:()=>{const {Y,T,C,M,tot,D}=rcsData(),k=['이력서 접수','면접(건)','면접 예정','합격','불합격','불참','입사 포기','입사(명)'],v=x=>[x.app,x.ivH,x.ivF,x.ok,x.ng,x.ns,x.dc,x.jn].map(L=>L.length);
-    dl(`채용분석_${Y||'전체'}${T?'_'+T:''}${C?'_'+C:''}.csv`.replace(/[\\/:*?"<>|]/g,'_'),[['월',...k,'입사 부서','면접 본 부서'],...M.map(m=>[m.ym,...v(m),rcsDep(m.jn),rcsDep([...m.ivH,...m.ivF])]),['합계',...v(tot),rcsDep(tot.jn),rcsDep([...tot.ivH,...tot.ivF])],[],['부서',...k],...D.map(x=>[x.t,...v(x)])]);toast('채용 분석을 내려받았어요')},
+  csvRcs:()=>{const {Y,T,C,M,tot,D}=rcsData(),k=['서류 검토','면접(건)','면접 예정','합격','불합격','불참','입사 포기','입사(명)'],v=x=>[x.app,x.ivH,x.ivF,x.ok,x.ng,x.ns,x.dc,x.jn].map(L=>L.length);
+    // 화면처럼 가로 = 달 + 합계 · 세로 = 항목 / 아래에 부서별
+    const cols=[...M,tot],V=cols.map(v),dep=f=>cols.map(m=>rcsDep(f(m)));
+    dl(`채용분석_${Y||'전체'}${T?'_'+T:''}${C?'_'+C:''}.csv`.replace(/[\\/:*?"<>|]/g,'_'),[['구분',...M.map(m=>m.ym),'합계'],...k.map((l,i)=>[l,...V.map(x=>x[i])]),['입사 부서',...dep(m=>m.jn)],['면접 본 부서',...dep(m=>[...m.ivH,...m.ivF])],[],['부서',...k],...D.map(x=>[x.t,...v(x)])]);toast('채용 분석을 내려받았어요')},
   sgAll:()=>{st.sgAll=!st.sgAll;render()},
   ssClr:()=>{st.ssel?.clear();render()},
   ogv:a=>{st.ogv=a.dataset.v;render()},

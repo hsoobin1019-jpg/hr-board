@@ -1815,6 +1815,17 @@ table.phs td:last-child.t{font-weight:500;font-size:13px;color:#374151;min-width
 .tgh{font-size:13px;color:var(--mint-700);margin:12px 0 6px}
 .tgq,.tgn{margin:0;padding-left:20px;line-height:1.8;font-size:14px}.tgn{color:var(--ink2)}
 .tqs{display:flex;flex-wrap:wrap;gap:6px}.tqs .chip{height:auto;min-height:30px;padding:4px 12px;white-space:normal;text-align:left}
+/* 면담 파일 넣기 (퇴직면담기록 엑셀) */
+.xpg{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.xph{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}.xph b{font-size:15px}.xph span{color:var(--ink2);font-size:13px}.xph em{font-style:normal;font-size:12.5px;color:var(--mint-700);margin-left:auto}
+.xpi{display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px dashed var(--line);font-size:13px}.xpi.off{opacity:.5}
+.xpi .segs{flex:none}.xpi .segs button{height:26px;padding:0 10px;font-size:12px;white-space:nowrap}
+.xpi .xpd{flex:1 1 220px;min-width:150px}.xpi small{flex:0 1 auto;min-width:40px;color:var(--mute);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xpi i{flex:none;font-style:normal;font-size:12px;color:#B26A00;white-space:nowrap}
+.xpt{font-size:12.5px;color:var(--ink2);margin-top:6px}.xpt .xpw{color:#B26A00}
+.xperr{background:#FFF6E5;border-radius:10px;padding:8px 12px;font-size:13px;margin:0 0 10px}.xperr div{padding:2px 0}
+.tkout{background:#F7F9FA;border-radius:12px;padding:10px 12px 2px;margin:0 0 12px}
+body.xpdrag #view{outline:3px dashed var(--cyan);outline-offset:-8px;border-radius:16px}
 .ce.tk{background:#FFF8E6;border-left-color:#F59E0B}.ce.tl{background:#F0F3F5;border-left-color:#7C8A91}
 /* 월간 리포트 */
 .mrep{background:#fff;border:1px solid #E9EEF1;border-radius:24px;padding:24px}
@@ -3723,7 +3734,7 @@ document.addEventListener('click',async e=>{
   const ptb=T.closest('#pType button');if(ptb){$$('#pType button').forEach(b=>b.classList.toggle('on',b===ptb));const v2=ptb.dataset.v;if($('#pInF'))$('#pInF').hidden=v2!=='in';if($('#pOutF'))$('#pOutF').hidden=v2!=='out';if($('#pBackF'))$('#pBackF').hidden=v2!=='back';if($('#pDateL'))$('#pDateL').textContent=PDATE_L[v2]||'날짜';const pn=$('#pName');if(pn){if(v2==='back')pn.setAttribute('list','pBackList');else pn.removeAttribute('list')}return}
   const np=T.closest('#nProg button');if(np){$$('#nProg button').forEach(b=>b.classList.toggle('on',b===np));$('#fTrn').classList.toggle('is-intern',np.dataset.v==='대학생인턴');return}
   const nsb=T.closest('#nStatus button,#nDec button,#hKind button,#hSt button,#cbT button');if(nsb){$$('#'+nsb.parentElement.id+' button').forEach(b=>b.classList.toggle('on',b===nsb));return}
-  const kt=T.closest('#kType button');if(kt){$$('#kType button').forEach(b=>b.classList.toggle('on',b===kt));$('#kQs').innerHTML=(TALK_GUIDE[kt.dataset.v]?.q||[]).map(x=>`<button type="button" class="chip" data-tq="${esc(x)}">${esc(x)}</button>`).join('');return}
+  const kt=T.closest('#kType button');if(kt){$$('#kType button').forEach(b=>b.classList.toggle('on',b===kt));['#kOutBox','#kOutBox2'].forEach(s=>{const x=$(s);if(x)x.hidden=kt.dataset.v!=='퇴사 면담'});$('#kQs').innerHTML=(TALK_GUIDE[kt.dataset.v]?.q||[]).map(x=>`<button type="button" class="chip" data-tq="${esc(x)}">${esc(x)}</button>`).join('');return}
   const tqb=T.closest('[data-tq]');if(tqb){const ta=$('#kSum');ta.value=(ta.value.trim()?ta.value.replace(/\s*$/,'')+'\n':'')+'Q. '+tqb.dataset.tq+'\nA. ';ta.focus();return}
   const pk=T.closest('.segs.pick button');if(pk){$$('button',pk.parentElement).forEach(b=>b.classList.toggle('on',b===pk));return}
   const ivs=T.closest('.ivstep');if(ivs){ivs.classList.toggle('on');ivs.innerHTML=(ivs.classList.contains('on')?'✓ ':'')+esc(ivs.dataset.t);return}
@@ -3759,6 +3770,8 @@ document.addEventListener('change',e=>{
   if(T.id==='apPostSel'){st.apPost=T.value;render();return}
   if(T.id==='rcsY'){st.rcsY=T.value;render();return}
   if(T.id==='rcsT'){st.rcsT=T.value;render();return}
+  if(T.id==='xpFile'){const fs=[...(T.files||[])];T.value='';xpRun(fs);return}
+  if(T.classList.contains('xpOn')){const it=XP.items[+T.dataset.i];if(it)it.on=T.checked;openXp();return}
   // 지원 공고를 고르면 비어 있는 부서 · 직무 · 신입/경력을 채워요
   if(T.id==='cReq'){const r=st.reqs.get(T.value);if(r){if(!$('#cTeam').value)$('#cTeam').value=r.team||'';if(!$('#cPos').value)$('#cPos').value=r.pos||'';if(r.career==='신입'||r.career==='경력')$$('#cCareer button').forEach(b=>b.classList.toggle('on',b.dataset.v===r.career))}return}
   if(T.id==='sLead'){st.api.put('settings','main',{lead:+T.value||14});toast('저장했어요');return}
@@ -3791,6 +3804,7 @@ document.addEventListener('submit',async e=>{
   if(f.id==='fNotice'){const v=$('#nText').value.trim();if(!v)return;await st.api.add('notices',{at:nowISO(),by:me(),text:v});$('#nText').value=''}
   if(f.id==='fTLu'){const pw=$('#tlPw').value;if(!pw)return;const b=f.querySelector('button');b.disabled=true;b.textContent='확인 중…';const ok=await tlUnlock(pw);if(ok){toast('열었어요');render()}else{b.disabled=false;b.textContent='열기';$('#tlPw').value='';$('#tlPw').focus();toast('비밀번호가 맞지 않아요')}return}
   if(f.id==='fTL'){tlSave();return}
+  if(f.id==='fXP'){xpPwGo();return}
   if(f.id==='fHL'){hlSubmit(f);return}
   if(f.id==='fHLc'){ACT.hlChangeSave();return}
   if(f.id==='fCat'){const v=$('#newCat').value.trim();if(v)await st.api.put('settings','main',{cats:[...new Set([...(S().cats||CATS),v])]})}
@@ -6098,7 +6112,8 @@ async function tlDerive(pw,salt){const base=await crypto.subtle.importKey('raw',
   return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64u8(salt),iterations:TL_ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function tlEncWith(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj))));return {iv:u8b64(iv),ct:u8b64(ct)}}
 async function tlDecWith(key,d){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u8(d.iv)},key,b64u8(d.ct));return JSON.parse(new TextDecoder().decode(pt))}
-const TL_SECRET=['name','team','type','summary','follow','lead','leadName','leadDate','leadSum','leadNote'];
+const TL_SECRET=['name','team','type','summary','follow','lead','leadName','leadDate','leadSum','leadNote',
+  /* 퇴사 면담 (퇴직면담기록 양식 칸) */'rank','joinDate','tenure','outDate','reason','next','place','when','by','note','opin','hrWait','src','leadSrc'];
 /* 화면에서 쓰는 면담 목록: 잠금이 없으면 그대로, 잠겨 있으면 풀린 동안만 내용이 보여요 */
 function talkList(){if(!tlLocked())return [...st.talks.values()];if(!TL.key)return [];tlSync();return [...st.talks.values()].map(r=>TL.plain.get(r.id)).filter(Boolean)}
 function talkGet(id){if(!tlLocked())return st.talks.get(id);if(!TL.key)return null;return TL.plain.get(id)||null}
@@ -6162,17 +6177,18 @@ function vTalk(){
   if(!tlLocked())return vTalkSetScreen();
   if(!TL.key)return vTalkLockScreen();
   const lk=tlLocked()?'<button class="btn" data-act="tlLockNow" title="지금 바로 잠가요">🔒 잠그기</button><button class="btn" data-act="tlMode" data-v="change">비밀번호 바꾸기</button><button class="btn" data-act="tlMode" data-v="off" title="암호화를 풀고 다시 그냥 저장해요">잠금 없애기</button>':'';
-  return `<div class="ph"><h1>면담</h1><span class="sp"></span>${lk}<button class="btn pri" data-act="newTalk">+ 면담 기록</button><div class="desc">면담 내용과 후속 조치를 남겨요. 기록을 쓸 때 유형별 질문을 눌러 바로 넣을 수 있어요.</div></div>
+  return `<div class="ph"><h1>면담</h1><span class="sp"></span>${lk}<button class="btn" data-act="xpPick" title="퇴직면담기록 엑셀을 골라요 (여러 개 가능)">📄 면담 파일 넣기</button><input type="file" id="xpFile" accept=".xlsx,.xlsm,.xls" multiple hidden><button class="btn pri" data-act="newTalk">+ 면담 기록</button><div class="desc">면담 내용과 후속 조치를 남겨요. 기록을 쓸 때 유형별 질문을 눌러 바로 넣을 수 있어요.<br>퇴직면담기록 엑셀은 '면담 파일 넣기'로 고르거나 이 화면에 끌어다 놓으면 내용이 퇴사 면담으로 들어가요.</div></div>
    <div class="segs ptabs">${[['log','면담 기록'],['guide','면담 가이드']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="tkt" data-v="${k}">${l}${k==='log'?`<span class="tc">${talkList().length}</span>`:''}</button>`).join('')}</div>
    ${tab==='guide'?vTalkGuide():vTalkLog()}`;
 }
 function vTalkLog(){
   const q=(st.tq||'').toLowerCase(),ft=st.tft||'';
-  const L=talkList().filter(t=>(!ft||t.type===ft)&&(!q||[t.name,t.team,t.summary,t.follow,t.leadName,t.leadSum,t.leadNote].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const L=talkList().filter(t=>(!ft||t.type===ft)&&(!q||[t.name,t.team,t.summary,t.follow,t.leadName,t.leadSum,t.leadNote,t.reason,t.next,t.note,t.opin].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const sum=t=>{const s=(t.summary||(t.hrWait?t.leadSum:'')||'').replace(/\n/g,' ');return (t.reason?`사유 ${t.reason} · `:'')+s};
   return `<section class="card rec"><div class="recbar"><input class="fsearch" id="tkQ" placeholder="이름 · 내용 검색" value="${esc(st.tq||'')}"><div class="segs">${['',...TALK_TYPES].map(x=>`<button class="${ft===x?'on':''}" data-act="tft" data-v="${x}">${x?x.replace(' 면담',''):'전체'}</button>`).join('')}</div><span class="sp" style="flex:1"></span><span class="note">${L.length}건</span></div>
    ${L.length?`<div class="rtw"><table class="rtab"><thead><tr><th>날짜</th><th>대상</th><th>부서</th><th>유형</th><th>내용</th><th>후속 조치</th><th class="c">조치 완료</th></tr></thead><tbody>
-   ${L.map(t=>`<tr><td class="dt" data-talk="${t.id}">${md(t.date)} <span>${dow(t.date)}</span></td><td class="nm" data-talk="${t.id}"><b>${esc(t.name)}</b></td><td>${esc(t.team||'—')}</td><td><span class="cc t-s">${esc(t.type||'')}</span>${t.lead?` <span class="cc t-b" title="${esc([t.leadName,t.leadDate&&md(t.leadDate)].filter(Boolean).join(' · '))}">팀장 면담</span>`:''}</td>
-     <td class="mm2" title="${esc(t.summary||'')}">${esc((t.summary||'').replace(/\n/g,' ').slice(0,40))}</td><td class="mm2">${esc(t.follow||'—')}</td><td class="c">${t.follow?mkb('talks',t.id,'fdone',t.fdone,t.fdoneAt):'—'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">면담 기록이 없어요.</div>'}</section>`;
+   ${L.map(t=>`<tr><td class="dt" data-talk="${t.id}">${md(t.date)} <span>${dow(t.date)}</span></td><td class="nm" data-talk="${t.id}"><b>${esc(t.name)}</b></td><td>${esc(t.team||'—')}</td><td><span class="cc t-s">${esc(t.type||'')}</span>${t.lead?` <span class="cc t-b" title="${esc([t.leadName,t.leadDate&&md(t.leadDate)].filter(Boolean).join(' · '))}">팀장 면담</span>`:''}${t.hrWait?' <span class="cc t-a">인사 면담 전</span>':''}</td>
+     <td class="mm2" title="${esc(sum(t))}">${esc(sum(t).slice(0,40))}</td><td class="mm2">${esc(t.follow||'—')}</td><td class="c">${t.follow?mkb('talks',t.id,'fdone',t.fdone,t.fdoneAt):'—'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">면담 기록이 없어요.</div>'}</section>`;
 }
 function vTalkGuide(){
   return `<div class="tguide">${TALK_TYPES.map(k=>`<section class="card"><div class="card-h"><h2>${k}</h2><span class="sp"></span><button class="btn sm" data-act="newTalk" data-type="${k}">이 유형으로 기록</button></div>
@@ -6189,8 +6205,20 @@ function openTalk(id,pre={}){
     <div class="fld"><label for="kName">대상</label><input class="inp" id="kName" list="staffNames" value="${esc(t.name||'')}"><datalist id="staffNames">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
     <div class="fld"><label for="kTeam">부서</label><input class="inp" id="kTeam" value="${esc(t.team||'')}"></div></div>
    <div class="fld"><label>유형</label><div class="segs pick" id="kType">${TALK_TYPES.map(x=>`<button type="button" class="${x===t.type?'on':''}" data-v="${x}">${x}</button>`).join('')}</div></div>
+   <div id="kOutBox" ${t.type==='퇴사 면담'?'':'hidden'}><div class="tkout">
+    <div class="g3"><div class="fld"><label for="kRank">직급</label><input class="inp" id="kRank" value="${esc(t.rank||'')}"></div>
+     <div class="fld"><label for="kJoin">입사일</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20250301" id="kJoin" value="${t.joinDate||''}"></div>
+     <div class="fld"><label for="kOutD">퇴직 예정일</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261231" id="kOutD" value="${t.outDate||''}"></div></div>
+    <div class="g2"><div class="fld"><label for="kReason">퇴직 사유</label><input class="inp" id="kReason" value="${esc(t.reason||'')}"></div>
+     <div class="fld"><label for="kNext">퇴직 후 진로</label><input class="inp" id="kNext" value="${esc(t.next||'')}"></div></div>
+    <div class="g3"><div class="fld"><label for="kTenure">근속</label><input class="inp" id="kTenure" value="${esc(t.tenure||'')}" placeholder="예) 1년 2개월"></div>
+     <div class="fld"><label for="kPlace">면담 장소</label><input class="inp" id="kPlace" value="${esc(t.place||'')}"></div>
+     <div class="fld"><label for="kBy">면담자</label><input class="inp" id="kBy" value="${esc(t.by||'')}" placeholder="소속 직급 이름"></div></div>
+    ${t.when||t.src?`<p class="note" style="margin:0 0 8px">${t.when?`면담일 ${esc(t.when)}`:''}${t.when&&t.src?' · ':''}${t.src?`파일: ${esc(t.src)}`:''}</p>`:''}</div></div>
    <div class="fld"><label>질문 가이드 <span class="note">눌러서 내용에 넣기</span></label><div class="tqs" id="kQs">${TALK_GUIDE[t.type]?.q.map(x=>`<button type="button" class="chip" data-tq="${esc(x)}">${esc(x)}</button>`).join('')||''}</div></div>
    <div class="fld"><label for="kSum">내용</label><textarea class="inp" id="kSum" rows="6">${esc(t.summary||'')}</textarea></div>
+   <div id="kOutBox2" ${t.type==='퇴사 면담'?'':'hidden'}><div class="g2"><div class="fld"><label for="kNote">특이 사항</label><textarea class="inp" id="kNote" rows="2">${esc(t.note||'')}</textarea></div>
+    <div class="fld"><label for="kOpin">의견</label><textarea class="inp" id="kOpin" rows="2">${esc(t.opin||'')}</textarea></div></div></div>
    <div class="fld"><label for="kFollow">후속 조치</label><input class="inp" id="kFollow" value="${esc(t.follow||'')}" placeholder="예) 12/1까지 업무 분장 조정"></div>
    <div class="tklead"><label class="chkl"><input type="checkbox" id="kLead" ${t.lead?'checked':''}> <b>팀장 면담</b> <span class="note">팀장 면담도 했으면 체크하세요</span></label>
     <div id="kLeadBox" ${t.lead?'':'hidden'}><div class="g3"><div class="fld"><label for="kLeadName">면담 팀장</label><input class="inp" id="kLeadName" list="leadNames" value="${esc(t.leadName||'')}" placeholder="대상의 팀장"><datalist id="leadNames">${staffOn().filter(s=>s.leader).map(s=>`<option value="${esc(s.name)}">${esc(s.team||'')}</option>`).join('')}</datalist></div>
@@ -6203,10 +6231,297 @@ async function saveTalkForm(){
   const id=$('#fTalk').dataset.id,d={date:$('#kDate').value,name:$('#kName').value.trim(),team:$('#kTeam').value.trim(),type:$('#kType .on')?.dataset.v||'기타 면담',summary:$('#kSum').value,follow:$('#kFollow').value.trim(),lead:$('#kLead').checked,leadName:$('#kLead').checked?$('#kLeadName').value.trim():'',leadDate:$('#kLead').checked?$('#kLeadDate').value:'',leadSum:$('#kLead').checked?$('#kLeadSum').value:'',leadNote:$('#kLead').checked?$('#kLeadNote').value.trim():'',updatedAt:nowISO()};
   if(!d.name){toast('대상을 적어 주세요');return}
   if(!d.team){const s=staffOn().find(x=>x.name===d.name);if(s)d.team=s.team||''}
-  if(tlLocked()){if(!TL.key){toast('잠겨 있어요. 비밀번호를 다시 입력해 주세요');return}const {date,updatedAt,...sec}=d;const e=await tlEncWith(TL.key,sec);tlArm();
-    await st.api.put('talks',id||'k-'+uid(),{date,updatedAt,enc:1,...e,...(id?{}:{createdAt:nowISO()})});addLog('면담 기록 저장');closeLayer();toast('저장했어요');return}
-  await st.api.put('talks',id||'k-'+uid(),id?d:{...d,createdAt:nowISO()});addLog(`면담 기록 · ${d.name} (${d.type})`);closeLayer();toast('저장했어요');
+  /* 퇴사 면담 칸 (다른 유형으로 바꿔도 적어 둔 값은 남겨요) · 파일에서 온 표시는 그대로 */
+  const old=id?talkGet(id)||{}:{},v=s=>$(s)?$(s).value.trim():'';
+  Object.assign(d,{rank:v('#kRank'),joinDate:v('#kJoin'),outDate:v('#kOutD'),reason:v('#kReason'),next:v('#kNext'),tenure:v('#kTenure'),place:v('#kPlace'),by:v('#kBy'),note:$('#kNote')?.value||'',opin:$('#kOpin')?.value||'',
+    when:old.when||'',src:old.src||'',leadSrc:d.lead?old.leadSrc||'':'',hrWait:!!old.hrWait&&d.type==='퇴사 면담'&&!d.summary.trim()});
+  try{await talkPut(id||'k-'+uid(),d,!id)}catch(e){toast(e.message);return}
+  addLog(tlLocked()?'면담 기록 저장':`면담 기록 · ${d.name} (${d.type})`);closeLayer();toast('저장했어요');
 }
+/* 면담 기록 한 건 쓰기: 잠금이 있으면 날짜만 빼고 암호화해요 */
+async function talkPut(id,d,isNew){
+  const add=isNew?{createdAt:nowISO()}:{};
+  if(tlLocked()){if(!TL.key)throw new Error('잠겨 있어요. 비밀번호를 다시 입력해 주세요');const {date,updatedAt,...sec}=d;const e=await tlEncWith(TL.key,sec);tlArm();
+    await st.api.put('talks',id,{date,updatedAt,enc:1,...e,...add});return}
+  await st.api.put('talks',id,{...d,...add});
+}
+
+/* ---------------- 면담 파일 넣기 (퇴직면담기록 엑셀 → 퇴사 면담) ----------------
+   엑셀을 이 브라우저 안에서만 열어요 (서버 · 외부 라이브러리 없음).
+   · 엑셀 '암호 설정'으로 잠긴 파일(Agile 암호화)도 풀어요. 파일 비밀번호는 보드를 새로 열 때까지 메모리에만 두고 어디에도 저장하지 않아요.
+   · 양식의 칸 이름(소속 · 성명 · 퇴직 예정일 · 면담의견 …)을 찾아 바로 오른쪽 값을 읽어요. 칸 위치가 조금 달라도 읽혀요. 시트가 여러 개면 시트마다 한 사람.
+   · 인사 면담 / 팀장 면담은 시트 · 파일 이름('팀장 면담', '인사 면담', '(인사)')으로 먼저 정하고, 없으면 면담자 소속 · 직급으로 짐작해요. 미리보기에서 바꿀 수 있어요.
+   · 같은 사람(이름 + 퇴직 예정일 31일 안, 없으면 면담일 120일 안)의 퇴사 면담 기록이 있으면 거기에 합쳐요. 인사 면담은 본 내용, 팀장 면담은 '팀장 면담' 칸으로 들어가요.
+   · 입퇴사 현황의 퇴사 기록(이름 + 퇴사일이 맞는 사람)에 인사면담 · 팀장면담 ✓ 를 해요. 이름만 같으면 연결하지 않아요. */
+const XP={pw:'',items:[],errs:[],queue:[],busy:false};
+/* SHA-512: 엑셀 암호는 해시를 10만 번 돌려서, WebCrypto 를 10만 번 부르는 것보다 직접 계산하는 게 빨라요. 상수는 소수의 제곱근 · 세제곱근에서 바로 만들어요 */
+let SHA5=null;
+function sha5init(){
+  const P=[];for(let n=2;P.length<80;n++)if(P.every(p=>n%p))P.push(n);
+  const root=(x,k)=>{const K=BigInt(k);let r=1n<<BigInt(Math.ceil(x.toString(2).length/k)+1);for(;;){const y=((K-1n)*r+x/r**(K-1n))/K;if(y>=r)return r;r=y}};
+  const M=(1n<<64n)-1n,K=new Int32Array(160),H=new Int32Array(16),put=(a,i,v)=>{a[i*2]=Number(v>>32n)|0;a[i*2+1]=Number(v&0xffffffffn)|0};
+  P.forEach((p,i)=>put(K,i,root(BigInt(p)<<192n,3)&M));P.slice(0,8).forEach((p,i)=>put(H,i,root(BigInt(p)<<128n,2)&M));
+  SHA5={K,H,W:new Int32Array(160)};
+}
+function sha512(m){
+  if(!SHA5)sha5init();const {K,W}=SHA5,C=4294967296;
+  const len=m.length,nb=(len+17+127)>>7,buf=new Uint8Array(nb*128);buf.set(m);buf[len]=0x80;
+  const dv=new DataView(buf.buffer);dv.setUint32(nb*128-4,(len*8)>>>0);dv.setUint32(nb*128-8,Math.floor(len*8/C));
+  const h=Int32Array.from(SHA5.H);
+  for(let b=0;b<nb;b++){
+    for(let i=0;i<32;i++)W[i]=dv.getInt32(b*128+i*4);
+    for(let i=16;i<80;i++){
+      const xh=W[(i-15)*2],xl=W[(i-15)*2+1],yh=W[(i-2)*2],yl=W[(i-2)*2+1];
+      const s0h=((xh>>>1)|(xl<<31))^((xh>>>8)|(xl<<24))^(xh>>>7),s0l=((xl>>>1)|(xh<<31))^((xl>>>8)|(xh<<24))^((xl>>>7)|(xh<<25));
+      const s1h=((yh>>>19)|(yl<<13))^((yl>>>29)|(yh<<3))^(yh>>>6),s1l=((yl>>>19)|(yh<<13))^((yh>>>29)|(yl<<3))^((yl>>>6)|(yh<<26));
+      const l=(s1l>>>0)+(W[(i-7)*2+1]>>>0)+(s0l>>>0)+(W[(i-16)*2+1]>>>0);
+      W[i*2]=(s1h+W[(i-7)*2]+s0h+W[(i-16)*2]+Math.floor(l/C))|0;W[i*2+1]=l|0;
+    }
+    let ah=h[0],al=h[1],bh=h[2],bl=h[3],ch=h[4],cl=h[5],dh=h[6],dl=h[7],eh=h[8],el=h[9],fh=h[10],fl=h[11],gh=h[12],gl=h[13],hh=h[14],hl=h[15];
+    for(let i=0;i<80;i++){
+      const S1h=((eh>>>14)|(el<<18))^((eh>>>18)|(el<<14))^((el>>>9)|(eh<<23)),S1l=((el>>>14)|(eh<<18))^((el>>>18)|(eh<<14))^((eh>>>9)|(el<<23));
+      const Chh=(eh&fh)^(~eh&gh),Chl=(el&fl)^(~el&gl);
+      let l=(hl>>>0)+(S1l>>>0)+(Chl>>>0)+(K[i*2+1]>>>0)+(W[i*2+1]>>>0);
+      const t1h=hh+S1h+Chh+K[i*2]+W[i*2]+Math.floor(l/C),t1l=l|0;
+      const S0h=((ah>>>28)|(al<<4))^((al>>>2)|(ah<<30))^((al>>>7)|(ah<<25)),S0l=((al>>>28)|(ah<<4))^((ah>>>2)|(al<<30))^((ah>>>7)|(al<<25));
+      const Mjh=(ah&bh)^(ah&ch)^(bh&ch),Mjl=(al&bl)^(al&cl)^(bl&cl);
+      l=(S0l>>>0)+(Mjl>>>0);const t2h=S0h+Mjh+Math.floor(l/C),t2l=l|0;
+      hh=gh;hl=gl;gh=fh;gl=fl;fh=eh;fl=el;
+      l=(dl>>>0)+(t1l>>>0);eh=(dh+t1h+Math.floor(l/C))|0;el=l|0;
+      dh=ch;dl=cl;ch=bh;cl=bl;bh=ah;bl=al;
+      l=(t1l>>>0)+(t2l>>>0);ah=(t1h+t2h+Math.floor(l/C))|0;al=l|0;
+    }
+    const v=[ah,al,bh,bl,ch,cl,dh,dl,eh,el,fh,fl,gh,gl,hh,hl];
+    for(let i=0;i<8;i++){const l=(h[i*2+1]>>>0)+(v[i*2+1]>>>0);h[i*2]=(h[i*2]+v[i*2]+Math.floor(l/C))|0;h[i*2+1]=l|0}
+  }
+  const out=new Uint8Array(64),od=new DataView(out.buffer);for(let i=0;i<16;i++)od.setInt32(i*4,h[i]);return out;
+}
+/* 암호 걸린 엑셀은 OLE(복합 문서) 안에 EncryptionInfo · EncryptedPackage 가 들어 있어요 */
+function cfbOpen(u){
+  if(u.length<512||u[0]!==0xD0||u[1]!==0xCF||u[2]!==0x11||u[3]!==0xE0)return null;
+  const dv=new DataView(u.buffer,u.byteOffset,u.byteLength),I=o=>dv.getInt32(o,true);
+  const ss=1<<dv.getUint16(30,true),ms=1<<dv.getUint16(32,true),nFat=I(44),cut=dv.getUint32(56,true),nS=Math.floor(u.length/ss)-1,so=i=>(i+1)*ss;
+  const fs=[];for(let i=0;i<109&&fs.length<nFat;i++)fs.push(I(76+i*4));
+  for(let d=I(68),g=0;fs.length<nFat&&d>=0&&d<nS&&g<nS;g++){for(let i=0;i<ss/4-1&&fs.length<nFat;i++)fs.push(I(so(d)+i*4));d=I(so(d)+ss-4)}
+  const fat=[];fs.forEach(f=>{if(f>=0&&f<nS)for(let i=0;i<ss/4;i++)fat.push(I(so(f)+i*4))});
+  const chain=(st0,tab)=>{const o=[];for(let c=st0;c>=0&&c<tab.length&&o.length<=tab.length;c=tab[c])o.push(c);return o};
+  const big=st0=>{const ch=chain(st0,fat).filter(c=>c<nS),o=new Uint8Array(ch.length*ss);ch.forEach((c,i)=>o.set(u.subarray(so(c),so(c)+ss),i*ss));return o};
+  const dir=big(I(48)),dd=new DataView(dir.buffer),E=[];
+  for(let o=0;o+128<=dir.length;o+=128){const nl=dd.getUint16(o+64,true);if(nl<2||nl>64)continue;let nm='';for(let i=0;i<nl/2-1;i++)nm+=String.fromCharCode(dd.getUint16(o+i*2,true));E.push({nm,ty:dir[o+66],st:dd.getInt32(o+116,true),sz:dd.getUint32(o+120,true)})}
+  const root=E.find(e=>e.ty===5),mini=root&&root.st>=0?big(root.st):new Uint8Array(0);
+  const mf=big(I(60)),mfd=new DataView(mf.buffer),mfat=[];for(let i=0;i+4<=mf.length;i+=4)mfat.push(mfd.getInt32(i,true));
+  const ent=n=>E.find(e=>e.nm===n&&e.ty===2);
+  return {has:n=>!!ent(n),get(n){const e=ent(n);if(!e)return null;
+    if(e.sz<cut){const ch=chain(e.st,mfat),o=new Uint8Array(ch.length*ms);ch.forEach((c,i)=>o.set(mini.subarray(c*ms,(c+1)*ms),i*ms));return o.subarray(0,e.sz)}
+    return big(e.st).subarray(0,e.sz)}};
+}
+/* AES-CBC 를 덧붙임(padding) 없이 풀기: WebCrypto 는 PKCS#7 덧붙임을 꼭 요구해서, 맞는 덧붙임 블록을 하나 만들어 뒤에 붙여요 */
+const aesKeyOf=raw=>crypto.subtle.importKey('raw',raw,'AES-CBC',false,['encrypt','decrypt']);
+async function aesRaw(key,iv,data){
+  const n=data.length-data.length%16;if(!n)return new Uint8Array(0);
+  const pad=new Uint8Array(await crypto.subtle.encrypt({name:'AES-CBC',iv:data.slice(n-16,n)},key,new Uint8Array(0)));
+  const all=new Uint8Array(n+16);all.set(data.subarray(0,n));all.set(pad.subarray(0,16),n);
+  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-CBC',iv},key,all));
+}
+/* 엑셀 암호 풀기 (ECMA-376 Agile: SHA-512 · AES). 비밀번호가 틀리면 Error('PW') */
+async function xlDecrypt(u,pw){
+  const cf=cfbOpen(u);if(!cf)throw new Error('엑셀 파일이 아니에요');
+  if(!cf.has('EncryptedPackage'))throw new Error(cf.has('Workbook')||cf.has('Book')?'예전 엑셀(xls) 형식이에요. 엑셀에서 xlsx 로 저장해서 올려 주세요':'엑셀 파일이 아니에요');
+  const NO='이 암호 방식은 풀 수 없어요. 엑셀에서 암호를 풀고 올려 주세요';
+  const info=cf.get('EncryptionInfo'),pkg=cf.get('EncryptedPackage');if(!info||!pkg||info.length<8||pkg.length<8)throw new Error(NO);
+  const iv0=new DataView(info.buffer,info.byteOffset,info.byteLength);if(iv0.getUint16(0,true)!==4||iv0.getUint16(2,true)!==4)throw new Error(NO);
+  const x=new TextDecoder().decode(info.subarray(8)),tag=t=>(new RegExp('<(?:\\w+:)?'+t+'\\b[^>]*>').exec(x)||[''])[0],at=(s,a)=>(new RegExp('\\s'+a+'="([^"]*)"').exec(s)||[])[1]||'';
+  const kd=tag('keyData'),ek=tag('encryptedKey');
+  if(at(kd,'hashAlgorithm')!=='SHA512'||at(ek,'hashAlgorithm')!=='SHA512'||at(kd,'cipherAlgorithm')!=='AES'||at(ek,'cipherAlgorithm')!=='AES'||!/CBC/.test(at(ek,'cipherChaining')))throw new Error(NO);
+  const salt=b64u8(at(ek,'saltValue')),spin=+at(ek,'spinCount')||100000,bits=+at(ek,'keyBits')||256,kdSalt=b64u8(at(kd,'saltValue')),kdBits=+at(kd,'keyBits')||256;
+  const cat=(...a)=>{const o=new Uint8Array(a.reduce((s,b)=>s+b.length,0));let p=0;a.forEach(b=>{o.set(b,p);p+=b.length});return o};
+  const fit=(b,n)=>{if(b.length>=n)return b.slice(0,n);const o=new Uint8Array(n).fill(0x36);o.set(b);return o};
+  const le=i=>{const b=new Uint8Array(4);new DataView(b.buffer).setUint32(0,i,true);return b};
+  const pb=new Uint8Array(pw.length*2);for(let i=0;i<pw.length;i++){const c=pw.charCodeAt(i);pb[i*2]=c&255;pb[i*2+1]=c>>8}
+  let H=sha512(cat(salt,pb));const buf=new Uint8Array(68),bv=new DataView(buf.buffer);
+  for(let i=0;i<spin;i++){bv.setUint32(0,i,true);buf.set(H,4);H=sha512(buf)}
+  const kOf=b=>aesKeyOf(fit(sha512(cat(H,new Uint8Array(b))),bits/8));
+  const vIn=(await aesRaw(await kOf([0xfe,0xa7,0xd2,0x76,0x3b,0x4b,0x9e,0x79]),salt,b64u8(at(ek,'encryptedVerifierHashInput')))).subarray(0,salt.length);
+  const vH=await aesRaw(await kOf([0xd7,0xaa,0x0f,0x6d,0x30,0x61,0x34,0x4e]),salt,b64u8(at(ek,'encryptedVerifierHashValue')));
+  if(vH.length<64||sha512(vIn).some((c,i)=>c!==vH[i]))throw new Error('PW');
+  const dk=await aesKeyOf((await aesRaw(await kOf([0x14,0x6e,0x0b,0xe7,0xab,0xac,0xd0,0xd6]),salt,b64u8(at(ek,'encryptedKeyValue')))).slice(0,kdBits/8));
+  const pv=new DataView(pkg.buffer,pkg.byteOffset,pkg.byteLength),size=pv.getUint32(0,true)+pv.getUint32(4,true)*4294967296;
+  const out=new Uint8Array(pkg.length+16);let p=0;
+  for(let o=8,i=0;o<pkg.length;o+=4096,i++){const seg=await aesRaw(dk,fit(sha512(cat(kdSalt,le(i))),16),pkg.subarray(o,Math.min(o+4096,pkg.length)));out.set(seg,p);p+=seg.length}
+  if(size>p)throw new Error(NO);
+  return out.slice(0,size);
+}
+/* xlsx → 시트마다 [줄 → 값 있는 칸(열 순서)] */
+async function xlsxSheets(ab){
+  let F;try{F=await unzipPick(ab,n=>/^xl\/(workbook\.xml|_rels\/workbook\.xml\.rels|sharedStrings\.xml|worksheets\/[^/]+\.xml)$/.test(n))}catch(e){throw new Error('엑셀 파일을 풀지 못했어요')}
+  if(!F['xl/workbook.xml'])throw new Error('엑셀(xlsx) 파일이 아니에요');
+  const td=new TextDecoder(),X=b=>new DOMParser().parseFromString(td.decode(b),'application/xml'),kids=(el,n)=>[...el.children].filter(c=>c.localName===n);
+  const runs=el=>{let s='';for(const c of el.children){if(c.localName==='t')s+=c.textContent;else if(c.localName==='r')kids(c,'t').forEach(t=>s+=t.textContent)}return s};// 읽는 법(rPh)은 빼요
+  const SS=[];if(F['xl/sharedStrings.xml'])for(const si of X(F['xl/sharedStrings.xml']).getElementsByTagNameNS('*','si'))SS.push(runs(si));
+  const rel={};if(F['xl/_rels/workbook.xml.rels'])for(const r of X(F['xl/_rels/workbook.xml.rels']).getElementsByTagNameNS('*','Relationship'))rel[r.getAttribute('Id')]=r.getAttribute('Target')||'';
+  const out=[];
+  for(const sh of X(F['xl/workbook.xml']).getElementsByTagNameNS('*','sheet')){
+    const tg=rel[sh.getAttribute('r:id')]||'',b=F[tg.startsWith('/')?tg.slice(1):'xl/'+tg.replace(/^\.\//,'')];if(!b)continue;
+    const rows=new Map();
+    for(const c of X(b).getElementsByTagNameNS('*','c')){
+      const m=/^([A-Z]+)(\d+)$/.exec(c.getAttribute('r')||'');if(!m)continue;
+      const t=c.getAttribute('t'),v=kids(c,'v')[0];let val='';
+      if(t==='s')val=v?SS[+v.textContent]??'':'';else if(t==='inlineStr'){const is=kids(c,'is')[0];val=is?runs(is):''}else if(v)val=v.textContent;
+      if(!String(val).trim())continue;
+      const col=[...m[1]].reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0),rn=+m[2];if(!rows.has(rn))rows.set(rn,[]);rows.get(rn).push({col,val:String(val)});
+    }
+    out.push({name:sh.getAttribute('name')||'',rows:[...rows.keys()].sort((a,b)=>a-b).map(k=>rows.get(k).sort((a,b)=>a.col-b.col))});
+  }
+  return out;
+}
+/* 양식 칸 이름 → 값 이름 ('면담자' 줄의 소속 · 직급 · 성명은 면담한 사람) */
+const XF={'소속':'team','부서':'team','성명':'name','이름':'name','직급':'rank','근속개월':'tenure','근속기간':'tenure','근속':'tenure','입사일자':'joinDate','입사일':'joinDate',
+  '퇴직예정일':'outDate','퇴사예정일':'outDate','퇴직일':'outDate','퇴직일자':'outDate','퇴사일':'outDate','퇴직사유':'reason','퇴사사유':'reason','퇴직후진로':'next','퇴사후진로':'next',
+  '면담일자':'date','면담일':'date','면담장소':'place','면담의견':'summary','면담내용':'summary','특이사항':'note','의견':'opin','면담자':'@by','(인)':'@','인적사항':'@'};
+const xlKey=v=>XF[String(v).replace(/[\s:：]/g,'')];
+/* 날짜: 엑셀 날짜 숫자 · 2026.02.23 · 2026.02.13 (금) · 2024년 10월 15일 · 2016-07-01 · 여러 날짜(1회차, 2회차) */
+function xlDs(v){
+  v=String(v||'').trim();const p2=s=>String(s).padStart(2,'0'),ok=(m,d)=>+m>=1&&+m<=12&&+d>=1&&+d<=31,out=[];
+  if(/^\d{5}(\.\d+)?$/.test(v)){const n=Math.floor(+v);if(n>20000&&n<80000)return [new Date(Date.UTC(1899,11,30)+n*864e5).toISOString().slice(0,10)]}
+  for(const m of v.matchAll(/(\d{4})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})/g))if(ok(m[2],m[3]))out.push(`${m[1]}-${p2(m[2])}-${p2(m[3])}`);
+  if(!out.length)for(const m of v.matchAll(/(?:^|\D)(\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})(?!\d)/g))if(ok(m[2],m[3]))out.push(`20${m[1]}-${p2(m[2])}-${p2(m[3])}`);
+  return out;
+}
+function xlRec(sh){
+  const o={},by={};
+  for(const row of sh.rows){const ks=row.map(c=>xlKey(c.val)),isBy=ks.includes('@by');
+    row.forEach((c,i)=>{const k=ks[i];if(!k||k[0]==='@')return;const nx=row[i+1];if(!nx||ks[i+1])return;
+      const t=isBy&&(k==='team'||k==='name'||k==='rank')?by:o;if(!t[k])t[k]=nx.val})}
+  const cl=v=>{v=String(v||'').replace(/\r/g,'').split('\n').map(s=>s.replace(/[ \t\u00a0]+/g,' ').trim()).join('\n').replace(/\n{3,}/g,'\n\n').trim();return /^[-–—.·]$/.test(v)?'':v};
+  const ds=xlDs(o.date);
+  const r={name:cl(o.name),team:cl(o.team),rank:cl(o.rank),tenure:cl(o.tenure),joinDate:xlDs(o.joinDate)[0]||'',outDate:xlDs(o.outDate)[0]||'',reason:cl(o.reason),next:cl(o.next),
+    date:ds[ds.length-1]||'',when:ds.length>1?ds.map(md).join(' · '):'',place:cl(o.place),summary:cl(o.summary),note:cl(o.note),opin:cl(o.opin),byTeam:cl(by.team),byRank:cl(by.rank),byName:cl(by.name)};
+  r.by=[r.byTeam,r.byRank,r.byName].filter(Boolean).join(' ');
+  if(/^\d+$/.test(r.tenure))r.tenure+='개월';
+  if(/^(상동|위와\s*같음|〃|")$/.test(r.next))r.next=r.reason;
+  return r.name?r:null;
+}
+const XK=[[/팀장\s*면담|부서\s*면담/,'lead'],[/인사\s*팀?\s*면담|\(\s*인사\s*팀?\s*\)/,'hr']];
+function xlKind(r,hints){
+  for(const h of hints)for(const [re,k] of XK)if(h&&re.test(h))return k;
+  const bt=nk(r.byTeam),tt=nk(r.team);
+  if(/인사|총무/.test(bt))return 'hr';
+  if(bt&&tt&&(bt===tt||bt.includes(tt)||tt.includes(bt)))return 'lead';
+  if(/팀장|본부장|실장|부장|이사|상무|전무|책임|수석/.test(nk(r.byRank))&&!/관리|경영/.test(bt))return 'lead';
+  return 'hr';
+}
+async function xpRun(files){
+  if(XP.busy)return;
+  files=[...files].filter(f=>/\.(xlsx|xlsm|xls)$/i.test(f.name));if(!files.length){toast('엑셀 파일(xlsx)을 골라 주세요');return}
+  if(tlLocked()&&!TL.key){toast('면담 기록 비밀번호를 먼저 입력해 주세요');return}
+  XP.items=[];XP.errs=[];XP.queue=files;await xpReadAll(false);
+}
+async function xpReadAll(typed){
+  if(XP.busy)return;XP.busy=true;const need=[];let opened=0;
+  try{
+    for(const [n,f] of XP.queue.entries()){
+      if(XP.queue.length>1||typed)toast(`파일 여는 중… ${n+1}/${XP.queue.length}`);await new Promise(r=>setTimeout(r,30));
+      try{
+        let u=new Uint8Array(await f.arrayBuffer());
+        if(u[0]===0xD0&&u[1]===0xCF){if(!cfbOpen(u)?.has('EncryptedPackage'))await xlDecrypt(u,'');/* 잠긴 게 아니면(예전 xls 등) 알맞은 안내로 끝나요 */
+          if(!XP.pw){need.push(f);continue}try{u=await xlDecrypt(u,XP.pw);opened++}catch(e){if(e.message==='PW'){need.push(f);continue}throw e}}
+        else if(!(u[0]===0x50&&u[1]===0x4B))throw new Error('엑셀 파일이 아니에요');
+        const shs=await xlsxSheets(u.buffer.byteLength===u.length?u.buffer:u.slice().buffer),one=shs.length===1;let got=0;
+        for(const sh of shs){const r=xlRec(sh);if(!r)continue;got++;
+          const it={ix:XP.items.length,file:f.name,sheet:one?'':sh.name,r,kind:xlKind(r,[one?'':sh.name,f.name]),on:true};
+          if(XP.items.some(j=>j.kind===it.kind&&nk(j.r.name)===nk(r.name)&&j.r.date===r.date&&j.r.summary===r.summary&&j.r.reason===r.reason)){it.dup=true;it.on=false}
+          XP.items.push(it)}
+        if(!got)throw new Error('퇴직면담기록 양식이 아니거나 성명이 비어 있어요');
+      }catch(e){XP.errs.push({f:f.name,m:e.message})}
+    }
+  }finally{XP.busy=false;if(/파일 여는 중/.test($('#toastRoot')?.textContent||''))$('#toastRoot').innerHTML=''}
+  if(need.length){if(!opened)XP.pw='';XP.queue=need;xpPwAsk(typed?`비밀번호가 맞지 않아요${need.length>1?` (${need.length}개 파일)`:''}. 다시 넣어 주세요.`:'');return}
+  XP.queue=[];openXp();
+}
+function xpPwAsk(msg){
+  openLayer(`<div class="modal" role="dialog" aria-label="엑셀 파일 비밀번호"><h2>엑셀 파일 비밀번호</h2><form id="fXP">
+   <p class="note">${XP.queue.length}개 파일이 비밀번호로 잠겨 있어요. 엑셀을 열 때 넣는 비밀번호를 넣어 주세요.<br>비밀번호는 저장하지 않아요. 보드를 새로 열면 다시 물어봐요.</p>
+   ${msg?`<p class="tlwarn">${esc(msg)}</p>`:''}<input class="inp" type="password" id="xpPw" autocomplete="off" placeholder="엑셀 파일 비밀번호"></form>
+   <div class="acts"><button class="btn" data-act="xpPwSkip">${XP.items.length||XP.errs.length?'잠긴 파일 건너뛰기':'취소'}</button><button class="btn pri" data-act="xpPwGo">열기</button></div></div>`);
+  setTimeout(()=>$('#xpPw')?.focus(),30);
+}
+async function xpPwGo(){
+  const v=$('#xpPw')?.value||'';if(!v){$('#xpPw')?.focus();return}if(XP.busy)return;
+  const b=$('[data-act=xpPwGo]');if(b){b.disabled=true;b.textContent='여는 중…'}
+  XP.pw=v;await xpReadAll(true);
+}
+/* 같은 사람 · 같은 퇴사인지: 이름 + (퇴직 예정일 31일 안, 없으면 면담일 120일 안) */
+function xpSame(a,b){
+  if(!a.name||nk(a.name)!==nk(b.name))return false;
+  if(a.outDate&&b.outDate)return Math.abs(diffD(a.outDate,b.outDate))<=31;
+  const x=a.date||a.leadDate,y=b.date||b.leadDate;return !!(x&&y&&Math.abs(diffD(x,y))<=120);
+}
+function xpTalkOf(r){
+  const ref=r.outDate||r.date,gap=t=>{const v=Math.abs(diffD(t.outDate||t.date||ref,ref));return isNaN(v)?0:v};
+  return talkList().filter(t=>t.type==='퇴사 면담'&&xpSame(t,r)).sort((a,b)=>gap(a)-gap(b))[0]||null;
+}
+/* 입퇴사 현황의 퇴사 기록: 이름 + 퇴사일이 퇴직 예정일과 31일 안 (예정일이 없으면 면담일부터 150일 안 · 같은 부서면 180일 안) */
+function xpPerson(r){
+  const ref=r.outDate||r.date;if(!ref)return null;
+  return [...st.people.values()].filter(p=>p.type==='out'&&p.date&&nk(p.name)===nk(r.name))
+    .map(p=>{const d=Math.abs(diffD(p.date,ref)),same=!!nk(r.team)&&nk(p.team)===nk(r.team);return {p,d,ok:d<=(r.outDate?31:150)||(same&&d<=180)}})
+    .filter(x=>x.ok).sort((a,b)=>a.d-b.d)[0]?.p||null;
+}
+function xpPlan(){
+  const G=[];
+  for(const i of XP.items){let g=G.find(g=>g.items.some(j=>xpSame(j.r,i.r)));if(!g)G.push(g={items:[]});g.items.push(i)}
+  for(const g of G){g.items.sort((a,b)=>(a.kind===b.kind?0:a.kind==='hr'?-1:1)||(a.r.date||'').localeCompare(b.r.date||''));
+    const on=g.items.filter(i=>i.on);g.r=(on.find(i=>i.kind==='hr')||on[0]||g.items[0]).r;g.talk=xpTalkOf(g.r);g.person=xpPerson(g.r)}
+  return G;
+}
+function openXp(){
+  const keep=$('#layer .modal')?.scrollTop||0,G=xpPlan(),n=XP.items.filter(i=>i.on).length,ng=G.filter(g=>g.items.some(i=>i.on)).length;
+  const KS=[['hr','인사 면담'],['lead','팀장 면담']],ymd=s=>s?s.slice(2).replace(/-/g,'.'):'';
+  const row=(g,i)=>{const r=i.r,again=g.talk&&(i.kind==='hr'?g.talk.src:g.talk.leadSrc)===i.file;
+    return `<div class="xpi ${i.on?'':'off'}"><input type="checkbox" class="xpOn" data-i="${i.ix}" ${i.on?'checked':''} aria-label="넣기">
+     <span class="segs">${KS.map(([k,l])=>`<button type="button" class="${i.kind===k?'on':''}" data-act="xpKind" data-i="${i.ix}" data-v="${k}">${l}</button>`).join('')}</span>
+     <span class="xpd">${r.date?`면담 ${md(r.date)}`:'면담일 없음'}${r.byName?` · ${esc(r.byName)}`:''}${r.reason?` · ${esc(r.reason)}`:''}</span>
+     ${i.dup?'<i>같은 내용 · 건너뛰어요</i>':again?'<i>이미 넣은 파일 · 새 내용으로 바꿔요</i>':''}<small title="${esc(i.file)}">${esc(i.sheet||i.file)}</small></div>`};
+  const body=G.map(g=>{const r=g.r,on=g.items.some(i=>i.on);
+    return `<div class="xpg"><div class="xph"><b>${esc(r.name)}</b><span>${esc([r.team,r.rank].filter(Boolean).join(' · '))}</span>${r.outDate?`<em>퇴직 예정 ${ymd(r.outDate)}</em>`:''}</div>
+    ${g.items.map(i=>row(g,i)).join('')}
+    ${on?`<div class="xpt">${g.talk?`→ ${md(g.talk.date)} 퇴사 면담 기록에 합쳐요`:'→ 새 퇴사 면담 기록'}${g.person?` · 입퇴사 현황 퇴사(${md(g.person.date)})에 면담 ✓`:' · <span class="xpw">입퇴사 현황에 이 사람 퇴사 기록이 없어요</span>'}</div>`:''}</div>`}).join('');
+  openLayer(`<div class="modal wide" role="dialog" aria-label="면담 파일 넣기"><h2>면담 파일 넣기</h2>
+   ${XP.errs.length?`<div class="xperr">${XP.errs.map(e=>`<div>⚠ <b>${esc(e.f)}</b> — ${esc(e.m)}</div>`).join('')}</div>`:''}
+   ${G.length?`<p class="note" style="margin:0 0 10px">파일 내용을 확인하고 넣어요. 인사 면담 / 팀장 면담이 틀렸으면 눌러서 바꿔 주세요.</p>${body}`:'<div class="empty">넣을 면담이 없어요.</div>'}
+   <div class="acts"><button class="btn" data-act="closeLayer">${n?'취소':'닫기'}</button>${n?`<button class="btn pri" data-act="xpSave">${ng}명 넣기</button>`:''}</div></div>`);
+  const m=$('#layer .modal');if(m)m.scrollTop=keep;
+}
+async function xpSave(){
+  if(tlLocked()&&!TL.key){toast('잠겨 있어요. 면담 기록 비밀번호를 다시 입력해 주세요');return}
+  const G=xpPlan().filter(g=>g.items.some(i=>i.on));if(!G.length)return;
+  const ops=[],now=nowISO(),COM=['team','rank','tenure','joinDate','outDate','reason','next'];let nP=0;
+  const last=(g,k)=>g.items.filter(i=>i.on&&i.kind===k).sort((a,b)=>(a.r.date||'').localeCompare(b.r.date||'')).pop();
+  for(const g of G){
+    const hr=last(g,'hr'),ld=last(g,'lead'),isNew=!g.talk,t=isNew?{type:'퇴사 면담',name:g.r.name,follow:'',hrWait:true}:{...g.talk};
+    if(hr){const r=hr.r;COM.forEach(k=>{if(r[k])t[k]=r[k]});['summary','note','opin'].forEach(k=>{if(r[k])t[k]=r[k]});
+      Object.assign(t,{name:r.name,date:r.date||t.date||today(),when:r.when,place:r.place||t.place||'',by:r.by||t.by||'',src:hr.file,hrWait:false})}
+    if(ld){const r=ld.r;COM.forEach(k=>{if(r[k]&&!t[k])t[k]=r[k]});
+      Object.assign(t,{lead:true,leadName:r.byName||r.by||t.leadName||'',leadDate:r.date||t.leadDate||'',leadSum:[r.when&&'면담일: '+r.when,r.summary,r.note&&'특이 사항: '+r.note,r.opin&&'의견: '+r.opin].filter(Boolean).join('\n\n')||t.leadSum||'',leadSrc:ld.file});
+      if(!t.date)t.date=r.date||today()}
+    const d={date:t.date,updatedAt:now,...Object.fromEntries(TL_SECRET.map(k=>[k,t[k]??'']))};d.type='퇴사 면담';
+    const id=isNew?'k-'+uid():g.talk.id,add=isNew?{createdAt:now}:{};
+    if(tlLocked()){const {date,updatedAt,...sec}=d;ops.push({c:'talks',id,d:{date,updatedAt,enc:1,...await tlEncWith(TL.key,sec),...add}})}
+    else ops.push({c:'talks',id,d:{...d,...add}});
+    const p=g.person;if(p){const u={},r=(hr||ld).r;
+      if(hr&&!p.mtgHr){u.mtgHr=true;u.mtgHrAt=hr.r.date||today()}
+      if(ld&&!p.mtgLead){u.mtgLead=true;u.mtgLeadAt=ld.r.date||today()}
+      if(!p.joinDate&&r.joinDate)u.joinDate=r.joinDate;if(!p.rank&&r.rank)u.rank=r.rank;if(!p.team&&r.team)u.team=r.team;
+      if(Object.keys(u).length){ops.push({c:'people',id:p.id,d:{...u,updatedAt:now}});nP++}}
+  }
+  await st.api.batch(ops);tlArm();
+  addLog(`면담 파일 넣기 · ${G.length}명`);closeLayer();XP.items=[];XP.errs=[];
+  toast(`퇴사 면담 ${G.length}명을 넣었어요${nP?` · 입퇴사 현황 ${nP}명에 면담 ✓`:''}`);
+}
+/* 면담 화면에 엑셀을 끌어다 놓기 */
+document.addEventListener('dragover',e=>{if(st.view!=='talk'||!TL.key||![...(e.dataTransfer?.types||[])].includes('Files'))return;e.preventDefault();e.dataTransfer.dropEffect='copy';document.body.classList.add('xpdrag')});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('xpdrag')});
+document.addEventListener('drop',e=>{const on=document.body.classList.contains('xpdrag');document.body.classList.remove('xpdrag');if(!on||st.view!=='talk'||!TL.key||!e.dataTransfer?.files?.length)return;e.preventDefault();xpRun([...e.dataTransfer.files])});
 
 /* ---------------- 일학습 · 인턴 (P-TECH · 도제 · 대학생인턴) ---------------- */
 const TRN_PROGS=['P-TECH','도제','대학생인턴','기타'];
@@ -7299,6 +7614,11 @@ const ACT={
   tft:a=>{st.tft=a.dataset.v;render()},
   newTalk:a=>openTalk(null,a?.dataset?.type?{type:a.dataset.type}:{}),
   saveTalk:()=>saveTalkForm(),
+  xpPick:()=>$('#xpFile')?.click(),
+  xpKind:a=>{const it=XP.items[+a.dataset.i];if(it){it.kind=a.dataset.v;openXp()}},
+  xpPwGo:()=>xpPwGo(),
+  xpPwSkip:()=>{if(!XP.items.length&&!XP.errs.length){XP.queue=[];closeLayer();return}XP.queue.forEach(f=>XP.errs.push({f:f.name,m:'비밀번호를 넣지 않아 건너뛰었어요'}));XP.queue=[];openXp()},
+  xpSave:()=>xpSave(),
   tlMode:a=>openTalkLock(a.dataset.v),tlSave:()=>tlSave(),tlLockNow:()=>{tlLock();toast('면담 기록을 잠갔어요')},
   delTalk:a=>{const id=a.dataset.id;openConfirm('이 면담 기록을 삭제할까요?',async()=>{await st.api.remove('talks',id);toast('삭제했어요')})},
   atab:a=>{st.atab=a.dataset.v;render()},

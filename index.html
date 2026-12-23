@@ -1822,6 +1822,8 @@ table.phs td:last-child.t{font-weight:500;font-size:13px;color:#374151;min-width
 .xpi .segs{flex:none}.xpi .segs button{height:26px;padding:0 10px;font-size:12px;white-space:nowrap}
 .xpi .xpd{flex:1 1 220px;min-width:150px}.xpi small{flex:0 1 auto;min-width:40px;color:var(--mute);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .xpi i{flex:none;font-style:normal;font-size:12px;color:#B26A00;white-space:nowrap}
+.xpi .xpy{display:block;font-size:11.5px;color:var(--mute);margin-top:1px}
+.xph .xpc{font-size:12px;color:var(--mint-700);background:var(--cyan-soft);border-radius:999px;padding:1px 9px}
 .xpt{font-size:12.5px;color:var(--ink2);margin-top:6px}.xpt .xpw{color:#B26A00}
 .xperr{background:#FFF6E5;border-radius:10px;padding:8px 12px;font-size:13px;margin:0 0 10px}.xperr div{padding:2px 0}
 .tkout{background:#F7F9FA;border-radius:12px;padding:10px 12px 2px;margin:0 0 12px}
@@ -3550,7 +3552,7 @@ function openPerson(id,pre={}){
    <div id="pOutF" ${o?'':'hidden'}>
     <div class="g2"><div class="fld"><label for="pJoin">입사일 (재직기간 계산용)</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="pJoin" value="${p.joinDate||''}"></div>
      <div class="fld"><label for="pReason">퇴사 사유</label><select class="inp" id="pReason"><option value="">-</option>${OUT_REASON.map(r=>`<option ${p.reason===r?'selected':''}>${r}</option>`).join('')}</select></div></div>
-    <div class="chkrow">${cb('pLead',p.mtgLead,'팀장면담')}${cb('pHr',p.mtgHr,'인사면담')}${cb('pAgreed',p.agreed,'퇴사일 협의')}</div>
+    <div class="chkrow">${cb('pLead',p.mtgLead,'팀장면담')}${cb('pHead',p.mtgHead,'본부장면담')}${cb('pHr',p.mtgHr,'인사면담')}${cb('pAgreed',p.agreed,'퇴사일 협의')}</div>
     <div class="fld"><label for="pResign">사직서</label><select class="inp" id="pResign">${[['','미상신'],['상신','상신'],['결재 완료','결재 완료']].map(([v,l])=>`<option value="${v}" ${(p.resign||'')===v?'selected':''}>${l}</option>`).join('')}</select></div>
    </div>
    <div class="fld"><label for="pMemo">메모</label><input class="inp" id="pMemo" value="${esc(p.memo||'')}"></div>
@@ -3568,7 +3570,7 @@ async function savePersonForm(){
   const id=$('#fPerson').dataset.id;
   const ty=$('#pType .on').dataset.v,old=id?st.people.get(id):{},ck=(k,el)=>{const v=!!$(el)?.checked;return {[k]:v,[k+'At']:v?(old[k]?old[k+'At']||'':today()):''}};
   const d={type:ty,name:$('#pName').value.trim(),date:$('#pDate').value,dept:$('#pDept').value.trim(),team:$('#pTeam').value.trim(),rank:$('#pRank').value.trim(),owner:me(),memo:$('#pMemo').value,updatedAt:nowISO(),updatedBy:me(),
-    ...(ty==='in'?{...ck('docs','#pDocs'),dorm:!!$('#pDorm').checked,bus:!!$('#pBus')?.checked,etype:$('#pEtype .on')?.dataset.v||'정규',prob:!!$('#pProb')?.checked,probM:+($('#pProbM')?.value||3),prob90:!!$('#pProb')?.checked&&!!$('#pProb90')?.checked,p90M:$('#pProb')?.checked&&$('#pProb90')?.checked?+($('#pP90M')?.value||0):0,cEnd:$('#pCEnd')?.value||''}:ty==='back'?{leaveKind:$('#pLeaveKind')?.value||'',leaveFrom:$('#pLeaveFrom')?.value||'',...ck('backOk','#pBackOk'),...ck('mtgBack','#pMtgBack')}:{joinDate:$('#pJoin').value,reason:$('#pReason').value,...ck('mtgLead','#pLead'),...ck('mtgHr','#pHr'),...ck('agreed','#pAgreed'),resign:$('#pResign').value})};
+    ...(ty==='in'?{...ck('docs','#pDocs'),dorm:!!$('#pDorm').checked,bus:!!$('#pBus')?.checked,etype:$('#pEtype .on')?.dataset.v||'정규',prob:!!$('#pProb')?.checked,probM:+($('#pProbM')?.value||3),prob90:!!$('#pProb')?.checked&&!!$('#pProb90')?.checked,p90M:$('#pProb')?.checked&&$('#pProb90')?.checked?+($('#pP90M')?.value||0):0,cEnd:$('#pCEnd')?.value||''}:ty==='back'?{leaveKind:$('#pLeaveKind')?.value||'',leaveFrom:$('#pLeaveFrom')?.value||'',...ck('backOk','#pBackOk'),...ck('mtgBack','#pMtgBack')}:{joinDate:$('#pJoin').value,reason:$('#pReason').value,...ck('mtgLead','#pLead'),...ck('mtgHead','#pHead'),...ck('mtgHr','#pHr'),...ck('agreed','#pAgreed'),resign:$('#pResign').value})};
   if(ty==='out'&&!d.joinDate){const sm=staffAll().find(s=>s.name===d.name&&s.status!=='퇴사');if(sm?.joinDate)d.joinDate=sm.joinDate}
   if(ty==='back'){const sm=staffAll().find(s=>s.name===d.name&&s.status==='휴직')||staffAll().find(s=>s.name===d.name&&s.status!=='퇴사');if(sm){const b=backPre(sm);if(!d.team)d.team=b.team;if(!d.rank)d.rank=b.rank;if(!d.dept)d.dept=b.dept;if(!d.leaveKind)d.leaveKind=b.leaveKind}}
   if(!d.name||!d.date){toast('이름과 날짜를 적어주세요');return}
@@ -3759,6 +3761,7 @@ document.addEventListener('change',e=>{
   if(T.matches('[data-sx]')){(st.sx||(st.sx={}))[T.dataset.sx]=T.value;render();return}
   if(T.id==='cTwo'){const bx=$('#cR2box');if(bx)bx.style.display=T.checked?'':'none';return}
   if(T.matches('[data-ssall]')){document.querySelectorAll(`[data-ssk^="${T.dataset.ssall}:"]`).forEach(x=>{x.checked=T.checked});return}
+  if(T.id==='kHead'){$('#kHeadBox').hidden=!T.checked;if(T.checked&&!$('#kHeadDate').value)$('#kHeadDate').value=$('#kDate').value||today();return}
   if(T.id==='kLead'){const bx=$('#kLeadBox');bx.hidden=!T.checked;if(T.checked){if(!$('#kLeadName').value)$('#kLeadName').value=teamLeadOf($('#kName').value.trim());if(!$('#kLeadDate').value)$('#kLeadDate').value=$('#kDate').value||today()}return}
   if(T.id==='eduY'){st.eduY=T.value;render();return}
   if(T.id==='pvF'){st.pvF=+T.value;render();return}
@@ -4556,12 +4559,12 @@ function vInTable(){
    </tbody></table></div>`:`<div class="empty">${P.length?'조건에 맞는 입사 기록이 없어요.':'입사 기록이 없어요. 위의 + 입사 등록으로 추가하세요.'}</div>`}</section>`;
 }
 function vOutTable(){
-  const P=[...st.people.values()].filter(p=>p.type==='out'),L=recFilter(P,p=>p.date),td=today();
+  const P=[...st.people.values()].filter(p=>p.type==='out'),L=recFilter(P,p=>p.date),td=today(),hd=L.some(p=>p.mtgHead);// 본부장면담은 한 명이라도 있을 때만 칸을 보여요
   return `<section class="card rec">${recBar(L.length,yearsOf(P.map(p=>p.date)))}
-   ${L.length?`<div class="rtw"><table class="rtab"><thead><tr><th>퇴사일</th><th>퇴사자</th><th>부서</th><th>직급</th><th>직무</th><th>재직기간</th><th class="c">팀장면담</th><th class="c">인사면담</th><th class="c">퇴사일 협의</th><th class="c">사직서</th><th>사유</th></tr></thead><tbody>
+   ${L.length?`<div class="rtw"><table class="rtab"><thead><tr><th>퇴사일</th><th>퇴사자</th><th>부서</th><th>직급</th><th>직무</th><th>재직기간</th><th class="c">팀장면담</th>${hd?'<th class="c">본부장면담</th>':''}<th class="c">인사면담</th><th class="c">퇴사일 협의</th><th class="c">사직서</th><th>사유</th></tr></thead><tbody>
    ${L.map(p=>`<tr class="${p.date>td?'up':''}"><td class="dt" data-person="${p.id}">${md(p.date)} <span>${dow(p.date)}</span>${p.date>td?`<em class="upb">D-${diffD(p.date,td)}</em>`:''}</td>
      <td class="nm" data-person="${p.id}"><b>${esc(p.name)}</b></td><td>${esc(p.team||'—')}</td><td>${esc(p.rank||'—')}</td><td>${esc(p.dept||'—')}</td><td>${tenure(p.joinDate,p.date)||'—'}</td>
-     <td class="c">${mkb('people',p.id,'mtgLead',p.mtgLead,p.mtgLeadAt)}</td><td class="c">${mkb('people',p.id,'mtgHr',p.mtgHr,p.mtgHrAt)}</td><td class="c">${mkb('people',p.id,'agreed',p.agreed,p.agreedAt,'협의')}</td>
+     <td class="c">${mkb('people',p.id,'mtgLead',p.mtgLead,p.mtgLeadAt)}</td>${hd?`<td class="c">${mkb('people',p.id,'mtgHead',p.mtgHead,p.mtgHeadAt)}</td>`:''}<td class="c">${mkb('people',p.id,'mtgHr',p.mtgHr,p.mtgHrAt)}</td><td class="c">${mkb('people',p.id,'agreed',p.agreed,p.agreedAt,'협의')}</td>
      <td class="c">${cyb('people',p.id,'resign',p.resign,['상신','결재 완료'])}</td><td>${p.reason?`<span class="cc t-s">${esc(p.reason)}</span>`:'—'}</td></tr>`).join('')}
    </tbody></table></div>`:`<div class="empty">${P.length?'조건에 맞는 퇴사 기록이 없어요.':'퇴사 기록이 없어요. 위의 + 퇴사 등록으로 추가하세요.'}</div>`}</section>`;
 }
@@ -6113,7 +6116,8 @@ async function tlDerive(pw,salt){const base=await crypto.subtle.importKey('raw',
 async function tlEncWith(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj))));return {iv:u8b64(iv),ct:u8b64(ct)}}
 async function tlDecWith(key,d){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u8(d.iv)},key,b64u8(d.ct));return JSON.parse(new TextDecoder().decode(pt))}
 const TL_SECRET=['name','team','type','summary','follow','lead','leadName','leadDate','leadSum','leadNote',
-  /* 퇴사 면담 (퇴직면담기록 양식 칸) */'rank','joinDate','tenure','outDate','reason','next','place','when','by','note','opin','hrWait','src','leadSrc'];
+  /* 퇴사 면담 (퇴직면담기록 양식 칸) */'rank','joinDate','tenure','outDate','reason','next','place','when','by','note','opin','hrWait','src','leadSrc',
+  /* 본부장 면담 */'head','headName','headDate','headSum','headSrc'];
 /* 화면에서 쓰는 면담 목록: 잠금이 없으면 그대로, 잠겨 있으면 풀린 동안만 내용이 보여요 */
 function talkList(){if(!tlLocked())return [...st.talks.values()];if(!TL.key)return [];tlSync();return [...st.talks.values()].map(r=>TL.plain.get(r.id)).filter(Boolean)}
 function talkGet(id){if(!tlLocked())return st.talks.get(id);if(!TL.key)return null;return TL.plain.get(id)||null}
@@ -6183,11 +6187,11 @@ function vTalk(){
 }
 function vTalkLog(){
   const q=(st.tq||'').toLowerCase(),ft=st.tft||'';
-  const L=talkList().filter(t=>(!ft||t.type===ft)&&(!q||[t.name,t.team,t.summary,t.follow,t.leadName,t.leadSum,t.leadNote,t.reason,t.next,t.note,t.opin].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  const sum=t=>{const s=(t.summary||(t.hrWait?t.leadSum:'')||'').replace(/\n/g,' ');return (t.reason?`사유 ${t.reason} · `:'')+s};
+  const L=talkList().filter(t=>(!ft||t.type===ft)&&(!q||[t.name,t.team,t.summary,t.follow,t.leadName,t.leadSum,t.leadNote,t.headName,t.headSum,t.reason,t.next,t.note,t.opin].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const sum=t=>{const s=(t.summary||(t.hrWait?t.leadSum||t.headSum:'')||'').replace(/\n/g,' ');return (t.reason?`사유 ${t.reason} · `:'')+s};
   return `<section class="card rec"><div class="recbar"><input class="fsearch" id="tkQ" placeholder="이름 · 내용 검색" value="${esc(st.tq||'')}"><div class="segs">${['',...TALK_TYPES].map(x=>`<button class="${ft===x?'on':''}" data-act="tft" data-v="${x}">${x?x.replace(' 면담',''):'전체'}</button>`).join('')}</div><span class="sp" style="flex:1"></span><span class="note">${L.length}건</span></div>
    ${L.length?`<div class="rtw"><table class="rtab"><thead><tr><th>날짜</th><th>대상</th><th>부서</th><th>유형</th><th>내용</th><th>후속 조치</th><th class="c">조치 완료</th></tr></thead><tbody>
-   ${L.map(t=>`<tr><td class="dt" data-talk="${t.id}">${md(t.date)} <span>${dow(t.date)}</span></td><td class="nm" data-talk="${t.id}"><b>${esc(t.name)}</b></td><td>${esc(t.team||'—')}</td><td><span class="cc t-s">${esc(t.type||'')}</span>${t.lead?` <span class="cc t-b" title="${esc([t.leadName,t.leadDate&&md(t.leadDate)].filter(Boolean).join(' · '))}">팀장 면담</span>`:''}${t.hrWait?' <span class="cc t-a">인사 면담 전</span>':''}</td>
+   ${L.map(t=>`<tr><td class="dt" data-talk="${t.id}">${md(t.date)} <span>${dow(t.date)}</span></td><td class="nm" data-talk="${t.id}"><b>${esc(t.name)}</b></td><td>${esc(t.team||'—')}</td><td><span class="cc t-s">${esc(t.type||'')}</span>${t.lead?` <span class="cc t-b" title="${esc([t.leadName,t.leadDate&&md(t.leadDate)].filter(Boolean).join(' · '))}">팀장 면담</span>`:''}${t.head?` <span class="cc t-g" title="${esc([t.headName,t.headDate&&md(t.headDate)].filter(Boolean).join(' · '))}">본부장 면담</span>`:''}${t.hrWait?' <span class="cc t-a">인사 면담 전</span>':''}</td>
      <td class="mm2" title="${esc(sum(t))}">${esc(sum(t).slice(0,40))}</td><td class="mm2">${esc(t.follow||'—')}</td><td class="c">${t.follow?mkb('talks',t.id,'fdone',t.fdone,t.fdoneAt):'—'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">면담 기록이 없어요.</div>'}</section>`;
 }
 function vTalkGuide(){
@@ -6224,7 +6228,11 @@ function openTalk(id,pre={}){
     <div id="kLeadBox" ${t.lead?'':'hidden'}><div class="g3"><div class="fld"><label for="kLeadName">면담 팀장</label><input class="inp" id="kLeadName" list="leadNames" value="${esc(t.leadName||'')}" placeholder="대상의 팀장"><datalist id="leadNames">${staffOn().filter(s=>s.leader).map(s=>`<option value="${esc(s.name)}">${esc(s.team||'')}</option>`).join('')}</datalist></div>
      <div class="fld"><label for="kLeadDate">팀장 면담일</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="kLeadDate" value="${t.leadDate||''}"></div><div></div></div>
      <div class="fld"><label for="kLeadSum">팀장 면담 내용</label><textarea class="inp" id="kLeadSum" rows="4" placeholder="팀장이 확인한 내용 · 의견">${esc(t.leadSum||'')}</textarea></div>
-     <div class="fld"><label for="kLeadNote">팀장 요청 · 조치</label><input class="inp" id="kLeadNote" value="${esc(t.leadNote||'')}" placeholder="예) 업무량 조정 요청"></div></div></div></form>
+     <div class="fld"><label for="kLeadNote">팀장 요청 · 조치</label><input class="inp" id="kLeadNote" value="${esc(t.leadNote||'')}" placeholder="예) 업무량 조정 요청"></div></div></div>
+   <div class="tklead"><label class="chkl"><input type="checkbox" id="kHead" ${t.head?'checked':''}> <b>본부장 면담</b> <span class="note">본부장(사업부장 · 센터장 등) 면담도 했으면 체크하세요</span></label>
+    <div id="kHeadBox" ${t.head?'':'hidden'}><div class="g3"><div class="fld"><label for="kHeadName">면담 본부장</label><input class="inp" id="kHeadName" value="${esc(t.headName||'')}" placeholder="이름"></div>
+     <div class="fld"><label for="kHeadDate">본부장 면담일</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="kHeadDate" value="${t.headDate||''}"></div><div></div></div>
+     <div class="fld"><label for="kHeadSum">본부장 면담 내용</label><textarea class="inp" id="kHeadSum" rows="4">${esc(t.headSum||'')}</textarea></div></div></div></form>
    <div class="acts">${id?`<button class="btn dan" data-act="delTalk" data-id="${id}" style="margin-right:auto">삭제</button>`:''}<button class="btn" data-act="closeLayer">취소</button><button class="btn pri" data-act="saveTalk">저장</button></div></div>`);
 }
 async function saveTalkForm(){
@@ -6235,6 +6243,7 @@ async function saveTalkForm(){
   const old=id?talkGet(id)||{}:{},v=s=>$(s)?$(s).value.trim():'';
   Object.assign(d,{rank:v('#kRank'),joinDate:v('#kJoin'),outDate:v('#kOutD'),reason:v('#kReason'),next:v('#kNext'),tenure:v('#kTenure'),place:v('#kPlace'),by:v('#kBy'),note:$('#kNote')?.value||'',opin:$('#kOpin')?.value||'',
     when:old.when||'',src:old.src||'',leadSrc:d.lead?old.leadSrc||'':'',hrWait:!!old.hrWait&&d.type==='퇴사 면담'&&!d.summary.trim()});
+  {const h=!!$('#kHead')?.checked;Object.assign(d,{head:h,headName:h?v('#kHeadName'):'',headDate:h?v('#kHeadDate'):'',headSum:h?$('#kHeadSum')?.value||'':'',headSrc:h?old.headSrc||'':''})}
   try{await talkPut(id||'k-'+uid(),d,!id)}catch(e){toast(e.message);return}
   addLog(tlLocked()?'면담 기록 저장':`면담 기록 · ${d.name} (${d.type})`);closeLayer();toast('저장했어요');
 }
@@ -6399,16 +6408,47 @@ function xlRec(sh){
   r.by=[r.byTeam,r.byRank,r.byName].filter(Boolean).join(' ');
   if(/^\d+$/.test(r.tenure))r.tenure+='개월';
   if(/^(상동|위와\s*같음|〃|")$/.test(r.next))r.next=r.reason;
+  if(r.team&&nk(r.team)===nk(r.name))r.team='';// 소속 칸에 이름을 잘못 적은 양식
   return r.name?r:null;
 }
-const XK=[[/팀장\s*면담|부서\s*면담/,'lead'],[/인사\s*팀?\s*면담|\(\s*인사\s*팀?\s*\)/,'hr']];
+/* 부서 이름이 같은 부서인지: 띄어쓰기 무시('설계 4팀' = '설계4팀'), 한쪽이 다른 쪽을 품거나('제어' ⊂ '제어1팀'),
+   번호 없는 예전 이름('제어팀' ≈ '제어1팀')이면 같다고 봐요. 번호가 둘 다 있고 다르면('설계1팀' ≠ '설계2팀') 다른 부서. 한쪽이 비어 있으면 판단하지 않아요(true) */
+const xpTeamOk=(a,b)=>{a=nk(a);b=nk(b);if(!a||!b)return true;if(a===b||a.includes(b)||b.includes(a))return true;
+  return (!/\d/.test(a)||!/\d/.test(b))&&a.replace(/\d+/g,'')===b.replace(/\d+/g,'')};
+/* 면담 종류: 팀장 → 본부장 → 인사 (이 순서로 보여 줘요) */
+const XKS=[['lead','팀장 면담'],['head','본부장 면담'],['hr','인사 면담']],XKO={lead:0,head:1,hr:2};
+const XK=[[/본부장\s*면담|사업부장\s*면담|센터장\s*면담|임원\s*면담|\(\s*(본부장|사업부장|센터장|임원)\s*\)/,'head'],[/팀장\s*면담|부서\s*면담|\(\s*팀장\s*\)/,'lead'],[/인사\s*팀?\s*면담|\(\s*인사\s*팀?\s*\)/,'hr']];
+const XEXEC=/본부장|사업부장|센터장|사장|전무|상무|이사|CEO|CFO|COO|CTO|임원/i,XLEAD=/팀장|부장|차장|책임|수석|실장|파트장|그룹장/,XJUN=/^(사원|주임|대리|연구원|선임|인턴|매니저)$/;
+/* 조직도에서 이 부서가 속한 그룹 · 본부의 책임자인지 (그룹 '담당 부서' · 본부 '총괄 부서' 또는 이름) */
+function xpOrgOf(team){
+  const o=S().orgTree,t=nk(team);if(!o||!t)return null;
+  const tOf=it=>typeof it==='string'?[it]:(it.teams&&it.teams.length?it.teams:[it.label]);
+  const hit=(h,p,x)=>(h||[]).some(k=>nk(k)&&nk(k)===nk(x.team))||(!!p&&nk(ocName(p))===nk(x.name));
+  for(const u of o.units||[])for(const g of u.groups||[])
+    if((g.items||[]).some(it=>tOf(it).some(x=>nk(x)===t)))return {heads:x=>hit(g.head,g.person,x)?(g.name||u.name):hit(u.head,u.person,x)?u.name:''};
+  return null;
+}
+/* 인사 · 팀장 · 본부장 면담 자동 구분 → {k, why}
+   1) 시트 · 파일 이름  2) 면담자 소속이 인사 · 총무  3) 직원 명부 · 조직도에서 면담자 찾기(같은 부서 팀장 → 팀장, 그 부서 본부 책임자 · 임원 → 본부장)
+   4) 면담자 직급 · 소속 글자(본부장 · 본부 → 본부장, 본인 부서 → 팀장, 임원 직급 → 본부장, 팀장급 → 팀장)  5) 나머지 → 인사 */
 function xlKind(r,hints){
-  for(const h of hints)for(const [re,k] of XK)if(h&&re.test(h))return k;
-  const bt=nk(r.byTeam),tt=nk(r.team);
-  if(/인사|총무/.test(bt))return 'hr';
-  if(bt&&tt&&(bt===tt||bt.includes(tt)||tt.includes(bt)))return 'lead';
-  if(/팀장|본부장|실장|부장|이사|상무|전무|책임|수석/.test(nk(r.byRank))&&!/관리|경영/.test(bt))return 'lead';
-  return 'hr';
+  const K=(k,why)=>({k,why});
+  for(const h of hints)for(const [re,k] of XK)if(h&&re.test(h))return K(k,'파일 이름');
+  const bt=nk(r.byTeam),tt=nk(r.team),br=nk(r.byRank),same=!!(bt&&tt&&xpTeamOk(bt,tt));
+  if(/인사|총무/.test(bt))return K('hr','면담자 소속(인사)');
+  if(r.byName){let S2=staffAll().filter(s=>!s.deleted&&nk(s.name)===nk(r.byName));if(S2.length>1)S2=S2.filter(s=>xpTeamOk(s.team,r.byTeam));
+    const x=S2.length===1?S2[0]:null;
+    if(x){const sameX=!!(nk(x.team)&&tt&&xpTeamOk(x.team,r.team));
+      if(sameX&&x.leader)return K('lead',`직원 명부: ${x.team} 팀장`);
+      const hl=xpOrgOf(r.team)?.heads(x);if(hl)return K('head',`조직도: ${hl} 책임자`);
+      if(x.div==='임원')return K('head','직원 명부: 임원');
+      if(x.leader&&!sameX&&XEXEC.test(nk(x.rank)))return K('head',`직원 명부: ${x.team} ${x.rank}`)}}
+  if(!same&&/^(관리|경영지원|경영관리)/.test(bt)&&!XEXEC.test(br))return K('hr','면담자 소속(관리 · 지원)');
+  if(/본부장|사업부장|센터장/.test(br+bt)||(!same&&/(본부|사업부|센터)$/.test(bt)))return K('head','면담자 직급 · 소속');
+  if(same)return XJUN.test(br)?K('hr','같은 부서 일반 직원 → 인사'):K('lead','면담자 소속 = 본인 부서');
+  if(XEXEC.test(br))return K('head','면담자 직급(임원)');
+  if(XLEAD.test(br))return K('lead','면담자 직급(팀장급)');
+  return K('hr','팀장 · 임원이 아님 → 인사');
 }
 async function xpRun(files){
   if(XP.busy)return;
@@ -6428,8 +6468,8 @@ async function xpReadAll(typed){
         else if(!(u[0]===0x50&&u[1]===0x4B))throw new Error('엑셀 파일이 아니에요');
         const shs=await xlsxSheets(u.buffer.byteLength===u.length?u.buffer:u.slice().buffer),one=shs.length===1;let got=0;
         for(const sh of shs){const r=xlRec(sh);if(!r)continue;got++;
-          const it={ix:XP.items.length,file:f.name,sheet:one?'':sh.name,r,kind:xlKind(r,[one?'':sh.name,f.name]),on:true};
-          if(XP.items.some(j=>j.kind===it.kind&&nk(j.r.name)===nk(r.name)&&j.r.date===r.date&&j.r.summary===r.summary&&j.r.reason===r.reason)){it.dup=true;it.on=false}
+          const kk=xlKind(r,[one?'':sh.name,f.name]),it={ix:XP.items.length,file:f.name,sheet:one?'':sh.name,r,kind:kk.k,why:kk.why,on:true};
+          if(XP.items.some(j=>j.kind===it.kind&&nk(j.r.name)===nk(r.name)&&xpTeamOk(j.r.team,r.team)&&j.r.date===r.date&&j.r.summary===r.summary&&j.r.reason===r.reason)){it.dup=true;it.on=false}
           XP.items.push(it)}
         if(!got)throw new Error('퇴직면담기록 양식이 아니거나 성명이 비어 있어요');
       }catch(e){XP.errs.push({f:f.name,m:e.message})}
@@ -6450,45 +6490,56 @@ async function xpPwGo(){
   const b=$('[data-act=xpPwGo]');if(b){b.disabled=true;b.textContent='여는 중…'}
   XP.pw=v;await xpReadAll(true);
 }
-/* 같은 사람 · 같은 퇴사인지: 이름 + (퇴직 예정일 31일 안, 없으면 면담일 120일 안) */
+/* 같은 사람 · 같은 퇴사인지 (동명이인 조심): 이름이 같아야 하고
+   입사일이 둘 다 있으면 입사일로만 판단(같으면 같은 사람 · 다르면 다른 사람 — 부서 이름이 바뀌었거나 잘못 적혀도 괜찮게),
+   입사일이 없으면 부서가 같고(xpTeamOk) 퇴직 예정일 31일 안(없으면 면담일 120일 안) */
 function xpSame(a,b){
   if(!a.name||nk(a.name)!==nk(b.name))return false;
+  if(a.joinDate&&b.joinDate)return a.joinDate===b.joinDate;
+  if(!xpTeamOk(a.team,b.team))return false;
   if(a.outDate&&b.outDate)return Math.abs(diffD(a.outDate,b.outDate))<=31;
-  const x=a.date||a.leadDate,y=b.date||b.leadDate;return !!(x&&y&&Math.abs(diffD(x,y))<=120);
+  const x=a.date||a.leadDate||a.headDate,y=b.date||b.leadDate||b.headDate;return !!(x&&y&&Math.abs(diffD(x,y))<=120);
 }
 function xpTalkOf(r){
   const ref=r.outDate||r.date,gap=t=>{const v=Math.abs(diffD(t.outDate||t.date||ref,ref));return isNaN(v)?0:v};
   return talkList().filter(t=>t.type==='퇴사 면담'&&xpSame(t,r)).sort((a,b)=>gap(a)-gap(b))[0]||null;
 }
-/* 입퇴사 현황의 퇴사 기록: 이름 + 퇴사일이 퇴직 예정일과 31일 안 (예정일이 없으면 면담일부터 150일 안 · 같은 부서면 180일 안) */
+/* 입퇴사 현황의 퇴사 기록: 이름이 같고, 입사일이 둘 다 있으면 같아야 해요(그러면 부서는 안 봐요). 입사일이 없으면 부서가 같아야 해요.
+   입사일이 같으면 연결, 아니면 퇴사일이 퇴직 예정일과 31일 안(예정일이 없으면 면담일부터 150일 안) */
+const xpPeerOk=(p,r)=>p.type==='out'&&!!p.date&&nk(p.name)===nk(r.name)&&(p.joinDate&&r.joinDate?p.joinDate===r.joinDate:xpTeamOk(p.team,r.team));
 function xpPerson(r){
   const ref=r.outDate||r.date;if(!ref)return null;
-  return [...st.people.values()].filter(p=>p.type==='out'&&p.date&&nk(p.name)===nk(r.name))
-    .map(p=>{const d=Math.abs(diffD(p.date,ref)),same=!!nk(r.team)&&nk(p.team)===nk(r.team);return {p,d,ok:d<=(r.outDate?31:150)||(same&&d<=180)}})
+  return [...st.people.values()].filter(p=>xpPeerOk(p,r))
+    .map(p=>{const d=Math.abs(diffD(p.date,ref));return {p,d,ok:(!!p.joinDate&&p.joinDate===r.joinDate)||d<=(r.outDate?31:150)}})
     .filter(x=>x.ok).sort((a,b)=>a.d-b.d)[0]?.p||null;
 }
 function xpPlan(){
   const G=[];
   for(const i of XP.items){let g=G.find(g=>g.items.some(j=>xpSame(j.r,i.r)));if(!g)G.push(g={items:[]});g.items.push(i)}
-  for(const g of G){g.items.sort((a,b)=>(a.kind===b.kind?0:a.kind==='hr'?-1:1)||(a.r.date||'').localeCompare(b.r.date||''));
+  for(const g of G){g.items.sort((a,b)=>XKO[a.kind]-XKO[b.kind]||(a.r.date||'').localeCompare(b.r.date||''));
     const on=g.items.filter(i=>i.on);g.r=(on.find(i=>i.kind==='hr')||on[0]||g.items[0]).r;g.talk=xpTalkOf(g.r);g.person=xpPerson(g.r)}
+  /* 동명이인: 같은 이름인데 따로 묶인 사람 · 연결 안 한 같은 이름 퇴사 기록 */
+  for(const g of G){const n=nk(g.r.name);g.twin=G.filter(h=>h!==g&&nk(h.r.name)===n).map(h=>[h.r.team,h.r.joinDate&&'입사 '+h.r.joinDate.slice(2).replace(/-/g,'.')].filter(Boolean).join(' '));
+    g.twinP=[...st.people.values()].filter(p=>p.type==='out'&&nk(p.name)===n&&p!==g.person&&!G.some(h=>h.person===p))}
   return G;
 }
+const xpSrcHas=(s,f)=>String(s||'').split(' · ').includes(f);
 function openXp(){
   const keep=$('#layer .modal')?.scrollTop||0,G=xpPlan(),n=XP.items.filter(i=>i.on).length,ng=G.filter(g=>g.items.some(i=>i.on)).length;
-  const KS=[['hr','인사 면담'],['lead','팀장 면담']],ymd=s=>s?s.slice(2).replace(/-/g,'.'):'';
-  const row=(g,i)=>{const r=i.r,again=g.talk&&(i.kind==='hr'?g.talk.src:g.talk.leadSrc)===i.file;
+  const ymd=s=>s?s.slice(2).replace(/-/g,'.'):'',SRC={hr:'src',lead:'leadSrc',head:'headSrc'};
+  const row=(g,i)=>{const r=i.r,again=g.talk&&xpSrcHas(g.talk[SRC[i.kind]],i.file);
     return `<div class="xpi ${i.on?'':'off'}"><input type="checkbox" class="xpOn" data-i="${i.ix}" ${i.on?'checked':''} aria-label="넣기">
-     <span class="segs">${KS.map(([k,l])=>`<button type="button" class="${i.kind===k?'on':''}" data-act="xpKind" data-i="${i.ix}" data-v="${k}">${l}</button>`).join('')}</span>
-     <span class="xpd">${r.date?`면담 ${md(r.date)}`:'면담일 없음'}${r.byName?` · ${esc(r.byName)}`:''}${r.reason?` · ${esc(r.reason)}`:''}</span>
+     <span class="segs">${XKS.map(([k,l])=>`<button type="button" class="${i.kind===k?'on':''}" data-act="xpKind" data-i="${i.ix}" data-v="${k}">${l}</button>`).join('')}</span>
+     <span class="xpd">${r.date?`면담 ${md(r.date)}`:'면담일 없음'}${r.by?` · ${esc(r.by)}`:''}${r.reason?` · ${esc(r.reason)}`:''}<span class="xpy">${i.why==='직접 고름'?'직접 고름':'자동 구분: '+esc(i.why||'')}</span></span>
      ${i.dup?'<i>같은 내용 · 건너뛰어요</i>':again?'<i>이미 넣은 파일 · 새 내용으로 바꿔요</i>':''}<small title="${esc(i.file)}">${esc(i.sheet||i.file)}</small></div>`};
-  const body=G.map(g=>{const r=g.r,on=g.items.some(i=>i.on);
-    return `<div class="xpg"><div class="xph"><b>${esc(r.name)}</b><span>${esc([r.team,r.rank].filter(Boolean).join(' · '))}</span>${r.outDate?`<em>퇴직 예정 ${ymd(r.outDate)}</em>`:''}</div>
+  const body=G.map(g=>{const r=g.r,on=g.items.some(i=>i.on),cnt=XKS.map(([k,l])=>{const c=g.items.filter(i=>i.on&&i.kind===k).length;return c?`${l.replace(' 면담','')} ${c}`:''}).filter(Boolean).join(' · ');
+    return `<div class="xpg"><div class="xph"><b>${esc(r.name)}</b><span>${esc([r.team,r.rank,r.joinDate&&'입사 '+ymd(r.joinDate)].filter(Boolean).join(' · '))}</span>${cnt?`<span class="xpc">${cnt}</span>`:''}${r.outDate?`<em>퇴직 예정 ${ymd(r.outDate)}</em>`:''}</div>
     ${g.items.map(i=>row(g,i)).join('')}
-    ${on?`<div class="xpt">${g.talk?`→ ${md(g.talk.date)} 퇴사 면담 기록에 합쳐요`:'→ 새 퇴사 면담 기록'}${g.person?` · 입퇴사 현황 퇴사(${md(g.person.date)})에 면담 ✓`:' · <span class="xpw">입퇴사 현황에 이 사람 퇴사 기록이 없어요</span>'}</div>`:''}</div>`}).join('');
+    ${g.twin.length?`<div class="xpt xpw">⚠ 같은 이름의 다른 사람(${esc(g.twin.join(' / '))})은 부서 · 입사일이 달라 따로 정리해요</div>`:''}
+    ${on?`<div class="xpt">${g.talk?`→ ${md(g.talk.date)} 퇴사 면담 기록에 합쳐요`:'→ 새 퇴사 면담 기록'}${g.person?` · 입퇴사 현황 퇴사(${md(g.person.date)})에 면담 ✓`:' · <span class="xpw">입퇴사 현황에 이 사람 퇴사 기록이 없어요</span>'}${g.twinP.length?` <span class="xpw">(같은 이름 퇴사 기록 ${g.twinP.length}건은 부서 · 입사일 · 퇴사일이 달라 연결 안 했어요)</span>`:''}</div>`:''}</div>`}).join('');
   openLayer(`<div class="modal wide" role="dialog" aria-label="면담 파일 넣기"><h2>면담 파일 넣기</h2>
    ${XP.errs.length?`<div class="xperr">${XP.errs.map(e=>`<div>⚠ <b>${esc(e.f)}</b> — ${esc(e.m)}</div>`).join('')}</div>`:''}
-   ${G.length?`<p class="note" style="margin:0 0 10px">파일 내용을 확인하고 넣어요. 인사 면담 / 팀장 면담이 틀렸으면 눌러서 바꿔 주세요.</p>${body}`:'<div class="empty">넣을 면담이 없어요.</div>'}
+   ${G.length?`<p class="note" style="margin:0 0 10px">같은 사람(이름 · 부서 · 입사일)끼리 묶고, 팀장 · 본부장 · 인사 면담을 자동으로 나눠요. 파일 이름 → 직원 명부 · 조직도(면담한 사람) → 면담자 소속 · 직급 순서로 봐요. 틀렸으면 눌러서 바꿔 주세요.</p>${body}`:'<div class="empty">넣을 면담이 없어요.</div>'}
    <div class="acts"><button class="btn" data-act="closeLayer">${n?'취소':'닫기'}</button>${n?`<button class="btn pri" data-act="xpSave">${ng}명 넣기</button>`:''}</div></div>`);
   const m=$('#layer .modal');if(m)m.scrollTop=keep;
 }
@@ -6496,21 +6547,31 @@ async function xpSave(){
   if(tlLocked()&&!TL.key){toast('잠겨 있어요. 면담 기록 비밀번호를 다시 입력해 주세요');return}
   const G=xpPlan().filter(g=>g.items.some(i=>i.on));if(!G.length)return;
   const ops=[],now=nowISO(),COM=['team','rank','tenure','joinDate','outDate','reason','next'];let nP=0;
-  const last=(g,k)=>g.items.filter(i=>i.on&&i.kind===k).sort((a,b)=>(a.r.date||'').localeCompare(b.r.date||'')).pop();
+  const of=(g,k)=>g.items.filter(i=>i.on&&i.kind===k).sort((a,b)=>(a.r.date||'').localeCompare(b.r.date||''));
+  const uniq=a=>[...new Set(a.filter(Boolean))],files=L=>uniq(L.map(i=>i.file)).join(' · ');
+  /* 같은 종류 면담이 여러 번이면 날짜를 붙여 이어 써요 */
+  const join=(L,f)=>L.length>1?L.map(i=>{const s=f(i.r);return s?`[${md(i.r.date)||'날짜 없음'} 면담${i.r.by?' · '+i.r.by:''}]\n${s}`:''}).filter(Boolean).join('\n\n'):f(L[0].r);
+  const side=r=>[r.when&&'면담일: '+r.when,r.summary,r.note&&'특이 사항: '+r.note,r.opin&&'의견: '+r.opin].filter(Boolean).join('\n\n');
   for(const g of G){
-    const hr=last(g,'hr'),ld=last(g,'lead'),isNew=!g.talk,t=isNew?{type:'퇴사 면담',name:g.r.name,follow:'',hrWait:true}:{...g.talk};
-    if(hr){const r=hr.r;COM.forEach(k=>{if(r[k])t[k]=r[k]});['summary','note','opin'].forEach(k=>{if(r[k])t[k]=r[k]});
-      Object.assign(t,{name:r.name,date:r.date||t.date||today(),when:r.when,place:r.place||t.place||'',by:r.by||t.by||'',src:hr.file,hrWait:false})}
+    const HR=of(g,'hr'),LD=of(g,'lead'),HD=of(g,'head'),hr=HR[HR.length-1],ld=LD[LD.length-1],hd=HD[HD.length-1];
+    const isNew=!g.talk,t=isNew?{type:'퇴사 면담',name:g.r.name,follow:'',hrWait:true}:{...g.talk};
+    if(hr){const r=hr.r;COM.forEach(k=>{if(r[k])t[k]=r[k]});
+      ['summary','note','opin'].forEach(k=>{const v=join(HR,x=>x[k]);if(v)t[k]=v});
+      Object.assign(t,{name:r.name,date:r.date||t.date||today(),when:HR.length>1?uniq(HR.flatMap(i=>i.r.when?i.r.when.split(' · '):[md(i.r.date)])).join(' · '):r.when,place:r.place||t.place||'',by:r.by||t.by||'',src:files(HR),hrWait:false})}
     if(ld){const r=ld.r;COM.forEach(k=>{if(r[k]&&!t[k])t[k]=r[k]});
-      Object.assign(t,{lead:true,leadName:r.byName||r.by||t.leadName||'',leadDate:r.date||t.leadDate||'',leadSum:[r.when&&'면담일: '+r.when,r.summary,r.note&&'특이 사항: '+r.note,r.opin&&'의견: '+r.opin].filter(Boolean).join('\n\n')||t.leadSum||'',leadSrc:ld.file});
+      Object.assign(t,{lead:true,leadName:r.byName||r.by||t.leadName||'',leadDate:r.date||t.leadDate||'',leadSum:join(LD,side)||t.leadSum||'',leadSrc:files(LD)});
+      if(!t.date)t.date=r.date||today()}
+    if(hd){const r=hd.r;COM.forEach(k=>{if(r[k]&&!t[k])t[k]=r[k]});
+      Object.assign(t,{head:true,headName:[r.byName,r.byRank].filter(Boolean).join(' ')||t.headName||'',headDate:r.date||t.headDate||'',headSum:join(HD,side)||t.headSum||'',headSrc:files(HD)});
       if(!t.date)t.date=r.date||today()}
     const d={date:t.date,updatedAt:now,...Object.fromEntries(TL_SECRET.map(k=>[k,t[k]??'']))};d.type='퇴사 면담';
     const id=isNew?'k-'+uid():g.talk.id,add=isNew?{createdAt:now}:{};
     if(tlLocked()){const {date,updatedAt,...sec}=d;ops.push({c:'talks',id,d:{date,updatedAt,enc:1,...await tlEncWith(TL.key,sec),...add}})}
     else ops.push({c:'talks',id,d:{...d,...add}});
-    const p=g.person;if(p){const u={},r=(hr||ld).r;
+    const p=g.person;if(p){const u={},r=(hr||ld||hd).r;
       if(hr&&!p.mtgHr){u.mtgHr=true;u.mtgHrAt=hr.r.date||today()}
       if(ld&&!p.mtgLead){u.mtgLead=true;u.mtgLeadAt=ld.r.date||today()}
+      if(hd&&!p.mtgHead){u.mtgHead=true;u.mtgHeadAt=hd.r.date||today()}
       if(!p.joinDate&&r.joinDate)u.joinDate=r.joinDate;if(!p.rank&&r.rank)u.rank=r.rank;if(!p.team&&r.team)u.team=r.team;
       if(Object.keys(u).length){ops.push({c:'people',id:p.id,d:{...u,updatedAt:now}});nP++}}
   }
@@ -7615,7 +7676,7 @@ const ACT={
   newTalk:a=>openTalk(null,a?.dataset?.type?{type:a.dataset.type}:{}),
   saveTalk:()=>saveTalkForm(),
   xpPick:()=>$('#xpFile')?.click(),
-  xpKind:a=>{const it=XP.items[+a.dataset.i];if(it){it.kind=a.dataset.v;openXp()}},
+  xpKind:a=>{const it=XP.items[+a.dataset.i];if(it&&it.kind!==a.dataset.v){it.kind=a.dataset.v;it.why='직접 고름';openXp()}},
   xpPwGo:()=>xpPwGo(),
   xpPwSkip:()=>{if(!XP.items.length&&!XP.errs.length){XP.queue=[];closeLayer();return}XP.queue.forEach(f=>XP.errs.push({f:f.name,m:'비밀번호를 넣지 않아 건너뛰었어요'}));XP.queue=[];openXp()},
   xpSave:()=>xpSave(),

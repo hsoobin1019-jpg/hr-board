@@ -1066,16 +1066,53 @@ body{color:var(--ink)}
 .apsg~.apsg{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .apcol .ape{padding:10px 0}.apd .apok{white-space:nowrap}
 .apcol.emp .aph small{display:none}.apcol.emp .aph b{white-space:nowrap}
-/* 채용 분석 */
-.rcsbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.rcsbar .segs button{height:30px}
-.rcst td,.rcst th{white-space:nowrap}.rcst .num{text-align:center;min-width:64px}.rcst .rcsl{width:120px}
-.rcst .cur{background:#F0FAFB}.rcst td.fut,.rcst th.fut{color:#A9B4B9}
-.rcst .tot{font-weight:800;background:#F7F9FA;border-left:2px solid var(--line)}
-.rcst td.ok{color:#127A43;font-weight:700}.rcsz{color:#C5CED3}
-.rcst th small.rcsf{display:block;margin-top:1px}
-.rcsf{font-size:11px;font-weight:700;color:var(--mint-700)}
-.rcst tr.rcsdv td{border-top:2px solid var(--line)}
-.rcsd{font-size:12.5px;color:var(--ink2);text-align:center;vertical-align:top!important}.rcsd span{display:block;line-height:1.55;white-space:nowrap}
+/* 채용 · 입퇴사 분석 (입퇴사 현황 › 분석) */
+.anbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border-radius:16px;padding:10px 12px;margin:0 0 16px}.anbar .sp{flex:1}.anbar .segs{background:#fff}.anbar .segs button{height:30px}
+.anmc{display:inline-flex;gap:2px;flex-wrap:wrap;background:#fff;border-radius:10px;padding:3px}
+.anmc button{border:0;background:none;height:28px;min-width:38px;padding:0 8px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+.anmc button.on{background:var(--ink);color:#fff}.anmc button.fut{color:#B5C0C4}.anmc button.cur:not(.on){box-shadow:inset 0 0 0 1.5px #A8DEEB}
+.ankp .kp.key{background:var(--pri-soft)}.ankp .kp.key b{color:#006B7E}.ankp .kp span{font-size:13px}
+.ang{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:start;margin-bottom:20px}.ang .card{margin:0;min-width:0}
+.anin{background:#fff;border-radius:16px;padding:14px 16px}
+.ansub2{margin:8px 2px 0;font-size:12.5px}
+.andoc{font-size:13px;color:var(--ink2);background:var(--surface);border-radius:10px;padding:8px 12px;margin:0 0 12px}
+.anfn{display:grid;gap:8px}.anfr{display:grid;grid-template-columns:96px minmax(0,1fr) 108px;gap:10px;align-items:center;font-size:13.5px}
+.anfr .t{height:26px;background:var(--line2);border-radius:7px;overflow:hidden}.anfr .t i{display:block;height:100%;border-radius:7px}
+.anfr b{font-variant-numeric:tabular-nums}.anfr small{color:var(--mute);margin-left:6px}
+.anfc{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}.anfc span{background:var(--surface);border-radius:999px;padding:3px 10px;font-size:12.5px;color:var(--ink2)}.anfc b{margin-left:4px}
+.anins{list-style:none;margin:0;padding:0}.anins li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line2);font-size:13.5px;color:var(--ink2)}.anins li:last-child{border:0}
+.anins .ic{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;font-style:normal;margin-top:1px}
+.anins .ok .ic{background:#D0EFF6;color:#006B7E}.anins .wa .ic{background:#FBE3E7;color:#C4314B}.anins .in .ic{background:var(--line2);color:var(--ink2)}
+.anins li>span{flex:1}.anins b{color:var(--ink)}.anins .pvlnk{flex:none;font-size:12.5px}
+.anlg{display:flex;gap:16px;font-size:12.5px;color:var(--ink2);margin:0 0 8px;flex-wrap:wrap;align-items:center}.anlg span{display:inline-flex;align-items:center;gap:6px}
+.anlg i{width:10px;height:10px;border-radius:3px;display:inline-block}.anlg i.e{background:#fff;border:1.5px dashed #9AA8AE}
+.anch{background:#fff;border-radius:16px;padding:10px 8px 2px}.anch svg{display:block;width:100%;height:auto}
+.anax{font-size:11.5px;fill:#7C8A91}.anax.b{fill:#16232A;font-weight:700}.anvl{font-size:12px;fill:#16232A;font-weight:700;text-anchor:middle}
+.anhit{fill:transparent;cursor:pointer}.anhit:hover{fill:rgba(22,35,42,.04)}
+.antw{overflow-x:auto;background:#fff;border-radius:16px}
+.anxt{width:100%;border-collapse:collapse;font-size:13px}
+.anxt th{background:#EEF3F5;color:var(--ink2);font-weight:600;padding:8px 6px;font-size:12.5px;white-space:nowrap;text-align:center;cursor:pointer}
+.anxt th.l{text-align:left;padding-left:14px;cursor:default;min-width:170px}
+.anxt th small{display:block;font-size:10.5px;color:var(--pri);font-weight:600;line-height:1.1}
+.anxt td{padding:7px 6px;border-top:1px solid var(--line2);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.anxt td.l{text-align:left;padding-left:14px;color:var(--ink2)}.anxt td.l.sub{padding-left:28px;color:var(--mute)}.anxt td.l.sub:before{content:'└ ';color:#C5CED2}
+.anxt tr.grp td{background:#F3F7F8;font-weight:700;font-size:12px;color:#006B7E;text-align:left;padding:6px 14px}
+.anxt .on{background:var(--pri-soft)}.anxt th.on{background:#D0EFF6;color:var(--ink)}.anxt .fut{color:#B5C0C4}.anxt .tot{font-weight:700;background:#FAFBFB}
+.anxt td.hire{font-weight:700;color:#006B7E}.anz{color:#C5CED2}.anxt td.rt{color:var(--ink2);font-size:12px}.anxt small.f{color:var(--mute);font-size:11px;margin-left:2px}.anxt td.big{font-weight:700}
+.anxt td.pos,.andt td.pos,.anpos{color:#006B7E}.anxt td.neg,.andt td.neg{color:#C4314B}
+.andt{width:100%;border-collapse:collapse;font-size:13px}
+.andt th{background:#EEF3F5;color:var(--ink2);font-weight:600;padding:8px;font-size:12.5px;white-space:nowrap;text-align:right}.andt th.l{text-align:left;padding-left:14px}
+.andt td{padding:8px;border-top:1px solid var(--line2);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.andt td.l{text-align:left;padding-left:14px;font-weight:600}
+.andt td.l small{display:block;font-weight:500;color:var(--mute);font-size:11.5px;white-space:normal;max-width:260px}
+.andt tr.tot td{background:#FAFBFB;font-weight:700}.andt td.hire{font-weight:700;color:#006B7E}
+.anbw{display:flex;align-items:center;gap:8px;justify-content:flex-end}.anbw .bt{width:110px;height:10px;background:var(--line2);border-radius:5px;overflow:hidden;position:relative}
+.anbw .bt i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}.anbw .bt i.a{background:#A8DEEB}.anbw .bt i.b{background:#006B7E}
+.anmx td.c{cursor:pointer;min-width:58px}.anmx td.c:hover{outline:2px solid var(--pri);outline-offset:-2px}
+.anmx td.c em{font-style:normal;color:#006B7E;font-weight:700}.anmx td.c span{color:#9AA8AE;margin:0 1px}
+.anstrip{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--pri-soft);border-radius:14px;padding:10px 14px;margin:0 0 16px;font-size:13.5px;color:var(--ink2)}.anstrip b{font-size:16px;margin-left:5px;color:var(--ink)}.anstrip b.m{margin:0;font-size:14px}.anstrip .sp{flex:1}
+.anmv{font-size:13.5px;color:var(--ink2);background:var(--surface);border-radius:12px;padding:10px 14px;margin:-4px 0 18px}
+.anfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 2px 0}.anfoot p{flex:1 1 520px;margin:0;font-size:12.5px}
+@media(max-width:1180px){.ang{grid-template-columns:minmax(0,1fr)}.ankp{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .appost{display:block;font-size:12px;color:var(--mute);max-width:180px;overflow:hidden;text-overflow:ellipsis}
 .mkb.ng{border:1px solid transparent;background:#FFF0F0;color:#C42626}
 /* 지원자 기록 (단계별 칸) */
@@ -1574,6 +1611,53 @@ button.oc-who:hover{background:#E5EAF4}
 #pvTip{position:fixed;z-index:999;background:#1B2B36;color:#fff;font-size:12.5px;line-height:1.5;padding:7px 10px;border-radius:8px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.18);max-width:380px;white-space:pre-line;word-break:keep-all}
 .pvt td[data-tip]{cursor:default}
 .pvhelp{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--mute);margin:-2px 0 10px}.pvhelp i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.pvhelp .k1{background:#1B2B36}.pvhelp .k2{background:#B7C2C8}.pvhelp .k3{background:#E4E8EB;border:1px solid #C9D2D8}
+/* 인원계획 · 채용계획 (엑셀 인력채용계획 양식) */
+.hpbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:0 0 10px;padding:10px 14px;background:#fff;border:1px solid #E5EAEE;border-radius:14px}
+.hpwl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink)}.hpbar>span:not(.sp):not(.note){color:var(--mute)}
+.pin.hpm{width:132px;text-align:left;padding:0 8px;font-weight:600}.pvro .pin.hpm[readonly]{width:auto;min-width:90px;padding:0}
+.hpfil{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:0 0 14px}.hpgs button{max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.hptiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 14px}.hptiles.hpt4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hptile{background:#fff;border:1px solid #E5EAEE;border-radius:16px;padding:14px 16px;min-width:0}.hptile small{display:block;font-size:12.5px;color:var(--mute);font-weight:600}
+.hptile>b{display:block;font-size:26px;font-weight:800;letter-spacing:-.5px;margin:2px 0;font-variant-numeric:tabular-nums}.hptile>b i{font-style:normal;font-size:14px;font-weight:600;margin-left:2px;color:var(--ink2)}
+.hptile span{font-size:12.5px;color:var(--ink2)}.hptile .neg,.hpc .neg,.hpx .neg{color:#C4314B}.hptile .pos,.hpc .pos,.hpx .pos{color:#006B7E}
+.hpc .card-h{flex-wrap:wrap;gap:4px 10px}.hpc .card-h h2{display:flex;align-items:center;gap:6px}.hpsub{margin:-4px 0 12px}
+.hplg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12.5px;color:var(--ink2);margin:0 0 10px}.hplg span{display:inline-flex;align-items:center;gap:6px}
+.hplg i{width:10px;height:10px;border-radius:3px;display:inline-block}.hplg i.ln{width:18px;height:0;border-top:2px dashed var(--ink);border-radius:0}.hplg i.pl{opacity:.45}.hplg i.e{background:#fff;border:1.5px dashed #B8C2C7}
+.hpdot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0;flex:none}
+.hpch{background:#fff;border-radius:16px;padding:10px 8px 2px;border:1px solid #EEF2F3}.hpch+.hpch{margin-top:10px}.hpch svg{display:block;width:100%;height:auto}
+.hpch .ax{font-size:11.5px;fill:#7C8A91}.hpch .ax.b{fill:#16232A;font-weight:700}.hpch .lb{font-size:12px;fill:#16232A;font-weight:600}.hpch .vl{font-size:12.5px;fill:#16232A;font-weight:700;text-anchor:middle}
+.hpch .hit{fill:transparent}.hpch .hit:hover{fill:rgba(22,35,42,.05)}
+.hpg64{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:16px;align-items:start}.hpg64>.card{margin-bottom:16px}.hpg64.one{grid-template-columns:minmax(0,1fr)}.hpg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hpck{list-style:none;margin:0;padding:0}.hpck li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line2);font-size:13.5px;color:var(--ink2)}.hpck li:last-child{border:0}
+.hpck .ic{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;margin-top:1px}.hpck .ok .ic{background:#D0EFF6;color:#006B7E}.hpck .wa .ic{background:#FBE3E7;color:#C4314B}.hpck .in .ic{background:var(--line2);color:var(--ink2)}
+.hpck li>span:nth-child(2){flex:1}.hpck b{color:var(--ink)}.hpck .go{flex:none;border:0;background:none;color:var(--pri);font-weight:700;font-size:12.5px;cursor:pointer;padding:0;white-space:nowrap}
+.hpx{width:100%;border-collapse:collapse;font-size:13px;background:#fff;font-variant-numeric:tabular-nums}
+.hpx th{background:#EEF3F5;color:var(--ink2);font-weight:600;padding:8px 6px;font-size:12.5px;white-space:nowrap;text-align:center}
+.hpx td{padding:3px 7px;border-top:1px solid var(--line2);text-align:right;white-space:nowrap;height:36px}.hpx td.l{text-align:left}.hpx td.c{text-align:center}
+.hpx td.nt{text-align:left;white-space:normal;min-width:160px;font-size:12.5px;color:var(--ink2)}.hpx tr.act td{background:#FBFCFC;color:var(--ink2)}.hpx tr.goal td{background:#EFF9FB}
+.hpx tr.tot td{background:#EEF3F5;font-weight:700;color:var(--ink)}.hpx tr.sub td{background:#F4F8F9;font-weight:600}.hpx .gp{font-weight:700}.hpc .dim{color:#B5BEC3}
+.hpx .pin{width:48px;height:28px;text-align:right;padding:0 8px;font-weight:600}.hpx .pin.wide{width:100%;min-width:150px;text-align:left}
+.pved .hpx .pin,.pved .pin.hptg{background:#FFFBEA;border-color:#F2E3A6}.pved .hpx .pin:focus,.pved .pin.hptg:focus{background:#fff;border-color:var(--cyan)}
+.hptag{display:inline-block;font-size:11px;border-radius:999px;padding:1px 8px;background:var(--line2);color:var(--mute);font-weight:600}.hptag.cur{background:var(--ink);color:#fff}.hptag.pl{background:#FFFBEA;color:#8A6D00;box-shadow:inset 0 0 0 1px #F2E3A6}
+.hpstar{font-size:11.5px;font-weight:700;color:var(--ink);margin-left:6px}.hppre{display:block;font-size:11.5px;color:#0B6F80;margin-top:2px;cursor:default}.hpu{display:block;font-size:10.5px;color:var(--mute);font-weight:600}
+.hpkv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px;margin:0}.hpkv dt{color:var(--mute)}.hpkv dd{margin:0;font-weight:700;text-align:right}
+.hptgl{font-size:13px;font-weight:600;color:var(--mute);display:inline-flex;align-items:center;gap:6px}.pin.hptg{width:58px;font-weight:800;text-align:right;padding:0 8px}
+.hpsegs{flex-wrap:wrap;margin:0 0 12px}.hpsegs button{display:inline-flex;align-items:center}.hpsegs small{margin-left:6px;font-size:11px;color:var(--mute);font-weight:600}
+.hpsl{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff}.hpsl th{font-weight:600;color:var(--mute);padding:8px 4px;text-align:center;font-size:12px;background:#EEF3F5;white-space:nowrap}
+.hpsl td{padding:7px 4px;border-top:1px solid var(--line2);text-align:center;vertical-align:middle}.hpsl .l{text-align:left;white-space:nowrap;font-weight:600;color:var(--ink2);padding-left:12px}.hpsl td.l small{font-weight:500;color:var(--mute);margin-left:4px}
+.hpsl .r{text-align:right;white-space:nowrap;padding-right:12px;color:var(--ink2)}.hpsl .gl{border-right:2px solid var(--ink)}.hpsl .nx{background:#EFF9FB}
+.hpsq{display:inline-flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:58px}.hpsq i{width:16px;height:16px;border-radius:4px;display:block}.hpsq i.e{background:#fff;border:1.5px dashed #B8C2C7}.hpsq i.rev{box-shadow:inset 0 0 0 1px #9FD6E2}
+.hppill{display:inline-flex;gap:5px;align-items:center;font-size:12px;border-radius:999px;padding:1px 9px 1px 6px;background:#fff;border:1px solid var(--line);white-space:nowrap;cursor:pointer}.hppill i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.hptb{width:100%;border-collapse:collapse;font-size:13px;background:#fff}.hptb th{color:var(--mute);font-weight:600;text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12.5px}
+.hptb td{padding:8px;border-bottom:1px solid var(--line2);white-space:nowrap}.hptb .c{text-align:center}.hptb .n{text-align:right}.hptb tr:last-child td{border-bottom:0}.hptb td.nm{cursor:pointer}.hptb td.nm:hover b{color:var(--pri)}
+.hphb{display:grid;grid-template-columns:84px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:13px;padding:5px 0}.hphb .t{display:flex;gap:2px;height:16px}.hphb .t i{display:block;min-width:3px}.hphb .t i:last-child{border-radius:0 4px 4px 0}.hphb b{text-align:right}
+.hppc{background:#fff;border:1px solid #EEF2F3;border-radius:18px;padding:16px 18px;min-width:0}.hppc h3{margin:0 0 8px;font-size:15.5px;display:flex;align-items:center}
+.hppc .row{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line2);color:var(--ink2)}.hppc .row b{color:var(--ink)}
+.hpwarn{font-size:12.5px;background:#FDF1F3;color:#8E1F33;border-radius:10px;padding:8px 10px;margin:10px 0 0}.hpok{font-size:12.5px;background:#EBF8FB;color:#006B7E;border-radius:10px;padding:8px 10px;margin:10px 0 0}
+textarea.hpfix{width:100%;min-height:58px;margin-top:10px;font-size:13px;resize:vertical}.pved textarea.hpfix{background:#FFFBEA;border-color:#F2E3A6}textarea.hpfix[readonly]{background:#F7F9FA;color:var(--ink2)}
+.hpxp{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}.hpxh{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.hpxh b{font-size:15px}.hpxh select{width:auto;min-width:180px;height:34px}
+.hpxs{font-size:13px;color:var(--ink2);margin-top:6px}.hpxd{font-size:12.5px;color:#8A5A00;background:#FFF8E6;border-radius:8px;padding:6px 10px;margin-top:6px}.hpxd.ok{color:#006B7E;background:#EBF8FB}
+@media(max-width:1100px){.hptiles,.hptiles.hpt4{grid-template-columns:repeat(2,minmax(0,1fr))}.hpg64,.hpg3{grid-template-columns:1fr}}
 .pvmiss{background:#FFF7E6;border:1px solid #F3D9A4;border-radius:8px;padding:7px 12px;margin:0 0 10px;font-size:12.5px;color:#7A5A12}.pvlnk{border:0;background:none;color:#0B7F92;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;font-size:inherit}
 .pvt{table-layout:fixed;width:100%;min-width:820px;border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
 .pvt col.cg{width:8.5%}.pvt col.cl{width:11.5%}.pvt col.cn{width:15%}
@@ -1824,6 +1908,19 @@ table.phs td:last-child.t{font-weight:500;font-size:13px;color:#374151;min-width
 .xpi i{flex:none;font-style:normal;font-size:12px;color:#B26A00;white-space:nowrap}
 .xpi .xpy{display:block;font-size:11.5px;color:var(--mute);margin-top:1px}
 .xph .xpc{font-size:12px;color:var(--mint-700);background:var(--cyan-soft);border-radius:999px;padding:1px 9px}
+/* 퇴사 이유 (여러 개 · 순서) · 진로 */
+.rsnb{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font-style:normal;font-size:10px;font-weight:800;background:#006B7E;color:#fff;flex:none;letter-spacing:0}
+.rsnb2{background:#00A1B9;color:var(--ink)}.rsnb3{background:#A8DEEB;color:var(--ink)}
+.rsg{display:flex;flex-direction:column;gap:6px}.rsr{display:flex;gap:10px;align-items:flex-start}.rsr>span{flex:none;width:72px;font-size:12px;color:var(--mute);padding-top:7px}.rsr>div{display:flex;flex-wrap:wrap;gap:6px}
+.rsc{height:32px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 12px;font:inherit;font-size:13px;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.rsc:hover{border-color:#A8DEEB}.rsc.on{background:var(--ink);border-color:var(--ink);color:#fff}.rsc.on .rsnb{background:#fff;color:var(--ink)}
+.rsch{display:inline-flex;gap:4px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 8px 1px 3px;margin:0 4px 2px 0;font-size:12px;white-space:nowrap}.rsch.r1{border-color:#006B7E}.rsch .rsnb{width:15px;height:15px;font-size:9.5px}
+.rscell{cursor:pointer;white-space:normal!important;min-width:150px}.rsauto{display:inline-block;font-size:11px;font-weight:700;color:#8A5A00;background:#FFF3D6;border-radius:999px;padding:1px 7px;margin-left:2px}
+.xprs{color:var(--ink2)}.xprs .rsnb{width:14px;height:14px;font-size:9px;margin:0 2px 0 4px;vertical-align:-2px}
+.rsst{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}.rslg{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--ink2);margin-bottom:8px}.rslg span{display:inline-flex;gap:6px;align-items:center}.rslg i{width:10px;height:10px;border-radius:3px}.rslg i.a,.rsb i.a{background:#006B7E}.rslg i.b,.rsb i.b{background:#A8DEEB}
+.rsgl{font-size:12px;color:var(--mute);margin:8px 0 2px}.rsb{display:grid;grid-template-columns:90px minmax(0,1fr) 42px;gap:10px;align-items:center;font-size:13px;padding:3px 0}.rsb .t{display:flex;gap:2px;height:14px}.rsb .t i{display:block;min-width:3px}.rsb .t i:last-child{border-radius:0 4px 4px 0}.rsb b{text-align:right;font-weight:600}
+.rsh{font-size:13.5px;margin:0 0 6px}.rspl{margin-bottom:18px}.rsp{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line2)}.rsp:last-of-type{border:0}
+@media(max-width:900px){.rsst{grid-template-columns:1fr}}
 .xpt{font-size:12.5px;color:var(--ink2);margin-top:6px}.xpt .xpw{color:#B26A00}
 .xperr{background:#FFF6E5;border-radius:10px;padding:8px 12px;font-size:13px;margin:0 0 10px}.xperr div{padding:2px 0}
 .tkout{background:#F7F9FA;border-radius:12px;padding:10px 12px 2px;margin:0 0 12px}
@@ -2174,13 +2271,13 @@ const STORE_KEY = NS+'local.v1';
 const DEFAULT_NAMES = {'me@local':['나','#1f6fe5']};
 const PALETTE = ['#2563eb','#16a34a','#7c3aed','#ea7a2a','#0ea5e9','#db2777','#0d9488','#a16207','#64748b'];
 const CATS = ['급여','4대보험','세무신고','근태','연차','입·퇴사','평가·보상','교육','계약·갱신','노사','기타'];
-const DATA_VER = 17; // 17: 채용 흐름 결과 안내(합격 안내 · 불합격 통보) — 이미 결과 난 지원자는 안내 끝, 입사 기록 연결 · 메모로 입사 포기 · 16: 연차수당은 급여와 같이 지급 → 연차수당 계산 = 퇴사한 달 귀속 급여 기안일(다음달6) · 15: 퇴사 단계 날짜 — 4대보험 해지는 퇴사 후 14일(건강보험 상실신고 기한) · 단계 날짜가 주말·공휴일이면 앞 근무일 · 14: 임직원 급여 체크리스트에 '수습 종료 금액 확인' · 13:급여 지급일이 주말·공휴일이면 앞 평일 · 12: 급여 작업 보강 · 지난 달 완료 기록 ·11: 급여 체크리스트에서 이체 빼기 · 10: 입·퇴사 단계 정리 ·8·9: 급여 업무를 기안별로 나눔 (그룹웨어 기안 날짜 기준) · 2: HR 기본 자료로 새로 시작 · 3: 정기업무 체크리스트 · 4: 입·퇴사 후속 업무를 한 업무로 합침 · 5: 급여(10일)·기안·원천세 정기업무 · 6: 법정 업무 보강·정밀검진·송년회 · 7: 정기업무 중요 표시
+const DATA_VER = 18; // 18: 4대보험 가입(취득신고)은 입사 후 14일(건강보험 취득신고 기한) · 17: 채용 흐름 결과 안내(합격 안내 · 불합격 통보) — 이미 결과 난 지원자는 안내 끝, 입사 기록 연결 · 메모로 입사 포기 · 16: 연차수당은 급여와 같이 지급 → 연차수당 계산 = 퇴사한 달 귀속 급여 기안일(다음달6) · 15: 퇴사 단계 날짜 — 4대보험 해지는 퇴사 후 14일(건강보험 상실신고 기한) · 단계 날짜가 주말·공휴일이면 앞 근무일 · 14: 임직원 급여 체크리스트에 '수습 종료 금액 확인' · 13:급여 지급일이 주말·공휴일이면 앞 평일 · 12: 급여 작업 보강 · 지난 달 완료 기록 ·11: 급여 체크리스트에서 이체 빼기 · 10: 입·퇴사 단계 정리 ·8·9: 급여 업무를 기안별로 나눔 (그룹웨어 기안 날짜 기준) · 2: HR 기본 자료로 새로 시작 · 3: 정기업무 체크리스트 · 4: 입·퇴사 후속 업무를 한 업무로 합침 · 5: 급여(10일)·기안·원천세 정기업무 · 6: 법정 업무 보강·정밀검진·송년회 · 7: 정기업무 중요 표시
 const HOLIDAYS = {
  '2026-01-01':'신정','2026-02-16':'설날','2026-02-17':'설날','2026-02-18':'설날','2026-03-01':'삼일절','2026-03-02':'대체공휴일','2026-05-01':'노동절','2026-05-05':'어린이날','2026-05-24':'부처님오신날','2026-05-25':'대체공휴일','2026-06-03':'지방선거','2026-06-06':'현충일','2026-08-15':'광복절','2026-08-17':'대체공휴일','2026-09-24':'추석','2026-09-25':'추석','2026-09-26':'추석','2026-10-03':'개천절','2026-10-05':'대체공휴일','2026-10-09':'한글날','2026-12-25':'성탄절',
  '2027-01-01':'신정','2027-02-06':'설날','2027-02-07':'설날','2027-02-08':'설날','2027-02-09':'대체공휴일','2027-03-01':'삼일절','2027-05-01':'노동절','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일','2027-08-15':'광복절','2027-08-16':'대체공휴일','2027-09-14':'추석','2027-09-15':'추석','2027-09-16':'추석','2027-10-03':'개천절','2027-10-04':'대체공휴일','2027-10-09':'한글날','2027-10-11':'대체공휴일','2027-12-25':'성탄절','2027-12-27':'대체공휴일'
 };
 const TPL = {
-  in:[{t:'근로계약서 작성',o:0,c:'입·퇴사'},{t:'그룹웨어 계정 안내',o:0,c:'입·퇴사'},{t:'ERP 인적정보 등록',o:3,c:'입·퇴사'},{t:'명함 제작',o:3,c:'기타'},{t:'4대보험 가입 (취득신고)',o:'M15',c:'4대보험'},{t:'급여 대장 추가',o:'M3',c:'급여'}],
+  in:[{t:'근로계약서 작성',o:0,c:'입·퇴사'},{t:'그룹웨어 계정 안내',o:0,c:'입·퇴사'},{t:'ERP 인적정보 등록',o:3,c:'입·퇴사'},{t:'명함 제작',o:3,c:'기타'},{t:'4대보험 가입 (취득신고)',o:14,c:'4대보험'},{t:'급여 대장 추가',o:'M3',c:'급여'}],
   out:[{t:'퇴직연금 안내',o:-7,c:'급여',y1:true},{t:'연차수당 계산',o:'M6',c:'급여'},{t:'퇴직금 계산',o:7,c:'급여',y1:true},{t:'이직확인서 처리',o:10,c:'4대보험'},{t:'퇴직금 지급 (퇴직 후 14일 이내)',o:14,c:'급여',y1:true},{t:'4대보험 해지 (상실신고)',o:14,c:'4대보험'}],
   // 복직(휴직 → 재직): 4대보험은 건강보험 휴직 종료(납입고지 유예 해지)가 복직일부터 14일 이내라 +14 · 급여는 복직한 달 귀속 급여(입사의 급여 대장 추가와 같이 다음달3)
   back:[{t:'복직 의사 · 복직일 확인',o:-14,c:'입·퇴사'},{t:'부서 배치 · 업무 안내',o:0,c:'입·퇴사'},{t:'그룹웨어 · 출입 권한 다시 열기',o:0,c:'입·퇴사'},{t:'연차 다시 계산 (휴직 기간 반영)',o:7,c:'연차'},{t:'4대보험 복직 신고 (휴직 종료 · 납부 재개)',o:14,c:'4대보험'},{t:'급여 다시 지급 (급여 대장)',o:'M3',c:'급여'}]
@@ -2583,7 +2680,7 @@ const st={
   view:'home',
   filt:{who:'all',status:'open',period:'all',from:'',to:'',cat:'',side:'',q:'',star:false},
   sel:new Set(),lastCk:null,
-  cal:null,rp:'all',ptab:'sum',ivw:0,hrp:'year',rtab:'year',gfold:{},hideDone:!!lsGet(NS+'hideDone'),compact:!!lsGet(NS+'compact'),tview:lsGet(NS+'tview')||'board',rside:'',rsel:new Set(),
+  cal:null,rp:'all',ptab:'sum',ivw:0,rtab:'year',gfold:{},hideDone:!!lsGet(NS+'hideDone'),compact:!!lsGet(NS+'compact'),tview:lsGet(NS+'tview')||'board',rside:'',rsel:new Set(),
   homeWho:'me',hTab:'done',
   fold:JSON.parse(lsGet(NS+'fold')||'{}'),
   undo:null,genBusy:false
@@ -2656,7 +2753,7 @@ async function onUser(u){
   $('#app').hidden=false;ghBadge();
   const A=st.api;
   unsubs.push(A.watch('meta',docs=>{const a=docs.find(d=>d.id==='access');if(a){st.emails=(a.emails||[]).map(x=>x.toLowerCase());st.admins=(a.admins||[]).map(x=>x.toLowerCase())}render()}));
-  unsubs.push(A.watch('settings',docs=>{const m=docs.find(d=>d.id==='main');st.settings=m||null;st.ready.settings=1;if(!m)seedOnce();else if((m.dataVer||1)<2)migrate();else if(m.dataVer<3)migrate3();else if(m.dataVer<4)migrate4();else if(m.dataVer<5)migrate5();else if(m.dataVer<6)migrate6();else if(m.dataVer<7)migrate7();else if(m.dataVer<9)migrate8();else if(m.dataVer<10)migrate10();else if(m.dataVer<11)migrate11();else if(m.dataVer<12)migrate12();else if(m.dataVer<13)migrate13();else if(m.dataVer<14)migrate14();else if(m.dataVer<15)migrate15();else if(m.dataVer<16)migrate16();else if(m.dataVer<DATA_VER)migrate17();else{maybeGen();} render();}));
+  unsubs.push(A.watch('settings',docs=>{const m=docs.find(d=>d.id==='main');st.settings=m||null;st.ready.settings=1;if(!m)seedOnce();else if((m.dataVer||1)<2)migrate();else if(m.dataVer<3)migrate3();else if(m.dataVer<4)migrate4();else if(m.dataVer<5)migrate5();else if(m.dataVer<6)migrate6();else if(m.dataVer<7)migrate7();else if(m.dataVer<9)migrate8();else if(m.dataVer<10)migrate10();else if(m.dataVer<11)migrate11();else if(m.dataVer<12)migrate12();else if(m.dataVer<13)migrate13();else if(m.dataVer<14)migrate14();else if(m.dataVer<15)migrate15();else if(m.dataVer<16)migrate16();else if(m.dataVer<17)migrate17();else if(m.dataVer<DATA_VER)migrate18();else{maybeGen();} render();}));
   unsubs.push(A.watch('tasks',docs=>{st.tasks=new Map(docs.map(d=>[d.id,d]));st.ready.tasks=1;[...st.sel].forEach(id=>{if(!st.tasks.has(id))st.sel.delete(id)});maybeGen();render()}));
   unsubs.push(A.watch('routines',docs=>{st.routines=new Map(docs.map(d=>[d.id,d]));st.ready.routines=1;maybeGen();render()}));
   unsubs.push(A.watch('people',docs=>{st.people=new Map(docs.map(d=>[d.id,d]));st.ready.people=1;render()}));
@@ -3551,7 +3648,10 @@ function openPerson(id,pre={}){
    <div id="pInF" ${ty==='in'?'':'hidden'}><div class="g2"><div class="fld"><label>고용형태</label><div class="segs pick" id="pEtype">${ETYPES.map(x=>`<button type="button" class="${(p.etype||'정규')===x?'on':''}" data-v="${x}">${x}</button>`).join('')}</div></div><div class="fld"><label for="pCEnd">계약 종료일 (계약직)</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="pCEnd" value="${p.cEnd||''}"></div></div><div class="chkrow"><span class="probw">${cb('pProb',p.prob!==false,'수습 적용')}${probSel('pProbM',p.probM)}${cb('pProb90',p.prob90,'급여 90%')}${p90Sel('pP90M',p.p90M)}</span>${cb('pDocs',p.docs,'입사서류 안내 완료')}${cb('pDorm',p.dorm,'기숙사 이용')}${cb('pBus',p.bus,'통근 이용')}</div></div>
    <div id="pOutF" ${o?'':'hidden'}>
     <div class="g2"><div class="fld"><label for="pJoin">입사일 (재직기간 계산용)</label><input class="inp" type="text" data-dt="date" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="20261203" id="pJoin" value="${p.joinDate||''}"></div>
-     <div class="fld"><label for="pReason">퇴사 사유</label><select class="inp" id="pReason"><option value="">-</option>${OUT_REASON.map(r=>`<option ${p.reason===r?'selected':''}>${r}</option>`).join('')}</select></div></div>
+     <div class="fld"><label for="pReason">퇴사 구분</label><select class="inp" id="pReason"><option value="">-</option>${OUT_REASON.map(r=>`<option ${p.reason===r?'selected':''}>${r}</option>`).join('')}</select></div></div>
+    <div class="fld"><label>퇴사 이유 <span class="note">여러 개 골라도 돼요 · 누른 순서가 중요한 순서 (1번이 가장 큰 이유) · 빼려면 다시 누르기${p.rsAuto&&rsOf(p).length?' · <b class="rsauto">면담 글에서 자동으로 고른 것 — 확인해 주세요</b>':''}</span></label>
+     <div class="rsg" id="pRs" data-v="${esc(rsOf(p).join(','))}">${OUT_RS.map(([g,L])=>`<div class="rsr"><span>${g}</span><div>${L.map(([k,l,inc])=>`<button type="button" class="rsc" data-k="${k}" title="${esc(inc)}">${esc(l)}</button>`).join('')}</div></div>`).join('')}</div></div>
+    <div class="fld"><label>퇴사 후 진로</label><div class="segs pick" id="pNext">${OUT_NEXT.map(([k,l])=>`<button type="button" class="${p.next===k?'on':''}" data-v="${k}">${l}</button>`).join('')}</div></div>
     <div class="chkrow">${cb('pLead',p.mtgLead,'팀장면담')}${cb('pHead',p.mtgHead,'본부장면담')}${cb('pHr',p.mtgHr,'인사면담')}${cb('pAgreed',p.agreed,'퇴사일 협의')}</div>
     <div class="fld"><label for="pResign">사직서</label><select class="inp" id="pResign">${[['','미상신'],['상신','상신'],['결재 완료','결재 완료']].map(([v,l])=>`<option value="${v}" ${(p.resign||'')===v?'selected':''}>${l}</option>`).join('')}</select></div>
    </div>
@@ -3559,7 +3659,11 @@ function openPerson(id,pre={}){
    ${id?'':'<p class="note">저장하면 업무 화면에 이 사람의 처리 업무가 함께 만들어져요.</p>'}
   </form>
   <div class="acts">${id?`<button class="btn dan" data-act="delPerson" data-id="${id}" style="margin-right:auto">삭제</button>`:''}<button class="btn" data-act="closeLayer">취소</button><button class="btn pri" data-act="savePerson">저장</button></div></div>`);
+  rsPaint();
 }
+// 퇴사 이유 칩: data-v(키 순서)대로 켜고 번호를 달아요
+function rsPaint(){const b=$('#pRs');if(!b)return;const v=(b.dataset.v||'').split(',').filter(Boolean);
+  b.querySelectorAll('.rsc').forEach(x=>{const i=v.indexOf(x.dataset.k);x.classList.toggle('on',i>=0);x.querySelector('.rsnb')?.remove();if(i>=0)x.insertAdjacentHTML('afterbegin',rsNb(i))})}
 function tplDate(base,o){const m=/^M(\d+)$/.exec(o||'');if(m){const d=pD(base);return ymd(new Date(d.getFullYear(),d.getMonth()+1,+m[1]))}return addD(base,+o||0)}
 // 단계 날짜가 주말·공휴일이면: '다음달15'(신고 기한)은 다음 근무일, 나머지(+일수 · -일수 · 다음달N)는 앞 근무일 (기한 안에 끝내도록)
 const tplShift=o=>o==='M15'?'after':'before';
@@ -3570,7 +3674,7 @@ async function savePersonForm(){
   const id=$('#fPerson').dataset.id;
   const ty=$('#pType .on').dataset.v,old=id?st.people.get(id):{},ck=(k,el)=>{const v=!!$(el)?.checked;return {[k]:v,[k+'At']:v?(old[k]?old[k+'At']||'':today()):''}};
   const d={type:ty,name:$('#pName').value.trim(),date:$('#pDate').value,dept:$('#pDept').value.trim(),team:$('#pTeam').value.trim(),rank:$('#pRank').value.trim(),owner:me(),memo:$('#pMemo').value,updatedAt:nowISO(),updatedBy:me(),
-    ...(ty==='in'?{...ck('docs','#pDocs'),dorm:!!$('#pDorm').checked,bus:!!$('#pBus')?.checked,etype:$('#pEtype .on')?.dataset.v||'정규',prob:!!$('#pProb')?.checked,probM:+($('#pProbM')?.value||3),prob90:!!$('#pProb')?.checked&&!!$('#pProb90')?.checked,p90M:$('#pProb')?.checked&&$('#pProb90')?.checked?+($('#pP90M')?.value||0):0,cEnd:$('#pCEnd')?.value||''}:ty==='back'?{leaveKind:$('#pLeaveKind')?.value||'',leaveFrom:$('#pLeaveFrom')?.value||'',...ck('backOk','#pBackOk'),...ck('mtgBack','#pMtgBack')}:{joinDate:$('#pJoin').value,reason:$('#pReason').value,...ck('mtgLead','#pLead'),...ck('mtgHead','#pHead'),...ck('mtgHr','#pHr'),...ck('agreed','#pAgreed'),resign:$('#pResign').value})};
+    ...(ty==='in'?{...ck('docs','#pDocs'),dorm:!!$('#pDorm').checked,bus:!!$('#pBus')?.checked,etype:$('#pEtype .on')?.dataset.v||'정규',prob:!!$('#pProb')?.checked,probM:+($('#pProbM')?.value||3),prob90:!!$('#pProb')?.checked&&!!$('#pProb90')?.checked,p90M:$('#pProb')?.checked&&$('#pProb90')?.checked?+($('#pP90M')?.value||0):0,cEnd:$('#pCEnd')?.value||''}:ty==='back'?{leaveKind:$('#pLeaveKind')?.value||'',leaveFrom:$('#pLeaveFrom')?.value||'',...ck('backOk','#pBackOk'),...ck('mtgBack','#pMtgBack')}:{joinDate:$('#pJoin').value,reason:$('#pReason').value,rs:($('#pRs')?.dataset.v||'').split(',').filter(k=>RS_L[k]),next:$('#pNext .on')?.dataset.v||'',rsAuto:false,...ck('mtgLead','#pLead'),...ck('mtgHead','#pHead'),...ck('mtgHr','#pHr'),...ck('agreed','#pAgreed'),resign:$('#pResign').value})};
   if(ty==='out'&&!d.joinDate){const sm=staffAll().find(s=>s.name===d.name&&s.status!=='퇴사');if(sm?.joinDate)d.joinDate=sm.joinDate}
   if(ty==='back'){const sm=staffAll().find(s=>s.name===d.name&&s.status==='휴직')||staffAll().find(s=>s.name===d.name&&s.status!=='퇴사');if(sm){const b=backPre(sm);if(!d.team)d.team=b.team;if(!d.rank)d.rank=b.rank;if(!d.dept)d.dept=b.dept;if(!d.leaveKind)d.leaveKind=b.leaveKind}}
   if(!d.name||!d.date){toast('이름과 날짜를 적어주세요');return}
@@ -3738,6 +3842,9 @@ document.addEventListener('click',async e=>{
   const nsb=T.closest('#nStatus button,#nDec button,#hKind button,#hSt button,#cbT button');if(nsb){$$('#'+nsb.parentElement.id+' button').forEach(b=>b.classList.toggle('on',b===nsb));return}
   const kt=T.closest('#kType button');if(kt){$$('#kType button').forEach(b=>b.classList.toggle('on',b===kt));['#kOutBox','#kOutBox2'].forEach(s=>{const x=$(s);if(x)x.hidden=kt.dataset.v!=='퇴사 면담'});$('#kQs').innerHTML=(TALK_GUIDE[kt.dataset.v]?.q||[]).map(x=>`<button type="button" class="chip" data-tq="${esc(x)}">${esc(x)}</button>`).join('');return}
   const tqb=T.closest('[data-tq]');if(tqb){const ta=$('#kSum');ta.value=(ta.value.trim()?ta.value.replace(/\s*$/,'')+'\n':'')+'Q. '+tqb.dataset.tq+'\nA. ';ta.focus();return}
+  // 퇴사 이유: 누른 순서대로 1 · 2 · 3 (다시 누르면 빠져요) · 진로: 하나 (다시 누르면 비워요)
+  const rsb=T.closest('#pRs .rsc');if(rsb){const b=$('#pRs'),v=(b.dataset.v||'').split(',').filter(Boolean),k=rsb.dataset.k,i=v.indexOf(k);if(i>=0)v.splice(i,1);else v.push(k);b.dataset.v=v.join(',');b.dataset.ed='1';rsPaint();return}
+  const nxb=T.closest('#pNext button');if(nxb){const on=nxb.classList.contains('on');$$('#pNext button').forEach(b=>b.classList.remove('on'));if(!on)nxb.classList.add('on');return}
   const pk=T.closest('.segs.pick button');if(pk){$$('button',pk.parentElement).forEach(b=>b.classList.toggle('on',b===pk));return}
   const ivs=T.closest('.ivstep');if(ivs){ivs.classList.toggle('on');ivs.innerHTML=(ivs.classList.contains('on')?'✓ ':'')+esc(ivs.dataset.t);return}
   const sr=T.closest('[data-sr]');if(sr){$('#sres').hidden=true;$('#q').value='';const [k,v]=sr.dataset.sr.split(':');if(k==='t')openTask(v);else if(k==='p')openPerson(v);else if(k==='r')openRoutine(v);else{st.filt.who=v;goView('tasks')}return}
@@ -3768,11 +3875,14 @@ document.addEventListener('change',e=>{
   if(T.id==='pvT'){st.pvT=+T.value;render();return}
   if(T.id==='pvAll'){st.pvAll=T.checked;render();return}
   if(T.id==='sCardCo'){st.api.put('settings','main',{cardCo:T.value.trim()});toast('저장했어요');return}
+  if(T.matches('[data-hp]')){hpSave(T);return}
+  if(T.id==='hpFile'){const f=(T.files||[])[0];T.value='';if(f)hpImport(f);return}
+  if(T.classList.contains('hpxsel')&&HPX){HPX.map[+T.dataset.i]=T.value;openHpx();return}
   if(T.matches('[data-plan]')){savePlanCell(T);return}
   if(T.id==='recY'){st.recY=T.value;render();return}
   if(T.id==='apPostSel'){st.apPost=T.value;render();return}
-  if(T.id==='rcsY'){st.rcsY=T.value;render();return}
-  if(T.id==='rcsT'){st.rcsT=T.value;render();return}
+  if(T.id==='anY'){st.anY=T.value;render();return}
+  if(T.id==='anT'){st.anT=T.value;render();return}
   if(T.id==='xpFile'){const fs=[...(T.files||[])];T.value='';xpRun(fs);return}
   if(T.classList.contains('xpOn')){const it=XP.items[+T.dataset.i];if(it)it.on=T.checked;openXp();return}
   // 지원 공고를 고르면 비어 있는 부서 · 직무 · 신입/경력을 채워요
@@ -4186,6 +4296,28 @@ async function migrate17(){
     ops.push({c:'settings',id:'main',d:{dataVer:17}});
     await st.api.batch(ops);if(nL||nD)addLog(`채용 흐름 정리: 입사 기록 연결 ${nL}명${nD?` · 메모로 입사 포기 ${nD}명`:''}`);
   }catch(e){console.error(e)}
+  st.migrating=false;if((S().dataVer||0)<DATA_VER)migrate18();else maybeGen();
+}
+// v18: 4대보험 가입(취득신고) = 입사일 +14일 (사용자 2026-12-24). 건강보험 취득신고가 취득일부터 14일 이내라 가장 이른 기한에 맞춤
+//   (국민연금 · 고용 · 산재는 다음 달 15일까지라 같이 하면 다 지켜져요 — 해지(v15)와 같은 기준)
+//  · 저장된 후속 업무 설정이 '다음달15'일 때만 바꿔요 (설정이 없으면 예전 기본값 '다음달15'로 만들어진 것)
+//  · 이미 만든 입사 업무: 안 끝낸 단계가 예전 자동 날짜(다음 달 15일 · 휴일이면 다음 근무일) 그대로면 새 날짜로. 손으로 바꾼 날짜 · 지난 날로 가는 건 그대로
+const INS_IN='4대보험 가입 (취득신고)';
+async function migrate18(){
+  if(st.migrating)return;st.migrating=true;
+  try{
+    const all=st.api.exportAll().data,ops=[],P=all.people||{},td=today(),cur=all.settings?.main?.tpl;let n=0;
+    const a=cur?.in?(cur.in.find(x=>x.t===INS_IN)||null):{o:'M15'},O=!!a&&a.o==='M15';
+    if(cur&&O)ops.push({c:'settings',id:'main',d:{tpl:{...cur,in:cur.in.map(x=>x.t===INS_IN?{...x,o:14}:x)}}});
+    if(O)for(const [tid,t] of Object.entries(all.tasks||{})){
+      if(!t.ptask||t.deleted||t.status==='done')continue;const p=P[t.pid];if(!p||p.type!=='in'||!p.date)continue;
+      let ch=false;const c=(t.chk||[]).map(x=>{if(x.done||x.na||x.t!==INS_IN)return x;
+        if(x.due!==shiftDay(tplDate(p.date,'M15'),'after'))return x;
+        const due=shiftDay(tplDate(p.date,14),tplShift(14));if(due===x.due||due<td)return x;ch=true;n++;return {...x,due}});
+      if(ch)ops.push({c:'tasks',id:tid,d:ptPatch(t,c)})}
+    ops.push({c:'settings',id:'main',d:{dataVer:18}});
+    await st.api.batch(ops);if(O)addLog(`입사 단계 날짜: 4대보험 가입은 입사 후 14일 이내 · 주말·공휴일이면 앞 근무일${n?` (안 끝낸 단계 ${n}개 다시 계산)`:''}`);
+  }catch(e){console.error(e)}
   st.migrating=false;maybeGen();
 }
 /* ---------------- 보드 끌어놓기 · 단축키 ---------------- */
@@ -4341,7 +4473,29 @@ const IV_STEPS=['면접 일정 안내','전날 리마인드','결과 안내','�
 const IV_SRC=['사람인','잡코리아','추천','학교·기관','기타'];
 const IV_ROUND=['1차','2차','최종'];
 const IV_METHOD=['대면','화상','전화'];
-const OUT_REASON=['자발적 퇴사','계약 만료','권고사직','정년','기타'];
+const OUT_REASON=['자발적 퇴사','계약 만료','권고사직','정년','기타'];   // 퇴사 구분 (p.reason)
+/* 퇴사 이유 (p.rs: 키 배열 · 앞이 더 큰 이유) · 진로 (p.next) — 회사 내부 자료 수집용이라 간단하게 (사용자 2026-12-23)
+   퇴사 기록에는 항목 키만 저장해요 (면담 글 · 한 줄 정리는 면담 잠금 안). p.rsAuto = 면담 글에서 자동 추천한 값(사람이 아직 확인 안 함) */
+const OUT_RS=[['회사 쪽 이유',[['pay','연봉·처우','연봉 · 성과급 · 복리후생'],['load','업무량·야근','업무량 · 야근 · 특근'],['job','직무·적성','하는 일이 안 맞음 · 직무 변경 희망'],['growth','성장·비전','커리어 · 평가 · 승진 · 회사 비전'],['people','사람·관계','팀장 · 팀원 · 동료 · 조직 분위기'],['env','근무 환경','통근 거리 · 출장 · 교대 · 현장 근무']]],
+ ['개인 사정',[['home','육아·가정','육아 · 결혼 · 출산 · 가족 돌봄 · 이사'],['health','건강','본인 건강'],['study','학업','진학 · 대학원 · 유학'],['mil','병역','입대 · 병역특례 만료'],['rest','쉬고 싶음','휴식 · 재충전'],['etc','기타','창업 · 밝히지 않음 · 그 밖']]]];
+const RS_L=Object.fromEntries(OUT_RS.flatMap(([,L])=>L.map(([k,l])=>[k,l]))),RS_CO=new Set(OUT_RS[0][1].map(x=>x[0])),RS_ORD=Object.keys(RS_L);
+const OUT_NEXT=[['change','이직'],['study','학업·진학'],['army','입대'],['startup','창업'],['rest','휴식·미정'],['home','육아·가정'],['etc','기타']],NX_L=Object.fromEntries(OUT_NEXT);
+const rsOf=p=>(Array.isArray(p&&p.rs)?p.rs:[]).filter(k=>RS_L[k]);
+// 면담 글에서 이유 후보를 찾는 단어 (띄어쓰기 무시) · 같은 문장에 '좋았다 · 만족 · 불만 없음'이 있으면 빼요
+const RS_KW={pay:['연봉','급여','임금','처우','보상','월급','성과급','인센티브','복지','복리'],load:['야근','업무량','업무가 과중','업무가 늘','업무가 많','과중','특근','주말 근무','업무 강도','남은 업무'],
+ job:['직무','적성','전공','다른 일'],growth:['성장','커리어','경력을','경력 개발','비전','발전','평가','승진','진급'],people:['상사','팀장과','팀장님과','팀장이','팀원과','팀원들과','동료','인간관계','인원이 줄','연달아 퇴사','갈등','분위기','조직 문화','조직문화'],
+ env:['출퇴근','통근','거리가 멀','기숙사','출장','파견','교대','야간','현장 근무'],home:['육아','아이가','아이를','어린이집','하원','자녀','결혼','출산','임신','간병','부모님','돌봄','이사를','이사 가','이사해','이사하'],health:['건강','치료','수술','병원'],
+ study:['학업','진학','대학원','유학','복학'],mil:['입대','입영','산업기능요원','전문연구요원','병역 특례','복무 만료'],rest:['쉬고','휴식','재충전','지쳐'],etc:['창업','가업','개인 사업']};
+const NX_KW=[['home',['육아에 전념','가사']],['army',['입대','입영']],['study',['진학','대학원','유학','복학']],['startup',['창업','가업']],['rest',['쉬고','휴식','정하지 않','미정']],['change',['이직','동종','경쟁사','타 회사','다른 회사','합격']]];
+const rsRx=(L,g)=>new RegExp(L.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s*')).join('|'),g||'');
+const RS_NEG=/좋았|만족|불만\s*(은|는)?\s*없|문제\s*(는|가)?\s*없|괜찮/;
+function rsSuggest(t){t=String(t||'');const H=[];
+  for(const [k,L] of Object.entries(RS_KW)){const g=rsRx(L,'g');let m;while((m=g.exec(t))){const rest=t.slice(m.index),e=rest.search(/[.\n]|지만|는데|으나/),sc=e<0?rest:rest.slice(0,e+2);H.push({k,i:m.index,neg:RS_NEG.test(sc)})}}
+  H.sort((a,b)=>a.i-b.i);const rs=[];H.forEach(h=>{if(!h.neg&&!rs.includes(h.k))rs.push(h.k)});
+  const nx=(NX_KW.find(([,L])=>rsRx(L).test(t))||[''])[0];return {rs,next:nx}}
+// 퇴사 표 · 면담 넣기에서 쓰는 이유 칩 (1번이 가장 큰 이유)
+const rsNb=i=>`<em class="rsnb rsnb${Math.min(i,2)+1}">${i+1}</em>`;
+const rsChips=p=>{const R=rsOf(p);return R.length?R.map((k,i)=>`<span class="rsch ${i?'':'r1'}">${rsNb(i)}${esc(RS_L[k])}</span>`).join(''):''};
 const ivTeams=()=>[...new Set([...st.cands.values()].map(c=>c.team).concat([...st.people.values()].map(p=>p.team)).filter(Boolean))].sort();
 const cands=()=>[...st.cands.values()];
 function ivStepsHtml(c){const s=c.steps||[];return `<span class="ivdots" title="안내 ${s.filter(x=>x.done).length}/${s.length}">${s.map(x=>`<i class="${x.done?'on':''}" title="${esc(x.t)}${x.done?' · 완료':''}"></i>`).join('')}</span>`}
@@ -4381,7 +4535,7 @@ const apApplied=c=>c.applied||(c.createdAt||'').slice(0,10);
 /* 채용 공고: 부서 · 신입/경력 · 직무 · 인원 · 공고 기간 · 채널 · 상태 (예전 '채용 요청' 자료도 그대로 읽어요) */
 const POST_ST=['공고 중','접수 마감','채용 완료','보류'];
 const POST_CAR=['신입','경력','무관'];
-const POST_CH=['사람인','잡코리아','원티드','자사 홈페이지','추천','학교·기관','기타'];
+const POST_CH=['사람인','잡코리아','원티드','자사 홈페이지','추천','학교·기관','헤드헌팅','직접 소싱','기타'];
 const postSt=r=>({'요청':'공고 중','진행 중':'공고 중','완료':'채용 완료'}[r.status]||r.status||'공고 중');
 const postLive=r=>['공고 중','접수 마감'].includes(postSt(r));
 const postName=r=>r?[r.team,r.pos].filter(Boolean).join(' · ')+(r.career&&r.career!=='무관'?` · ${r.career}`:''):'';
@@ -4494,59 +4648,172 @@ function vIvTable(){
      <td class="c">${iv?`<button class="pill ${RES_CLS[r]}" data-act="resPick" data-id="${c.id}">${ivLabel(c)} ▾</button>${apStage(c,td)==='dec'?`<button class="mkb" data-act="apNtc" data-id="${c.id}" title="눌러서 ${r==='합격'?'합격 안내':'불합격 통보'} 완료">안내 전</button>`:''}`:`<button class="pill ${dc==='탈락'?'rs-fail':'s-todo'}" data-act="docPick" data-id="${c.id}">${dc==='탈락'?'서류 탈락':dc==='보류'?'서류 보류':'서류 검토 중'} ▾</button>`}</td></tr>`}).join('')}
    </tbody></table></div>`:`<div class="empty">${A.length?'조건에 맞는 지원자가 없어요.':'지원자가 없어요. 위의 + 이력서 접수로 추가하세요.'}</div>`}</section>`;
 }
-/* ---------- 채용 분석 (채용 관리 > 채용 분석 · 사용자 2026-12-22) ----------
-   달별 (가로 = 달 · 세로 = 항목): 서류 검토(이력서 들어온 달) · 면접(건, 1차 · 2차 따로 · 불참 빼고) · 합격 / 불합격 / 불참 / 입사 포기(마지막 면접 달) · 입사(합격자의 입사일 달) · 부서
-   부서별: 같은 기간 · 같은 기준. 숫자 칸에 마우스를 올리면 이름이 보여요 */
-function rcsRows(){
-  return cands().map(c=>{const R=ivRounds(c),r=ivRes(c),iv=apIsIv(c),P=apPostOf(c),ivs=[];
-    if(iv&&c.date)ivs.push({d:c.date,ns:R.r1==='불참'});if(iv&&R.two&&R.r1==='합격'&&c.date2)ivs.push({d:c.date2,ns:R.r2==='불참'});
-    return {c,team:c.team||P?.team||'미지정',car:c.career||'',app:apApplied(c),ivs,res:iv?r:'',fd:iv?(R.two&&R.r1==='합격'?c.date2||'':c.date||''):'',join:r==='합격'?c.joinDate||'':''}})}
-function rcsAgg(rows,inP,td){
-  const ivH=[],ivF=[];rows.forEach(x=>x.ivs.forEach(v=>{if(inP(v.d)&&!v.ns)(v.d<=td?ivH:ivF).push(x)}));
-  const dec=rows.filter(x=>inP(x.fd)&&x.res!=='진행 중');
-  return {app:rows.filter(x=>inP(x.app)),ivH,ivF,ok:dec.filter(x=>ivPass(x.res)),ng:dec.filter(x=>x.res==='불합격'),ns:dec.filter(x=>x.res==='불참'),dc:dec.filter(x=>x.res==='입사 포기'),jn:rows.filter(x=>inP(x.join))}}
-const rcsDep=L=>{const m={};L.forEach(x=>m[x.team]=(m[x.team]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([t,n])=>`${t} ${n}`).join(' · ')};
-function rcsData(){
-  const td=today(),cy=td.slice(0,4),A=rcsRows(),T=st.rcsT||'',C=st.rcsC||'';
-  const yrs=[...new Set([cy,...A.flatMap(x=>[x.app,x.fd,x.join,...x.ivs.map(v=>v.d)]).filter(Boolean).map(d=>d.slice(0,4))])].sort().reverse();
-  const Y=st.rcsY==null?cy:st.rcsY,rows=A.filter(x=>(!T||x.team===T)&&(!C||x.car===C));
-  const months=Y?Array.from({length:12},(_,i)=>`${Y}-${pad(i+1)}`):[...new Set(rows.flatMap(x=>[x.app,x.fd,x.join,...x.ivs.map(v=>v.d)]).filter(Boolean).map(d=>d.slice(0,7)))].sort();
-  const M=months.map(ym=>({ym,...rcsAgg(rows,d=>!!d&&d.startsWith(ym),td)})),tot=rcsAgg(rows,d=>!!d&&(!Y||d.startsWith(Y)),td);
-  const teams=[...new Set([...tot.app,...tot.ivH,...tot.ivF,...tot.ok,...tot.ng,...tot.ns,...tot.jn].map(x=>x.team))];
-  const D=teams.map(t=>{const f=L=>L.filter(x=>x.team===t);return {t,app:f(tot.app),ivH:f(tot.ivH),ivF:f(tot.ivF),ok:f(tot.ok),ng:f(tot.ng),ns:f(tot.ns),dc:f(tot.dc),jn:f(tot.jn)}}).sort((a,b)=>b.ivH.length-a.ivH.length||b.jn.length-a.jn.length||a.t.localeCompare(b.t));
-  return {td,cy,Y,yrs,T,C,A,rows,M,tot,D}}
-function vRcStat(){
-  const {td,Y,yrs,T,C,A,M,tot,D}=rcsData(),cm=td.slice(0,7),nm=L=>L.map(x=>`${x.c.name} (${x.team})`).join(', ');
-  const n=(L,cls='')=>`<td class="num ${cls}" title="${esc(nm(L))}">${L.length||'<span class="rcsz">–</span>'}</td>`;
-  const ivC=(H,F,cls='')=>`<td class="num ${cls}" title="${esc(nm(H)+(F.length?` · 예정: ${nm(F)}`:''))}">${H.length||(F.length?'':'<span class="rcsz">–</span>')}${F.length?` <small class="rcsf">+${F.length} 예정</small>`:''}</td>`;
-  // 부서 칸: 부서마다 한 줄 (세로로 쌓아요)
-  const dep=(L,cls='')=>`<td class="rcsd ${cls}" title="${esc(nm(L))}">${rcsDep(L).split(' · ').filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join(' ')}</td>`;
-  const okN=tot.ok.length,ngN=tot.ng.length,car=k=>tot.jn.filter(x=>x.car===k).length;
-  const KP=[['서류 검토',tot.app.length+'건',Y?`${Y}년 · 이력서 들어온 달`:'전체 기간'],['면접',tot.ivH.length+'건',tot.ivF.length?`예정 ${tot.ivF.length}건 · 불참 빼고`:'불참 빼고'],['합격',okN+'명',`합격률 ${pct(okN,okN+ngN)} · 불합격 ${ngN}`],
-    ['입사',tot.jn.length+'명',`신입 ${car('신입')} · 경력 ${car('경력')}`],['입사 포기',tot.dc.length+'명',`합격 ${okN}명 중`],['진행 중',A.filter(x=>apStage(x.c,td)!=='end').length+'명','지금 보드에 있는 지원자']];
-  const teamsAll=[...new Set(A.map(x=>x.team))].sort((a,b)=>a.localeCompare(b));
-  const bar=`<div class="rpbar rcsbar"><select class="fsel" id="rcsY" aria-label="연도">${yrs.map(y=>`<option value="${y}" ${Y===y?'selected':''}>${y}년</option>`).join('')}<option value="" ${Y===''?'selected':''}>전체 기간</option></select>
-    <select class="fsel" id="rcsT" aria-label="부서"><option value="">전체 부서</option>${teamsAll.map(t=>`<option ${T===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
-    <div class="segs">${[['','전체'],['신입','신입'],['경력','경력']].map(([k,l])=>`<button class="${C===k?'on':''}" data-act="rcsC" data-v="${k}">${l}</button>`).join('')}</div>
-    <span class="sp" style="flex:1"></span><button class="btn sm" data-act="csvRcs">CSV</button></div>`;
-  if(!A.length)return bar+'<div class="empty">지원자 기록이 없어요. 지원자를 등록하면 달별로 모아 보여 줘요.</div>';
-  const mx=Math.max(1,...D.map(x=>x.ivH.length)),empty=m=>!m.app.length&&!m.ivH.length&&!m.ivF.length&&!m.ok.length&&!m.ng.length&&!m.ns.length&&!m.dc.length&&!m.jn.length;
-  // 기록 없는 달은 접어요 (이번 달은 늘 보여요) · '12달 다 보기'로 펼쳐요
-  const all=!!st.rcsAll,MV=Y&&!all?M.filter(m=>!empty(m)||m.ym===cm):M,hid=M.length-MV.length;
-  return `${bar}<div class="kpis">${KP.map(([l,v,s])=>`<div class="kp"><span>${l}</span><b>${v}</b><small>${s}</small></div>`).join('')}</div>
-   <section class="card"><div class="card-h"><h2>달별 채용 결과</h2><span class="sp"></span><span class="note">숫자에 마우스를 올리면 이름이 보여요</span>${Y&&(hid||all)?`<button class="btn sm" data-act="rcsAll">${all?'기록 있는 달만':`12달 다 보기 (빈 달 ${hid})`}</button>`:''}</div>
-    ${(()=>{// 가로 = 달 (+ 합계) · 세로 = 항목 (사용자 2026-12-22)
-      const cs=m=>[m.ym===cm?'cur':'',m.ym>cm&&empty(m)?'fut':''].join(' ').trim(),C2=[...MV.map(m=>({m,c:cs(m)})),{m:tot,c:'tot'}];
-      const RW=[['서류 검토',(m,c)=>n(m.app,c)],['면접 (건)',(m,c)=>ivC(m.ivH,m.ivF,c)],['합격',(m,c)=>n(m.ok,'ok '+c)],['불합격',(m,c)=>n(m.ng,c)],['불참',(m,c)=>n(m.ns,c)],['입사 포기',(m,c)=>n(m.dc,c)],['입사 (명)',(m,c)=>n(m.jn,'ok '+c)],
-        ['입사 부서',(m,c)=>dep(m.jn,c),'dv'],['면접 본 부서',(m,c)=>dep([...m.ivH,...m.ivF],c)]];
-      return `<div class="rtw"><table class="btab rcst"><thead><tr><th class="rcsl">구분</th>${MV.map(m=>`<th class="num ${cs(m)}">${Y?+m.ym.slice(5)+'월':m.ym.replace('-','.')}${m.ym===cm?'<small class="rcsf">이번 달</small>':''}</th>`).join('')}<th class="num tot">합계</th></tr></thead><tbody>
-       ${RW.map(([l,f,dv])=>`<tr class="${dv?'rcsdv':''}"><td class="bl rcsl">${l}</td>${C2.map(({m,c})=>f(m,c)).join('')}</tr>`).join('')}
-      </tbody></table></div>`})()}
-    <p class="note" style="margin:10px 2px 0">서류 검토는 이력서가 들어온 달 · 면접은 면접일 달(1차 · 2차 따로, 불참 빼고) · 합격 / 불합격은 마지막 면접 달 · 입사는 합격자의 입사일 달로 세요.</p></section>
-   <section class="card"><div class="card-h"><h2>부서별</h2><span class="sp"></span><span class="note">${Y?Y+'년':'전체 기간'}${C?' · '+C:''}</span></div>
-    ${D.length?`<table class="btab"><thead><tr><th>부서</th><th class="bcol">면접 (건)</th><th class="num">합격</th><th class="num">불합격</th><th class="num">입사 포기</th><th class="num">합격률</th><th class="num">입사 (명)</th><th class="num">지금 진행 중</th></tr></thead><tbody>
-    ${D.map(x=>`<tr><td class="bl">${esc(x.t)}</td><td class="bcol"><div class="bw" title="${esc(nm(x.ivH))}"><div class="bt"><i style="width:${x.ivH.length?Math.max(2,Math.round(x.ivH.length/mx*100)):0}%"></i></div><b>${x.ivH.length}</b></div></td>${n(x.ok)}${n(x.ng)}${n(x.dc)}<td class="num">${pct(x.ok.length,x.ok.length+x.ng.length)}</td>${n(x.jn)}<td class="num">${A.filter(y=>y.team===x.t&&apStage(y.c,td)!=='end').length||'<span class="rcsz">–</span>'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">이 기간에 기록이 없어요.</div>'}</section>`;
-}
+/* ---------- 채용 · 입퇴사 분석 (입퇴사 현황 › 분석 · 사용자 2026-12-24) ----------
+   예전 '채용 관리 › 채용 분석'과 '인사 통계 › 채용 · 입퇴사'를 합친 화면이에요. 숫자는 anAgg 하나로 세요 —
+   분석 화면 · 채용 관리 위 요약 · 입퇴사 종합 · 월간 리포트가 같은 함수를 써서 어디서 봐도 같은 달 숫자가 같아요
+   · 면접 본 사람 = 1차 면접일이 그 기간 · 오늘까지 · 1차 불참 빼고 (한 사람은 한 번)
+   · 면접 (건) = 1차 · 2차 따로 센 수 (불참 빼고, 2차는 2차 면접일 달) · 면접 예정 = 그 기간에 잡힌, 아직 안 본 면접
+   · 합격 = 면접 본 사람 중 최종 합격 + 입사 포기 (합격률 = 합격 ÷ (합격 + 불합격))
+   · 채용 = 합격 중 입사 포기 뺀 사람 (입사함 + 입사 예정) · 채용률 = 채용 ÷ 면접 본 사람
+   · '그중'은 면접 본 달로 묶어요 (11월에 면접 보고 12월에 입사해도 11월 면접 → 채용)
+   · 입사 · 퇴사 · 복직 = 입퇴사 기록의 날짜 (지원자 기록 없이 등록한 입사도 들어가요)
+   · 부서 = 지원자는 지원 부서(없으면 공고 부서) · 입퇴사는 기록의 부서 · 본부별은 인원계획 표 구조의 ## 묶음으로 합쳐요 */
+const AN_MM=Array.from({length:12},(_,i)=>pad(i+1));
+const anIn=k=>d=>!!d&&d.startsWith(k);
+const anTeam=x=>x.team||apPostOf(x)?.team||'미지정';
+const anJoinD=c=>apInP(c)?.date||c.joinDate||'';
+function anAgg(inP,F,td=today()){
+  const fc=F&&F.c||(()=>true),fp=F&&F.p||(()=>true),cs=cands().filter(fc),ps=[...st.people.values()].filter(fp);
+  const app=cs.filter(c=>inP(apApplied(c))),coh=[],ns1=[],ivL=[],fut=[];
+  cs.forEach(c=>{if(!apIsIv(c)||!c.date)return;const R=ivRounds(c);
+    if(inP(c.date)){if(c.date>td)fut.push(c);else if(R.r1==='불참')ns1.push(c);else{coh.push(c);ivL.push(c)}}
+    if(ivAt2(R)&&c.date2&&inP(c.date2)){if(c.date2>td){if(!fut.includes(c))fut.push(c)}else if(R.r2!=='불참')ivL.push(c)}});
+  const r=k=>coh.filter(c=>ivRes(c)===k),hire=r('합격'),dec=r('입사 포기');
+  return {app,appIv:app.filter(apIsIv),coh,ns1,ivL,fut,pass:[...hire,...dec],hire,dec,ng:r('불합격'),ns2:r('불참'),wait:r('진행 중'),
+    joined:hire.filter(c=>{const d=anJoinD(c);return !!d&&d<=td}),soon:hire.filter(c=>{const d=anJoinD(c);return !d||d>td}),
+    ins:ps.filter(p=>p.type==='in'&&inP(p.date)),outs:ps.filter(p=>p.type==='out'&&inP(p.date)),backs:ps.filter(p=>p.type==='back'&&inP(p.date))}}
+// 본부별 묶음: 인원계획 표 구조의 ## 묶음 (이름이 없으면 사업본부 이름) · 같은 묶음 이름이 여러 사업본부에 있으면 사업본부를 앞에 붙여요 · 표에 없는 부서는 '그 밖'
+function anUnits(){
+  const lay=planLayoutParse(planLayoutText()),m=new Map(),order=[],seen={};
+  lay.secs.forEach(s=>s.groups.forEach(g=>{if(g.name)(seen[g.name]=seen[g.name]||new Set()).add(s.name)}));
+  lay.secs.forEach(s=>s.groups.forEach(g=>{const n=g.name?(seen[g.name].size>1&&s.name?`${s.name} · ${g.name}`:g.name):(s.name||'그 밖');if(!order.includes(n))order.push(n);
+    g.rows.forEach(r=>planKeySplit(r.keys).inc.filter(k=>k[0]!=='@'&&k[0]!=='%').forEach(k=>{if(!m.has(k))m.set(k,{g:n,i:m.size})}))}));
+  return {m,order}}
+const anYears=()=>{const s=new Set([today().slice(0,4)]);cands().forEach(c=>[apApplied(c),c.date,c.date2].forEach(d=>d&&s.add(d.slice(0,4))));st.people.forEach(p=>{if(p.date)s.add(p.date.slice(0,4))});return [...s].sort().reverse()};
+const anNames=L=>{const a=L.map(x=>`${x.name||''} (${anTeam(x)})`);return a.length>14?a.slice(0,14).join(', ')+` 외 ${a.length-14}명`:a.join(', ')};
+const anTip=(t,L)=>` data-tip="${esc(t+(L&&L.length?'\n'+anNames(L):''))}"`;
+// 보기 조건: 처음엔 지난 달(마감된 달)로 열려요
+function anCtx(){
+  const td=today(),cy=td.slice(0,4),cm=td.slice(5,7);
+  if(st.anY==null){const d=pD(td);d.setDate(1);d.setMonth(d.getMonth()-1);st.anY=String(d.getFullYear());st.anM=pad(d.getMonth()+1)}
+  const U=anUnits(),G=st.anG==='group'?'group':'team',unit=t=>G==='group'?(U.m.get(t)?.g||'그 밖'):t;
+  const Y=st.anY,M=st.anM||'',T=st.anT||'',K=st.anK||'';
+  const F={c:c=>(!T||unit(anTeam(c))===T)&&(!K||c.career===K),p:p=>(!T||unit(anTeam(p))===T)&&(!K||p.type!=='in'||p.career===K)};
+  const Fk=k=>({c:c=>F.c(c)&&unit(anTeam(c))===k,p:p=>F.p(p)&&unit(anTeam(p))===k});
+  const ord=k=>k==='미지정'||k==='그 밖'?2e6:G==='group'?(U.order.includes(k)?U.order.indexOf(k):1e6):(U.m.has(k)?U.m.get(k).i:1e6),srt=(a,b)=>ord(a)-ord(b)||a.localeCompare(b);
+  const inP=anIn(M?`${Y}-${M}`:Y),A=anAgg(inP,F,td),YA=anAgg(anIn(Y),F,td),MD=AN_MM.map(mm=>({mm,a:anAgg(anIn(`${Y}-${mm}`),F,td)}));
+  return {td,cy,cm,Y,M,T,K,G,U,unit,F,Fk,srt,inP,A,YA,MD,lbl:M?`${Y===cy?'':Y+'년 '}${+M}월`:`${Y}년 전체`,futM:mm=>Y>cy||(Y===cy&&mm>cm),curM:mm=>Y===cy&&mm===cm}}
+// 부서(본부)마다 같은 기준으로 · 그 기간에 기록이 있는 곳만
+function anDept(X,inP){const ks=new Set();
+  cands().filter(X.F.c).forEach(c=>ks.add(X.unit(anTeam(c))));st.people.forEach(p=>{if(X.F.p(p))ks.add(X.unit(anTeam(p)))});
+  return [...ks].sort(X.srt).map(k=>({k,a:anAgg(inP,X.Fk(k),X.td)})).filter(({a})=>a.app.length||a.coh.length||a.ns1.length||a.fut.length||a.ins.length||a.outs.length||a.backs.length)}
+const anNice=mx=>{const raw=mx/4||1,p=Math.pow(10,Math.floor(Math.log10(raw)));for(const k of [1,2,5,10])if(raw<=k*p)return Math.max(1,k*p);return 10*p};
+function anFunnel(A,lbl){
+  const n=A.coh.length,S=[['면접 본 사람',A.coh,'#A8DEEB',null],['합격',A.pass,'#6CC6D6',A.coh],['채용',A.hire,'#006B7E',A.pass],['입사함',A.joined,'#00A1B9',A.hire]];
+  const chip=(l,L,t='')=>`<span${anTip(t||l,L)}>${l}<b>${L.length}</b></span>`;
+  return `<div class="andoc"${anTip('서류 검토',A.app)}>서류 검토 <b>${A.app.length}건</b> → 면접으로 넘긴 <b>${A.appIv.length}건</b> (${pct(A.appIv.length,A.app.length)}) <span class="note">· ${lbl}에 이력서가 들어온 기준</span></div>
+   ${n?`<div class="anfn">${S.map(([l,L,c,pv])=>`<div class="anfr"${anTip(`${l} ${L.length}명`,L)}><span>${l}</span><span class="t"><i style="width:${L.length?Math.max(3,L.length/n*100):0}%;background:${c}"></i></span><span><b>${L.length}명</b>${pv?`<small>${pct(L.length,pv.length)}</small>`:''}</span></div>`).join('')}</div>
+   <div class="anfc">${chip('결과 기다림',A.wait)}${chip('불합격',A.ng)}${chip('입사 포기',A.dec,'합격했지만 안 온 사람')}${chip('입사 예정',A.soon)}${A.ns2.length?chip('2차 불참',A.ns2):''}${chip('1차 불참',A.ns1,'1차 불참 · 면접 본 사람에서 빼요')}</div>`:'<div class="empty">이 기간에 본 면접이 없어요.</div>'}`}
+function anInsights(X,D){
+  const {A,YA,M,lbl,td}=X,out=[],n=A.coh.length,h=A.hire.length;
+  if(n){const yr=YA.coh.length?YA.hire.length/YA.coh.length:null,cmp=yr==null||!M?'':h/n>yr?'보다 높아요':h/n<yr?'보다 낮아요':'와 같아요';
+    out.push(['ok',`${lbl} 면접 본 사람 <b>${n}명</b> 중 <b>${h}명 채용</b> (${pct(h,n)})${cmp?` — ${X.Y}년 평균 ${pct(YA.hire.length,YA.coh.length)}${cmp}`:''}`])}
+  const old=A.wait.filter(c=>{const d=ivPendDate(c);return !!d&&diffD(td,d)>7});
+  if(old.length)out.push(['wa',`면접일이 7일 넘게 지났는데 결과를 안 넣은 사람 <b>${old.length}명</b> — 채용률이 낮게 보일 수 있어요`,'<button class="pvlnk" data-act="goIv">채용 관리에서 넣기 →</button>']);
+  const D2=D.filter(x=>x.a.coh.length>=2);
+  if(D2.length>1){const r=x=>x.a.hire.length/x.a.coh.length,s=[...D2].sort((a,b)=>r(b)-r(a)),b=s[0],w=s[s.length-1];
+    if(r(b)>r(w))out.push(['in',`채용률 가장 높은 곳 <b>${esc(b.k)}</b> ${pct(b.a.hire.length,b.a.coh.length)} · 가장 낮은 곳 <b>${esc(w.k)}</b> ${pct(w.a.hire.length,w.a.coh.length)} (면접 본 사람 2명 이상)`])}
+  if(A.dec.length){const m={};A.dec.forEach(c=>{const k=X.unit(anTeam(c));m[k]=(m[k]||0)+1});const t=Object.entries(m).sort((a,b)=>b[1]-a[1])[0];
+    out.push(['wa',`합격 ${A.pass.length}명 중 <b>${A.dec.length}명 입사 포기</b> (${pct(A.dec.length,A.pass.length)}) · 가장 많은 곳 ${esc(t[0])} ${t[1]}명 — 처우 협의 · 입사일 간격 확인`])}
+  const neg=D.filter(x=>x.a.outs.length>x.a.ins.length);
+  if(neg.length)out.push(['wa',`퇴사가 입사보다 많은 곳: ${neg.slice(0,6).map(x=>`<b>${esc(x.k)}</b> (입사 ${x.a.ins.length} · 퇴사 ${x.a.outs.length})`).join(', ')}${neg.length>6?` 외 ${neg.length-6}곳`:''}`]);
+  const J=A.joined.filter(c=>c.date&&anJoinD(c));
+  if(J.length){const av=L=>L.length?Math.round(L.reduce((s,c)=>s+diffD(anJoinD(c),c.date),0)/L.length)+'일':'–';out.push(['in',`1차 면접부터 입사까지 평균 <b>${av(J)}</b> (신입 ${av(J.filter(c=>c.career==='신입'))} · 경력 ${av(J.filter(c=>c.career==='경력'))})`])}
+  if(A.outs.length){const e1=A.outs.filter(p=>p.joinDate&&diffD(p.date,p.joinDate)<365);out.push([e1.length?'wa':'ok',`퇴사 ${A.outs.length}명 중 1년 안에 나간 사람 <b>${e1.length}명</b>`])}
+  return out.length?`<ul class="anins">${out.map(([k,t,go])=>`<li class="${k}"><i class="ic">${k==='ok'?'✓':k==='wa'?'!':'i'}</i><span>${t}</span>${go||''}</li>`).join('')}</ul>`:'<div class="empty">이 기간엔 분석할 기록이 적어요.</div>'}
+// 달별 면접 본 사람 · 그중 채용 (겹친 막대 · 면접 예정은 점선) — 막대를 누르면 그 달로
+function anChartIv(X){
+  const {MD,M,futM}=X,W=1180,H=244,L=34,B=26,T=30,cw=(W-L-8)/12,mx=Math.max(1,...MD.map(m=>m.a.coh.length+m.a.fut.length)),sp=anNice(mx),top=Math.ceil(mx/sp)*sp,yy=v=>T+(H-T-B)*(1-v/top);
+  let g='';for(let v=0;v<=top;v+=sp)g+=`<line x1="${L}" x2="${W-6}" y1="${yy(v)}" y2="${yy(v)}" stroke="${v?'#EEF2F3':'#C5CED2'}"/><text class="anax" x="${L-6}" y="${yy(v)+4}" text-anchor="end">${v}</text>`;
+  MD.forEach((m,i)=>{const x0=L+i*cw,bw=Math.min(46,cw*.56),x=x0+(cw-bw)/2,a=m.a,n=a.coh.length,h=a.hire.length,f=a.fut.length,on=M===m.mm;
+    if(on)g+=`<rect x="${x0+2}" y="${T-8}" width="${cw-4}" height="${H-T-B+8}" rx="10" fill="#EBF8FB"/>`;
+    if(n)g+=`<path d="${pvBarPath(x,yy(n),bw,yy(0)-yy(n))}" fill="#A8DEEB"/>`;
+    if(h){const iw=bw*.56;g+=`<path d="${pvBarPath(x+(bw-iw)/2,yy(h),iw,yy(0)-yy(h))}" fill="#006B7E" stroke="#fff" stroke-width="2"/>`}
+    if(f)g+=`<rect x="${x+1}" y="${yy(n+f)+1}" width="${bw-2}" height="${Math.max(0,yy(n)-yy(n+f)-2)}" rx="4" fill="#fff" stroke="#9AA8AE" stroke-dasharray="3 3"/>`;
+    if(n||f)g+=`<text class="anvl" x="${x+bw/2}" y="${yy(n+f)-6}">${n}${f?`<tspan class="anax" dx="2">+${f}</tspan>`:''}</text>`;
+    g+=`<text class="anax ${on?'b':''}" x="${x0+cw/2}" y="${H-8}" text-anchor="middle"${futM(m.mm)&&!on?' fill-opacity=".55"':''}>${+m.mm}월</text>`;
+    g+=`<rect class="anhit" data-act="anM" data-v="${m.mm}" x="${x0}" y="${T-8}" width="${cw}" height="${H-T+8}"${anTip(`${+m.mm}월 · 면접 본 사람 ${n}명 · 그중 채용 ${h}명 (${pct(h,n)})${a.dec.length?` · 입사 포기 ${a.dec.length}`:''}${a.wait.length?` · 결과 기다림 ${a.wait.length}`:''}${f?` · 면접 예정 ${f}건`:''}\n누르면 이 달로 봐요`)}/>`});
+  return `<div class="anlg"><span><i style="background:#A8DEEB"></i>면접 본 사람</span><span><i style="background:#006B7E"></i>그중 채용</span><span><i class="e"></i>면접 예정</span><span class="note">막대를 누르면 그 달로 바뀌어요</span></div><div class="anch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="달별 면접 본 사람과 그중 채용">${g}</svg></div>`}
+function anChartIo(X){
+  const {MD,M}=X,W=1180,H=170,L=34,B=26,T=14,cw=(W-L-8)/12,mx=Math.max(1,...MD.flatMap(m=>[m.a.ins.length,m.a.outs.length])),sp=anNice(mx),top=Math.ceil(mx/sp)*sp,yy=v=>T+(H-T-B)*(1-v/top);
+  let g='';for(let v=0;v<=top;v+=sp)g+=`<line x1="${L}" x2="${W-6}" y1="${yy(v)}" y2="${yy(v)}" stroke="${v?'#EEF2F3':'#C5CED2'}"/><text class="anax" x="${L-6}" y="${yy(v)+4}" text-anchor="end">${v}</text>`;
+  MD.forEach((m,i)=>{const x0=L+i*cw,bw=Math.min(20,cw*.26),cx=x0+cw/2,a=m.a,on=M===m.mm,ni=a.ins.length,no=a.outs.length;
+    if(on)g+=`<rect x="${x0+2}" y="${T-6}" width="${cw-4}" height="${H-T-B+6}" rx="10" fill="#EBF8FB"/>`;
+    if(ni)g+=`<path d="${pvBarPath(cx-bw-1,yy(ni),bw,yy(0)-yy(ni))}" fill="#00A1B9"/>`;if(no)g+=`<path d="${pvBarPath(cx+1,yy(no),bw,yy(0)-yy(no))}" fill="#3D5BD9"/>`;
+    g+=`<text class="anax ${on?'b':''}" x="${cx}" y="${H-8}" text-anchor="middle">${+m.mm}월</text><rect class="anhit" data-act="anM" data-v="${m.mm}" x="${x0}" y="${T-6}" width="${cw}" height="${H-T+6}"${anTip(`${+m.mm}월 · 입사 ${ni}명 · 퇴사 ${no}명 · 순증 ${ni-no>0?'+':''}${ni-no}${a.backs.length?` · 복직 ${a.backs.length}`:''}\n누르면 이 달로 봐요`)}/>`});
+  return `<div class="anlg"><span><i style="background:#00A1B9"></i>입사</span><span><i style="background:#3D5BD9"></i>퇴사</span><span class="note">입퇴사 기록 날짜 기준</span></div><div class="anch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="달별 입사 퇴사">${g}</svg></div>`}
+// 달별 통합 표: 가로 = 달 + 합계 · 세로 = 항목 (채용은 면접 본 달 · 입퇴사는 기록 날짜)
+function anMonthTable(X){
+  const {MD,YA,M,Y,futM,curM}=X,cols=[...MD.map(m=>({m,c:[M===m.mm?'on':'',futM(m.mm)?'fut':''].join(' ').trim()})),{m:{mm:'',a:YA},c:'tot'}],z=v=>v||'<span class="anz">–</span>';
+  const rows=[['g','채용 · 면접 본 달 기준'],['서류 검토 (건)',a=>a.app,''],['면접 본 사람 (명)',a=>a.coh,'big',a=>a.fut.length?`<small class="f">+${a.fut.length}</small>`:''],['면접 (건 · 2차 포함)',a=>a.ivL,''],
+    ['합격',a=>a.pass,'sub'],['채용',a=>a.hire,'sub hire'],['입사 포기',a=>a.dec,'sub'],['불합격',a=>a.ng,'sub'],['결과 기다림',a=>a.wait,'sub'],
+    ['r','채용률 (채용 ÷ 면접 본 사람)'],['g','입퇴사 · 기록 날짜 기준'],['입사',a=>a.ins,''],['퇴사',a=>a.outs,''],...([...st.people.values()].some(p=>p.type==='back')?[['복직',a=>a.backs,'']]:[]),['n','순증 (입사 − 퇴사)']];
+  const body=rows.map(r=>{
+    if(r[0]==='g')return `<tr class="grp"><td colspan="${cols.length+1}">${r[1]}</td></tr>`;
+    if(r[0]==='r')return `<tr><td class="l">${r[1]}</td>${cols.map(({m,c})=>`<td class="rt ${c}">${m.a.coh.length?pct(m.a.hire.length,m.a.coh.length):'<span class="anz">–</span>'}</td>`).join('')}</tr>`;
+    if(r[0]==='n')return `<tr><td class="l">${r[1]}</td>${cols.map(({m,c})=>{const v=m.a.ins.length-m.a.outs.length;return `<td class="${c} ${v>0?'pos':v<0?'neg':''}" style="font-weight:600">${v?(v>0?'+':'')+v:'<span class="anz">0</span>'}</td>`}).join('')}</tr>`;
+    const [l,f,cls,ex]=r,sub=cls.includes('sub');
+    return `<tr><td class="l ${sub?'sub':''}">${l}</td>${cols.map(({m,c})=>{const L=f(m.a);return `<td class="${c} ${cls.replace('sub','').trim()}"${anTip(`${m.mm?+m.mm+'월':Y+'년'} · ${l} ${L.length}`,L)}>${z(L.length)}${ex?ex(m.a):''}</td>`}).join('')}</tr>`}).join('');
+  return `<div class="antw"><table class="anxt"><thead><tr><th class="l">구분</th>${MD.map(m=>`<th class="${M===m.mm?'on':''} ${futM(m.mm)?'fut':''}" data-act="anM" data-v="${m.mm}">${+m.mm}월${curM(m.mm)?'<small>이번 달</small>':''}</th>`).join('')}<th class="tot" data-act="anM" data-v="">합계</th></tr></thead><tbody>${body}</tbody></table></div>
+   <p class="note ansub2">숫자에 마우스를 올리면 이름이 보여요 · 달 제목을 누르면 그 달로 봐요 · '+숫자'는 그 달에 잡힌 면접 예정</p>`}
+// 부서별: 요약 (고른 기간) · 달별로 (부서 × 달 = 면접 본 사람 → 그중 채용)
+function anDeptView(X,D){
+  const {G,M,Y,futM,A}=X,z=v=>v||'<span class="anz">–</span>',nm=G==='group'?'본부':'부서';
+  if(st.anV==='month'){const DY=anDept(X,anIn(Y));if(!DY.length)return `<div class="empty">${Y}년에 기록이 없어요.</div>`;
+    const cell=(k,mm)=>{const a=anAgg(anIn(`${Y}-${mm}`),X.Fk(k),X.td),n=a.coh.length,h=a.hire.length;
+      return `<td class="c ${M===mm?'on':''}" data-act="anCell" data-k="${esc(k)}" data-v="${mm}"${n?` style="background:rgba(0,161,185,${Math.min(.32,.06+n*.05).toFixed(2)})"`:''}${anTip(`${k} · ${+mm}월 · 면접 본 사람 ${n} → 채용 ${h}${a.dec.length?` · 입사 포기 ${a.dec.length}`:''}${a.ins.length||a.outs.length?`\n입사 ${a.ins.length} · 퇴사 ${a.outs.length}`:''}\n누르면 이 ${nm} · 이 달로 봐요`,a.coh)}>${n?`<b>${n}</b><span>→</span><em>${h}</em>`:'<span class="anz">–</span>'}</td>`};
+    return `<div class="antw anmx"><table class="anxt"><thead><tr><th class="l">${nm}</th>${AN_MM.map(mm=>`<th class="${M===mm?'on':''} ${futM(mm)?'fut':''}" data-act="anM" data-v="${mm}">${+mm}월</th>`).join('')}<th class="tot">${Y}년</th></tr></thead><tbody>
+     ${DY.map(({k,a})=>`<tr><td class="l" style="font-weight:600">${esc(k)}</td>${AN_MM.map(mm=>cell(k,mm)).join('')}<td class="tot">${a.coh.length} → <b class="anpos">${a.hire.length}</b></td></tr>`).join('')}</tbody></table></div>
+     <p class="note ansub2">칸 = <b>면접 본 사람 → 그중 채용</b> · 진할수록 면접이 많은 달 · 칸을 누르면 그 ${nm} · 그 달로 위 숫자가 다 바뀌어요</p>`}
+  if(!D.length)return '<div class="empty">이 기간에 기록이 없어요.</div>';
+  const mx=Math.max(1,...D.map(x=>x.a.coh.length)),mem=a=>[...new Set([...a.app,...a.coh,...a.fut,...a.ins,...a.outs,...a.backs].map(anTeam))].join(' · ');
+  return `<div class="antw"><table class="andt"><thead><tr><th class="l">${nm}</th><th>면접 본 사람 · 그중 채용</th><th>합격</th><th>채용</th><th>채용률</th><th>입사 포기</th><th>불합격</th><th>결과 기다림</th><th>입사</th><th>퇴사</th><th>순증</th></tr></thead><tbody>
+   ${D.map(({k,a})=>{const n=a.coh.length,net=a.ins.length-a.outs.length;return `<tr><td class="l">${esc(k)}${G==='group'?`<small>${esc(mem(a))}</small>`:''}</td>
+     <td${anTip(`${k} · 면접 본 사람 ${n} · 그중 채용 ${a.hire.length}`,a.coh)}><div class="anbw"><span class="bt"><i class="a" style="width:${n/mx*100}%"></i><i class="b" style="width:${a.hire.length/mx*100}%"></i></span><b>${n}</b></div></td>
+     <td${anTip('합격',a.pass)}>${z(a.pass.length)}</td><td class="hire"${anTip('채용',a.hire)}>${z(a.hire.length)}</td><td>${pct(a.hire.length,n)}</td><td${anTip('입사 포기',a.dec)}>${z(a.dec.length)}</td><td${anTip('불합격',a.ng)}>${z(a.ng.length)}</td><td${anTip('결과 기다림',a.wait)}>${z(a.wait.length)}</td>
+     <td${anTip('입사',a.ins)}>${z(a.ins.length)}</td><td${anTip('퇴사',a.outs)}>${z(a.outs.length)}</td><td class="${net>0?'pos':net<0?'neg':''}" style="font-weight:600">${net?(net>0?'+':'')+net:'0'}</td></tr>`}).join('')}
+   <tr class="tot"><td class="l">합계</td><td>${A.coh.length}</td><td>${A.pass.length}</td><td class="hire">${A.hire.length}</td><td>${pct(A.hire.length,A.coh.length)}</td><td>${A.dec.length}</td><td>${A.ng.length}</td><td>${A.wait.length}</td><td>${A.ins.length}</td><td>${A.outs.length}</td><td>${A.ins.length-A.outs.length}</td></tr>
+  </tbody></table></div><p class="note ansub2">막대: 연한 칸 = 면접 본 사람 · 진한 칸 = 그중 채용 · 숫자에 마우스를 올리면 이름이 보여요</p>`}
+function anOutKind(O){
+  if(!O.length)return '<div class="empty">이 기간에 퇴사자가 없어요.</div>';
+  const RS_C={'자발적 퇴사':'#00A1B9','계약 만료':'#eb6834','권고사직':'#3D5BD9','정년':'#eda100','기타':'#e87ba4'},parts=OUT_REASON.map(k=>({label:k,n:O.filter(p=>(p.reason||'기타')===k).length,color:RS_C[k]}));
+  const ten=O.filter(p=>p.joinDate).map(p=>diffD(p.date,p.joinDate)/30.44),av=ten.length?ten.reduce((s,x)=>s+x,0)/ten.length:null,e1=O.filter(p=>p.joinDate&&diffD(p.date,p.joinDate)<365);
+  return donut(parts,O.length,'퇴사')+`<p class="note ansub2">평균 재직기간 <b>${av==null?'–':av>=12?(av/12).toFixed(1)+'년':Math.round(av)+'개월'}</b>${ten.length&&ten.length<O.length?` (입사일 있는 ${ten.length}명)`:''} · 1년 안에 나간 사람 <b>${e1.length}명</b></p>`}
+function vAna(){
+  const X=anCtx(),{Y,M,T,K,G,A,lbl,unit,srt,futM,curM}=X,n=A.coh.length,net=A.ins.length-A.outs.length;
+  const units=[...new Set([...cands().map(c=>unit(anTeam(c))),...[...st.people.values()].map(p=>unit(anTeam(p))),...(T?[T]:[])])].sort(srt);
+  const bar=`<div class="anbar"><select class="fsel" id="anY" aria-label="연도">${anYears().map(y=>`<option value="${y}" ${Y===y?'selected':''}>${y}년</option>`).join('')}</select>
+    <div class="anmc"><button class="${!M?'on':''}" data-act="anM" data-v="">전체</button>${AN_MM.map(mm=>`<button class="${[M===mm?'on':'',futM(mm)?'fut':'',curM(mm)?'cur':''].join(' ').trim()}" data-act="anM" data-v="${mm}">${+mm}월</button>`).join('')}</div>
+    <select class="fsel" id="anT" aria-label="${G==='group'?'본부':'부서'}"><option value="">${G==='group'?'전체 본부':'전체 부서'}</option>${units.map(u=>`<option value="${esc(u)}" ${T===u?'selected':''}>${esc(u)}</option>`).join('')}</select>
+    <div class="segs">${[['','전체'],['신입','신입'],['경력','경력']].map(([k,l])=>`<button class="${K===k?'on':''}" data-act="anK" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="segs">${[['team','팀별'],['group','본부별']].map(([k,l])=>`<button class="${G===k?'on':''}" data-act="anG" data-v="${k}">${l}</button>`).join('')}</div>
+    <span class="sp"></span><button class="btn sm" data-act="csvAna" title="달별 통합 표 + 부서별 (지금 고른 조건 그대로)">분석 CSV</button></div>`;
+  if(!cands().length&&!st.people.size)return bar+'<div class="empty">지원자 · 입퇴사 기록이 없어요. 기록이 생기면 달별 · 부서별로 모아 보여 줘요.</div>';
+  const sc=[T,K].filter(Boolean).map(esc).join(' · '),D=anDept(X,X.inP);
+  const tiles=[['면접 본 사람',n+'명',`면접 ${A.ivL.length}건 (2차 포함)${A.fut.length?` · 예정 ${A.fut.length}`:''}`,A.coh,''],
+    ['그중 채용',A.hire.length+'명',`채용률 ${pct(A.hire.length,n)} · 입사 ${A.joined.length} · 예정 ${A.soon.length}`,A.hire,'key'],
+    ['합격률',pct(A.pass.length,A.pass.length+A.ng.length),`합격 ${A.pass.length} · 불합격 ${A.ng.length}`,null,''],
+    ['입사 포기',A.dec.length+'명',`합격 ${A.pass.length}명 중 ${pct(A.dec.length,A.pass.length)}`,A.dec,''],
+    ['결과 기다림',A.wait.length+'명','면접은 봤고 결과를 아직 안 넣음',A.wait,''],
+    ['입사 · 퇴사',`${A.ins.length} · ${A.outs.length}`,`순증 ${net>0?'+':''}${net}명 (입퇴사 기록)`,null,'']];
+  return `${bar}<div class="kpis ankp">${tiles.map(([l,v,s,L,c])=>`<div class="kp ${c}"${L?anTip(`${lbl} · ${l}`,L):''}><span>${lbl} · ${l}</span><b>${v}</b><small>${s}</small></div>`).join('')}</div>
+   <div class="ang">
+    <section class="card"><div class="card-h"><h2>면접 → 채용</h2><span class="sp"></span><span class="note">${lbl}${sc?' · '+sc:''} · 그 기간에 면접 본 사람의 지금 결과</span></div><div class="anin">${anFunnel(A,lbl)}</div><p class="note ansub2">퍼센트는 바로 앞 단계 대비예요.</p></section>
+    <section class="card"><div class="card-h"><h2>한눈에 분석</h2><span class="sp"></span><span class="note">자동으로 골라 보여 줘요</span></div><div class="anin">${anInsights(X,D)}</div></section>
+   </div>
+   <section class="card"><div class="card-h"><h2>달별 면접 · 채용</h2><span class="sp"></span><span class="note">${Y}년${sc?' · '+sc:''} · 면접 본 달에 묶어서 그 사람들이 몇 명 채용됐는지 봐요</span></div>${anChartIv(X)}<div style="height:12px"></div>${anChartIo(X)}</section>
+   <section class="card"><div class="card-h"><h2>달별 통합 표</h2><span class="sp"></span><span class="note">${Y}년${sc?' · '+sc:''} · 채용은 면접 본 달 · 입퇴사는 기록 날짜 기준</span></div>${anMonthTable(X)}</section>
+   <section class="card"><div class="card-h"><h2>${G==='group'?'본부별':'부서별'}</h2><span class="sp"></span><div class="segs">${[['sum',`요약 (${lbl})`],['month','달별로 (면접 → 채용)']].map(([k,l])=>`<button class="${(st.anV==='month'?'month':'sum')===k?'on':''}" data-act="anV" data-v="${k}">${l}</button>`).join('')}</div></div>${anDeptView(X,D)}</section>
+   <div class="hg hg2">
+    <section class="card"><div class="card-h"><h2>퇴사 이유 · 진로</h2><span class="sp"></span><span class="note">${lbl}${T?' · '+esc(T):''} · 막대에 마우스를 올리면 사람 수</span></div>${rsStatHtml(A.outs)}</section>
+    <section class="card"><div class="card-h"><h2>퇴사 구분</h2><span class="sp"></span><span class="note">${lbl}${T?' · '+esc(T):''}</span></div>${anOutKind(A.outs)}${K?'<p class="note ansub2">신입 · 경력 구분은 퇴사에는 안 걸어요.</p>':''}</section>
+   </div>
+   <div class="anfoot"><p class="note">세는 기준: 면접 본 사람 = 1차 면접일 달 (오늘까지 · 1차 불참 빼고) · 합격 = 최종 합격 + 입사 포기 · 채용 = 합격 중 입사 포기 뺀 사람 · 입사 · 퇴사 · 복직 = 입퇴사 기록 날짜. 채용 관리 요약 · 입퇴사 종합 · 월간 리포트도 같은 기준이에요.</p>
+    <span class="note">기록 그대로 내려받기</span><button class="btn sm" data-act="csvIv">채용 기록 CSV</button><button class="btn sm" data-act="csvHr">입·퇴사 기록 CSV</button></div>`}
+// 채용 관리 위 요약 한 줄 (이번 달) → 분석 보기
+function anStrip(){
+  const td=today(),ym=td.slice(0,7),A=anAgg(anIn(ym),null,td),up=cands().filter(c=>apIsIv(c)&&ivRes(c)==='진행 중'&&(d=>!!d&&d>td)(ivPendDate(c)));
+  return `<div class="anstrip"><span><b class="m">${+ym.slice(5)}월</b></span><span${anTip('이번 달 면접 본 사람',A.coh)}>면접 본 사람<b>${A.coh.length}</b></span><span${anTip('그중 채용',A.hire)}>그중 채용<b>${A.hire.length}</b></span><span${anTip('결과 기다림',A.wait)}>결과 기다림<b>${A.wait.length}</b></span><span${anTip('오늘 뒤로 잡힌 면접',up)}>다가오는 면접<b>${up.length}</b></span><span class="sp"></span><button class="btn sm" data-act="anGo" data-v="${ym}">분석 보기 →</button></div>`}
 function vInTable(){
   const P=[...st.people.values()].filter(p=>p.type==='in'),L=recFilter(P,p=>p.date),td=today();
   return `<section class="card rec">${recBar(L.length,yearsOf(P.map(p=>p.date)))}
@@ -4561,49 +4828,27 @@ function vInTable(){
 function vOutTable(){
   const P=[...st.people.values()].filter(p=>p.type==='out'),L=recFilter(P,p=>p.date),td=today(),hd=L.some(p=>p.mtgHead);// 본부장면담은 한 명이라도 있을 때만 칸을 보여요
   return `<section class="card rec">${recBar(L.length,yearsOf(P.map(p=>p.date)))}
-   ${L.length?`<div class="rtw"><table class="rtab"><thead><tr><th>퇴사일</th><th>퇴사자</th><th>부서</th><th>직급</th><th>직무</th><th>재직기간</th><th class="c">팀장면담</th>${hd?'<th class="c">본부장면담</th>':''}<th class="c">인사면담</th><th class="c">퇴사일 협의</th><th class="c">사직서</th><th>사유</th></tr></thead><tbody>
+   ${L.length?`<div class="rtw"><table class="rtab"><thead><tr><th>퇴사일</th><th>퇴사자</th><th>부서</th><th>직급</th><th>직무</th><th>재직기간</th><th class="c">팀장면담</th>${hd?'<th class="c">본부장면담</th>':''}<th class="c">인사면담</th><th class="c">퇴사일 협의</th><th class="c">사직서</th><th>구분</th><th>이유 (중요한 순서)</th><th>진로</th></tr></thead><tbody>
    ${L.map(p=>`<tr class="${p.date>td?'up':''}"><td class="dt" data-person="${p.id}">${md(p.date)} <span>${dow(p.date)}</span>${p.date>td?`<em class="upb">D-${diffD(p.date,td)}</em>`:''}</td>
      <td class="nm" data-person="${p.id}"><b>${esc(p.name)}</b></td><td>${esc(p.team||'—')}</td><td>${esc(p.rank||'—')}</td><td>${esc(p.dept||'—')}</td><td>${tenure(p.joinDate,p.date)||'—'}</td>
      <td class="c">${mkb('people',p.id,'mtgLead',p.mtgLead,p.mtgLeadAt)}</td>${hd?`<td class="c">${mkb('people',p.id,'mtgHead',p.mtgHead,p.mtgHeadAt)}</td>`:''}<td class="c">${mkb('people',p.id,'mtgHr',p.mtgHr,p.mtgHrAt)}</td><td class="c">${mkb('people',p.id,'agreed',p.agreed,p.agreedAt,'협의')}</td>
-     <td class="c">${cyb('people',p.id,'resign',p.resign,['상신','결재 완료'])}</td><td>${p.reason?`<span class="cc t-s">${esc(p.reason)}</span>`:'—'}</td></tr>`).join('')}
+     <td class="c">${cyb('people',p.id,'resign',p.resign,['상신','결재 완료'])}</td><td>${p.reason?`<span class="cc t-s">${esc(p.reason)}</span>`:'—'}</td>
+     <td class="rscell" data-person="${p.id}">${rsChips(p)||'<span class="note">—</span>'}${p.rsAuto&&rsOf(p).length?'<span class="rsauto" title="면담 글에서 자동으로 고른 것 · 눌러서 확인해 주세요">추천</span>':''}</td><td>${p.next?esc(NX_L[p.next]||p.next):'—'}</td></tr>`).join('')}
    </tbody></table></div>`:`<div class="empty">${P.length?'조건에 맞는 퇴사 기록이 없어요.':'퇴사 기록이 없어요. 위의 + 퇴사 등록으로 추가하세요.'}</div>`}</section>`;
 }
-function hrRange(){const keep=st.rp;st.rp=st.hrp||'year';const r=rpRange();st.rp=keep;return r}
-function hrMonthChart(){
-  const td=pD(today()),months=[];for(let i=11;i>=0;i--){const d=new Date(td.getFullYear(),td.getMonth()-i,1);months.push(ymd(d).slice(0,7))}
-  const P=[...st.people.values()],a=months.map(m=>P.filter(p=>p.type==='in'&&(p.date||'').startsWith(m)).length),b=months.map(m=>P.filter(p=>p.type==='out'&&(p.date||'').startsWith(m)).length),iv=months.map(m=>ivCands().filter(c=>(c.date||'').startsWith(m)&&ivRes(c)!=='불참').length);
-  const mx=Math.max(1,...a,...b),H=110,h=v=>v?Math.max(3,Math.round(v/mx*H)):0;
-  return `<div class="mlegend"><span><i style="background:#00A1B9"></i>입사</span><span><i style="background:#3D5BD9"></i>퇴사</span><span class="note">최근 12개월 · 막대에 마우스를 올리면 면접 수도 보여요</span></div>
-   <div class="mbars" style="height:${H+26}px">${months.map((m,i)=>`<div class="mb" title="${+m.slice(0,4)}년 ${+m.slice(5)}월 · 입사 ${a[i]}명 · 퇴사 ${b[i]}명 · 면접 ${iv[i]}건"><div class="pair" style="height:${H}px"><i style="height:${h(a[i])}px;background:#00A1B9"></i><i style="height:${h(b[i])}px;background:#3D5BD9"></i></div><span>${+m.slice(5)}월</span></div>`).join('')}</div>
-   <details class="tview"><summary>표로 보기</summary><table class="btab"><thead><tr><th>월</th><th class="num">면접</th><th class="num">입사</th><th class="num">퇴사</th></tr></thead><tbody>${months.map((m,i)=>`<tr><td>${m.replace('-','년 ')}월</td><td class="num">${iv[i]}</td><td class="num">${a[i]}</td><td class="num">${b[i]}</td></tr>`).join('')}</tbody></table></details>`;
-}
-function vHrStats(){
-  const [a,b,lbl]=hrRange();
-  const C=ivCands().filter(c=>c.date>=a&&c.date<=b),P=[...st.people.values()].filter(p=>p.date>=a&&p.date<=b);
-  // ok = 면접 합격(입사 포기 포함), dec = 그중 입사 포기
-  const r=k=>C.filter(c=>ivRes(c)===k).length,dec=r('입사 포기'),ok=r('합격')+dec,ng=r('불합격'),ng2=C.filter(c=>ivLabel(c)==='2차 탈락').length,held=C.length-r('불참');
-  const ins=P.filter(p=>p.type==='in'),outs=P.filter(p=>p.type==='out');
-  const ten=outs.filter(p=>p.joinDate).map(p=>diffD(p.date,p.joinDate)/30.44),avgT=ten.length?ten.reduce((s,x)=>s+x,0)/ten.length:null;
-  const KP=[['면접',held+'건',`${lbl} · 불참 제외`],['합격률',pct(ok,ok+ng),`합격 ${ok} · 탈락 ${ng}${ng2?` (2차 ${ng2})`:''}`],['입사 포기',pct(dec,ok),`합격 ${ok}명 중 ${dec}명`],['경력 비율',pct(C.filter(c=>c.career==='경력').length,C.filter(c=>c.career).length),'신입/경력 입력한 면접 중'],['입사 · 퇴사',`${ins.length} · ${outs.length}`,`순증 ${ins.length-outs.length>=0?'+':''}${ins.length-outs.length}명`],['평균 재직기간',avgT===null?'–':(avgT>=12?(avgT/12).toFixed(1)+'년':Math.round(avgT)+'개월'),'퇴사자 기준 (입사일 입력 시)']];
-  const teams=[...new Set(C.map(c=>c.team||'미지정').concat(P.map(p=>p.team||'미지정')))];
-  const tRows=teams.map(t=>{const L=C.filter(c=>(c.team||'미지정')===t),o=L.filter(c=>ivPass(ivRes(c))).length,d=L.filter(c=>ivRes(c)==='입사 포기').length,n=L.filter(c=>ivRes(c)==='불합격').length;
-    return {t,iv:L.filter(c=>ivRes(c)!=='불참').length,o,d,n,rate:pct(o,o+n),hin:P.filter(p=>(p.team||'미지정')===t&&p.type==='in').length,hout:P.filter(p=>(p.team||'미지정')===t&&p.type==='out').length}}).sort((x,y)=>y.iv-x.iv||y.hin-x.hin);
-  const mx=Math.max(1,...tRows.map(x=>x.iv));
-  const resParts=[{label:'합격',n:ok-dec,color:'#00A1B9'},{label:'입사 포기',n:dec,color:'#86D3DF'},{label:'탈락',n:ng,color:'#eb6834'},{label:'불참',n:r('불참'),color:'#e87ba4'},{label:'진행 중',n:r('진행 중'),color:'#A8B4BA'}];
-  const carParts=[{label:'신입',n:C.filter(c=>c.career==='신입').length,color:'#3D5BD9'},{label:'경력',n:C.filter(c=>c.career==='경력').length,color:'#eda100'}];
-  const RS_C={'자발적 퇴사':'#00A1B9','계약 만료':'#eb6834','권고사직':'#3D5BD9','정년':'#eda100','기타':'#e87ba4'};
-  const rsParts=OUT_REASON.map(k=>({label:k,n:outs.filter(p=>(p.reason||'기타')===k).length,color:RS_C[k]}));
-  return `<div class="rpbar"><div class="segs">${[['month','이번 달'],['last','지난 달'],['quarter','이번 분기'],['year','올해'],['all','전체']].map(([k,l])=>`<button class="${(st.hrp||'year')===k?'on':''}" data-act="hrp" data-v="${k}">${l}</button>`).join('')}</div>
-     <span class="sp" style="flex:1"></span><button class="btn sm" data-act="csvIv">채용 기록 CSV</button><button class="btn sm" data-act="csvHr">입·퇴사 기록 CSV</button></div>
-   <div class="kpis">${KP.map(([l,v,s])=>`<div class="kp"><span>${l}</span><b>${v}</b><small>${s}</small></div>`).join('')}</div>
-   <section class="card"><div class="card-h"><h2>부서별</h2><span class="sp"></span><span class="note">${lbl}</span></div>
-    ${tRows.length?`<table class="btab"><thead><tr><th>부서</th><th class="bcol">면접 수</th><th class="num" title="입사 포기 포함">합격</th><th class="num">입사 포기</th><th class="num">탈락</th><th class="num">합격률</th><th class="num">입사</th><th class="num">퇴사</th></tr></thead><tbody>${tRows.map(x=>`<tr><td class="bl">${esc(x.t)}</td><td class="bcol"><div class="bw" title="${esc(x.t)} · 면접 ${x.iv}건"><div class="bt"><i style="width:${Math.max(2,Math.round(x.iv/mx*100))}%"></i></div><b>${x.iv}</b></div></td><td class="num">${x.o}</td><td class="num">${x.d||'–'}</td><td class="num">${x.n}</td><td class="num">${x.rate}</td><td class="num">${x.hin}</td><td class="num">${x.hout}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">이 기간에 기록이 없어요.</div>'}</section>
-   <div class="hg hg3">
-    <section class="card"><div class="card-h"><h2>면접 결과</h2><span class="sp"></span><span class="note">${lbl}</span></div>${C.length?donut(resParts,C.length,'전체 면접'):'<div class="empty">면접 기록이 없어요.</div>'}</section>
-    <section class="card"><div class="card-h"><h2>신입 · 경력</h2><span class="sp"></span><span class="note">${lbl}</span></div>${stackBar(carParts)}</section>
-    <section class="card"><div class="card-h"><h2>퇴사 사유</h2><span class="sp"></span><span class="note">${lbl}</span></div>${outs.length?donut(rsParts,outs.length,'퇴사'):'<div class="empty">이 기간에 퇴사자가 없어요.</div>'}</section>
-   </div>
-   <section class="card"><div class="card-h"><h2>월별 입사 · 퇴사</h2></div>${hrMonthChart()}</section>`;
+/* 퇴사 이유 통계: 말한 사람마다 1명씩(여러 이유면 각각) · 진한 칸 = 가장 큰 이유 · 같이 나온 이유 · 진로 */
+function rsStatHtml(outs){
+  const W=outs.filter(p=>rsOf(p).length);if(!W.length)return `<div class="empty">${outs.length?'이 기간 퇴사 기록에 이유가 아직 없어요. 퇴사 기록을 열어 이유를 고르거나, 면담 파일을 넣으면 자동으로 추천해요.':'이 기간에 퇴사자가 없어요.'}</div>`;
+  const B={};W.forEach(p=>rsOf(p).forEach((k,i)=>{const b=B[k]=B[k]||{k,a:0,t:0};b.t++;if(!i)b.a++}));
+  const mx=Math.max(1,...Object.values(B).map(b=>b.t)),multi=W.filter(p=>rsOf(p).length>1).length,co=W.filter(p=>RS_CO.has(rsOf(p)[0])).length;
+  const bar=b=>`<div class="rsb" data-tip="${esc(`${RS_L[b.k]} · 말한 사람 ${b.t}명 (가장 큰 이유 ${b.a}명)`)}"><span>${esc(RS_L[b.k])}</span><span class="t">${b.a?`<i class="a" style="width:${b.a/mx*100}%"></i>`:''}${b.t-b.a?`<i class="b" style="width:${(b.t-b.a)/mx*100}%"></i>`:''}</span><b>${b.t}명</b></div>`;
+  const bars=OUT_RS.map(([g,L])=>{const R=L.map(([k])=>B[k]).filter(Boolean).sort((x,y)=>y.t-x.t||y.a-x.a);return R.length?`<div class="rsgl">${g}</div>${R.map(bar).join('')}`:''}).join('');
+  const PR={};W.forEach(p=>{const k=rsOf(p);for(let i=0;i<k.length;i++)for(let j=i+1;j<k.length;j++){const [a,b]=[k[i],k[j]].sort((x,y)=>RS_ORD.indexOf(x)-RS_ORD.indexOf(y)),key=a+'+'+b;(PR[key]=PR[key]||{a,b,n:0}).n++}});
+  const pairs=Object.values(PR).sort((x,y)=>y.n-x.n).slice(0,5);
+  const nx=OUT_NEXT.map(([k,l],i)=>({label:l,n:outs.filter(p=>p.next===k).length,color:['#008197','#eda100','#7B4FD6','#4E9A3A','#e87ba4','#3D5BD9','#A8B4BA'][i]})).filter(x=>x.n);
+  return `<div class="rsst"><div><div class="rslg"><span><i class="a"></i>가장 큰 이유</span><span><i class="b"></i>2순위 이하</span><span class="note">이유 있는 퇴사 ${W.length}명 · 이유 2개 이상 ${pct(multi,W.length)} · 가장 큰 이유가 회사 쪽 ${pct(co,W.length)}</span></div>${bars}</div>
+   <div><h3 class="rsh">같이 나온 이유</h3><div class="rspl">${pairs.length?pairs.map(x=>`<div class="rsp"><span>${esc(RS_L[x.a])} + ${esc(RS_L[x.b])}</span><b>${x.n}명</b></div>`).join(''):'<div class="note">이유가 2개 이상인 사람이 없어요.</div>'}</div>
+    <h3 class="rsh">퇴사 후 진로</h3>${nx.length?stackBar(nx):'<div class="note">진로를 넣은 기록이 없어요.</div>'}</div></div>`;
 }
 // 종합: 전월 · 이번 달 · 다음 달 × 면접 · 입사 · 퇴사
 function vHrSum(){
@@ -4612,8 +4857,9 @@ function vHrSum(){
   const C=ivCands(),P=[...st.people.values()];
   const by=(a,b)=>(a.date||'').localeCompare(b.date||'');
   const R=[
-    {k:'iv',l:'면접',u:'건',get:ym=>C.filter(c=>(c.date||'').startsWith(ym)&&ivRes(c)!=='불참').sort(by),attr:'cand',
-     sub:L=>{const o=L.filter(c=>ivRes(c)==='합격').length,d=L.filter(c=>ivRes(c)==='입사 포기').length,n=L.filter(c=>ivRes(c)==='불합격').length;return `합격 ${o} · 탈락 ${n}${d?` · 입사 포기 ${d}`:''}`},tag:c=>ivLabel(c)},
+    // 면접: 1차 면접일 달 · 1차 불참 빼고 (분석 탭과 같은 기준 anAgg) · 아직 안 본 면접은 '예정'
+    {k:'iv',l:'면접',u:'명',get:ym=>C.filter(c=>(c.date||'').startsWith(ym)&&ivRounds(c).r1!=='불참').sort(by),attr:'cand',
+     sub:(L,ym)=>{const a=anAgg(anIn(ym)),f=L.filter(c=>c.date>today()).length;return `채용 ${a.hire.length} · 불합격 ${a.ng.length}${a.dec.length?` · 입사 포기 ${a.dec.length}`:''}${a.wait.length?` · 결과 기다림 ${a.wait.length}`:''}${f?` · 예정 ${f}`:''}`},tag:c=>ivLabel(c)},
     {k:'in',l:'입사',u:'명',get:ym=>P.filter(p=>p.type==='in'&&(p.date||'').startsWith(ym)).sort(by),attr:'person',
      sub:L=>L.length?`서류 안내 ${L.filter(p=>p.docs).length}/${L.length}`:'',tag:p=>[p.dorm?'기숙사':'',p.bus?'통근':''].filter(Boolean).join(' · ')},
     {k:'out',l:'퇴사',u:'명',get:ym=>P.filter(p=>p.type==='out'&&(p.date||'').startsWith(ym)).sort(by),attr:'person',
@@ -4624,7 +4870,7 @@ function vHrSum(){
   ];
   const D=R.map(r=>M.map(m=>r.get(m.ym)));
   const cell=(r,L,i)=>`<div class="sc ${i===1?'cur':''}">
-     <div class="scn"><b>${L.length}</b><span>${r.u}</span><small>${r.sub(L)}</small></div>
+     <div class="scn"><b>${L.length}</b><span>${r.u}</span><small>${r.sub(L,M[i].ym)}</small></div>
      ${L.length?`<ul class="sc2">${L.map(x=>{const t=r.tag(x);return `<li data-${r.attr}="${x.id}" title="${esc(`${md(x.date)} ${x.name||''} ${x.team||''}${t?' · '+t:''}`)}"><em>${md(x.date)}</em><b>${esc(x.name)}</b><small>${esc(x.team||'')}</small>${t?`<i class="${r.k==='iv'?RES_CLS[ivRes(x)]:''}">${esc(t)}</i>`:''}</li>`}).join('')}</ul>`:'<div class="sce">없음</div>'}
     </div>`;
   const net=M.map((m,i)=>D[1][i].length-D[2][i].length);
@@ -4632,16 +4878,17 @@ function vHrSum(){
     <div class="sh0"></div>${M.map((m,i)=>`<div class="sh ${i===1?'cur':''}"><b>${m.m}월</b><span>${TAG[i]}${m.y!==td.getFullYear()?` · ${m.y}`:''}</span></div>`).join('')}
     ${R.map((r,ri)=>`<div class="sl2 k-${r.k}"><i></i><b>${r.l}</b></div>${D[ri].map((L,i)=>cell(r,L,i)).join('')}`).join('')}
     <div class="sl2 k-net"><b>인원 증감</b></div>${net.map((n,i)=>`<div class="sc net ${i===1?'cur':''}"><b class="${n>0?'up':n<0?'dn':''}">${n>0?'+':''}${n}명</b><small>입사 ${D[1][i].length} · 퇴사 ${D[2][i].length}</small></div>`).join('')}
-   </div><p class="note" style="margin:12px 2px 0">이름을 누르면 그 기록이 열려요. 면접은 불참을 빼고 세요.</p></section>`;
+   </div><p class="note" style="margin:12px 2px 0">이름을 누르면 그 기록이 열려요. 면접은 1차 면접일 달로 세요 (1차 불참 빼고) · 숫자는 <button class="pvlnk" data-act="ptab" data-v="ana">분석</button> 탭과 같은 기준이에요.</p></section>`;
 }
 function vPeople(){
-  const tab=['sum','in','out','back'].includes(st.ptab)?st.ptab:'sum';
-  const btn={sum:'<button class="btn" data-act="newPerson" data-type="in">+ 입사</button><button class="btn" data-act="newPerson" data-type="out">+ 퇴사</button><button class="btn" data-act="newPerson" data-type="back">+ 복직</button><button class="btn pri" data-act="newCand" data-doc="면접">+ 면접 등록</button>',iv:'<button class="btn pri" data-act="newCand" data-doc="면접">+ 면접 등록</button>',in:'<button class="btn pri" data-act="newPerson" data-type="in">+ 입사 등록</button>',out:'<button class="btn pri" data-act="newPerson" data-type="out">+ 퇴사 등록</button>',back:'<button class="btn pri" data-act="newPerson" data-type="back">+ 복직 등록</button>',stat:''}[tab];
+  const tab=['sum','in','out','back','ana'].includes(st.ptab)?st.ptab:'sum';
+  const all='<button class="btn" data-act="newPerson" data-type="in">+ 입사</button><button class="btn" data-act="newPerson" data-type="out">+ 퇴사</button><button class="btn" data-act="newPerson" data-type="back">+ 복직</button><button class="btn pri" data-act="newCand" data-doc="면접">+ 면접 등록</button>';
+  const btn={sum:all,ana:all,iv:'<button class="btn pri" data-act="newCand" data-doc="면접">+ 면접 등록</button>',in:'<button class="btn pri" data-act="newPerson" data-type="in">+ 입사 등록</button>',out:'<button class="btn pri" data-act="newPerson" data-type="out">+ 퇴사 등록</button>',back:'<button class="btn pri" data-act="newPerson" data-type="back">+ 복직 등록</button>'}[tab];
   const C=cands(),P=[...st.people.values()];
   const cnt={iv:C.length,in:P.filter(p=>p.type==='in').length,out:P.filter(p=>p.type==='out').length,back:P.filter(p=>p.type==='back').length};
   return `<div class="ph"><h1>입퇴사 현황</h1><span class="sp"></span>${btn}<div class="desc">면접·입사·퇴사·복직 기록을 보고 관리해요. 표의 — 칸을 누르면 바로 표시돼요. 처리할 일은 업무 화면에서 해요.</div></div>
-   <div class="segs ptabs">${[['sum','종합'],['in','입사'],['out','퇴사'],['back','복직']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="ptab" data-v="${k}">${l}${cnt[k]!=null?`<span class="tc">${cnt[k]}</span>`:''}</button>`).join('')}</div>
-   ${tab==='sum'?vHrSum():tab==='in'?vInTable():tab==='out'?vOutTable():tab==='back'?vBackTable():tab==='stat'?vHrStats():vIvTable()}`;
+   <div class="segs ptabs">${[['sum','종합'],['in','입사'],['out','퇴사'],['back','복직'],['ana','분석']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="ptab" data-v="${k}">${l}${cnt[k]!=null?`<span class="tc">${cnt[k]}</span>`:''}</button>`).join('')}</div>
+   ${tab==='sum'?vHrSum():tab==='in'?vInTable():tab==='out'?vOutTable():tab==='back'?vBackTable():tab==='ana'?vAna():vIvTable()}`;
 }
 // 복직 기록: 휴직 → 재직. 위에 아직 복직 등록을 안 한 휴직 중 직원을 보여 주고, 누르면 그 사람으로 복직 등록을 열어요
 function vBackTable(){
@@ -5236,6 +5483,8 @@ async function oedSave(){
   if(!E.ym){
     const ups=[];E.ren.forEach(r=>staffOn().filter(s=>s.team===r.from).forEach(s=>ups.push([s.id,{team:r.to,updatedAt:nowISO()}])));
     for(const p of (st.plans?.values?.()||[])){const D={...(p.depts||{})};let ch=false;E.ren.forEach(r=>{if(D[r.from]&&!D[r.to]){D[r.to]=D[r.from];delete D[r.from];ch=true}});if(ch)await st.api.put('plans',p.id,{depts:D})}
+    // 채용계획 팀 배치 칸도 새 팀 이름으로
+    {const h=st.plans.get('hire');if(h&&h.rows){const R=structuredClone(h.rows);let ch=false;Object.values(R).forEach(o=>{const T=o.teams;if(T)E.ren.forEach(r=>{if(T[r.from]&&!T[r.to]){T[r.to]=T[r.from];delete T[r.from];ch=true}})});if(ch)await st.api.put('plans','hire',{rows:R})}}
     await st.api.put('settings','main',{orgTree:T});
     for(const [id,d] of ups)await st.api.put('staff',id,d);
     addLog(`부서 편집${E.ren.length?' · 이름 바꿈 '+E.ren.map(r=>r.from+' → '+r.to).join(', '):''}${ups.length?` · 직원 ${ups.length}명 부서 이름 바뀜`:''}`,ups.length);
@@ -5304,7 +5553,7 @@ const planKeyHit=(s,k)=>k[0]==='@'?(s.name||'')===k.slice(1).split('|')[0].trim(
 // 줄에 들어가는 사람: 넣는 키 중 하나에 맞고, 빼는 키(-)에는 안 맞는 사람 · +숫자는 명부에 없는 인원
 const planKeySplit=keys=>{const inc=[],exc=[];let add=0;(keys||[]).forEach(k=>{if(/^\+\s*\d+$/.test(k))add+=+k.replace(/\D/g,'');else if(k[0]==='-'&&k.length>1)exc.push(k.slice(1).trim());else inc.push(k)});return {inc,exc,add}};
 const planRowHit=(s,keys)=>{const K=planKeySplit(keys);return K.inc.some(k=>planKeyHit(s,k))&&!K.exc.some(k=>planKeyHit(s,k))};
-// '설계 1~5팀'처럼 번호 범위로 묶은 조직도 칸은 인원계획에서 팀마다 한 줄로 나눠요
+// '가 1~5팀'처럼 번호 범위로 묶은 조직도 칸은 인원계획에서 팀마다 한 줄로 나눠요
 //  명부에 한 번도 없던 팀은 빼고, 예전에만 있던 팀은 지난 해 숫자가 맞도록 '(지금 없음)'으로 남겨요
 const planSplit=it=>{const T=it.teams||[];if(T.length<2||!/\d\s*[~∼～]\s*\d/.test(it.label||''))return null;const A=staffAll(),L=T.filter(t=>A.some(s=>teamOf(s)===t));
   return L.length?L.map(t=>staffOn().some(s=>teamOf(s)===t)?t:`${t} (지금 없음) = ${t}`):null};
@@ -5590,11 +5839,11 @@ function planMixCsv(){
   cardDl(`매출_인력구성_${Y[0]||''}-${Y[Y.length-1]||''}.csv`,new Blob(['﻿'+G.map(r=>Array.from(r,x=>q(x??'')).join(',')).join('\r\n')],{type:'text/csv'}))}
 // 인쇄: 입력칸을 글자로 바꿔 A4 가로 한 장에 맞춰요
 function planPrint(){
-  const t=document.querySelector('.pvt');if(!t)return;const c=t.cloneNode(true);
-  c.querySelectorAll('input').forEach(i=>{const s=document.createElement('span');s.textContent=i.value!==''?i.value:i.placeholder;i.replaceWith(s)});
+  const t=document.querySelector('.pvt,.hpx');if(!t)return;const c=t.cloneNode(true);
+  c.querySelectorAll('input').forEach(i=>{const s=document.createElement('span');s.textContent=i.value!==''?i.value:i.placeholder;i.replaceWith(s)});c.querySelectorAll('.hpdot').forEach(x=>x.remove());
   c.querySelectorAll('[data-act]').forEach(x=>x.removeAttribute('data-act'));c.querySelectorAll('.pvf').forEach(x=>x.remove());
   const w=window.open('','_blank');if(!w){toast('팝업이 막혀 있어요. 팝업을 허용해 주세요');return}
-  const cy=+today().slice(0,4),ttl=esc(t.dataset.title||`${cy}년 인력 현황`),pm=t.classList.contains('pvm')||t.classList.contains('phs'),unit=`(${t.dataset.sub?esc(t.dataset.sub)+' · ':''}단위 : 명${pm?'':', 매출 백만원'})`;
+  const cy=+today().slice(0,4),ttl=esc(t.dataset.title||`${cy}년 인력 현황`),pm=t.classList.contains('pvm')||t.classList.contains('phs')||t.classList.contains('hpx'),unit=`(${t.dataset.sub?esc(t.dataset.sub)+' · ':''}단위 : 명${pm?'':', 매출 백만원'})`;
   w.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${ttl}</title><style>
    @page{size:A4 landscape;margin:9mm}body{font-family:'Malgun Gothic',sans-serif;margin:0;color:#111;width:1040px}h1{text-align:center;font-size:19px;margin:0 0 2px}.u{text-align:right;font-size:10px;margin:0 0 4px}
    table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5px}th,td{border:1px solid #555;padding:2px 3px;text-align:center;height:17px;word-break:keep-all}
@@ -5603,6 +5852,7 @@ function planPrint(){
    tr.pvgrand td{background:#DCE9F2;color:#C00;font-weight:700}tr.pvsales td{background:#FAFAFA}td.neg{color:#C00}td:last-child{font-size:9px;text-align:left}
    table.phs{table-layout:auto}table.phs th{background:#DCE9F2}tr.phsub td{background:#EAF2F8;font-weight:700}tr.phtot td{background:#F7E8E8;font-weight:700}tr.phgrand td{background:#DCE9F2;font-weight:700}table.phs td.t{text-align:left}table.phs td.neg{color:#C00}
    table.pvm col.cg{width:8%}table.pvm col.cl{width:10%}table.pvm col.cm{width:4.2%}table.pvm col.cx{width:4.4%}table.pvm col.cn{width:auto}table.pvm td.fut{background:#F4F4F4}
+   table.hpx{table-layout:auto}table.hpx td.l,table.hpx td.nt{text-align:left}table.hpx td.nt{font-size:9.5px}table.hpx tr.act td{background:#F7F7F7}table.hpx tr.goal td{background:#EAF2F8}table.hpx tr.tot td,table.hpx tr.sub td{background:#DCE9F2;font-weight:700}table.hpx td.neg{color:#C00}table.hpx .hptag,table.hpx .hpstar{font-size:9px;margin-left:3px}table.hpx .hppill{font-size:9px}table.hpx .hppre{display:block;font-size:8.5px;color:#555}
   </style></head><body><h1>${ttl}</h1><p class="u">${unit}</p>${c.outerHTML}<script>
    window.onload=()=>{const r=Math.min(1,700/(document.body.scrollHeight+10));if(r<1)document.body.style.zoom=r;setTimeout(()=>print(),200)};<\/script></body></html>`);
   w.document.close();
@@ -5611,7 +5861,7 @@ function planPrint(){
 /* ---------------- 인원계획 · 월별 현황 (인원현황보고 양식) ----------------
    달마다 월말 인원(이번 달은 오늘) · TO(= 인력 현황표의 경영목표) · 채용(검토 · 면접) · 입사예정 · 비고
    지난 달: 조직도 기록이 있으면 그 달 부서로, 없으면 직원 명부(지금 부서)로 그 달 말일 재직자를 세요
-   면접 · 입사예정은 입퇴사 현황 기록으로 세고, 부서 이름이 옛 이름이면(기계팀 → 기계1~3팀) 그 묶음 소계에 넣어요 */
+   면접 · 입사예정은 입퇴사 현황 기록으로 세고, 부서 이름이 옛 이름이면(가팀 → 가1~3팀) 그 묶음 소계에 넣어요 */
 const PM=[1,2,3,4,5,6,7,8,9,10,11,12];
 const pmNorm=t=>String(t||'').replace(/[\s\d·ㆍ.,()\-]/g,'');
 function planMonthData(y){
@@ -5772,48 +6022,374 @@ function vPlanHist(){
 function phCsv(){const A=phAll(),s=A.find(x=>x.id===st.phCur)||A[0];if(!s)return;const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
   cardDl(`${PH_KIND[s.kind]||'보고'}_${s.sheet||s.d}.csv`.replace(/[\\/:*?"<>|]/g,'_'),new Blob(['﻿'+phGrid(s).map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}))}
 function vPlan(){
-  const tab=st.pvTab||'all',y=st.py||+today().slice(0,4);
-  const body=tab==='year'?vPlanYear():tab==='month'?vPlanMonth():tab==='hist'?vPlanHist():tab==='mix'?vPlanAll('mix'):vPlanAll(),ro=h=>st.pvEdit?h:h.replace(/<input class="pin/g,'<input readonly tabindex="-1" class="pin');
-  // 보기 범위(처음엔 첫 사업본부만): 인력 현황표 · 월별 현황에서만
-  const scb=tab==='all'||tab==='month'?pvScopeBar(planLayoutParse(planLayoutText())):'';
-  return `<div class="pvtabrow"><div class="segs ptabs">${[['all','인력 현황표'],['month','월별 현황'],['mix','매출 · 인력 구성'],['hist','지난 보고'],['year',`연간 계획 (${y}년)`]].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="pvTab" data-v="${k}">${l}</button>`).join('')}</div><span class="sp" style="flex:1"></span>${st.pvEdit?'<span class="pvedit-on">수정 중 · 칸을 고치면 바로 저장돼요</span>':''}<button class="btn ${st.pvEdit?'pri':''}" data-act="pvEdit">${st.pvEdit?'✓ 수정 완료':'✎ 수정'}</button></div>${scb}<div class="${st.pvEdit?'pved':'pvro'}">${ro(body)}</div>`;
+  const tab=st.pvTab==='year'?'hire':st.pvTab||'all';
+  const body=tab==='hire'?vPlanHire():tab==='month'?vPlanMonth():tab==='hist'?vPlanHist():tab==='mix'?vPlanAll('mix'):vPlanAll(),ro=h=>st.pvEdit?h:h.replace(/<input class="pin/g,'<input readonly tabindex="-1" class="pin');
+  // 보기 범위(처음엔 첫 사업본부만): 인력 현황표 · 월별 현황 · 채용계획에서
+  const scb=tab==='all'||tab==='month'||tab==='hire'?pvScopeBar(planLayoutParse(planLayoutText())):'';
+  return `<div class="pvtabrow"><div class="segs ptabs">${[['all','인력 현황표'],['month','월별 현황'],['mix','매출 · 인력 구성'],['hist','지난 보고'],['hire','채용계획']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="pvTab" data-v="${k}">${l}</button>`).join('')}</div><span class="sp" style="flex:1"></span>${st.pvEdit?'<span class="pvedit-on">수정 중 · 칸을 고치면 바로 저장돼요</span>':''}<button class="btn ${st.pvEdit?'pri':''}" data-act="pvEdit">${st.pvEdit?'✓ 수정 완료':'✎ 수정'}</button></div>${scb}<div class="${st.pvEdit?'pved':'pvro'}">${ro(body)}</div>`;
 }
-function vPlanYear(){
-  const y=st.py||+today().slice(0,4),pd=planDoc(y),td=today(),jan=`${y}-01-01`,dec=`${y}-12-31`,now=td<dec?td:dec;
-  const teams=[...new Set(staffAll().filter(s=>activeAt(s,jan)||activeAt(s,td<dec?td:dec)).map(teamOf).concat(Object.keys(pd.depts||{})))].sort();
-  const sum=a=>(a||[]).reduce((s,x)=>s+(+x||0),0);
-  const rows=teams.map(t=>{const p=(pd.depts||{})[t]||{};const start=headAt(t,jan),cur=headAt(t,now),tg=p.target===''||p.target==null?null:+p.target;return {t,p,start,cur,hire:sum(p.hire),leave:sum(p.leave),tg}});
-  const tot={start:rows.reduce((s,r)=>s+r.start,0),cur:rows.reduce((s,r)=>s+r.cur,0),hire:rows.reduce((s,r)=>s+r.hire,0),leave:rows.reduce((s,r)=>s+r.leave,0),tg:rows.some(r=>r.tg!=null)?rows.reduce((s,r)=>s+(r.tg??r.start+r.hire-r.leave),0):null};
-  const sel=st.pteam&&teams.includes(st.pteam)?st.pteam:'';
-  const cm=y===+td.slice(0,4)?+td.slice(5,7):(y<+td.slice(0,4)?12:0);
-  const mon=Array.from({length:12},(_,i)=>i+1),mk=m=>`${y}-${pad(m)}`;
-  const tp=t=>(pd.depts||{})[t]||{};
-  const planV=(f,m)=>sel?(+((tp(sel)[f]||[])[m-1])||0):teams.reduce((s,t)=>s+(+((tp(t)[f]||[])[m-1])||0),0);
-  const inA=m=>staffAll().filter(s=>(!sel||teamOf(s)===sel)&&(s.joinDate||'').startsWith(mk(m))).length;
-  const outA=m=>staffAll().filter(s=>(!sel||teamOf(s)===sel)&&s.status==='퇴사'&&(s.leaveDate||'').startsWith(mk(m))).length;
-  let run=headAt(sel,`${y-1}-12-31`);const ends=mon.map(m=>{if(m<=cm){run=headAt(sel,ymd(new Date(y,m,0)));return {v:run,proj:false}}run=run+planV('hire',m)-planV('leave',m);return {v:run,proj:true}});
-  const q=st.pq;
-  const inp=(f,m)=>sel?`<input class="pin" type="number" min="0" data-plan="${f}" data-team="${esc(sel)}" data-m="${m}" data-y="${y}" value="${(tp(sel)[f]||[])[m-1]||''}">`:`<span>${planV(f,m)||''}</span>`;
-  return `<section class="card rec"><div class="recbar"><button class="icon-btn" data-act="py" data-v="-1" aria-label="이전 해">‹</button><b class="yr">${y}년 인원계획</b><button class="icon-btn" data-act="py" data-v="1" aria-label="다음 해">›</button><div class="segs pvys">${planYears().map(yy=>`<button class="${yy===y?'on':''}" data-act="pvYear" data-v="${yy}">${yy}</button>`).join('')}</div>
-    <span class="sp" style="flex:1"></span><span class="note">연초·현 인원은 직원 명부로 자동 계산 · 목표와 비고는 칸에 바로 입력</span></div>
-   <div class="rtw"><table class="rtab plan"><thead><tr><th>부서</th><th class="n">연초 인원</th><th class="n">채용 계획</th><th class="n">퇴사 예상</th><th class="n">연말 목표</th><th class="n">현 인원</th><th class="n">목표 대비</th><th>비고</th></tr></thead><tbody>
-   ${rows.map(r=>{const g=r.tg!=null?r.cur-r.tg:null;return `<tr><td><b>${esc(r.t)}</b></td><td class="n">${r.start}</td><td class="n">${r.hire?'+'+r.hire:'—'}</td><td class="n">${r.leave?'−'+r.leave:'—'}</td>
-     <td class="n"><input class="pin" type="number" min="0" data-plan="target" data-team="${esc(r.t)}" data-y="${y}" value="${r.tg??''}" placeholder="${r.start+r.hire-r.leave}"></td><td class="n"><b>${r.cur}</b></td>
-     <td class="n ${g==null?'':g<0?'neg':g>0?'pos':''}">${g==null?'—':(g>0?'+':'')+g}</td><td><input class="pin wide" data-plan="note" data-team="${esc(r.t)}" data-y="${y}" value="${esc(r.p.note||'')}" placeholder="—"></td></tr>`}).join('')||'<tr><td colspan="8"><div class="empty">직원 명부에 부서가 없어요.</div></td></tr>'}
-   ${rows.length?`<tr class="tot"><td>합계</td><td class="n">${tot.start}</td><td class="n">${tot.hire?'+'+tot.hire:'—'}</td><td class="n">${tot.leave?'−'+tot.leave:'—'}</td><td class="n">${tot.tg??'—'}</td><td class="n"><b>${tot.cur}</b></td><td class="n">${tot.tg==null?'—':((tot.cur-tot.tg)>0?'+':'')+(tot.cur-tot.tg)}</td><td></td></tr>`:''}
-   </tbody></table></div></section>
-  <section class="card rec"><div class="card-h"><h2>월별 계획 · 실적</h2><span class="sp"></span><div class="segs">${['',...teams].map(t=>`<button class="${sel===t?'on':''}" data-act="pteam" data-v="${esc(t)}">${t?esc(t):'전체'}</button>`).join('')}</div></div>
-   <p class="note" style="margin:-6px 0 10px">${sel?'채용·퇴사 계획 칸에 숫자를 넣으면 이번 달 이후 월말 인원(예상)이 다시 계산돼요.':'부서를 고르면 그 부서의 월별 계획을 입력할 수 있어요. 전체는 부서 합계예요.'}</p>
-   <div class="rtw"><table class="rtab mplan"><thead><tr><th></th>${mon.map(m=>`<th class="n ${m===cm&&y===+td.slice(0,4)?'cm':''}">${m}월</th>`).join('')}<th class="n">합계</th></tr></thead><tbody>
-    <tr><td>채용 계획 (+)</td>${mon.map(m=>`<td class="n">${inp('hire',m)}</td>`).join('')}<td class="n">${mon.reduce((s,m)=>s+planV('hire',m),0)}</td></tr>
-    <tr><td>퇴사 예상 (−)</td>${mon.map(m=>`<td class="n">${inp('leave',m)}</td>`).join('')}<td class="n">${mon.reduce((s,m)=>s+planV('leave',m),0)}</td></tr>
-    <tr class="act"><td>실제 입사</td>${mon.map(m=>`<td class="n">${m<=cm?inA(m)||'·':''}</td>`).join('')}<td class="n">${mon.reduce((s,m)=>s+(m<=cm?inA(m):0),0)}</td></tr>
-    <tr class="act"><td>실제 퇴사</td>${mon.map(m=>`<td class="n">${m<=cm?outA(m)||'·':''}</td>`).join('')}<td class="n">${mon.reduce((s,m)=>s+(m<=cm?outA(m):0),0)}</td></tr>
-    <tr class="tot"><td>월말 인원</td>${ends.map(e=>`<td class="n ${e.proj?'proj':''}">${e.v}</td>`).join('')}<td class="n"></td></tr>
-   </tbody></table></div>
-   <div class="qtr">${[1,2,3,4].map(qq=>{const ms=[qq*3-2,qq*3-1,qq*3];return `<div><b>${qq}분기</b><span>입사 ${ms.reduce((s,m)=>s+(m<=cm?inA(m):planV('hire',m)),0)} · 퇴사 ${ms.reduce((s,m)=>s+(m<=cm?outA(m):planV('leave',m)),0)} · 분기말 ${ends[qq*3-1].v}명${ends[qq*3-1].proj?' (예상)':''}</span></div>`}).join('')}</div>
-   <p class="note" style="margin-top:10px">회색 기울임 숫자는 계획으로 계산한 예상 인원이에요.</p></section>`;
+/* ---------------- 인원계획 · 채용계획 ----------------
+   단위 = 표 구조의 줄 (인력 현황표 · 월별 현황과 같은 줄). 사업본부는 위 보기 범위로 고르고, 묶음(##)으로 좁혀요.
+   지난 달 · 이번 달 = 직원 명부 기록 (지금 부서 기준 · 입사일 · 퇴사일) / 다음 달부터 = 계획 칸 (신입 · 경력 · 퇴사 · 비고)
+   plans 'hire' = {from:'YYYY-MM', to, goal, rows:{줄:{tg, m:{'YYYY-MM':[신입,경력,퇴사,비고]}, teams:{팀:{a,b,job}}}}, fix:{묶음:남기기 과제}, src, at}
+   경영 목표 = 줄에 넣은 값 → 없으면 인력 현황표 경영목표 (목표 달의 해 → 올해)
+   회사 · 부서 이름은 코드에 없어요 (표 구조 · 엑셀 파일에서 와요) */
+const HP_STG={ok:['입사 확정','#006B7E'],off:['처우 협의','#00A1B9'],iv:['면접','#6CC6D6'],rev:['서류 검토','#C4E8F0']};
+// 묶음 색: 색약에서도 옆 칸끼리 구분되는지 검사한 순서 · 8번째부터는 회색 '그 밖'으로 접어요
+const HP_PAL=['#008197','#eda100','#7B4FD6','#4E9A3A','#e87ba4','#3D5BD9','#eb6834'],HP_GRAY='#A8B4BA';
+const HP_SRC=[['온라인공고',['사람인','잡코리아','원티드','자사 홈페이지']],['산학협약',['학교·기관']],['사내추천',['추천']],['헤드헌팅',['헤드헌팅']],['직접소싱',['직접 소싱']],['기타',[]]];
+const hpSrcG=s=>(HP_SRC.find(([,L])=>L.includes(s||''))||['기타'])[0];
+const isYm=v=>/^\d{4}-\d{2}$/.test(v||'');
+const ymAdd=(ym,k)=>{const [y,m]=ym.split('-').map(Number),d=new Date(y,m-1+k,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
+const ym2=ym=>ym?ym.slice(2,4)+'.'+ym.slice(5,7):'';
+const hpSgn=v=>v==null?'':v>0?'+'+v:v<0?'−'+(-v):'0';
+const hpMon=(a,b)=>{const A=a.split('-').map(Number),B=b.split('-').map(Number);let m=(B[0]-A[0])*12+(B[1]-A[1]);if(B[2]<A[2])m--;return m};
+const hpSum=(a,k)=>a.reduce((s,x)=>s+(+(k==null?x:x[k])||0),0);
+const hpDoc=()=>st.plans.get('hire')||{};
+const hpOut=s=>(s._status||s.status)==='퇴사';
+let HPX=null;   // 엑셀 넣기 미리보기 (이 창에서만 · 저장하면 비워요)
+function hpWin(d=hpDoc()){
+  const cur=today().slice(0,7),cy=+cur.slice(0,4);let from=isYm(d.from)?d.from:ymAdd(cur,-2),to=isYm(d.to)?d.to:`${cy+1}-12`;if(to<from)to=from;
+  const MON=[];for(let m=from;m<=to&&MON.length<60;m=ymAdd(m,1))MON.push(m);to=MON[MON.length-1];
+  const goal=isYm(d.goal)&&d.goal>=from&&d.goal<=to?d.goal:to,ci=cur<from?-1:cur>to?MON.length-1:MON.indexOf(cur);
+  return {from,to,goal,MON,cur,ci,G:MON.indexOf(goal),L:MON.length-1}}
+// 신입 · 경력: 입사 기록 → 채용 관리 지원자 (같은 이름 · 같은 입사일) · 모르면 '모름'
+// 직접 넣는 줄(= -)의 지난 달 인원은 월별 현황과 같은 숫자 (엑셀 보고 · 앞 달 그대로)
+function hpCtx(W,rows){
+  const inR=new Map(),cdR=new Map();[...st.people.values()].forEach(p=>{if(p.type==='in'&&p.name&&p.date)inR.set(p.name+'|'+p.date,p)});cands().forEach(c=>{if(c.name&&c.joinDate)cdR.set(c.name+'|'+c.joinDate,c)});
+  const car=s=>{const k=(s.name||'')+'|'+(s.joinDate||''),v=(inR.get(k)||{}).career||(cdR.get(k)||{}).career||'';return v==='신입'?'n':v==='경력'?'c':'u'};
+  const manV={},cy=+today().slice(0,4);
+  if(rows.some(r=>!r.auto))[...new Set([ymAdd(W.MON[0],-1),...W.MON.slice(0,W.ci+1)].map(m=>+m.slice(0,4)))].filter(y=>y<=cy).forEach(y=>planMonthData(y).rows.forEach(x=>{if(x.auto)return;const o=manV[x.label]=manV[x.label]||{};x.mon.forEach((v,i)=>{if(v!=null)o[`${y}-${pad(i+1)}`]=v})}));
+  return {car,manV}}
+// 줄 하나의 달별 숫자: 기초 → 입사(신입 · 경력 · 모름) − 퇴사 → 기말 (앞 달 기말 = 다음 달 기초)
+function hpCalc(r,W,own,cx){
+  const {MON,ci}=W,M=(own||{}).m||{},start=MON[0]+'-01',inM=(dt,ym)=>!!dt&&dt.slice(0,7)===ym,mv=cx.manV[r.label]||{};
+  let o,nodata=false;
+  if(r.auto)o=r.who.filter(s=>s.joinDate&&s.joinDate<start&&!(hpOut(s)&&(!s.leaveDate||s.leaveDate<start))).length+(r.add||0);
+  else{o=mv[ymAdd(MON[0],-1)]??Object.keys(mv).filter(k=>k>=MON[0]).sort().map(k=>mv[k])[0]??pNum(r.cells?.[0]?.man);if(o==null){o=0;nodata=true}}
+  let cum=0;
+  const R=MON.map((ym,j)=>{const act=j<=ci,x=M[ym]||[];let n=null,c=null,u=0,q=null,io=null,pre=null,close;
+    if(act&&r.auto){const J=r.who.filter(s=>inM(s.joinDate,ym)),Q=r.who.filter(s=>hpOut(s)&&inM(s.leaveDate,ym));n=J.filter(s=>cx.car(s)==='n').length;c=J.filter(s=>cx.car(s)==='c').length;u=J.length-n-c;q=Q.length;io={J,Q};close=o+J.length-q}
+    else if(act)close=mv[ym]??o;
+    else{n=+x[0]||0;c=+x[1]||0;q=+x[2]||0;cum+=n+c;close=o+n+c-q;if(r.auto){const J=r.who.filter(s=>inM(s.joinDate,ym)),Q=r.who.filter(s=>hpOut(s)&&inM(s.leaveDate,ym));if(J.length||Q.length)pre={J,Q}}}
+    const row={j,ym,act,cur:ym===W.cur,open:o,n,c,u,inn:n==null?null:n+c+u,q,close,cum:act?null:cum,note:String(x[3]??''),io,pre};o=close;return row});
+  return {R,nodata}}
+const hpHas=o=>!!o&&(pNum(o.tg)!=null||Object.values(o.m||{}).some(a=>a&&(+a[0]||+a[1]||+a[2]||a[3])));
+function hpData(){
+  const W=hpWin(),d=hpDoc(),DR=d.rows||{},cy=+today().slice(0,4),gy=+W.goal.slice(0,4),G0=planGrid([cy]),lay=G0.lay,SC=pvScope(lay);
+  const inScope=G0.rows.filter(r=>SC.ix.includes(r.si)),grpK=r=>r.si+'|'+r.gi;
+  const grps=[...new Map(inScope.map(r=>[grpK(r),{k:grpK(r),si:r.si,gi:r.gi,name:(lay.secs[r.si].groups[r.gi]||{}).name||''}])).values()].filter(g=>g.name);
+  const gsel=grps.some(g=>g.k===st.hpG)?st.hpG:'',inG=inScope.filter(r=>!gsel||grpK(r)===gsel),nPlan=inG.filter(r=>hpHas(DR[r.label])).length,only=!st.hpAll&&nPlan>0;
+  const rows=only?inG.filter(r=>hpHas(DR[r.label])):inG,cx=hpCtx(W,rows);
+  const tgOf=l=>{const own=pNum((DR[l]||{}).tg);if(own!=null)return [own,'채용계획에 넣은 목표'];for(const y of [...new Set([gy,cy])]){const t=pNum(((planDoc(y).depts||{})[l]||{}).target);if(t!=null)return [t,`인력 현황표 ${y}년 경영목표`]}return [null,'']};
+  const U=rows.map(r=>{const own=DR[r.label]||{},[tg,tgSrc]=tgOf(r.label),{R,nodata}=hpCalc(r,W,own,cx),tgE=tg??R[W.G].close;R.forEach(x=>{x.tg=tgE;x.gap=x.close-tgE});
+    return {r,label:r.label,si:r.si,gi:r.gi,auto:r.auto,own,tg,tgE,tgSrc,R,nodata,has:hpHas(own)}});
+  // 묶음: 줄이 7개 이하면 줄마다, 많으면 ## 묶음마다 (8번째 묶음부터 '그 밖')
+  let SER;
+  if(U.length<=7)SER=U.map((u,i)=>({k:u.label,name:u.label,U:[u],color:HP_PAL[i]}));
+  else{const by=new Map();U.forEach(u=>{const k=grpK(u);if(!by.has(k))by.set(k,[]);by.get(k).push(u)});
+    let L=[...by].map(([k,us])=>{const [si,gi]=k.split('|').map(Number),gn=(lay.secs[si].groups[gi]||{}).name||'';return {k:'g:'+(lay.secs[si].name||'')+'/'+gn,name:gn||lay.secs[si].name||us[0].label,U:us}});
+    if(L.length>7){const rest=L.slice(6);L=L.slice(0,6).concat([{k:'g:그 밖',name:`그 밖 ${rest.length}묶음`,U:rest.flatMap(x=>x.U),etc:true}])}
+    SER=L.map((s,i)=>({...s,color:s.etc?HP_GRAY:HP_PAL[i]}))}
+  const agg=L=>W.MON.map((ym,j)=>{const xs=L.map(u=>u.R[j]),s=k=>xs.reduce((a,x)=>a+(x[k]||0),0),tg=L.reduce((a,u)=>a+u.tgE,0),close=s('close');
+    return {j,ym,act:j<=W.ci,cur:ym===W.cur,open:s('open'),n:s('n'),c:s('c'),u:s('u'),inn:s('inn'),q:s('q'),close,cum:j<=W.ci?null:s('cum'),tg,gap:close-tg,part:xs.some(x=>x.inn==null),note:''}});
+  SER.forEach(s=>s.A=agg(s.U));
+  return {W,d,lay,SC,grps,gsel,only,nPlan,nAll:inG.length,U,SER,T:agg(U),G0}}
+const hpSumm=(A,W)=>{const {ci,G,L,MON}=W,now=ci>=0?A[ci].close:A[0].open,toG=A.slice(ci+1,G+1),ly=MON[L].slice(0,4),Y=A.filter(x=>x.ym.startsWith(ly)&&!x.act);
+  return {now,tg:A[0].tg,need:A[0].tg-now,h1:hpSum(toG,'inn'),h1n:hpSum(toG,'n'),h1c:hpSum(toG,'c'),h1q:hpSum(toG,'q'),goal:A[G].close,goalGap:A[G].gap,ly,yN:hpSum(Y,'inn'),yQ:hpSum(Y,'q'),end:A[L].close}};
+// 최근 1년 퇴사율 = 퇴사 ÷ 평균 인원((1년 전 + 지금) ÷ 2) · 인사 통계와 같은 식 · 명부와 연결된 줄만
+function hpRate(U){const td=today(),a=ymd(new Date(pD(td).getTime()-365*864e5)),S=[...new Set(U.filter(u=>u.auto).flatMap(u=>u.r.who))];
+  const O=S.filter(s=>hpOut(s)&&s.leaveDate&&s.leaveDate>a&&s.leaveDate<=td),J=S.filter(s=>s.joinDate&&s.joinDate>a&&s.joinDate<=td);
+  const start=S.filter(s=>activeAt(s,a)).length,now=S.filter(s=>activeAt(s,td)).length,avg=(start+now)/2,PO=[...st.people.values()].filter(p=>p.type==='out');
+  // 퇴사 기록: 같은 이름 · 퇴사일 앞뒤 31일 안 (이름만으로는 잇지 않아요)
+  const L=O.map(s=>({s,p:PO.find(p=>p.name===s.name&&p.date&&Math.abs(diffD(p.date,s.leaveDate))<=31)||null,m:s.joinDate?hpMon(s.joinDate,s.leaveDate):null}));
+  const mt=x=>!!x.p&&!!(x.p.mtgLead||x.p.mtgHead||x.p.mtgHr);
+  return {a,start,now,avg,j:J.length,J,o:O.length,r:avg?O.length/avg:0,L,early:L.filter(x=>x.m!=null&&x.m<12),mtg:L.filter(mt).length,mt}}
+// 지원자 단계 → 자리 색 (채용 관리 단계 그대로 · 처우협의 칸이 '협의 중'이면 처우 협의)
+const hpStage=c=>{const s=apStage(c);if(s==='review')return 'rev';if(s==='iv')return c.offer==='협의 중'?'off':'iv';if((s==='dec'||s==='hire')&&ivRes(c)==='합격')return c.joinDate&&c.offer!=='협의 중'?'ok':'off';return null};
+// 지원자 부서 → 줄 (줄의 팀 이름 → 같은 이름(숫자 · 띄어쓰기 무시)이 한 줄뿐일 때)
+function hpRowOf(team,rows){if(!team)return null;const o={name:'',team,rank:''},hit=rows.filter(r=>planRowHit(o,r.keys));if(hit.length)return hit[0];
+  const n=pmNorm(team),fz=n?rows.filter(r=>pmNorm(r.label)===n||planKeySplit(r.keys).inc.some(k=>k[0]!=='@'&&k[0]!=='%'&&pmNorm(k)===n)):[];return fz.length===1?fz[0]:null}
+// 계획 자리 채우기: 줄 · 신입/경력 자리를 달 순서로 만들고, 입사 확정 → 처우 → 면접 → 서류 순으로 앞 자리부터 (입사 예정일이 있으면 그 달)
+function hpSlots(D){const {W,U}=D,S=[],C=[],rk={ok:0,off:1,iv:2,rev:3};
+  U.forEach(u=>u.R.forEach(x=>{if(x.act)return;for(let i=0;i<x.n;i++)S.push({u,car:'신입',ym:x.ym,who:null});for(let i=0;i<x.c;i++)S.push({u,car:'경력',ym:x.ym,who:null})}));
+  cands().forEach(c=>{const g=hpStage(c);if(!g||(c.joinDate&&c.joinDate.slice(0,7)<=W.cur))return;const r=hpRowOf(c.team,D.G0.rows),u=r&&U.find(x=>x.r===r);if(u)C.push({c,g,u})});
+  C.sort((a,b)=>rk[a.g]-rk[b.g]||(a.c.joinDate||'9').localeCompare(b.c.joinDate||'9')||(apApplied(a.c)||'').localeCompare(apApplied(b.c)||''));
+  const extra=[];C.forEach(x=>{const jm=x.c.joinDate?x.c.joinDate.slice(0,7):'',cr=['신입','경력'].includes(x.c.career)?x.c.career:'',open=S.filter(s=>s.u===x.u&&!s.who&&(!cr||s.car===cr));
+    const s=jm?(open.find(s=>s.ym===jm)||open.find(s=>s.ym>=jm)):open[0];if(s)s.who=x;else extra.push(x)});
+  return {S,C,extra}}
+// 팀 배치: 지금 명부의 팀 + 넣어 둔 칸(예: 미배치)
+function hpTeams(u){const T=u.own.teams||{},td=today(),now=new Map();if(u.auto)u.r.who.filter(s=>activeAt(s,td)).forEach(s=>now.set(teamOf(s),(now.get(teamOf(s))||0)+1));
+  return [...new Set([...now.keys(),...Object.keys(T)])].sort((a,b)=>(now.has(a)?0:1)-(now.has(b)?0:1)||a.localeCompare(b,'ko',{numeric:true})).map(t=>({t,now:now.get(t)||0,a:pNum((T[t]||{}).a),b:pNum((T[t]||{}).b),job:(T[t]||{}).job||''}))}
+/* 계획 점검: 엑셀 아래 ▣ 문구를 숫자로 다시 계산 */
+function hpChecks(D,SL){const {W,SER,T,U}=D,out=[],ST=hpSumm(T,W),SM=SER.map(s=>hpSumm(s.A,W)),gl=ym2(W.goal);
+  const miss=SER.map((s,i)=>SM[i].goalGap<0?`${s.name} ${-SM[i].goalGap}명`:'').filter(Boolean);
+  out.push(miss.length?['wa',`<b>${gl} 목표를 못 채워요</b> — ${esc(miss.join(' · '))} 모자라요 (계획대로 뽑고 퇴사 예상만큼 나가면)`,'plan']:['ok',`<b>${gl}에 ${pvFmt(ST.goal)}명</b> — 목표 ${pvFmt(ST.tg)}명 달성 (계획대로 되면)`,'plan']);
+  const noTg=U.filter(u=>u.tg==null).map(u=>u.label);if(noTg.length)out.push(['in',`경영 목표가 없는 줄 ${noTg.length}개 (${esc(noTg.slice(0,5).join(', '))}${noTg.length>5?' 등':''}) — 계획대로 된 인원을 목표로 셌어요. 줄별 계획에서 목표를 넣어 주세요`,'plan']);
+  const R1=hpRate(U),pace=R1.j/12,mG=W.G-W.ci,hm=mG>0?ST.h1/mG:0;
+  if(mG>0&&ST.h1)out.push(['in',`${gl}까지 <b>${ST.h1}명</b>을 뽑아야 해요 (월 평균 ${hm.toFixed(1)}명) — 최근 1년 실적은 채용 ${R1.j}명 · 퇴사 ${R1.o}명 (월 ${pace.toFixed(1)}명 채용)${pace?` · <b>지금의 약 ${+(hm/pace).toFixed(1)}배 속도</b>예요`:''}`,'sum']);
+  const nx=W.MON[W.ci+1];if(nx){const NS=SL.S.filter(s=>s.ym===nx),cnt=k=>NS.filter(s=>s.who&&s.who.g===k).length,emp=NS.filter(s=>!s.who);
+    if(NS.length){const ns=Object.entries(HP_STG).map(([k,[l]])=>cnt(k)?`${l} ${cnt(k)}`:'').filter(Boolean),nk=NS.length-cnt('ok')-emp.length;
+      out.push([cnt('ok')===NS.length?'ok':'wa',`<b>${+nx.slice(5)}월 입사 계획 ${NS.length}명</b> — ${ns.join(' · ')||'지원자 없음'}${emp.length?` · <b>지원자 없는 자리 ${emp.length}</b> (${esc([...new Set(emp.map(s=>s.u.label+' '+s.car))].join(', '))})`:''}${nk?` · 아직 입사일이 안 정해진 ${nk}명은 이번 달 안에 정해야 해요`:''}`,'go'])}}
+  const HS=SL.S.filter(s=>s.ym<=W.goal),he=HS.filter(s=>!s.who);
+  if(HS.length)out.push(he.length?['wa',`<b>${gl}까지 ${HS.length}자리 중 ${he.length}자리는 아직 지원자가 없어요</b> — ${esc(SER.map(s=>{const n=he.filter(x=>s.U.includes(x.u)).length;return n?`${s.name} ${n}`:''}).filter(Boolean).join(' · '))}`,'go']:['ok',`<b>${gl}까지 ${HS.length}자리 모두 지원자가 있어요</b>`,'go']);
+  SER.forEach(s=>{const r=hpRate(s.U),P=s.A.slice(W.ci+1,W.ci+13),pq=hpSum(P,'q'),ex=Math.round(r.r*hpSum(P,'close')/12);if(P.length&&r.o&&ex-pq>=1)out.push(['wa',`<b>${esc(s.name)} 앞으로 ${P.length}개월 퇴사 예상 ${pq}명</b> — 최근 1년 퇴사율 ${(r.r*100).toFixed(1)}%로 보면 약 ${ex}명이 나가요. 이대로면 ${ex-pq}명 더 뽑아야 해요`,'out'])});
+  const bad=[];U.forEach(u=>{const TM=hpTeams(u);if(!TM.some(t=>t.a!=null||t.b!=null))return;const a=hpSum(TM,'a'),b=hpSum(TM,'b');if(a!==u.R[W.G].close)bad.push(`${u.label} ${gl} 팀 합 ${a} ≠ 계획 ${u.R[W.G].close}`);if(b!==u.R[W.L].close)bad.push(`${u.label} ${ym2(W.to)} 팀 합 ${b} ≠ 계획 ${u.R[W.L].close}`)});
+  if(U.some(u=>Object.keys(u.own.teams||{}).length))out.push(bad.length?['wa',`<b>팀 배치와 줄 계획이 달라요</b> — ${esc(bad.join(' · '))}`,'team']:['ok',`<b>팀 배치 합계가 줄 계획과 맞아요</b>`,'team']);
+  SER.forEach(s=>{const r=hpRate(s.U);if(r.o>=2&&r.early.length/r.o>=.5)out.push(['wa',`<b>${esc(s.name)}: 최근 1년 퇴사 ${r.o}명 중 ${r.early.length}명이 1년 안에 나갔어요</b> — 뽑는 것만큼 남기는 게 중요해요`,'out'])});
+  const nm=R1.L.filter(x=>!R1.mt(x));if(nm.length)out.push(['wa',`최근 1년 퇴사자 중 면담 표시가 없는 사람 <b>${nm.length}명</b> (입퇴사 현황의 팀장 · 본부장 · 인사 면담)`,'out']);
+  return out}
+const hpCk=L=>`<ul class="hpck">${L.map(([k,t,go])=>`<li class="${k}"><span class="ic" aria-label="${k==='ok'?'괜찮음':k==='wa'?'확인 필요':'참고'}">${k==='ok'?'✓':k==='wa'?'!':'i'}</span><span>${t}</span>${go&&go!==(st.hpTab||'sum')?`<button class="go" data-act="hpTab" data-v="${go}">보기 →</button>`:''}</li>`).join('')}</ul>`;
+/* 그래프 (SVG · 한 축) */
+const hpStep=x=>{const s=pvNice(x);return s<1?1:s===2.5?2:s};   // 사람 수 눈금은 정수로
+const hpBot=(x,y,w,h,r)=>{if(h<=0)return '';r=Math.min(r,h,w/2);return `M${x},${y}V${y+h-r}Q${x},${y+h} ${x+r},${y+h}H${x+w-r}Q${x+w},${y+h} ${x+w},${y+h-r}V${y}Z`};
+function hpGeo(W){const n=W.MON.length,CW=1120,CL=48,CR=78,bw=(CW-CL-CR)/n;return {n,CW,CL,CR,bw,cx:j=>CL+bw*j+bw/2,w:Math.min(38,bw*.58),lab:j=>n<=18||j%2===0}}
+const hpToday=(W,g,top,bot)=>{if(W.ci<0||W.ci>=W.L)return '';const X=g.CL+g.bw*(W.ci+1);return `<line x1="${X}" x2="${X}" y1="${top}" y2="${bot}" stroke="#16232A" stroke-width="1" stroke-dasharray="3 3"/><text x="${X-6}" y="${top+10}" text-anchor="end" class="ax b">실적 ←</text><text x="${X+6}" y="${top+10}" class="ax b">→ 계획</text>`};
+const hpSeg=(top,x,y,w,h,f,op)=>top?`<path d="${pvBarPath(x,y,w,h)}" fill="${f}" opacity="${op}"/>`:`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" opacity="${op}"/>`;
+function hpSvgStack(D){const {W,SER,T}=D,g=hpGeo(W),H=300,Tp=30,B=42,tg=T[0].tg;
+  const mx=Math.max(1,tg,...T.map(t=>t.close)),stp=hpStep(mx/5),ymax=Math.ceil(mx*1.06/stp)*stp,y=v=>Tp+(H-Tp-B)*(1-v/ymax);
+  let s='';for(let v=0;v<=ymax+1e-9;v+=stp)s+=`<line x1="${g.CL}" x2="${g.CW-g.CR}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#EEF2F3':'#C9D2D6'}"/><text x="${g.CL-8}" y="${y(v)+4}" text-anchor="end" class="ax">${pvFmt(v)}</text>`;
+  T.forEach((t,j)=>{let acc=0;const op=t.act?1:.45,x0=g.cx(j)-g.w/2,sg=SER.map((x,k)=>({k,v:Math.max(0,x.A[j].close)})).filter(x=>x.v);
+    sg.forEach((x,i)=>{const top=i===sg.length-1,y1=y(acc),h=y1-y(acc+x.v)-(top?0:2);acc+=x.v;if(h>0)s+=hpSeg(top,x0,y1-h,g.w,h,SER[x.k].color,op)});
+    if(j===W.ci||j===W.G||j===W.L)s+=`<text x="${g.cx(j)}" y="${y(t.close)-8}" class="vl">${pvFmt(t.close)}</text>`;
+    if(g.lab(j)||j===W.G||j===W.ci)s+=`<text x="${g.cx(j)}" y="${H-B+17}" text-anchor="middle" class="ax ${j===W.G?'b':''}">${ym2(t.ym)}</text>`;
+    if(j===W.G)s+=`<text x="${g.cx(j)}" y="${H-B+33}" text-anchor="middle" class="ax b">목표 달</text>`;else if(j===W.ci)s+=`<text x="${g.cx(j)}" y="${H-B+33}" text-anchor="middle" class="ax">이번 달</text>`});
+  s+=`<line x1="${g.CL}" x2="${g.CW-g.CR}" y1="${y(tg)}" y2="${y(tg)}" stroke="#16232A" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${g.CW-g.CR+8}" y="${y(tg)+4}" class="lb">목표 ${pvFmt(tg)}</text>`+hpToday(W,g,6,H-B);
+  T.forEach((t,j)=>{s+=`<rect class="hit" x="${g.CL+g.bw*j}" y="${Tp-8}" width="${g.bw}" height="${H-Tp-B+8}" data-tip="${esc(`${ym2(t.ym)} 월말 인원 · ${t.cur?'이번 달 (명부 기록)':t.act?'실적 (명부 기록)':'계획'}\n${SER.map(x=>`${x.name} ${x.A[j].close}`).join(' · ')}\n합계 ${t.close} · 목표 ${t.tg} · 과부족 ${hpSgn(t.gap)}`)}"/>`});
+  return `<svg viewBox="0 0 ${g.CW} ${H}" role="img" aria-label="월말 인원과 목표">${s}</svg>`}
+function hpSvgIO(D){const {W,SER,T}=D,g=hpGeo(W),H=190,Tp=14,B=26,mm=Math.max(4,...T.map(t=>t.inn||0),...T.map(t=>t.q||0)),stp=mm<=10?2:hpStep(mm/4),m=Math.ceil(mm/stp)*stp,y=v=>Tp+(H-Tp-B)*(m-v)/(2*m);
+  let s='';for(let v=-m;v<=m+1e-9;v+=stp)s+=`<line x1="${g.CL}" x2="${g.CW-g.CR}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#EEF2F3':'#9AA5AB'}"/><text x="${g.CL-8}" y="${y(v)+4}" text-anchor="end" class="ax">${Math.abs(v)}</text>`;
+  s+=`<text x="${g.CW-g.CR+8}" y="${y(m/2)+4}" class="lb">입사 ↑</text><text x="${g.CW-g.CR+8}" y="${y(-m/2)+4}" class="lb">퇴사 ↓</text>`;
+  const by=(j,k)=>SER.map(x=>x.A[j][k]?`${x.name} ${x.A[j][k]}`:'').filter(Boolean).join(' · ');
+  T.forEach((t,j)=>{const op=t.act?1:.45,x0=g.cx(j)-g.w/2;let acc=0;const up=SER.map((x,k)=>({k,v:x.A[j].inn||0})).filter(x=>x.v);
+    up.forEach((x,i)=>{const top=i===up.length-1,y1=y(acc),h=y1-y(acc+x.v)-(top?0:2);acc+=x.v;if(h>0)s+=hpSeg(top,x0,y1-h,g.w,h,SER[x.k].color,op)});
+    if(t.q)s+=`<path d="${hpBot(x0,y(0)+1,g.w,y(-t.q)-y(0)-1,4)}" fill="#7C8A91" opacity="${op}"/>`;
+    s+=`<rect class="hit" x="${g.CL+g.bw*j}" y="${Tp}" width="${g.bw}" height="${H-Tp-B}" data-tip="${esc(`${ym2(t.ym)} ${t.act?'실적':'계획'}\n입사 ${t.inn} (신입 ${t.n} · 경력 ${t.c}${t.u?` · 모름 ${t.u}`:''})${t.inn?' — '+by(j,'inn'):''}\n퇴사 ${t.q}${t.q?' — '+by(j,'q'):''}${t.part&&t.act?'\n직접 넣는 줄은 입사 · 퇴사를 몰라 빼고 셌어요':''}`)}"/>`});
+  return `<svg viewBox="0 0 ${g.CW} ${H}" role="img" aria-label="달마다 입사와 퇴사">${s+hpToday(W,g,2,H-B)}</svg>`}
+function hpSvgLine(u,W,col){const R=u.R,Wd=760,H=250,L=40,Rr=72,Tp=22,B=34,n=R.length,bw=(Wd-L-Rr)/n,x=j=>L+bw*j+bw/2,tg=u.tgE,V=R.map(r=>r.close).concat([tg]);
+  const lo0=Math.min(...V),hi0=Math.max(...V),stp=hpStep(Math.max(4,hi0-lo0)/4),lo=Math.max(0,Math.floor((lo0-stp/2)/stp)*stp),hi=Math.ceil((hi0+stp/2)/stp)*stp,y=v=>Tp+(H-Tp-B)*(hi-v)/((hi-lo)||1);
+  let s='';for(let v=lo;v<=hi+1e-9;v+=stp)s+=`<line x1="${L}" x2="${Wd-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="#EEF2F3"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" class="ax">${pvFmt(v)}</text>`;
+  if(u.tg!=null)s+=`<line x1="${L}" x2="${Wd-Rr}" y1="${y(tg)}" y2="${y(tg)}" stroke="#16232A" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${Wd-Rr+6}" y="${y(tg)+4}" class="lb">목표 ${pvFmt(tg)}</text>`;
+  const P=R.map((r,j)=>[x(j),y(r.close)]),ci=W.ci,pa=ci>=0?P.slice(0,ci+1):[],pb=P.slice(Math.max(0,ci)),pl=(a,d)=>a.length>1?`<polyline points="${a.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"${d?' stroke-dasharray="6 4"':''}/>`:'';
+  s+=pl(pa)+pl(pb,1);[...new Set([ci,W.G,W.L])].filter(j=>j>=0).forEach(j=>{s+=`<circle cx="${P[j][0]}" cy="${P[j][1]}" r="5" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${P[j][0]}" y="${P[j][1]-10}" class="vl">${pvFmt(R[j].close)}</text>`});
+  R.forEach((r,j)=>{if(n<=18||j%2===0||j===W.G)s+=`<text x="${x(j)}" y="${H-B+16}" text-anchor="middle" class="ax ${j===W.G?'b':''}">${ym2(r.ym)}</text>`;
+    s+=`<rect class="hit" x="${L+bw*j}" y="${Tp-10}" width="${bw}" height="${H-Tp-B+10}" data-tip="${esc(`${ym2(r.ym)} ${r.act?'실적':'계획'} · 월말 ${r.close}명 · 목표 ${r.tg} · 과부족 ${hpSgn(r.gap)}`)}"/>`});
+  if(ci>=0&&ci<W.L){const X=L+bw*(ci+1);s+=`<line x1="${X}" x2="${X}" y1="6" y2="${H-B}" stroke="#16232A" stroke-dasharray="3 3"/>`}
+  return `<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="${esc(u.label)} 월말 인원">${s}</svg>`}
+const hpDot=c=>`<i class="hpdot" style="background:${c}"></i>`;
+const hpColOf=(D,u)=>(D.SER.find(s=>s.U.includes(u))||{}).color||HP_GRAY;
+const hpLg=D=>`<div class="hplg">${D.SER.map(s=>`<span>${hpDot(s.color)}${esc(s.name)}</span>`).join('')}<span>${hpDot('#7C8A91')}퇴사</span><span><i class="pl" style="background:#7C8A91"></i>옅은 막대 = 계획</span><span><i class="ln"></i>목표</span></div>`;
+/* 종합 */
+function hpVSum(D,SL){const {W,SER,T,U}=D,ST=hpSumm(T,W),SM=SER.map(s=>hpSumm(s.A,W)),gl=ym2(W.goal),nx=W.MON[W.ci+1],NS=nx?SL.S.filter(s=>s.ym===nx):[],ok=NS.filter(s=>s.who&&s.who.g==='ok').length,mG=W.G-W.ci;
+  const rt=r=>r.avg?(r.r*100).toFixed(1)+'%':'–',rows=[[`지금 (${ym2(W.MON[Math.max(0,W.ci)])})`,(m,i)=>pvFmt(m.now)],[`${gl} 목표`,(m,i)=>pvFmt(m.tg)],['필요 순증',m=>hpSgn(m.need)],[`${gl}까지 채용`,m=>m.h1+'명'],[`${gl}까지 퇴사 예상`,m=>m.h1q+'명'],
+    [`${ST.ly}년 채용 계`,m=>m.yN+'명'],[`${ST.ly}년 퇴사 예상`,m=>m.yQ+'명'],[`${ST.ly}년 말 인원`,m=>pvFmt(m.end)+'명'],['최근 1년 퇴사율',(m,i)=>rt(hpRate(i<0?U:SER[i].U))]];
+  return `<div class="hptiles">
+    <div class="hptile"><small>지금 인원 (${ym2(W.MON[Math.max(0,W.ci)])})</small><b>${pvFmt(ST.now)}<i>명</i></b><span>목표까지 <b class="${ST.need>0?'neg':'pos'}">${hpSgn(ST.need)}</b></span></div>
+    <div class="hptile"><small>${gl} 목표</small><b>${pvFmt(ST.tg)}<i>명</i></b><span>${SER.length<=4?esc(SER.map(s=>`${s.name} ${pvFmt(hpSum(s.U,'tgE'))}`).join(' · ')):`${SER.length}개 묶음 합`}</span></div>
+    <div class="hptile"><small>${gl}까지 채용 계획</small><b>${ST.h1}<i>명</i></b><span>${mG>0?`월 평균 ${(ST.h1/mG).toFixed(1)}명 · `:''}퇴사 예상 ${ST.h1q}</span></div>
+    <div class="hptile"><small>${ST.ly}년 채용 계획</small><b>${ST.yN}<i>명</i></b><span>퇴사 예상 ${ST.yQ} · ${ST.ly.slice(2)}년 말 ${pvFmt(ST.end)}명</span></div>
+    <div class="hptile"><small>${nx?+nx.slice(5)+'월 입사 계획':'다음 달 입사 계획'}</small><b>${NS.length}<i>명</i></b><span>입사 확정 ${ok} · 남은 자리 ${NS.length-ok}</span></div></div>
+   <section class="card hpc"><div class="card-h"><h2>월말 인원 · 목표</h2><span class="sp"></span><span class="note">막대에 마우스를 올리면 줄별 숫자</span></div>
+    <p class="note hpsub">${W.ci>=0?`${ym2(W.MON[W.ci])}까지는 직원 명부 기록(지금 부서 기준 · 입사일 · 퇴사일)으로 세고, 그 뒤는 줄별 계획으로 계산해요.`:'모든 달이 계획이에요.'}</p>
+    ${hpLg(D)}<div class="hpch">${hpSvgStack(D)}</div><div class="hpch">${hpSvgIO(D)}</div></section>
+   <div class="hpg64 ${SER.length>2?'one':''}">
+    <section class="card hpc"><div class="card-h"><h2>계획 점검</h2></div><p class="note hpsub">계획 칸 · 명부 · 채용 관리 기록을 보고 다시 계산해요. 칸을 고치면 바로 바뀌어요.</p>${hpCk(hpChecks(D,SL))}</section>
+    <section class="card hpc"><div class="card-h"><h2>줄별 한눈에</h2></div><p class="note hpsub">엑셀 ‘종합 요약’ 아래 표와 같은 모양이에요.</p>
+     <div class="rtw"><table class="hpx"><thead><tr><th>구분</th>${SER.map(s=>`<th>${hpDot(s.color)}${esc(s.name)}</th>`).join('')}${SER.length>1?'<th>합계</th>':''}</tr></thead><tbody>
+     ${rows.map(([l,f],k)=>`<tr${k===2?' class="goal"':''}><td class="l">${l}</td>${SM.map((m,i)=>`<td>${f(m,i)}</td>`).join('')}${SER.length>1?`<td><b>${f(ST,-1)}</b></td>`:''}</tr>`).join('')}</tbody></table></div>
+     <p class="note hpsub" style="margin:10px 0 0">최근 1년 퇴사율 = 1년 동안 퇴사 ÷ 평균 인원((1년 전 + 지금) ÷ 2) · 인사 통계와 같은 식</p></section></div>`}
+/* 줄별 계획 (엑셀 '파트별 채용계획' 칸) */
+function hpVPlan(D){const {W,U}=D,G=W.G,L=W.L,gl=ym2(W.goal);
+  const sel=st.hpRow==='*'&&U.length>1?'*':U.some(u=>u.label===st.hpRow)?st.hpRow:(U.find(u=>u.has)||U[0]||{}).label;
+  const seg=`<div class="segs hpsegs">${U.map(u=>`<button class="${sel===u.label?'on':''}" data-act="hpRow" data-v="${esc(u.label)}">${hpDot(hpColOf(D,u))}${esc(u.label)}${u.has?'':'<small>계획 없음</small>'}</button>`).join('')}${U.length>1?`<button class="${sel==='*'?'on':''}" data-act="hpRow" data-v="*">합계 (종합 요약)</button>`:''}</div>`;
+  if(sel==='*')return seg+hpVTot(D);
+  const u=U.find(x=>x.label===sel);if(!u)return seg;
+  const R=u.R,SM=hpSumm(R,W),col=hpColOf(D,u),lab=esc(u.label);
+  const nm=L=>L.map(s=>`${s.name} ${teamOf(s)}${s.rank?' '+s.rank:''} ${md(s.joinDate&&s.joinDate.slice(0,7)===L.ym?s.joinDate:s.leaveDate||s.joinDate)}`).join('\n');
+  const ioT=x=>x.io?[...x.io.J.map(s=>`입사 ${s.name} · ${teamOf(s)} · ${md(s.joinDate)}`),...x.io.Q.map(s=>`퇴사 ${s.name} · ${teamOf(s)} · ${md(s.leaveDate)}`)].join('\n'):'';
+  const inp=(x,i,v)=>`<input class="pin${i===3?' wide':''}" ${i===3?'':'inputmode="numeric"'} data-hp="m" data-row="${lab}" data-ym="${x.ym}" data-i="${i}" value="${esc(i===3?v:v||'')}" placeholder="${i===3?'':'0'}" aria-label="${ym2(x.ym)} ${['신입','경력','퇴사','비고'][i]}">`;
+  const dim=v=>v?v:'<span class="dim">0</span>';
+  const body=R.map(x=>{const goal=x.j===G,tip=x.act&&u.auto?` data-tip="${esc((x.cur?'이번 달 · 명부 기록 (예정 포함)\n':'실적 · 명부 기록\n')+(ioT(x)||'입퇴사 없음'))}"`:'',pre=x.pre?`<span class="hppre" data-tip="${esc([...x.pre.J.map(s=>`입사 예정 ${s.name} · ${teamOf(s)} · ${md(s.joinDate)}`),...x.pre.Q.map(s=>`퇴사 예정 ${s.name} · ${teamOf(s)} · ${md(s.leaveDate)}`)].join('\n'))}">명부 예정 ${x.pre.J.length?'입사 '+x.pre.J.length:''}${x.pre.J.length&&x.pre.Q.length?' · ':''}${x.pre.Q.length?'퇴사 '+x.pre.Q.length:''}</span>`:'';
+    return `<tr class="${x.act?'act':''} ${goal?'goal':''}"><td class="c">${x.cur?'<span class="hptag cur">이번 달</span>':x.act?'<span class="hptag">실적</span>':'<span class="hptag pl">계획</span>'}</td><td class="c"><b>${ym2(x.ym)}</b>${goal?'<span class="hpstar">★ 목표 달</span>':''}</td><td>${x.open}</td>
+     ${x.act?(u.auto?`<td${tip}>${dim(x.n)}</td><td${tip}>${dim(x.c)}</td>`:'<td class="dim">–</td><td class="dim">–</td>'):`<td>${inp(x,0,x.n)}</td><td>${inp(x,1,x.c)}</td>`}<td${tip}>${x.inn==null?'<span class="dim">–</span>':x.inn}${x.u?`<small class="hpu" title="신입 · 경력을 모르는 입사">모름 ${x.u}</small>`:''}</td>
+     ${x.act?`<td${tip}>${x.q==null?'<span class="dim">–</span>':dim(x.q)}</td>`:`<td>${inp(x,2,x.q)}</td>`}<td><b>${x.close}</b></td><td>${x.cum??''}</td><td>${x.tg}</td>
+     <td class="gp ${x.gap<0?'neg':'pos'}">${hpSgn(x.gap)}</td><td class="nt">${x.act?`<span class="dim">${u.auto?`명부 기록 자동${x.io&&(x.io.J.length||x.io.Q.length)?' · 숫자에 마우스를 올리면 이름':''}`:'직접 넣는 줄 · 월별 현황 숫자'}</span>`:inp(x,3,x.note)+pre}</td></tr>`}).join('');
+  const tot=`<tr class="tot"><td class="l" colspan="3">합계 (${ym2(W.from)} ~ ${ym2(W.to)})</td><td>${hpSum(R,'n')}</td><td>${hpSum(R,'c')}</td><td>${hpSum(R,'inn')}</td><td>${hpSum(R,'q')}</td><td>${R[L].close}</td><td>${R[L].cum??''}</td><td></td><td class="gp ${R[L].close-R[0].open<0?'neg':'pos'}">순증 ${hpSgn(R[L].close-R[0].open)}</td><td></td></tr>`;
+  return seg+`${u.nodata?'<p class="pvmiss">⚠ 직접 넣는 줄인데 숫자가 없어 0명부터 셌어요. 인력 현황표 · 월별 현황에 숫자를 넣으면 이어져요.</p>':''}
+   <div class="hpg64"><section class="card hpc"><div class="card-h"><h2>${hpDot(col)}${lab} 월말 인원</h2></div><p class="note hpsub">실선 = 실적 · 점선 = 계획 · 가로 점선 = 경영 목표 · 점에 마우스를 올리면 그 달 숫자</p><div class="hpch">${hpSvgLine(u,W,col)}</div></section>
+    <section class="card hpc"><div class="card-h"><h2>${lab} 요약</h2></div><dl class="hpkv"><dt>지금 → 목표</dt><dd>${SM.now} → ${u.tgE}명 (${hpSgn(SM.need)})</dd><dt>${gl}까지 채용</dt><dd>${SM.h1}명 (신입 ${SM.h1n} · 경력 ${SM.h1c})</dd><dt>${gl}까지 퇴사 예상</dt><dd>${SM.h1q}명</dd>
+     <dt>${gl} 인원</dt><dd class="${SM.goalGap<0?'neg':''}">${SM.goal}명 (${SM.goalGap<0?hpSgn(SM.goalGap)+' 부족':'달성'})</dd><dt>${SM.ly}년 채용 · 퇴사</dt><dd>${SM.yN} · ${SM.yQ}명</dd><dt>${ym2(W.to)} 인원</dt><dd>${SM.end}명</dd></dl>
+     <p class="note hpsub" style="margin:12px 0 0">목표: ${u.tg==null?'없음 — 계획대로 된 인원으로 셌어요':esc(u.tgSrc)}</p></section></div>
+   <section class="card hpc"><div class="card-h"><h2>${hpDot(col)}${lab} 인력 채용계획</h2><span class="sp"></span><label class="hptgl">경영 목표 <input class="pin hptg" inputmode="numeric" data-hp="tg" data-row="${lab}" value="${pNum(u.own.tg)??''}" placeholder="${u.tg??''}" aria-label="경영 목표"> 명 · 목표 달 ${gl}</label></div>
+    <p class="note hpsub">엑셀 시트와 같은 칸이에요. 실적 · 이번 달은 명부 기록으로 자동이라 고치지 않아요 (엑셀의 ‘※ 실적 확인 후 수정’이 필요 없어요). 계획 달의 신입 · 경력 · 퇴사 · 비고만 넣어요${st.pvEdit?'':' — 고치려면 위 <b>✎ 수정</b>'}.</p>
+    <div class="rtw"><table class="hpx" data-title="${lab} 인력 채용계획" data-sub="${ym2(W.from)} ~ ${ym2(W.to)} · 목표 달 ${gl}"><thead><tr><th>구분</th><th>년 월</th><th>기초 인원</th><th>입사 신입</th><th>입사 경력</th><th>입사 계</th><th>퇴사</th><th>기말 인원</th><th>누계 채용</th><th>경영 목표</th><th>과부족</th><th style="width:28%">비고</th></tr></thead><tbody>${body}${tot}</tbody></table></div></section>`}
+function hpVTot(D){const {W,SER,T}=D,G=W.G,L=W.L,ST=hpSumm(T,W),ly=T.filter(t=>t.ym.startsWith(ST.ly)&&!t.act);
+  const body=T.map(t=>`<tr class="${t.act?'act':''} ${t.j===G?'goal':''}"><td class="c"><b>${ym2(t.ym)}</b>${t.j===G?'<span class="hpstar">★ 목표 달</span>':''}</td>${SER.map(s=>`<td>${s.A[t.j].close}</td>`).join('')}<td><b>${t.close}</b></td><td>${t.tg}</td><td class="gp ${t.gap<0?'neg':'pos'}">${hpSgn(t.gap)}</td><td>${t.inn}</td><td>${t.q}</td><td>${t.cum??''}</td>
+    <td class="nt">${t.cur?'이번 달 (명부 기록)':t.act?'실적 (명부 기록)':t.j===G?`★ ${esc(SER.map(s=>`${s.name} ${s.A[t.j].close}`).join(' + '))} = ${t.close}명`:t.j===L?`${t.ym.slice(2,4)}년 마감 — ${t.close}명`:t.j===W.ci+1&&ST.h1?`${ym2(W.goal)}까지 ${ST.h1}명 채용 시작`:''}</td></tr>`).join('');
+  return `<section class="card hpc"><div class="card-h"><h2>종합 요약</h2></div><p class="note hpsub">엑셀 ‘종합 요약’ 시트와 같은 칸이에요. 줄별 계획을 더해서 자동으로 만들어요 (고치는 칸이 없어요).</p>
+   <div class="rtw"><table class="hpx" data-title="인력 채용계획 종합 요약" data-sub="${ym2(W.from)} ~ ${ym2(W.to)} · 목표 달 ${ym2(W.goal)}"><thead><tr><th>년 월</th>${SER.map(s=>`<th>${hpDot(s.color)}${esc(s.name)}</th>`).join('')}<th>합 계</th><th>경영 목표</th><th>과부족</th><th>당월 채용</th><th>당월 퇴사</th><th>누계 채용</th><th>비 고</th></tr></thead>
+   <tbody>${body}<tr class="tot"><td class="l">${ST.ly.slice(2)}년 합계</td><td colspan="${SER.length}"></td><td>${T[L].close}</td><td></td><td class="gp ${T[L].gap<0?'neg':'pos'}">${hpSgn(T[L].gap)}</td><td>${hpSum(ly,'inn')}</td><td>${hpSum(ly,'q')}</td><td></td><td class="nt">${ST.ly.slice(2)}년 채용 계 / 퇴사 계 / 최종 인원</td></tr></tbody></table></div></section>`}
+/* 팀 배치 (엑셀 '팀별 배치계획' · 리더는 명부에 있어서 적지 않아요) */
+function hpVTeam(D,SL){const {W,U}=D,G=W.G,L=W.L,gl=ym2(W.goal),ll=ym2(W.to);let body='';const tot=[0,0,0];
+  U.forEach(u=>{const TM=hpTeams(u);if(!TM.length)return;const sa=[0,0,0],has=TM.some(t=>t.a!=null||t.b!=null),lab=esc(u.label);
+    TM.forEach((t,ti)=>{const cs=SL.C.filter(x=>x.u===u&&x.c.team===t.t&&x.g!=='rev'),te=esc(t.t);sa[0]+=t.now;sa[1]+=t.a??0;sa[2]+=t.b??0;
+      body+=`<tr>${ti===0?`<td class="l" rowspan="${TM.length+1}"><b>${hpDot(hpColOf(D,u))}${lab}</b></td>`:''}<td class="l">${te}</td><td>${t.now}</td>
+       <td><input class="pin" inputmode="numeric" data-hp="ta" data-row="${lab}" data-team="${te}" value="${t.a??''}" placeholder="—" aria-label="${te} ${gl}"></td><td><input class="pin" inputmode="numeric" data-hp="tb" data-row="${lab}" data-team="${te}" value="${t.b??''}" placeholder="—" aria-label="${te} ${ll}"></td>
+       <td class="gp ${t.b!=null&&t.b-t.now<0?'neg':'pos'}">${t.b==null?'':hpSgn(t.b-t.now)}</td><td class="l"><input class="pin wide" data-hp="tj" data-row="${lab}" data-team="${te}" value="${esc(t.job)}" placeholder="—" aria-label="${te} 필요 직무"></td>
+       <td class="l">${cs.length?cs.map(x=>`<span class="hppill" data-cand="${x.c.id}" data-tip="${esc(`${x.c.name||''} · ${x.c.career||''} · ${x.c.position||''} · ${HP_STG[x.g][0]}${x.c.joinDate?' · '+md(x.c.joinDate)+' 입사':''}`)}"><i style="background:${HP_STG[x.g][1]}"></i>${HP_STG[x.g][0]}</span>`).join(' '):'<span class="dim">—</span>'}</td></tr>`});
+    const pa=u.R[G].close,pb=u.R[L].close;tot[0]+=sa[0];tot[1]+=sa[1];tot[2]+=sa[2];
+    body+=`<tr class="sub"><td class="l">${lab} 소계</td><td>${sa[0]}</td><td class="${has&&sa[1]!==pa?'neg':''}">${has?sa[1]:''}</td><td class="${has&&sa[2]!==pb?'neg':''}">${has?sa[2]:''}</td><td class="gp">${has?hpSgn(sa[2]-sa[0]):''}</td>
+     <td class="l" colspan="2">${!has?'<span class="dim">팀별 목표를 넣으면 줄 계획과 맞는지 봐요</span>':sa[1]===pa&&sa[2]===pb?`<span class="pos">✓ 줄 계획과 같아요 (${gl} ${pa} · ${ll} ${pb})</span>`:`<span class="neg">! 줄 계획은 ${gl} ${pa} · ${ll} ${pb}명이에요</span>`}</td></tr>`});
+  if(!body)return '<section class="card hpc"><div class="empty">이 범위의 줄에 명부와 연결된 팀이 없어요.</div></section>';
+  return `<section class="card hpc"><div class="card-h"><h2>팀별 배치계획</h2></div><p class="note hpsub">현재 인원은 직원 명부로 자동, ${gl} · ${ll} 목표와 필요 직무만 넣어요. 리더는 명부의 팀장이라 따로 적지 않아요.</p>
+   <div class="rtw"><table class="hpx" data-title="팀별 배치계획" data-sub="${gl} · ${ll}"><thead><tr><th>줄</th><th>팀</th><th>현재 (${ym2(W.cur)})</th><th>${gl}</th><th>${ll}</th><th>증감</th><th>필요 직무</th><th>배치 예정 지원자 (채용 관리)</th></tr></thead>
+   <tbody>${body}<tr class="tot"><td class="l" colspan="2">합 계</td><td>${tot[0]}</td><td>${tot[1]}</td><td>${tot[2]}</td><td class="gp">${hpSgn(tot[2]-tot[0])}</td><td class="l" colspan="2">${gl} → ${D.T[G].close}명 / ${ll} → ${D.T[L].close}명 (줄 계획)</td></tr></tbody></table></div></section>`}
+/* 채용 진행 (채용 관리 기록 그대로 · 다시 적지 않아요) */
+function hpVGo(D,SL){const {W,U}=D,PMn=W.MON.slice(W.ci+1),nx=W.MON[W.ci+1],gl=ym2(W.goal);
+  if(!PMn.length)return '<section class="card hpc"><div class="empty">계획 달이 없어요 (기간이 이미 지났어요). 위에서 기간을 바꿔 주세요.</div></section>';
+  const lines=[];U.forEach(u=>['경력','신입'].forEach(car=>{if(SL.S.some(s=>s.u===u&&s.car===car))lines.push([u,car])}));
+  const sq=L=>`<span class="hpsq">${L.map(s=>s.who?`<i class="${s.who.g}" style="background:${HP_STG[s.who.g][1]}" data-tip="${esc(`${ym2(s.ym)} ${s.u.label} ${s.car}\n${s.who.c.name||'이름 없음'}${s.who.c.position?' · '+s.who.c.position:''}${s.who.c.src?' · '+s.who.c.src:''}\n${HP_STG[s.who.g][0]}${s.who.c.joinDate?' · '+md(s.who.c.joinDate)+' 입사':' · 입사일 미정'}`)}"></i>`:`<i class="e" data-tip="${esc(`${ym2(s.ym)} ${s.u.label} ${s.car} · 아직 지원자가 없는 자리`)}"></i>`).join('')}</span>`;
+  const cnt=(L,k)=>L.filter(s=>k==='e'?!s.who:s.who&&s.who.g===k).length,HS=SL.S.filter(s=>s.ym<=W.goal),per=k=>cnt(HS,k);
+  const body=lines.map(([u,car])=>{const L=SL.S.filter(s=>s.u===u&&s.car===car),H=L.filter(s=>s.ym<=W.goal);
+    return `<tr><td class="l">${hpDot(hpColOf(D,u))}${esc(u.label)} <small>${car}</small></td>${PMn.map(ym=>`<td class="${ym===W.goal?'gl':''} ${ym===nx?'nx':''}">${sq(L.filter(s=>s.ym===ym))}</td>`).join('')}<td class="r">${H.length}자리 · 확정 ${cnt(H,'ok')} · 빈 자리 <b>${cnt(H,'e')}</b></td></tr>`}).join('');
+  // 경로별: 최근 1년 지원자 (이 범위 줄)
+  const a=ymd(new Date(pD(today()).getTime()-365*864e5)),AC=cands().filter(c=>(apApplied(c)||'')>=a).filter(c=>{const r=hpRowOf(c.team,D.G0.rows);return r&&U.some(u=>u.r===r)});
+  const bySrc=HP_SRC.map(([s])=>{const L=AC.filter(c=>hpSrcG(c.src)===s),ok=L.filter(apHired).length,no=L.filter(c=>!apHired(c)&&(apStage(c)==='end'||ivRes(c)==='불합격')).length;return {s,L,ok,no,go:L.length-ok-no}}).filter(x=>x.L.length),mx=Math.max(1,...bySrc.map(x=>x.L.length));
+  const mk=c=>`<span class="hppill"><i style="background:${HP_STG[c.g][1]}"></i>${HP_STG[c.g][0]}</span>`;
+  return `<div class="hptiles">
+    <div class="hptile"><small>${gl}까지 계획 자리</small><b>${HS.length}<i>자리</i></b><span>${D.SER.length<=4?esc(D.SER.map(s=>`${s.name} ${HS.filter(x=>s.U.includes(x.u)).length}`).join(' · ')):`${lines.length}줄`}</span></div>
+    <div class="hptile"><small>입사 확정</small><b>${per('ok')}<i>명</i></b><span>입사일까지 정해진 사람</span></div>
+    <div class="hptile"><small>처우 협의 · 면접</small><b>${per('off')+per('iv')}<i>명</i></b><span>처우 ${per('off')} · 면접 ${per('iv')}</span></div>
+    <div class="hptile"><small>서류 검토</small><b>${per('rev')}<i>명</i></b><span>앞 자리부터 채워 봤을 때</span></div>
+    <div class="hptile"><small>지원자 없는 자리</small><b class="${per('e')?'neg':''}">${per('e')}<i>자리</i></b><span>${gl}까지</span></div></div>
+   <section class="card hpc"><div class="card-h"><h2>계획 자리 채우기</h2><span class="sp"></span><span class="note">칸 하나 = 뽑을 사람 1명 · 마우스를 올리면 누구인지</span></div>
+    <p class="note hpsub">줄별 계획의 신입 · 경력 숫자만큼 자리를 만들고, 채용 관리의 지원자를 진행이 많이 된 사람부터 앞 달 자리에 넣어요. 입사 예정일이 있으면 그 달 자리에 넣어요.</p>
+    <div class="hplg">${Object.values(HP_STG).map(([l,c])=>`<span>${hpDot(c)}${l}</span>`).join('')}<span><i class="e"></i>아직 지원자 없음</span><span class="note">굵은 세로줄 = 목표 달 (${gl}) · 하늘색 칸 = 다음 달</span></div>
+    ${body?`<div class="rtw"><table class="hpsl"><thead><tr><th class="l">줄 · 구분</th>${PMn.map(ym=>`<th class="${ym===W.goal?'gl':''} ${ym===nx?'nx':''}">${ym2(ym)}</th>`).join('')}<th class="r">${gl}까지</th></tr></thead><tbody>${body}</tbody></table></div>`:'<div class="empty">계획 달에 신입 · 경력 숫자가 없어요. 줄별 계획에서 넣어 주세요.</div>'}
+    ${SL.extra.length?`<p class="note hpsub" style="margin:10px 0 0">계획 자리보다 많은 지원자 ${SL.extra.length}명: ${SL.extra.map(x=>`${esc(x.c.name||'')} (${esc(x.u.label)} ${esc(x.c.career||'')} · ${HP_STG[x.g][0]})`).join(', ')} — 예비로 두거나 계획을 늘려요.</p>`:''}</section>
+   <div class="hpg64">
+    <section class="card hpc"><div class="card-h"><h2>진행 중인 지원자</h2><span class="sp"></span><span class="note">채용 관리 기록 · 이름을 누르면 열려요</span></div>
+     ${SL.C.length?`<div class="rtw"><table class="hptb"><thead><tr><th>줄</th><th>구분</th><th>직무</th><th>경로</th><th>이름</th><th>지원일</th><th>입사 예정</th><th>배치 예정팀</th><th>진행 상태</th></tr></thead><tbody>
+     ${SL.C.map(x=>`<tr><td>${hpDot(hpColOf(D,x.u))}${esc(x.u.label)}</td><td>${esc(x.c.career||'—')}</td><td>${esc(x.c.position||'—')}</td><td>${esc(x.c.src?hpSrcG(x.c.src)+(hpSrcG(x.c.src)!==x.c.src?' · '+x.c.src:''):'—')}</td><td class="nm" data-cand="${x.c.id}"><b>${esc(x.c.name||'')}</b></td><td>${md(apApplied(x.c))}</td><td>${x.c.joinDate?md(x.c.joinDate):'<span class="dim">—</span>'}</td><td>${esc(x.c.team||'')}</td><td>${mk(x)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">이 범위 줄에 진행 중인 지원자가 없어요.</div>'}</section>
+    <section class="card hpc"><div class="card-h"><h2>경로별 지원자</h2><span class="sp"></span><span class="note">최근 1년</span></div><p class="note hpsub">어느 경로가 실제 채용으로 이어지는지 봐요.</p>
+     <div class="hplg"><span>${hpDot('#006B7E')}채용</span><span>${hpDot('#6CC6D6')}진행 중</span><span>${hpDot('#C9D2D6')}불합격 · 포기 · 탈락</span></div>
+     ${bySrc.length?bySrc.map(x=>`<div class="hphb" data-tip="${esc(`${x.s} · 지원 ${x.L.length}명 · 채용 ${x.ok} · 진행 ${x.go} · 끝남 ${x.no}`)}"><span>${x.s}</span><span class="t">${[[x.ok,'#006B7E'],[x.go,'#6CC6D6'],[x.no,'#C9D2D6']].filter(v=>v[0]).map(v=>`<i style="width:${v[0]/mx*100}%;background:${v[1]}"></i>`).join('')}</span><b>${x.L.length}</b></div>`).join(''):'<div class="empty">최근 1년 지원자가 없어요.</div>'}
+     <p class="note hpsub" style="margin:12px 0 0">사람인 · 잡코리아 · 원티드 · 자사 홈페이지 = 온라인공고 · 추천 = 사내추천 · 학교·기관 = 산학협약</p></section></div>`}
+/* 퇴사 · 남기기 (입퇴사 현황 · 퇴사 기록의 이유로 자동) */
+function hpVOut(D){const {W,SER,U}=D,R1=hpRate(U),fx=D.d.fix||{},ro=st.pvEdit?'':' readonly';
+  const P12=s=>s.A.slice(W.ci+1,W.ci+13),exOf=s=>{const r=hpRate(s.U),P=P12(s);return {r,P,pq:hpSum(P,'q'),ex:Math.round(r.r*hpSum(P,'close')/12)}};
+  const E=SER.map(exOf),exAll=hpSum(E,'ex'),pqAll=hpSum(E,'pq'),nP=P12({A:D.T}).length;
+  const card=(s,i)=>{const {r,pq,ex,P}=E[i],B={};r.L.forEach(x=>rsOf(x.p).forEach((k,j)=>{const b=B[k]=B[k]||{k,a:0,t:0};b.t++;if(!j)b.a++}));
+    const top=Object.values(B).sort((x,y)=>y.t-x.t||y.a-x.a).slice(0,3),mx=Math.max(1,...top.map(b=>b.t)),man=!s.U.some(u=>u.auto);
+    return `<div class="hppc"><h3>${hpDot(s.color)}${esc(s.name)}</h3>${man?'<p class="note">명부와 연결되지 않은 줄이라 퇴사 기록이 없어요.</p>':`
+     <div class="row"><span>최근 1년 퇴사</span><b>${r.o}명 · 퇴사율 ${r.avg?(r.r*100).toFixed(1)+'%':'–'}</b></div>
+     <div class="row"><span>1년 안에 나간 사람</span><b class="${r.early.length?'neg':''}">${r.early.length}명</b></div>
+     <div class="row"><span>퇴사 면담</span><b>${r.mtg} / ${r.o}명</b></div>
+     <div class="row"><span>최근 1년 입사 → 남은 사람</span><b>${r.j}명 → ${r.J.filter(x=>!hpOut(x)).length}명</b></div>
+     ${!r.o?'<p class="note hpsub" style="margin:10px 0 0">최근 1년 퇴사자가 없어요.</p>':`<p class="note hpsub" style="margin:10px 0 4px">많이 나온 이유 (진한 칸 = 가장 큰 이유로 꼽은 사람)</p>`}
+     ${!r.o?'':top.map(b=>`<div class="rsb" data-tip="${esc(`${RS_L[b.k]} · ${b.t}명 (가장 큰 이유 ${b.a}명)`)}"><span>${esc(RS_L[b.k])}</span><span class="t">${b.a?`<i class="a" style="width:${b.a/mx*100}%"></i>`:''}${b.t-b.a?`<i class="b" style="width:${(b.t-b.a)/mx*100}%"></i>`:''}</span><b>${b.t}명</b></div>`).join('')||'<p class="note">퇴사 기록에 이유가 아직 없어요</p>'}
+     ${P.length?(r.o&&ex-pq>=1?`<p class="hpwarn">앞으로 ${P.length}개월 퇴사 예상은 ${pq}명인데, 최근 1년 퇴사율이면 약 ${ex}명이 나가요 → 계획에 ${ex-pq}명 더 넣거나 남기기 과제가 필요해요</p>`:`<p class="hpok">앞으로 ${P.length}개월 퇴사 예상 ${pq}명 · 최근 1년 퇴사율로 봐도 약 ${ex}명이라 맞아요</p>`):''}`}
+     <textarea class="inp hpfix" data-hp="fix" data-key="${esc(s.k)}" placeholder="남기기 과제 (엑셀의 ‘개선 과제’) — 예: 입사 6개월 멘토 · 현장 출장 순번"${ro}>${esc(fx[s.k]||'')}</textarea></div>`};
+  const serOf=x=>SER.find(s=>s.U.some(u=>u.auto&&u.r.who.includes(x.s)))||{name:'',color:HP_GRAY};
+  const L=R1.L.slice().sort((a,b)=>(b.s.leaveDate||'').localeCompare(a.s.leaveDate||''));
+  return `<div class="hptiles hpt4">
+    <div class="hptile"><small>최근 1년 퇴사</small><b>${R1.o}<i>명</i></b><span>퇴사율 ${R1.avg?(R1.r*100).toFixed(1)+'%':'–'} (평균 인원 ${R1.avg}명)</span></div>
+    <div class="hptile"><small>1년 안에 나간 사람</small><b class="${R1.early.length?'neg':''}">${R1.early.length}<i>명</i></b><span>${esc(SER.map(s=>{const n=hpRate(s.U).early.length;return n?`${s.name} ${n}`:''}).filter(Boolean).join(' · '))||'없음'}</span></div>
+    <div class="hptile"><small>퇴사 면담</small><b>${R1.mtg}<i>/ ${R1.o}</i></b><span>표시 없는 사람 ${R1.o-R1.mtg}명</span></div>
+    <div class="hptile"><small>앞으로 ${nP}개월 퇴사 예상</small><b>${pqAll}<i>명</i></b><span>최근 1년 퇴사율이면 약 ${exAll}명</span></div></div>
+   <section class="card hpc"><div class="card-h"><h2>줄별 퇴사 · 남기기</h2></div>
+    <p class="note hpsub">“사유를 모르면 대책을 세울 수 없다” — 퇴사 기록의 이유 · 면담 표시로 자동으로 모아요. 남기기 과제는 사람마다가 아니라 줄마다 적어요${st.pvEdit?'':' (고치려면 위 <b>✎ 수정</b>)'}.</p>
+    <div class="hpg3">${SER.map(card).join('')}</div></section>
+   <section class="card hpc"><div class="card-h"><h2>퇴사 현황</h2><span class="sp"></span><span class="note">최근 1년 · <span class="neg">빨간 근속</span> = 12개월 미만 · 이름을 누르면 퇴사 기록</span></div>
+    ${L.length?`<div class="rtw"><table class="hptb"><thead><tr><th class="n">No</th><th>줄</th><th>이름</th><th>소속팀</th><th>직급</th><th>입사일</th><th>퇴사일</th><th class="n">근속 (개월)</th><th>구분</th><th>이유 (중요한 순서)</th><th>진로</th><th class="c">면담</th></tr></thead><tbody>
+    ${L.map((x,i)=>{const sr=serOf(x),p=x.p;return `<tr><td class="n">${i+1}</td><td>${hpDot(sr.color)}${esc(sr.name)}</td><td class="nm"${p?` data-person="${p.id}"`:''}><b>${esc(x.s.name)}</b></td><td>${esc(teamOf(x.s))}</td><td>${esc(x.s.rank||'')}</td><td>${(x.s.joinDate||'').slice(2).replace(/-/g,'.')}</td><td>${(x.s.leaveDate||'').slice(2).replace(/-/g,'.')}</td><td class="n ${x.m!=null&&x.m<12?'neg':''}">${x.m??''}</td>
+     <td>${p&&p.reason?esc(p.reason):'<span class="dim">—</span>'}</td><td>${p?rsChips(p)||'<span class="dim">—</span>':'<span class="dim">퇴사 기록 없음</span>'}</td><td>${p&&p.next?esc(NX_L[p.next]||p.next):'<span class="dim">—</span>'}</td><td class="c">${R1.mt(x)?'실시':'<span class="neg">표시 없음</span>'}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">최근 1년 퇴사자가 없어요.</div>'}</section>`}
+function vPlanHire(){
+  const D=hpData(),{W,d,U,grps,gsel,only,nPlan,nAll}=D,tab=st.hpTab||'sum',SL=hpSlots(D);
+  const TABS=[['sum','종합'],['plan','줄별 계획'],['team','팀 배치'],['go','채용 진행'],['out','퇴사 · 남기기']];
+  const mi=(k,v,l)=>`<label class="hpwl">${l}<input class="pin hpm" type="month" data-hp="${k}" value="${v}" aria-label="${l}"></label>`;
+  const bar=`<div class="hpbar">${mi('from',W.from,'기간')}<span>~</span>${mi('to',W.to,'')}${mi('goal',W.goal,'목표 달')}
+    <span class="sp" style="flex:1"></span>${d.src?`<span class="note" title="${esc(d.src)}">엑셀 넣은 날 ${esc((d.at||'').slice(2).replace(/-/g,'.'))}</span>`:''}<button class="btn sm" data-act="hpPick" title="인력채용계획 엑셀 양식을 골라요">📄 엑셀 넣기</button><input type="file" id="hpFile" accept=".xlsx,.xlsm" hidden><button class="btn sm" data-act="pvCsv">CSV</button>${tab==='plan'||tab==='team'?'<button class="btn sm pri" data-act="pvPrint">인쇄 · PDF</button>':''}</div>`;
+  const fil=`<div class="hpfil"><div class="segs">${TABS.map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="hpTab" data-v="${k}">${l}</button>`).join('')}</div><span class="sp" style="flex:1"></span>
+    ${grps.length>1?`<div class="segs hpgs"><button class="${gsel?'':'on'}" data-act="hpG" data-v="">모든 묶음</button>${grps.map(g=>`<button class="${gsel===g.k?'on':''}" data-act="hpG" data-v="${g.k}">${esc(g.name)}</button>`).join('')}</div>`:''}
+    ${nPlan&&nPlan<nAll?`<div class="segs"><button class="${only?'on':''}" data-act="hpAll" data-v="">계획 넣은 줄 ${nPlan}</button><button class="${only?'':'on'}" data-act="hpAll" data-v="1">모든 줄 ${nAll}</button></div>`:''}</div>`;
+  const hint=!nPlan?`<p class="pvmiss">아직 이 범위에 넣은 채용계획이 없어요. <b>📄 엑셀 넣기</b>로 인력채용계획 파일을 넣거나, <button class="pvlnk" data-act="hpTab" data-v="plan">줄별 계획</button>에서 ✎ 수정 후 숫자를 넣어요. 지금은 계획 없이(채용 0 · 퇴사 0) 보여 줘요.</p>`:'';
+  if(!U.length)return bar+fil+'<section class="card hpc"><div class="empty">이 범위에 줄이 없어요. 표 구조를 확인해 주세요.</div></section>';
+  return bar+fil+hint+(tab==='plan'?hpVPlan(D):tab==='team'?hpVTeam(D,SL):tab==='go'?hpVGo(D,SL):tab==='out'?hpVOut(D):hpVSum(D,SL));
 }
+async function hpSave(el){const k=el.dataset.hp,d=hpDoc(),v=el.value;
+  const num=()=>{const s=v.replace(/[,\s]/g,'');if(s==='')return null;const n=+s;return isNaN(n)||n<0?NaN:Math.round(n)};
+  if(k==='from'||k==='to'||k==='goal'){if(v&&!isYm(v)){toast('달을 골라 주세요');return}const W=hpWin(),nx={from:W.from,to:W.to,[k]:v};if(nx.to<nx.from){toast('끝 달이 시작 달보다 빨라요');render();return}await st.api.put('plans','hire',{from:W.from,to:W.to,goal:W.goal,[k]:v||null,updatedAt:nowISO()});return}
+  if(k==='fix'){await st.api.put('plans','hire',{fix:{...(d.fix||{}),[el.dataset.key]:v},updatedAt:nowISO()});return}
+  const rows=structuredClone(d.rows||{}),o=rows[el.dataset.row]=rows[el.dataset.row]||{};
+  if(k==='tg'){const n=num();if(Number.isNaN(n)){toast('숫자만 넣어 주세요');render();return}o.tg=n}
+  else if(k==='m'){const i=+el.dataset.i,M=o.m=o.m||{},a=(M[el.dataset.ym]||[]).slice(0,4);while(a.length<4)a.push(a.length<3?0:'');if(i===3)a[3]=v.trim();else{const n=num();if(Number.isNaN(n)){toast('숫자만 넣어 주세요');render();return}a[i]=n??0}M[el.dataset.ym]=a}
+  else if(k==='ta'||k==='tb'||k==='tj'){const T=o.teams=o.teams||{},t=T[el.dataset.team]=T[el.dataset.team]||{};if(k==='tj')t.job=v.trim();else{const n=num();if(Number.isNaN(n)){toast('숫자만 넣어 주세요');render();return}t[k==='ta'?'a':'b']=n}}
+  else return;
+  await st.api.put('plans','hire',{rows,updatedAt:nowISO()})}
+function hpCsv(){const D=hpData(),{W,U,T}=D,q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const out=[['줄','년월','구분','기초 인원','입사 신입','입사 경력','신입·경력 모름','입사 계','퇴사','기말 인원','누계 채용','경영 목표','과부족','비고'].map(q).join(',')];
+  const line=(lab,x)=>out.push([lab,ym2(x.ym),x.cur?'이번 달':x.act?'실적':'계획',x.open,x.n,x.c,x.u||'',x.inn,x.q,x.close,x.cum,x.tg,x.gap,x.note||''].map(q).join(','));
+  U.forEach(u=>u.R.forEach(x=>line(u.label,x)));if(U.length>1)T.forEach(x=>line('합계',x));
+  cardDl(`채용계획_${ym2(W.from)}-${ym2(W.to)}${D.SC.all?'':'_'+D.SC.name}.csv`.replace(/[\\/:*?"<>|]/g,'_'),new Blob(['\uFEFF'+out.join('\r\n')],{type:'text/csv'}))}
+/* 엑셀 넣기: 인력채용계획 양식 (파트 시트 · 팀별 배치계획)에서 입력 칸만 읽어요
+   읽는 칸: 년 월 · 입사 신입 · 입사 경력 · 퇴사 · 경영 목표 · 비고 / 팀 · 목표 달 인원 · 필요 직무
+   안 읽는 칸: 리더(사람 이름) · 계산 칸(기초 · 입사 계 · 기말 · 누계 · 과부족) · 채용 진행 · 퇴사 현황 시트 (보드 기록이 있어요) */
+const hpH=v=>String(v||'').replace(/\s/g,'');
+const hpYm=v=>{v=String(v||'').trim();let m;if(/^\d{5}(\.\d+)?$/.test(v)){const d=xlDs(v)[0];return d?d.slice(0,7):''}
+  if((m=v.match(/^(\d{4})\s*[.\-/년]\s*(\d{1,2})\s*월?$/))&&+m[2]>=1&&+m[2]<=12)return `${m[1]}-${pad(+m[2])}`;
+  if((m=v.match(/^(\d{2})\s*[.\-/년]\s*(\d{1,2})\s*월?$/))&&+m[2]>=1&&+m[2]<=12)return `20${m[1]}-${pad(+m[2])}`;return ''};
+const HP_DROP=/※|★|마감|달성|채용\s*시작/;   // 엑셀이 계산해서 붙인 비고는 빼요
+function hpParse(sheets){
+  const parts=[],txt=[];let teamSh=null;const nm=x=>{const s=String(x??'').replace(/[,\s]/g,'');return s===''||isNaN(+s)?null:Math.round(+s)};
+  sheets.forEach(sh=>{const rows=sh.rows,HS=r=>r.map(c=>hpH(c.val));rows.slice(0,4).forEach(r=>r.forEach(c=>txt.push(c.val)));
+    const hi=rows.findIndex(r=>{const H=HS(r);return H.includes('년월')&&H.some(h=>h.includes('신입'))&&H.some(h=>h.startsWith('퇴사'))});
+    if(hi<0){if(!teamSh&&rows.some(r=>{const H=HS(r);return H.includes('팀')&&H.some(h=>h.includes('직무'))}))teamSh=sh;return}
+    const H=rows[hi],col=f=>(H.find(c=>f(hpH(c.val)))||{}).col,C={ym:col(h=>h==='년월'),n:col(h=>h.includes('신입')),c:col(h=>h.includes('경력')&&!h.includes('누계')),q:col(h=>h.startsWith('퇴사')),tg:col(h=>h.includes('목표')),note:col(h=>h.startsWith('비고')),base:col(h=>h.includes('기초'))};
+    const v=(r,k)=>C[k]==null?'':((r.find(c=>c.col===C[k])||{}).val??'');
+    const m={},tgs=[];let base=null,star='';
+    rows.slice(hi+1).forEach(r=>{const ym=hpYm(v(r,'ym'));if(!ym)return;const nt=String(v(r,'note')).trim();if(/★/.test(nt)&&!star)star=ym;
+      m[ym]=[nm(v(r,'n'))||0,nm(v(r,'c'))||0,nm(v(r,'q'))||0,HP_DROP.test(nt)?'':nt];const t=nm(v(r,'tg'));if(t!=null)tgs.push(t);if(base==null)base=nm(v(r,'base'))});
+    if(!Object.keys(m).length)return;
+    const strip=s=>String(s||'').replace(/\s*(인력\s*)?채용\s*계획\s*$/,'').trim(),name=strip(sh.name)||strip((rows[0]||[])[0]?.val)||sh.name;
+    const cnt=t=>tgs.filter(x=>x===t).length,tg=tgs.length?tgs.slice().sort((a,b)=>cnt(b)-cnt(a))[0]:null;
+    parts.push({name,sheet:sh.name,m,tg,base,star,teams:{}})});
+  if(teamSh&&parts.length){const rows=teamSh.rows,hi=rows.findIndex(r=>{const H=r.map(c=>hpH(c.val));return H.includes('팀')&&H.some(h=>h.includes('직무'))}),H=rows[hi];
+    const col=f=>(H.find(c=>f(hpH(c.val)))||{}).col,cp=col(h=>h==='파트'||h==='구분'||h==='부문'),ct=col(h=>h==='팀'),cj=col(h=>h.includes('직무')),MC=H.map(c=>({col:c.col,ym:hpYm(hpH(c.val))})).filter(x=>x.ym);
+    const v=(r,k)=>k==null?'':String((r.find(c=>c.col===k)||{}).val??'').trim();let cur='';
+    rows.slice(hi+1).forEach(r=>{const p=v(r,cp);if(p)cur=p;const t=v(r,ct);if(!t||/소계|합계|총계/.test(hpH(t))||/합계|총계/.test(hpH(cur)))return;const part=parts.find(x=>hpH(x.name)===hpH(cur));if(!part)return;
+      part.teams[t]={v:Object.fromEntries(MC.map(x=>[x.ym,nm(v(r,x.col))]).filter(x=>x[1]!=null)),job:v(r,cj)}})}
+  const all=[...new Set(parts.flatMap(p=>Object.keys(p.m)))].sort(),T=txt.join(' ');let from=all[0],to=all[all.length-1],goal='',mm;
+  if((mm=T.match(/(\d{4})\s*[.년]\s*(\d{1,2})\s*월?\s*[~∼～\-]\s*(\d{4})\s*[.년]\s*(\d{1,2})/))){from=`${mm[1]}-${pad(+mm[2])}`;to=`${mm[3]}-${pad(+mm[4])}`}
+  if((mm=T.match(/(\d{4})\s*년\s*(\d{1,2})\s*월[^｜|]{0,20}?(목표|달성)/)))goal=`${mm[1]}-${pad(+mm[2])}`;else goal=parts.map(p=>p.star).find(Boolean)||to;
+  return {parts,from,to,goal}}
+// 엑셀 파트 → 표 구조 줄 (같은 이름 · 이름+팀 → 숫자 · 띄어쓰기 무시) · 여러 줄이면 지금 보기 범위의 줄
+function hpMatch(name,rows,ix){const h=hpH(name),ex=rows.filter(r=>[h,h+'팀'].includes(hpH(r.label))),fz=ex.length?ex:rows.filter(r=>pmNorm(r.label)===pmNorm(name)||pmNorm(r.label)===pmNorm(name+'팀'));return (fz.find(r=>ix.includes(r.si))||fz[0]||null)}
+async function hpImport(f){let sh;try{sh=await xlsxSheets(await f.arrayBuffer())}catch(e){toast(e.message||'엑셀을 읽지 못했어요');return}
+  const P=hpParse(sh);if(!P.parts.length){toast('채용계획 양식(년 월 · 입사 신입 · 입사 경력 · 퇴사 칸)을 찾지 못했어요');return}
+  const G0=planGrid([+today().slice(0,4)]),ix=pvScope(G0.lay).ix;HPX={file:f.name,...P,map:P.parts.map(p=>(hpMatch(p.name,G0.rows,ix)||{}).label||'')};openHpx()}
+function openHpx(){const X=HPX;if(!X)return;const G0=planGrid([+today().slice(0,4)]),lay=G0.lay,W=hpWin({from:X.from,to:X.to,goal:X.goal}),cx=hpCtx(W,G0.rows.filter(r=>X.map.includes(r.label))),DR=hpDoc().rows||{};
+  const opts=sel=>`<option value="">넣지 않음</option>`+lay.secs.map((s,si)=>`<optgroup label="${esc(s.name||'(이름 없음)')}">${G0.rows.filter(r=>r.si===si).map(r=>`<option value="${esc(r.label)}" ${r.label===sel?'selected':''}>${esc(r.label)}</option>`).join('')}</optgroup>`).join('');
+  const dup=X.map.filter((l,i)=>l&&X.map.indexOf(l)!==i);
+  const part=(p,i)=>{const lab=X.map[i],r=lab&&G0.rows.find(x=>x.label===lab),ms=Object.entries(p.m).filter(([ym])=>ym>W.cur),A=ms.map(x=>x[1]);
+    let diff='';if(r){const {R}=hpCalc(r,W,{m:p.m},cx),D=[];if(p.base!=null&&r.auto&&p.base!==R[0].open)D.push(`기초 인원 엑셀 ${p.base} · 명부 ${R[0].open}`);
+      R.filter(x=>x.act&&r.auto&&p.m[x.ym]).forEach(x=>{const e=p.m[x.ym];if(e[0]+e[1]!==x.inn)D.push(`${ym2(x.ym)} 입사 엑셀 ${e[0]+e[1]} · 명부 ${x.inn}`);if(e[2]!==x.q)D.push(`${ym2(x.ym)} 퇴사 엑셀 ${e[2]} · 명부 ${x.q}`)});
+      diff=D.length?`<div class="hpxd">실적 달은 명부 기록으로 셈해요 — 엑셀과 다른 곳: ${esc(D.join(' · '))}</div>`:(r.auto?'<div class="hpxd ok">실적 달 숫자가 명부 기록과 같아요</div>':'<div class="hpxd">직접 넣는 줄이라 실적 달은 월별 현황 숫자를 써요</div>')}
+    return `<div class="hpxp"><div class="hpxh"><b>${esc(p.name)}</b><span class="note">시트 '${esc(p.sheet)}'</span><span>→</span><select class="inp hpxsel" data-i="${i}" aria-label="${esc(p.name)} 넣을 줄">${opts(lab)}</select>${lab&&hpHas(DR[lab])?'<span class="xpw">이미 넣은 계획을 엑셀 숫자로 바꿔요</span>':''}</div>
+     <div class="hpxs">계획 달 ${ms.length}개 · 신입 ${hpSum(A,0)} · 경력 ${hpSum(A,1)} · 퇴사 ${hpSum(A,2)} · 경영 목표 ${p.tg??'—'}명 · 비고 ${A.filter(a=>a[3]).length}개 · 팀 ${Object.keys(p.teams).length}개</div>${lab?diff:'<div class="hpxd">넣지 않아요</div>'}</div>`};
+  openLayer(`<div class="modal wide" role="dialog" aria-label="채용계획 엑셀 넣기"><h2>채용계획 엑셀 넣기</h2>
+   <p class="note" style="margin:0 0 10px">${esc(X.file)} · 기간 ${ym2(X.from)} ~ ${ym2(X.to)} · 목표 달 ${ym2(X.goal)}<br>입력 칸만 읽어요 (신입 · 경력 · 퇴사 · 경영 목표 · 비고 · 팀별 목표 · 필요 직무). 리더 이름 · 계산 칸 · 채용 진행 · 퇴사 현황 시트는 읽지 않아요.</p>
+   ${X.parts.map(part).join('')}${dup.length?`<p class="pvmiss">⚠ 같은 줄을 두 번 골랐어요 (${esc([...new Set(dup)].join(', '))}) — 뒤의 것이 앞의 것을 덮어요.</p>`:''}
+   <div class="acts"><button class="btn" data-act="closeLayer">취소</button><button class="btn pri" data-act="hpxSave">넣기</button></div></div>`)}
+async function hpxSave(){const X=HPX;if(!X)return;const d=hpDoc(),rows=structuredClone(d.rows||{});let n=0;
+  X.parts.forEach((p,i)=>{const lab=X.map[i];if(!lab)return;const o=rows[lab]=rows[lab]||{};o.m={...(o.m||{}),...structuredClone(p.m)};if(p.tg!=null)o.tg=p.tg;
+    const tn=Object.entries(p.teams);if(tn.length){const T={};tn.forEach(([t,x])=>{const ks=Object.keys(x.v).sort();T[t]={a:x.v[X.goal]??(ks.length?x.v[ks[0]]:null),b:x.v[X.to]??(ks.length?x.v[ks[ks.length-1]]:null),job:x.job||''}});o.teams=T}n++});
+  if(!n){toast('넣을 줄을 하나 이상 골라 주세요');return}
+  await st.api.put('plans','hire',{from:X.from,to:X.to,goal:X.goal,rows,src:X.file,at:today(),updatedAt:nowISO()});
+  // 넣은 줄이 보이게: 그 사업본부를 보기 범위에 더해요
+  const lay=planLayoutParse(planLayoutText()),labs=X.map.filter(Boolean),secs=[...new Set(planGrid([+today().slice(0,4)]).rows.filter(r=>labs.includes(r.label)).map(r=>lay.secs[r.si].name))],cur=pvScope(lay).ix.map(i=>lay.secs[i].name);
+  if(secs.some(s=>!cur.includes(s)))st.pvScope=[...new Set([...cur,...secs])];
+  st.hpAll=false;st.hpG='';st.hpTab='sum';st.pvTab='hire';HPX=null;addLog(`채용계획 엑셀 넣기 · ${n}줄`);closeLayer();toast(`${n}줄에 채용계획을 넣었어요`)}
 async function savePlanCell(el){
   if(/^mix\./.test(el.dataset.plan)){const k=el.dataset.plan.slice(4),v=el.value.replace(/[,\s]/g,'');if(v!==''&&isNaN(+v)){toast('숫자만 넣어 주세요');return}const m={...(planDoc(+el.dataset.y).mix||{}),[k]:v===''?null:+v};await st.api.put('plans','plan-'+el.dataset.y,{mix:m,updatedAt:nowISO()});return}
   if(/^sales/.test(el.dataset.plan)){const v=el.value.replace(/[,\s]/g,'');if(v!==''&&isNaN(+v)){toast('숫자만 넣어 주세요');return}await st.api.put('plans','plan-'+el.dataset.y,{[el.dataset.plan]:v===''?null:+v,updatedAt:nowISO()});return}
@@ -5891,7 +6467,7 @@ async function saveStaffForm(){
 function openStaffPaste(){
   openLayer(`<div class="modal wide" role="dialog" aria-label="명부 붙여넣기"><h2>직원 명부 붙여넣기</h2>
    <p class="note">엑셀에서 아래 순서대로 칸을 복사해 붙여넣으세요. 이름만 있어도 돼요. 같은 이름·부서가 이미 있으면 정보를 덮어써요.<br><b>이름 · 부서 · 직급 · 직무 · 고용형태(정규/계약) · 입사일 · 계약 종료일</b><br>더 넣고 싶으면 뒤에 이어서: <b>상태(재직/휴직/퇴사) · 사업부 · 팀장(Y) · 수습(Y/N) · 퇴사일 · 사번 · 부서 순서(숫자)</b></p>
-   <textarea class="inp" id="spTxt" rows="10" placeholder="예) 홍길동	기계3팀	대리	기계설계	정규	2021-03-02"></textarea>
+   <textarea class="inp" id="spTxt" rows="10" placeholder="예) 홍길동	가3팀	대리	기계설계	정규	2021-03-02"></textarea>
    <label class="chkl" style="margin-top:10px"><input type="checkbox" id="spReplace"> 전체 명부로 바꾸기 — 붙여넣은 명단에 없는 기존 직원은 지워요 (휴직·메모·수습 결과는 그대로 둬요)</label>
    <div class="acts"><button class="btn" data-act="closeLayer">취소</button><button class="btn pri" data-act="staffPasteGo">등록</button></div></div>`);
 }
@@ -6411,8 +6987,8 @@ function xlRec(sh){
   if(r.team&&nk(r.team)===nk(r.name))r.team='';// 소속 칸에 이름을 잘못 적은 양식
   return r.name?r:null;
 }
-/* 부서 이름이 같은 부서인지: 띄어쓰기 무시('설계 4팀' = '설계4팀'), 한쪽이 다른 쪽을 품거나('제어' ⊂ '제어1팀'),
-   번호 없는 예전 이름('제어팀' ≈ '제어1팀')이면 같다고 봐요. 번호가 둘 다 있고 다르면('설계1팀' ≠ '설계2팀') 다른 부서. 한쪽이 비어 있으면 판단하지 않아요(true) */
+/* 부서 이름이 같은 부서인지: 띄어쓰기 무시('가 4팀' = '가4팀'), 한쪽이 다른 쪽을 품거나('가' ⊂ '가1팀'),
+   번호 없는 예전 이름('가팀' ≈ '가1팀')이면 같다고 봐요. 번호가 둘 다 있고 다르면('가1팀' ≠ '가2팀') 다른 부서. 한쪽이 비어 있으면 판단하지 않아요(true) */
 const xpTeamOk=(a,b)=>{a=nk(a);b=nk(b);if(!a||!b)return true;if(a===b||a.includes(b)||b.includes(a))return true;
   return (!/\d/.test(a)||!/\d/.test(b))&&a.replace(/\d+/g,'')===b.replace(/\d+/g,'')};
 /* 면담 종류: 팀장 → 본부장 → 인사 (이 순서로 보여 줘요) */
@@ -6524,6 +7100,8 @@ function xpPlan(){
   return G;
 }
 const xpSrcHas=(s,f)=>String(s||'').split(' · ').includes(f);
+// 넣을 면담 글(퇴직 사유 · 진로 · 면담 의견 · 특이 사항 · 의견)에서 퇴사 이유 추천 · 퇴사 기록에 이유가 이미 있으면 안 해요
+const xpRsOf=(g,p)=>{if(!p||rsOf(p).length)return null;const sg=rsSuggest(g.items.filter(i=>i.on).map(i=>[i.r.reason,i.r.next,i.r.summary,i.r.note,i.r.opin].filter(Boolean).join('\n')).join('\n'));return sg.rs.length||(sg.next&&!p.next)?sg:null};
 function openXp(){
   const keep=$('#layer .modal')?.scrollTop||0,G=xpPlan(),n=XP.items.filter(i=>i.on).length,ng=G.filter(g=>g.items.some(i=>i.on)).length;
   const ymd=s=>s?s.slice(2).replace(/-/g,'.'):'',SRC={hr:'src',lead:'leadSrc',head:'headSrc'};
@@ -6536,7 +7114,7 @@ function openXp(){
     return `<div class="xpg"><div class="xph"><b>${esc(r.name)}</b><span>${esc([r.team,r.rank,r.joinDate&&'입사 '+ymd(r.joinDate)].filter(Boolean).join(' · '))}</span>${cnt?`<span class="xpc">${cnt}</span>`:''}${r.outDate?`<em>퇴직 예정 ${ymd(r.outDate)}</em>`:''}</div>
     ${g.items.map(i=>row(g,i)).join('')}
     ${g.twin.length?`<div class="xpt xpw">⚠ 같은 이름의 다른 사람(${esc(g.twin.join(' / '))})은 부서 · 입사일이 달라 따로 정리해요</div>`:''}
-    ${on?`<div class="xpt">${g.talk?`→ ${md(g.talk.date)} 퇴사 면담 기록에 합쳐요`:'→ 새 퇴사 면담 기록'}${g.person?` · 입퇴사 현황 퇴사(${md(g.person.date)})에 면담 ✓`:' · <span class="xpw">입퇴사 현황에 이 사람 퇴사 기록이 없어요</span>'}${g.twinP.length?` <span class="xpw">(같은 이름 퇴사 기록 ${g.twinP.length}건은 부서 · 입사일 · 퇴사일이 달라 연결 안 했어요)</span>`:''}</div>`:''}</div>`}).join('');
+    ${on?`<div class="xpt">${g.talk?`→ ${md(g.talk.date)} 퇴사 면담 기록에 합쳐요`:'→ 새 퇴사 면담 기록'}${g.person?` · 입퇴사 현황 퇴사(${md(g.person.date)})에 면담 ✓${(sg=>sg?` · <span class="xprs">퇴사 이유 추천 ${sg.rs.map((k,i)=>rsNb(i)+esc(RS_L[k])).join(' ')}${sg.next&&!g.person.next?` → ${esc(NX_L[sg.next])}`:''}</span>`:'')(xpRsOf(g,g.person))}`:' · <span class="xpw">입퇴사 현황에 이 사람 퇴사 기록이 없어요</span>'}${g.twinP.length?` <span class="xpw">(같은 이름 퇴사 기록 ${g.twinP.length}건은 부서 · 입사일 · 퇴사일이 달라 연결 안 했어요)</span>`:''}</div>`:''}</div>`}).join('');
   openLayer(`<div class="modal wide" role="dialog" aria-label="면담 파일 넣기"><h2>면담 파일 넣기</h2>
    ${XP.errs.length?`<div class="xperr">${XP.errs.map(e=>`<div>⚠ <b>${esc(e.f)}</b> — ${esc(e.m)}</div>`).join('')}</div>`:''}
    ${G.length?`<p class="note" style="margin:0 0 10px">같은 사람(이름 · 부서 · 입사일)끼리 묶고, 팀장 · 본부장 · 인사 면담을 자동으로 나눠요. 파일 이름 → 직원 명부 · 조직도(면담한 사람) → 면담자 소속 · 직급 순서로 봐요. 틀렸으면 눌러서 바꿔 주세요.</p>${body}`:'<div class="empty">넣을 면담이 없어요.</div>'}
@@ -6573,6 +7151,8 @@ async function xpSave(){
       if(ld&&!p.mtgLead){u.mtgLead=true;u.mtgLeadAt=ld.r.date||today()}
       if(hd&&!p.mtgHead){u.mtgHead=true;u.mtgHeadAt=hd.r.date||today()}
       if(!p.joinDate&&r.joinDate)u.joinDate=r.joinDate;if(!p.rank&&r.rank)u.rank=r.rank;if(!p.team&&r.team)u.team=r.team;
+      // 퇴사 이유 · 진로가 비어 있으면 면담 글에서 추천해서 넣어요 (항목 키만 · 사람이 확인하도록 rsAuto)
+      const sg=xpRsOf(g,p);if(sg){if(sg.rs.length){u.rs=sg.rs;u.rsAuto=true}if(sg.next&&!p.next){u.next=sg.next;u.rsAuto=true}}
       if(Object.keys(u).length){ops.push({c:'people',id:p.id,d:{...u,updatedAt:now}});nP++}}
   }
   await st.api.batch(ops);tlArm();
@@ -6657,7 +7237,7 @@ async function saveTrnForm(){
 function openTrnPaste(){
   openLayer(`<div class="modal wide" role="dialog" aria-label="일학습 · 인턴 붙여넣기"><h2>일학습 · 인턴 붙여넣기</h2>
    <p class="note">엑셀에서 아래 순서대로 칸을 복사해 붙여넣으세요. 과정은 P-TECH · 도제 · 대학생인턴 · 기타 중 하나예요 (일학습병행은 P-TECH로 넣어요). 같은 과정 · 이름이 이미 있으면 덮어써요.<br><b>과정 · 이름 · 부서 · 학교 · 학과 · 담당교수 · 현장교수 · HRD 담당자 · 시작일 · 종료일 · 졸업(예정)일 · 메모</b><br>대학생인턴은 현장교수 · HRD 담당자 칸을 비워 두세요.</p>
-   <textarea class="inp" id="npTxt" rows="10" placeholder="예) P-TECH	홍길동	기계1팀	○○폴리텍대학	기계과	김교수	이현장	박HRD	2026-03-02	2027-02-28"></textarea>
+   <textarea class="inp" id="npTxt" rows="10" placeholder="예) P-TECH	홍길동	가1팀	○○폴리텍대학	○○과	김교수	이현장	박HRD	2026-03-02	2027-02-28"></textarea>
    <div class="acts"><button class="btn" data-act="closeLayer">취소</button><button class="btn pri" data-act="trnPasteGo">등록</button></div></div>`);
 }
 async function trnPasteGo(){
@@ -7206,8 +7786,8 @@ function vMonthly(){
   const td=pD(today()),off=st.mro||0,b=new Date(td.getFullYear(),td.getMonth()+off,1),y=b.getFullYear(),m=b.getMonth()+1,ym=`${y}-${pad(m)}`,first=`${ym}-01`,last=ymd(new Date(y,m,0));
   const prevEnd=addD(first,-1),startN=headAt('',prevEnd),endN=headAt('',last);
   const P=[...st.people.values()],ins=P.filter(p=>p.type==='in'&&(p.date||'').startsWith(ym)),outs=P.filter(p=>p.type==='out'&&(p.date||'').startsWith(ym)),backs=P.filter(p=>p.type==='back'&&(p.date||'').startsWith(ym));
-  const C=ivCands().filter(c=>(c.date||'').startsWith(ym)),cr=k=>C.filter(c=>ivRes(c)===k).length;
-  const R=posts().filter(postLive),AP=cands().filter(c=>apApplied(c).startsWith(ym));
+  // 채용 숫자는 분석 탭과 같은 기준 (anAgg: 면접 본 사람 = 1차 면접일 달 · 그중 합격 · 채용)
+  const AN=anAgg(anIn(ym)),R=posts().filter(postLive);
   const nx=ymd(new Date(y,m+1,0)),T=trackItems().filter(x=>x.d<=nx);
   const L=live().filter(t=>t.due&&t.due.startsWith(ym)),D=L.filter(t=>t.status==='done'),ontime=D.filter(t=>t.doneAt&&t.doneAt<=t.due).length,late=L.filter(t=>t.status!=='done'&&t.due<today());
   const rt=L.filter(t=>t.rid),K=(tlLocked()&&!TL.key?[...st.talks.values()].map(t=>({...t,name:'🔒 잠김',type:'',follow:''})):talkList()).filter(t=>(t.date||'').startsWith(ym));
@@ -7215,12 +7795,12 @@ function vMonthly(){
   return `<div class="rpbar"><button class="icon-btn" data-act="mro" data-v="-1" aria-label="이전 달">‹</button><b class="yr">${y}년 ${m}월 리포트</b><button class="icon-btn" data-act="mro" data-v="1" aria-label="다음 달">›</button><button class="btn sm" data-act="mro" data-v="0">이번 달</button><span class="sp" style="flex:1"></span><button class="btn pri" data-act="printRep">인쇄 · PDF 저장</button></div>
    <div class="mrep">
     <div class="mrh"><h2>${y}년 ${m}월 인사 월간 리포트</h2><span>작성일 ${today().replace(/-/g,'.')}</span></div>
-    <div class="kpis">${[['월초 인원',startN+'명'],['입사',ins.length+'명'],['퇴사',outs.length+'명'],['월말 인원',endN+'명'],['면접',C.filter(c=>ivRes(c)!=='불참').length+'건'],['업무 완료율',pct(D.length,L.length)]].map(([l,v])=>`<div class="kp"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
+    <div class="kpis">${[['월초 인원',startN+'명'],['입사',ins.length+'명'],['퇴사',outs.length+'명'],['월말 인원',endN+'명'],['면접 → 채용',`${AN.coh.length} → ${AN.hire.length}명`],['업무 완료율',pct(D.length,L.length)]].map(([l,v])=>`<div class="kp"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
     <div class="mrg">
      <section class="card"><div class="card-h"><h2>입사자</h2><span class="tc">${ins.length}</span></div>${list(ins,p=>`<li><em>${md(p.date)}</em><b>${esc(p.name)}</b><span>${esc([p.team,p.dept,p.etype].filter(Boolean).join(' · '))}</span>${p.docs?'':'<i>서류 안내 전</i>'}</li>`)}</section>
      <section class="card"><div class="card-h"><h2>퇴사자</h2><span class="tc">${outs.length}</span></div>${list(outs,p=>`<li><em>${md(p.date)}</em><b>${esc(p.name)}</b><span>${esc([p.team,tenure(p.joinDate,p.date),p.reason].filter(Boolean).join(' · '))}</span>${p.resign==='결재 완료'?'':'<i>사직서 '+(p.resign||'미상신')+'</i>'}</li>`)}</section>
      ${backs.length?`<section class="card"><div class="card-h"><h2>복직자</h2><span class="tc">${backs.length}</span></div>${list(backs,p=>`<li><em>${md(p.date)}</em><b>${esc(p.name)}</b><span>${esc([p.team,p.leaveKind].filter(Boolean).join(' · '))}</span>${p.mtgBack?'':'<i>복직 면담 전</i>'}</li>`)}</section>`:''}
-     <section class="card"><div class="card-h"><h2>채용</h2></div><p class="mrp">이력서 접수 <b>${AP.length}</b>건 · 면접 <b>${C.length}</b>건 · 합격 <b>${cr('합격')}</b>${cr('입사 포기')?` · 입사 포기 <b>${cr('입사 포기')}</b>`:''} · 탈락 <b>${cr('불합격')}</b> · 불참 <b>${cr('불참')}</b> · 진행 중 <b>${cr('진행 중')}</b> · 합격률 <b>${pct(cr('합격')+cr('입사 포기'),cr('합격')+cr('입사 포기')+cr('불합격'))}</b></p>
+     <section class="card"><div class="card-h"><h2>채용</h2></div><p class="mrp">이력서 접수 <b>${AN.app.length}</b>건 · 면접 본 사람 <b>${AN.coh.length}</b>명${AN.ivL.length!==AN.coh.length?` (면접 ${AN.ivL.length}건)`:''} → 합격 <b>${AN.pass.length}</b> · 채용 <b>${AN.hire.length}</b>${AN.dec.length?` · 입사 포기 <b>${AN.dec.length}</b>`:''} · 불합격 <b>${AN.ng.length}</b>${AN.wait.length?` · 결과 기다림 <b>${AN.wait.length}</b>`:''}${AN.ns1.length?` · 1차 불참 <b>${AN.ns1.length}</b>`:''} · 채용률 <b>${pct(AN.hire.length,AN.coh.length)}</b>${AN.fut.length?` · 면접 예정 <b>${AN.fut.length}</b>건`:''}</p>
       ${R.length?`<h4 class="tgh">진행 중인 채용 공고</h4>${list(R,r=>{const M=cands().filter(c=>c.req===r.id),n=k=>M.filter(c=>apStage(c)===k).length;return `<li><b>${esc(r.team||'')}</b><span>${esc([r.pos,r.career&&r.career!=='무관'?r.career:''].filter(Boolean).join(' · '))} ${r.n||1}명 · 지원 ${M.length} · 면접 ${n('iv')} · 채용 ${M.filter(apHired).length}</span><i>${esc(postSt(r))}</i></li>`})}`:''}</section>
      <section class="card"><div class="card-h"><h2>수습 · 계약 (다음 달까지)</h2><span class="tc">${T.length}</span></div>${list(T,x=>`<li><em>${md(x.d)}</em><b>${esc(x.s.name)}</b><span>${esc(x.s.team||'')} · ${x.kind}</span><i>${dfmt(diffD(x.d,today()))}</i></li>`)}</section>
      <section class="card"><div class="card-h"><h2>업무 처리</h2></div><p class="mrp">이 달 마감 <b>${L.length}</b>건 · 완료 <b>${D.length}</b> · 기한 내 <b>${ontime}</b> · 지연 중 <b>${late.length}</b> · 정기업무 <b>${rt.filter(t=>t.status==='done').length}/${rt.length}</b></p>${late.length?`<h4 class="tgh">지연 중인 업무</h4>${list(late.slice(0,8),t=>`<li><em>${md(t.due)}</em><b>${esc(t.title)}</b><i>${-diffD(t.due,today())}일 지남</i></li>`)}`:''}</section>
@@ -7267,14 +7847,15 @@ function vStaffList(){return vph('직원 명부','재직자 · 퇴사자 명부�
 function vOrgView(){return vph('조직도','직원 명부를 부서별로 묶어 보여 줘요. 팀장은 직원 정보에서 정해요.','<button class="btn pri" data-act="newStaff">+ 직원 추가</button>')+vOrg()}
 function vTrackView(){return vph('수습 · 계약','수습 · 계약 직원마다 면담 · 평가 → 결과 결정 → 통지 → 마무리 일정을 잡아 줘요. 단계를 체크하면 다음 할 일이 올라와요.')+vTrack()}
 function vPlanView(){return vph('인원계획','인력 현황표 양식(지난 해 末 · 올해 경영목표 · 실적 · 목표대비 · 앞으로의 계획)으로 보고 바로 고쳐요. 실적은 직원 명부로 자동 계산되고, 엑셀 현황표를 그대로 붙여넣을 수 있어요.')+vPlan()}
+// 채용 분석 탭은 입퇴사 현황 › 분석으로 합쳤어요 (사용자 2026-12-24) · 여기엔 이번 달 요약 한 줄 + 분석 보기
 function vRecruit(){
-  const tab=['iv','stat'].includes(st.rct)?st.rct:'post',td=today();
-  return vph('채용 관리','채용 공고 → 서류 검토 → 면접 → 채용 결정(합격 안내 · 불합격 통보) → 채용 확정 흐름을 관리해요. 채용 분석에서 달별 · 부서별 결과를 봐요.',tab==='post'?'<button class="btn" data-act="newCand">+ 이력서 접수</button><button class="btn pri" data-act="newReq">+ 채용 공고</button>':'<button class="btn" data-act="newReq">+ 채용 공고</button><button class="btn pri" data-act="newCand">+ 이력서 접수</button>')
-    +vtabs('rct',tab,[['post','채용 공고',posts().filter(postLive).length],['iv','지원자',cands().filter(c=>apStage(c,td)!=='end').length],['stat','채용 분석']])+(tab==='iv'?vApplicants():tab==='stat'?vRcStat():vPosts());
+  const tab=st.rct==='iv'?'iv':'post',td=today();
+  return vph('채용 관리','채용 공고 → 서류 검토 → 면접 → 채용 결정(합격 안내 · 불합격 통보) → 채용 확정 흐름을 관리해요. 달별 · 부서별 숫자는 입퇴사 현황 › 분석에서 봐요.',tab==='post'?'<button class="btn" data-act="newCand">+ 이력서 접수</button><button class="btn pri" data-act="newReq">+ 채용 공고</button>':'<button class="btn" data-act="newReq">+ 채용 공고</button><button class="btn pri" data-act="newCand">+ 이력서 접수</button>')
+    +vtabs('rct',tab,[['post','채용 공고',posts().filter(postLive).length],['iv','지원자',cands().filter(c=>apStage(c,td)!=='end').length]])+anStrip()+(tab==='iv'?vApplicants():vPosts());
 }
+// 인사 통계: 지금 인력 구성만 (채용 · 입퇴사는 입퇴사 현황 › 분석)
 function vHrStat(){
-  const tab=st.hst==='hr'?'hr':'staff';
-  return vph('인사 통계','인력 구성은 직원 명부, 채용·입퇴사는 면접·입사·퇴사 기록을 기준으로 해요.')+vtabs('hst',tab,[['staff','인력 구성'],['hr','채용 · 입퇴사']])+(tab==='hr'?vHrStats():vStaffStat());
+  return vph('인사 통계','직원 명부를 기준으로 지금 인력 구성을 봐요.')+`<p class="anmv">채용 · 입퇴사 숫자(면접 · 채용 · 입사 · 퇴사 · 퇴사 이유)는 <button class="pvlnk" data-act="anGo">입퇴사 현황 › 분석</button>에서 봐요.</p>`+vStaffStat();
 }
 function vMonthlyView(){return vph('월간 리포트','한 달 동안의 인원·채용·업무·면담을 한 장으로 모아요. 인쇄하거나 PDF로 저장해 보고용으로 쓰세요.')+vMonthly()}
 function vOpsView(){return vph('운영 점검','자료끼리 서로 안 맞거나 빠진 곳을 찾아 줘요. 보기를 누르면 해당 화면으로 가요.')+vOps()}
@@ -7564,7 +8145,6 @@ const ACT={
   rp:a=>{st.rp=a.dataset.v;render()},
   csvAnalysis:()=>csvAnalysis(),
   ptab:a=>{st.ptab=a.dataset.v;render()},
-  hrp:a=>{st.hrp=a.dataset.v;render()},
   goIv:()=>{st.rct='iv';goView('recruit');render()},
   newCand:a=>{const d=a?.dataset||{},pre={};if(d.date){pre.date=d.date;pre.doc='면접'}if(d.doc!=null)pre.doc=d.doc;if(st.view==='recruit'&&st.rct==='iv'&&st.apPost&&st.apPost!=='_none'&&st.reqs.get(st.apPost))pre.req=st.apPost;openCand(null,pre)},
   // 채용 관리: 지원자 보드 · 표 · 공고
@@ -7649,14 +8229,16 @@ const ACT={
   // 보기 범위: 사업본부를 눌러 더하거나 빼요 (하나는 남아야 해요) · 묶음 단추는 그 사업본부들로 바로 · 비우면 기본(첫 사업본부만)
   pvScope:a=>{const lay=planLayoutParse(planLayoutText()),cur=pvScope(lay).ix.map(i=>lay.secs[i].name),n=a.dataset.v,nx=cur.includes(n)?cur.filter(x=>x!==n):[...cur,n];
     if(!nx.length){toast('사업본부를 하나는 골라야 해요');return}st.pvScope=nx;render()},
-  pvScopeSet:a=>{st.pvScope=a.dataset.v?a.dataset.v.split('|'):null;render()},pvYear:a=>{st.py=+a.dataset.v;st.pvTab='year';render()},pvFold:a=>{const f=st.pvFold||(st.pvFold=new Set());const k=a.dataset.v;f.has(k)?f.delete(k):f.add(k);render()},
+  pvScopeSet:a=>{st.pvScope=a.dataset.v?a.dataset.v.split('|'):null;render()},pvFold:a=>{const f=st.pvFold||(st.pvFold=new Set());const k=a.dataset.v;f.has(k)?f.delete(k):f.add(k);render()},
   pvPaste:()=>openPlanPaste(),pvPrint:()=>planPrint(),pvEdit:()=>{st.pvEdit=!st.pvEdit;render()},pvLayout:()=>openPlanLayout(),
   pvLaySave:async()=>{const v=$('#pvLay').value.trim();const L=planLayoutParse(v);if(!L.secs.length){toast('행이 하나도 없어요');return}await st.api.put('settings','main',{planLayout:v});addLog('인력 현황표 구조 저장');closeLayer();toast('표 구조를 저장했어요')},
-  pvLayReset:()=>openConfirm('저장한 표 구조를 지우고 조직 구조로 만든 기본 표로 돌릴까요? 입력한 숫자는 그대로 남아요.',async()=>{await st.api.put('settings','main',{planLayout:null});toast('기본 구조로 돌렸어요')}),pvPasteGo:()=>planPasteGo(),pvCsv:()=>st.pvTab==='month'?planMonthCsv():st.pvTab==='mix'?planMixCsv():planCsv(),
+  pvLayReset:()=>openConfirm('저장한 표 구조를 지우고 조직 구조로 만든 기본 표로 돌릴까요? 입력한 숫자는 그대로 남아요.',async()=>{await st.api.put('settings','main',{planLayout:null});toast('기본 구조로 돌렸어요')}),pvPasteGo:()=>planPasteGo(),pvCsv:()=>st.pvTab==='month'?planMonthCsv():st.pvTab==='mix'?planMixCsv():st.pvTab==='hire'?hpCsv():planCsv(),
+  // 채용계획: 아래 탭 · 줄 고르기 · 묶음 · 계획 넣은 줄만/모든 줄 · 엑셀 넣기
+  hpTab:a=>{st.hpTab=a.dataset.v;render()},hpRow:a=>{st.hpRow=a.dataset.v;st.hpTab='plan';render()},hpG:a=>{st.hpG=a.dataset.v;render()},hpAll:a=>{st.hpAll=!!a.dataset.v;render()},
+  hpPick:()=>$('#hpFile')?.click(),hpxSave:()=>hpxSave(),
   pmY:a=>{const cy=+today().slice(0,4);st.pmY=Math.min(cy,(+st.pmY||cy)+(+a.dataset.v||0));render()},
   // 지난 보고: 자료 종류 · 연도 · 시트 고르기
   phK:a=>{st.phK=a.dataset.v;st.phSel='';render()},phY:a=>{st.phY=a.dataset.v;st.phSel='';render()},phSel:a=>{st.phSel=a.dataset.v;render()},phCsv:()=>phCsv(),
-  pteam:a=>{st.pteam=a.dataset.v;render()},
   newReq:()=>openReq(null),
   saveReq:()=>saveReqForm(),
   delReq:a=>{const id=a.dataset.id,n=cands().filter(c=>c.req===id).length;openConfirm(`이 채용 공고를 삭제할까요?${n?` 지원자 ${n}명의 기록은 남고 '공고 없이 접수'로 보여요.`:''}`,async()=>{await st.api.remove('reqs',id);closeLayer();toast('삭제했어요')})},
@@ -7687,12 +8269,13 @@ const ACT={
   // 인쇄: 급여 작업 · 온보딩 화면은 접어 둔 것도 다 펼쳐서 찍고, 끝나면 원래대로
   printRep:()=>{const pa=st.view==='payroll'||st.view==='onoff';if(pa){st.printAll=true;renderNow()}try{window.print()}finally{if(pa){st.printAll=false;renderNow()}}},
   rct:a=>{st.rct=a.dataset.v;render()},
-  rcsC:a=>{st.rcsC=a.dataset.v||'';render()},rcsAll:()=>{st.rcsAll=!st.rcsAll;render()},
-  // 채용 분석 CSV: 달별 표 + 부서별 표 (화면 조건 그대로)
-  csvRcs:()=>{const {Y,T,C,M,tot,D}=rcsData(),k=['서류 검토','면접(건)','면접 예정','합격','불합격','불참','입사 포기','입사(명)'],v=x=>[x.app,x.ivH,x.ivF,x.ok,x.ng,x.ns,x.dc,x.jn].map(L=>L.length);
-    // 화면처럼 가로 = 달 + 합계 · 세로 = 항목 / 아래에 부서별
-    const cols=[...M,tot],V=cols.map(v),dep=f=>cols.map(m=>rcsDep(f(m)));
-    dl(`채용분석_${Y||'전체'}${T?'_'+T:''}${C?'_'+C:''}.csv`.replace(/[\\/:*?"<>|]/g,'_'),[['구분',...M.map(m=>m.ym),'합계'],...k.map((l,i)=>[l,...V.map(x=>x[i])]),['입사 부서',...dep(m=>m.jn)],['면접 본 부서',...dep(m=>[...m.ivH,...m.ivF])],[],['부서',...k],...D.map(x=>[x.t,...v(x)])]);toast('채용 분석을 내려받았어요')},
+  // 입퇴사 현황 › 분석: 달 · 신입/경력 · 팀별/본부별 · 부서 요약/달별 · 부서×달 칸 · 다른 화면에서 열기
+  anM:a=>{st.anM=a.dataset.v||'';render()},anK:a=>{st.anK=a.dataset.v||'';render()},anG:a=>{st.anG=a.dataset.v==='group'?'group':'team';st.anT='';render()},
+  anV:a=>{st.anV=a.dataset.v==='month'?'month':'sum';render()},anCell:a=>{st.anT=a.dataset.k;st.anM=a.dataset.v;st.anV='sum';render()},
+  anGo:a=>{const v=a.dataset.v||'';if(v){st.anY=v.slice(0,4);st.anM=v.slice(5,7);st.anT='';st.anG='team'}st.ptab='ana';goView('people');render();window.scrollTo(0,0)},
+  // 분석 CSV: 달별 통합 표(가로 = 달 + 합계) + 부서별 (화면 조건 그대로)
+  csvAna:()=>{const X=anCtx(),K=[['서류 검토',a=>a.app],['면접 본 사람',a=>a.coh],['면접(건 · 2차 포함)',a=>a.ivL],['면접 예정',a=>a.fut],['합격',a=>a.pass],['채용',a=>a.hire],['입사 포기',a=>a.dec],['불합격',a=>a.ng],['결과 기다림',a=>a.wait],['1차 불참',a=>a.ns1],['입사',a=>a.ins],['퇴사',a=>a.outs],['복직',a=>a.backs]],D=anDept(X,X.inP);
+    dl(`채용입퇴사분석_${X.Y}${X.M?'-'+X.M:''}${X.T?'_'+X.T:''}${X.K?'_'+X.K:''}.csv`.replace(/[\\/:*?"<>|]/g,'_'),[['구분',...X.MD.map(m=>`${X.Y}-${m.mm}`),'합계'],...K.map(([l,f])=>[l,...X.MD.map(m=>f(m.a).length),f(X.YA).length]),['채용률',...X.MD.map(m=>pct(m.a.hire.length,m.a.coh.length)),pct(X.YA.hire.length,X.YA.coh.length)],[],[`${X.G==='group'?'본부':'부서'} (${X.lbl})`,...K.map(x=>x[0]),'채용률'],...D.map(({k,a})=>[k,...K.map(([,f])=>f(a).length),pct(a.hire.length,a.coh.length)])]);toast('분석 표를 내려받았어요')},
   sgAll:()=>{st.sgAll=!st.sgAll;render()},
   ssClr:()=>{st.ssel?.clear();render()},
   ogv:a=>{st.ogv=a.dataset.v;render()},
@@ -7720,7 +8303,6 @@ const ACT={
   ssApply:()=>ssApply(),
   ssDel:()=>{const ids=[...(st.ssel||[])];if(!ids.length)return;openConfirm(`선택한 ${ids.length}명을 명부에서 삭제할까요? 입사·퇴사 기록과 업무는 남아 있어요.`,async()=>{await st.api.batch(ids.map(id=>({c:'staff',id,del:true})));st.ssel.clear();addLog(`직원 명부 삭제 ${ids.length}명`,ids.length);toast(`${ids.length}명을 삭제했어요`)})},
   ssDelOne:a=>{const s=st.staff.get(a.dataset.id);if(!s)return;openConfirm(`'${esc(s.name)}' 님을 명부에서 삭제할까요? 입사·퇴사 기록과 업무는 남아 있어요.`,async()=>{await st.api.remove('staff',s.id);st.ssel?.delete(s.id);addLog(`직원 명부 삭제 · ${s.name}`);toast('삭제했어요')})},
-  hst:a=>{st.hst=a.dataset.v;render()},
   oot:a=>{st.oot=a.dataset.v;render()},
   ooP:a=>{st.ooP=a.dataset.v;render()},
   payM:a=>{st.payM=a.dataset.v;render()},
